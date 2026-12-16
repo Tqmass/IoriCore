@@ -7,6 +7,7 @@ import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.commands.argument.LambdaCommandArgument;
 import us.iorilabs.proxy.report.Report;
 import us.iorilabs.proxy.report.ReportService;
+import us.iorilabs.proxy.utilities.ColorUtil;
 
 public final class ReportsCommand extends CommandParent {
 
@@ -75,7 +76,7 @@ public final class ReportsCommand extends CommandParent {
                                         "target",
                                         report.targetName(),
                                         "reason",
-                                        report.reason(),
+                                        ColorUtil.escapeUser(report.reason()),
                                         "reporter",
                                         report.reporterName(),
                                         "server",

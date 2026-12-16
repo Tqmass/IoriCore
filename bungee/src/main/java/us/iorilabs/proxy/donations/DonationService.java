@@ -1,6 +1,9 @@
 package us.iorilabs.proxy.donations;
 
 import com.google.gson.JsonObject;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -11,6 +14,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import us.iorilabs.proxy.config.DonationsConfig;
+import us.iorilabs.proxy.database.StorageService;
 import us.iorilabs.proxy.language.LanguageManager;
 import us.iorilabs.proxy.logging.ProxyLogger;
 import us.iorilabs.proxy.platform.ProxyPlatform;
@@ -23,6 +27,8 @@ import us.iorilabs.proxy.webhooks.WebhookRegistry;
 
 public final class DonationService {
 
+    private static final long ANNOUNCE_WINDOW_MILLIS = 3_600_000L;
+
     private final ProxyPlatform platform;
     private final RedisService redis;
     private final LanguageManager language;
@@ -34,8 +40,9 @@ public final class DonationService {
     private boolean soundUnsupportedLogged;
     private final AtomicInteger ggCount = new AtomicInteger();
     private final Map<UUID, Integer> ggPerPlayer = new ConcurrentHashMap<>();
-    private int collected;
-    private int goalMeta;
+    private final DonationRepo repo;
+    private final TebexPoller tebex;
+    private volatile long collectedCents;
 
     public DonationService(
         ProxyPlatform platform,
@@ -44,7 +51,8 @@ public final class DonationService {
         WebhookRegistry webhooks,
         ProxyLogger logger,
         String proxyId,
-        DonationsConfig config
+        DonationsConfig config,
+        StorageService storage
     ) {
         this.platform = platform;
         this.redis = redis;
@@ -53,57 +61,84 @@ public final class DonationService {
         this.logger = logger;
         this.proxyId = proxyId;
         this.config = config;
-        this.collected = 0;
-        this.goalMeta = config.goalMetaFallback();
+        this.repo = new DonationRepo(storage);
+        this.tebex = new TebexPoller(platform, logger, this);
         redis.subscribe(ProxyEventType.DONATION_BROADCAST.id(), this::onRemoteBroadcast);
         redis.subscribe(ProxyEventType.GGWAVE_START.id(), this::onRemoteGgWave);
-        logPaymentNotes();
+        tebex.start(config);
     }
 
     public void reload(DonationsConfig config) {
         this.config = config;
-        if (this.goalMeta <= 0) {
-            this.goalMeta = config.goalMetaFallback();
-        }
-        logPaymentNotes();
+        tebex.start(config);
     }
 
-    public void applyStoreGoal(Integer meta, Integer collectedAmount) {
-        if (meta != null && meta > 0) {
-            this.goalMeta = meta;
-        }
+    public void shutdown() {
+        tebex.stop();
+    }
 
-        if (collectedAmount != null && collectedAmount >= 0) {
-            this.collected = collectedAmount;
+    public boolean persistent() {
+        return repo.available();
+    }
+
+    public void purchase(Purchase purchase) {
+        try {
+            if (repo.available()) {
+                if (!repo.save(purchase)) return;
+            } else {
+                collectedCents += purchase.cents();
+            }
+        } catch (SQLException ex) {
+            logger.warn("Donation not saved, it will be retried: " + ex.getMessage());
+            return;
+        }
+        if (System.currentTimeMillis() - purchase.at() > ANNOUNCE_WINDOW_MILLIS) return;
+        announce(purchase.mode(), purchase.player(), purchase.pack(), purchase.price());
+    }
+
+    public void refunded(String id) {
+        try {
+            repo.remove(id);
+        } catch (SQLException ex) {
+            logger.warn("Donation refund not saved: " + ex.getMessage());
         }
     }
 
-    private void logPaymentNotes() {
-        if (config.tebexEnabled() && !blank(config.tebexSecret())) {
-            logger.module("Donations", "Tebex secret set — wire store webhook or /donation test");
-        }
+    public void announce(String mode, String player, String pack, String price) {
+        refreshGoal();
+        broadcastDonation(mode, player, pack, price);
+    }
 
-        if (config.builtByBitEnabled()) {
-            logger.module(
-                "Donations",
-                "BuiltByBit " + (blank(config.builtByBitSecret()) ? "enabled — set secret" : "secret set")
-            );
-        }
+    public Map<String, String> goal() {
+        refreshGoal();
+        return Map.of("collected", collected(), "meta", String.valueOf(config.goalMeta()), "bar", buildBar());
+    }
 
-        if (config.craftingStoreEnabled()) {
-            logger.module(
-                "Donations",
-                "CraftingStore " + (blank(config.craftingStoreSecret()) ? "enabled — set secret" : "secret set")
-            );
+    private void refreshGoal() {
+        if (!repo.available()) return;
+
+        long since = config.goalMonthly()
+            ? LocalDate.now(ZoneOffset.UTC).withDayOfMonth(1).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
+            : 0L;
+        try {
+            collectedCents = repo.totalSince(since);
+        } catch (SQLException ex) {
+            logger.warn("Donation goal not loaded: " + ex.getMessage());
         }
     }
 
-    public void broadcastDonation(String mode, String playerName, String packageName, String price) {
-        int amount = parsePrice(price);
-        if (config.goalEnabled() && amount > 0) {
-            collected += amount;
-        }
+    private String collected() {
+        long cents = collectedCents;
+        return cents % 100L == 0L
+            ? String.valueOf(cents / 100L)
+            : String.format(Locale.ROOT, "%d.%02d", cents / 100L, cents % 100L);
+    }
 
+    private void broadcastDonation(String rawMode, String rawPlayer, String rawPackage, String rawPrice) {
+        String mode = clean(rawMode);
+        String playerName = clean(rawPlayer);
+        String packageName = clean(rawPackage);
+        String price = clean(rawPrice);
         Map<String, String> ph = placeholders(mode, playerName, packageName, price);
         broadcastDonationLines(ph);
         JsonObject data = new JsonObject();
@@ -111,8 +146,7 @@ public final class DonationService {
         data.addProperty("player", playerName);
         data.addProperty("package", packageName);
         data.addProperty("price", price);
-        data.addProperty("collected", collected);
-        data.addProperty("meta", goalMeta);
+        data.addProperty("collected_cents", collectedCents);
         redis.publish(new RedisEvent(ProxyEventType.DONATION_BROADCAST.id(), proxyId, data));
         webhooks.send(
             "donations",
@@ -126,9 +160,9 @@ public final class DonationService {
                 "mode",
                 mode,
                 "collected",
-                String.valueOf(collected),
+                collected(),
                 "meta",
-                String.valueOf(goalMeta)
+                String.valueOf(config.goalMeta())
             )
         );
         startGgWave();
@@ -142,13 +176,7 @@ public final class DonationService {
         String player = data.has("player") ? data.get("player").getAsString() : "?";
         String pkg = data.has("package") ? data.get("package").getAsString() : "?";
         String price = data.has("price") ? data.get("price").getAsString() : "?";
-        if (data.has("collected")) {
-            collected = Math.max(collected, data.get("collected").getAsInt());
-        }
-
-        if (data.has("meta")) {
-            goalMeta = Math.max(1, data.get("meta").getAsInt());
-        }
+        if (data.has("collected_cents")) collectedCents = data.get("collected_cents").getAsLong();
 
         broadcastDonationLines(placeholders(mode, player, pkg, price));
         startGgWave(false);
@@ -253,8 +281,8 @@ public final class DonationService {
         ph.put("packet", packet);
         ph.put("price", price);
         ph.put("store", config.storeUrl());
-        ph.put("collected", String.valueOf(collected));
-        ph.put("meta", String.valueOf(goalMeta));
+        ph.put("collected", collected());
+        ph.put("meta", String.valueOf(config.goalMeta()));
         ph.put("bar", buildBar());
 
         String skin = blank(player) ? config.defaultSkin() : player;
@@ -270,7 +298,7 @@ public final class DonationService {
         if (!config.goalEnabled()) return "";
 
         int length = config.barLength();
-        int filled = (int) Math.round((collected / (double) Math.max(1, goalMeta)) * length);
+        int filled = (int) Math.round((collectedCents / 100D / config.goalMeta()) * length);
         filled = Math.max(0, Math.min(length, filled));
         String filledChar = language.raw("donations.bar_filled");
         String emptyChar = language.raw("donations.bar_empty");
@@ -311,17 +339,8 @@ public final class DonationService {
         }
     }
 
-    private static int parsePrice(String price) {
-        if (price == null || price.isBlank()) return 0;
-
-        String digits = price.replaceAll("[^0-9]", "");
-        if (digits.isBlank()) return 0;
-
-        try {
-            return Integer.parseInt(digits);
-        } catch (NumberFormatException ex) {
-            return 0;
-        }
+    private static String clean(String value) {
+        return value == null ? "" : value.replaceAll("[<>&§\\p{Cntrl}]", "").trim();
     }
 
     private static boolean blank(String value) {

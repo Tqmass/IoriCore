@@ -1,16 +1,26 @@
 # *************************************
-# *         IoriCore | Tags           *
+# *          IoriCore | Tags          *
 # *************************************
-# ~ Definiciones de tags (equipados en tags/players/{uuid}.yml)
-# ~ DISPLAY = nombre en menús · EMOJI = símbolo suelto · CHAT = fragmento en el chat
-# ~ PERMISSION = ioricore.tags.<id>
-# ~ PRICE + MATERIAL + DATA = tienda /coinshop (TAG) — 0 = no en tienda
-# ~ CONFIG-VERSION: migración desde data/coinshop.yml
+# ~ Catálogo de tags que los jugadores se equipan con /tag y que se ven en el chat.
+# ~ Se activa con MODULES.TAGS en settings.yml. Aplica cambios con /ioricore reload.
 
+# ~ Versión interna del archivo. No la cambies.
 CONFIG-VERSION: 1
 
+# ────────────────────────────
+# TAGS
+# ────────────────────────────
+# ~ La clave de cada tag (heart, star…) es su id. Campos:
+#   · DISPLAY: nombre que se ve en menús y mensajes
+#   · PERMISSION: permiso para usarlo. Vacío = todos. Quien lo compra no necesita el permiso
+#   · CHAT: texto que se añade en el chat (deja un espacio al final para separarlo)
+#   · EMOJI: símbolo que se usa en el chat solo si CHAT está vacío
+#   · HOVER: opcional, líneas que salen al pasar el ratón sobre el tag en el chat
+#   · PRICE: precio en la tienda /coinshop. 0 = no está a la venta
+#   · MATERIAL: ícono del tag en la tienda. Vacío = no está a la venta
+#   · DATA: variante del ícono en servidores 1.8–1.12. Normalmente 0
 TAGS:
-  # ── CLÁSICOS ─────────────────────────
+  # — CLÁSICOS ——————————————————————
   heart:
     DISPLAY: "&cCorazón"
     PERMISSION: ioricore.tags.heart
@@ -59,7 +69,7 @@ TAGS:
     MATERIAL: NAME_TAG
     DATA: 0
 
-  # ── ELEMENTOS ────────────────────────
+  # — ELEMENTOS —————————————————————
   fire:
     DISPLAY: "&6Fuego"
     PERMISSION: ioricore.tags.fire
@@ -114,7 +124,7 @@ TAGS:
     MATERIAL: NAME_TAG
     DATA: 0
 
-  # ── COMBATE ──────────────────────────
+  # — COMBATE ———————————————————————
   skull:
     DISPLAY: "&7Calavera"
     PERMISSION: ioricore.tags.skull
@@ -151,7 +161,7 @@ TAGS:
     MATERIAL: NAME_TAG
     DATA: 0
 
-  # ── REALEZA / RANGO ──────────────────
+  # — REALEZA / RANGO ———————————————
   king:
     DISPLAY: "&6Rey"
     PERMISSION: ioricore.tags.king
@@ -197,7 +207,7 @@ TAGS:
     MATERIAL: NAME_TAG
     DATA: 0
 
-  # ── EVENTOS ──────────────────────────
+  # — EVENTOS ———————————————————————
   christmas:
     DISPLAY: "&cNavidad"
     PERMISSION: ioricore.tags.christmas

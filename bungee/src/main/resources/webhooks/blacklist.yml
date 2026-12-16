@@ -1,45 +1,48 @@
 # *************************************
-# *    IoriProxy | Webhook blacklist   *
+# *   IoriProxy | Webhook Blacklist   *
 # *************************************
-# ~ Placeholders: %player% %reason% %staff% %silent%
-# ~ También: <player> <reason> <staff> <silent>
-
-# ────────────────────────────
-# CONFIGURACIÓN DE DISCORD WEBHOOK
-# ────────────────────────────
-# Puedes usar el avatar-url
-#  · https://minotar.net/helm/%player%/128.png
-# Para usar la cabeza del jugador, si no puedes usar:
-#  · https://visage.surgeplay.com/bust/152/%player% para usar la mitad de tu skin
 
 # ────────────────────────────
 # CONNECTION
 # ────────────────────────────
+# ~ true = enviar los mensajes (necesita URL)
 ENABLED: false
+# ~ Enlace del webhook: Discord → Ajustes del canal → Integraciones → Webhooks. Es privado, no lo compartas.
 URL: ""
+# ~ Nombre con el que aparece el mensaje
 USERNAME: "IoriProxy | Blacklist"
+# ~ Imagen de quien envía. Vacío = la del webhook.
+# ~ Busto del jugador: https://visage.surgeplay.com/bust/152/%player%
+# ~ Solo la cabeza: https://minotar.net/helm/%player%/128.png
 AVATAR-URL: "https://visage.surgeplay.com/bust/152/%player%"
 
 # ────────────────────────────
 # MESSAGE
 # ────────────────────────────
+# ~ Texto encima del recuadro. Vacío = solo el recuadro.
 CONTENT: "⛔ **BLACKLIST ACTUALIZADA**"
 
 # ────────────────────────────
 # EMBED
 # ────────────────────────────
+# ~ Recuadro del mensaje. Deja "" en lo que no quieras mostrar.
 EMBED:
+  # ~ Color de la barra lateral, en hexadecimal (#RRGGBB)
   COLOR: "#992D22"
+  # ~ true = mostrar la fecha y hora
   TIMESTAMP: true
 
+  # ~ Línea pequeña de arriba: texto, enlace e icono
   AUTHOR:
     NAME: "IoriProxy | Blacklist"
     URL: ""
     ICON-URL: ""
 
+  # ~ Título y enlace al pulsarlo
   TITLE: "Blacklist"
   TITLE-URL: ""
 
+  # ~ Texto principal. Admite formato de Discord (**negrita**).
   DESCRIPTION: |
     🚫 **Jugador blacklisteado**
 
@@ -48,8 +51,10 @@ EMBED:
     🛡️ **Staff:** %staff%
     🔇 **Silent:** %silent%
 
+  # ~ Imagen pequeña a la derecha e imagen grande abajo
   THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
   IMAGE-URL: ""
 
+  # ~ Texto e icono del pie
   FOOTER: "%player%"
   FOOTER-ICON-URL: "https://visage.surgeplay.com/face/%player%"

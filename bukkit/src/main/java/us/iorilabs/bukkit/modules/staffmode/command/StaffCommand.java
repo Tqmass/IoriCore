@@ -63,6 +63,10 @@ public final class StaffCommand extends CommandParent {
             runLogin(source, args);
             return;
         }
+        if (sub.equals("password")) {
+            runPassword(source, args);
+            return;
+        }
         if (sub.equals("oauth") || sub.equals("2fa")) {
             runOauth(source);
             return;
@@ -89,6 +93,24 @@ public final class StaffCommand extends CommandParent {
         }
 
         sendUsage(source);
+    }
+
+    private void runPassword(CommandSource source, String[] args) {
+        Player player = EssentialsPlayers.player(source);
+        if (player == null) {
+            source.sendMessage(language.raw("GENERAL.PLAYER-ONLY"));
+            return;
+        }
+        StaffRegService reg = staffReg();
+        if (reg == null) {
+            source.sendMessage(language.raw(source, "STAFF-AUTH.MODULE-DISABLED"));
+            return;
+        }
+        if (args.length != 3) {
+            source.sendMessage(language.raw(source, "STAFF-AUTH.PASSWORD-USAGE"));
+            return;
+        }
+        reg.changePassword(player, args[1], args[2]);
     }
 
     private void runRegister(CommandSource source, String[] args) {

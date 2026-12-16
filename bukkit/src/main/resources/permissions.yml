@@ -1,8 +1,14 @@
 # *************************************
 # *      IoriCore | Permissions       *
 # *************************************
+# ~ Qué permiso pide cada comando y cada función. Cambia el texto de la derecha
+# ~ para usar tus propios nodos. Aplica cambios con /ioricore reload.
+# ~ Quien tiene ioricore.admin puede usar todos los comandos.
 
-# ── COMMANDS ──
+# ────────────────────────────
+# COMMANDS
+# ────────────────────────────
+# ~ Una línea por comando: CLAVE (la misma que en commands.yml) → permiso necesario.
 COMMANDS:
   # ── CORE ──────────────────────────
   IORICORE: ioricore.admin
@@ -11,6 +17,7 @@ COMMANDS:
   UNGRANT: ioricore.ranks.ungrant
   GRANTS: ioricore.ranks.grants
   SETTINGS: ioricore.settings
+  GENDER: ioricore.gender
   SCOREBOARD: ioricore.scoreboard
 
   # ── STAFF ──────────────────────────
@@ -18,9 +25,11 @@ COMMANDS:
   MUTE: ioricore.punish.mute
   WARN: ioricore.punish.warn
   KICK: ioricore.punish.kick
+  STAFFCHAT: ioricore.staffchat.send
   UNBAN: ioricore.punish.unban
   UNMUTE: ioricore.punish.unmute
   UNWARN: ioricore.punish.unwarn
+  HISTORY: ioricore.punish.history
   STAFF: ioricore.staff
   STAFFMODE: ioricore.staffmode
   STAFFREG: ioricore.staffreg
@@ -31,7 +40,7 @@ COMMANDS:
   BROADCAST: ioricore.essentials.broadcast
   REALNAME: ioricore.essentials.realname
 
-  # ── CORE ──────────────────────────
+  # ── ESSENTIALS ──────────────────────────
   HEAL: ioricore.essentials.heal
   HEALALL: ioricore.essentials.healall
   TPALL: ioricore.essentials.tpall
@@ -101,14 +110,28 @@ COMMANDS:
   SYNC: ioricore.discord.sync
   UNSYNC: ioricore.discord.unsync
 
-# ── OTROS ──
+# ────────────────────────────
+# ACCOUNT-BRAND
+# ────────────────────────────
+# ~ Aviso al staff del tipo de cuenta (premium, no premium, Bedrock...) de quien entra.
 ACCOUNT-BRAND:
+  # ~ Permiso que identifica al staff: su mensaje de entrada se oculta y además ve los avisos.
   STAFF: ioricore.staff
+  # ~ Permiso para ver los avisos sin ser staff.
   SEE: ioricore.join.brand
 
+# ────────────────────────────
+# STAFFCHAT
+# ────────────────────────────
 STAFFCHAT:
+  # ~ Permiso para escribir en el chat de staff.
   SEND: ioricore.staffchat.send
+  # ~ Permiso para leer el chat de staff.
   RECEIVE: ioricore.staffchat.receive
 
+# ────────────────────────────
+# STAFF-AUTH
+# ────────────────────────────
 STAFF-AUTH:
+  # ~ Quien tenga este permiso es tratado como staff y debe pasar el login de staff (módulo STAFF-AUTH).
   STAFF-PERMISSION: ioriproxy.staff

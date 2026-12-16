@@ -26,6 +26,33 @@ dependencies {
     }
 }
 
+val buildVersion by tasks.registering {
+    val target = layout.buildDirectory.dir("generated/sources/buildVersion")
+    val current = project.version.toString()
+    inputs.property("version", current)
+    outputs.dir(target)
+    doLast {
+        val file = target.get().file("us/iorilabs/proxy/velocity/BuildVersion.java").asFile
+        file.parentFile.mkdirs()
+        file.writeText(
+            """
+            package us.iorilabs.proxy.velocity;
+
+            final class BuildVersion {
+
+                static final String VALUE = "$current";
+
+                private BuildVersion() {}
+            }
+            """.trimIndent()
+        )
+    }
+}
+
+sourceSets.main {
+    java.srcDir(buildVersion)
+}
+
 tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     enabled = false

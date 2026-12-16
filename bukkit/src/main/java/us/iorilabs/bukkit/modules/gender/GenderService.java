@@ -20,6 +20,8 @@ import us.iorilabs.bukkit.storage.StoragePaths;
 @Accessors(fluent = true)
 public final class GenderService {
 
+    private static final String PROFILE_KEY = "gender";
+
     private final IoriCorePlugin plugin;
     private final Map<UUID, GenderKind> cache = new ConcurrentHashMap<>();
     private final Map<GenderKind, String> emoji = new ConcurrentHashMap<>();
@@ -62,6 +64,7 @@ public final class GenderService {
         if (player == null) return false;
         UUID uuid = player.getUniqueId();
         cache.put(uuid, GenderKind.UNKNOWN);
+        if (plugin.profiles().active()) plugin.profiles().set(uuid, PROFILE_KEY, null);
         File file = fileFor(uuid);
         if (file.exists() && !file.delete()) {
             FileConfiguration yaml = YamlConfiguration.loadConfiguration(file);
@@ -82,6 +85,19 @@ public final class GenderService {
     }
 
     private GenderKind readKind(UUID uuid) {
+        if (plugin.profiles().active()) {
+            String stored = plugin.profiles().get(uuid, PROFILE_KEY);
+            if (stored != null) return GenderKind.parse(stored);
+        }
+
+        GenderKind kind = readYaml(uuid);
+        if (kind != GenderKind.UNKNOWN && plugin.profiles().active()) {
+            plugin.profiles().set(uuid, PROFILE_KEY, kind.name().toLowerCase(Locale.ROOT));
+        }
+        return kind;
+    }
+
+    private GenderKind readYaml(UUID uuid) {
         File file = fileFor(uuid);
         if (!file.exists()) return GenderKind.UNKNOWN;
         FileConfiguration yaml = YamlConfiguration.loadConfiguration(file);
@@ -90,6 +106,10 @@ public final class GenderService {
 
     private void save(UUID uuid, String name, GenderKind kind) {
         if (uuid == null || kind == null) return;
+        if (plugin.profiles().active()) {
+            plugin.profiles().set(uuid, PROFILE_KEY, kind.name().toLowerCase(Locale.ROOT));
+            return;
+        }
         File file = StoragePaths.playerDataFile(plugin, name, uuid, "gender.yml");
         FileConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         yaml.set("gender", kind.name().toLowerCase(Locale.ROOT));

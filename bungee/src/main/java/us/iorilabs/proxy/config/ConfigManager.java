@@ -88,6 +88,9 @@ public final class ConfigManager {
     @Getter
     private StaffRegConfig staffReg;
 
+    @Getter
+    private DiscordCommunityConfig community;
+
     public ConfigManager(ProxyPlatform platform, ProxyLogger logger) {
         this.platform = platform;
         this.logger = logger;
@@ -133,10 +136,10 @@ public final class ConfigManager {
         discord = new DiscordConfig(
             discordYaml,
             settings.moduleEnabled("donations"),
-            settings.moduleEnabled("punishments"),
-            settings.moduleEnabled("staff-auth")
+            settings.moduleEnabled("punishments")
         );
         staffReg = new StaffRegConfig(discordYaml);
+        community = new DiscordCommunityConfig(require("discord-community.yml"));
 
         ConfigValidation validation = new ConfigValidation();
         settings.validate(validation);

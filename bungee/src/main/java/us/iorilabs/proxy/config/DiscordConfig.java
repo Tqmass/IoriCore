@@ -1,394 +1,266 @@
 package us.iorilabs.proxy.config;
 
-import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import lombok.Getter;
 import lombok.experimental.Accessors;
+import us.iorilabs.proxy.discord.enums.DiscordAccess;
+import us.iorilabs.proxy.discord.enums.DiscordCommandKey;
 import us.iorilabs.proxy.discord.enums.DiscordPunishmentType;
 
 @Getter
 @Accessors(fluent = true)
 public final class DiscordConfig {
 
+    private static final List<String> CHANNEL_KEYS = List.of(
+        "staff-chat",
+        "punishments",
+        "staff-auth",
+        "security",
+        "command-log",
+        "welcome",
+        "goodbye",
+        "boost",
+        "store",
+        "status"
+    );
+
     private final boolean enabled;
     private final String token;
     private final String guildId;
-    private final String prefix;
-    private final boolean sendWebhookEvents;
     private final boolean slashCommands;
     private final boolean prefixCommands;
+    private final String prefix;
     private final String commandsChannelId;
-    private final List<String> commandRoleIds;
+    private final List<String> staffRoleIds;
+    private final List<String> adminRoleIds;
+    private final List<String> executeAllowed;
+    private final boolean sendWebhookEvents;
+    private final Map<DiscordCommandKey, CommandRule> commands;
     private final Map<String, String> channels;
-    private final Map<String, Boolean> commandToggles;
+    private final Map<String, String> punishmentChannels;
+    private final Map<String, String> replies;
     private final Map<String, EmbedTemplate> embeds;
-    private final BridgeConfig bridge;
     private final StaffChatBlock staffChat;
-    private final SimpleDiscordEvent welcome;
-    private final SimpleDiscordEvent goodbye;
-    private final SimpleDiscordEvent boost;
+    private final LinkBlock link;
+    private final BridgeConfig bridge;
+    private final Toggle welcome;
+    private final Toggle goodbye;
+    private final Toggle boost;
+    private final Toggle status;
+    private final Toggle punishments;
     private final StoreBlock store;
-    private final StatusBlock status;
-    private final PunishmentsBlock punishments;
-    private final StaffAuthFlowBlock staffAuthFlow;
 
-    public DiscordConfig(
-        YamlConfig discordYaml,
-        boolean donationsModule,
-        boolean punishmentsModule,
-        boolean staffAuthModule
-    ) {
-        YamlConfig primary = discordYaml.section("BOTS").section("PRIMARY");
-        YamlConfig loose = discordYaml.section("BOT");
+    public DiscordConfig(YamlConfig yaml, boolean donationsModule, boolean punishmentsModule) {
+        this.enabled = botEnabled(yaml);
+        this.token = credential(yaml, "TOKEN");
+        this.guildId = credential(yaml, "GUILD-ID");
 
-        boolean primaryEnabled = primary.getBoolean("ENABLED", false);
-        String primaryToken = primary.getString("TOKEN", "").trim();
-        String primaryGuild = primary.getString("GUILD-ID", "").trim();
+        YamlConfig commandsYaml = yaml.section("COMMANDS");
+        this.slashCommands = commandsYaml.getBoolean("SLASH", true);
+        this.prefixCommands = commandsYaml.getBoolean("PREFIX-ENABLED", false);
+        this.prefix = commandsYaml.getString("PREFIX", "!").trim();
+        this.commandsChannelId = commandsYaml.getString("CHANNEL-ID", "").trim();
+        this.staffRoleIds = ids(yaml.section("ROLES").getStringList("STAFF"));
+        this.adminRoleIds = ids(yaml.section("ROLES").getStringList("ADMIN"));
+        this.executeAllowed = commandsYaml
+            .section("LIST")
+            .section("EXECUTE")
+            .getStringList("ALLOWED")
+            .stream()
+            .map(value -> value.trim().toLowerCase(Locale.ROOT))
+            .filter(value -> !value.isEmpty())
+            .toList();
+        this.commands = readCommands(commandsYaml.section("LIST"));
 
-        boolean rootEnabled = discordYaml.getBoolean("ENABLED", false);
-        String rootToken = discordYaml.getString("TOKEN", "").trim();
-        String rootGuild = discordYaml.getString("GUILD-ID", "").trim();
-
-        boolean looseEnabled = loose.getBoolean("ENABLED", false);
-
-        this.enabled = primaryEnabled || looseEnabled || rootEnabled;
-        if (!primaryToken.isBlank()) {
-            this.token = primaryToken;
-        } else if (!rootToken.isBlank()) {
-            this.token = rootToken;
-        } else {
-            this.token = loose.getString("TOKEN", "").trim();
-        }
-
-        if (!primaryGuild.isBlank()) {
-            this.guildId = primaryGuild;
-        } else if (!rootGuild.isBlank()) {
-            this.guildId = rootGuild;
-        } else {
-            this.guildId = loose.getString("GUILD-ID", "").trim();
-        }
-
-        this.prefix = loose.getString("PREFIX", "!").trim();
-        this.sendWebhookEvents = loose.getBoolean("SEND-WEBHOOK-EVENTS", true);
-
-        boolean slash = discordYaml.getBoolean("SLASH-COMMANDS", true);
-        if (loose.contains("SLASH-COMMANDS")) {
-            slash = loose.getBoolean("SLASH-COMMANDS", slash);
-        }
-
-        this.slashCommands = slash;
-        this.prefixCommands = loose.getBoolean("PREFIX-COMMANDS", true);
-
-        YamlConfig looseChannels = loose.section("CHANNELS");
-        YamlConfig topChannels = discordYaml.section("CHANNELS");
-        Map<String, String> channelMap = new LinkedHashMap<>();
-        for (String key : List.of(
-            "staff-chat",
-            "punishments",
-            "welcome",
-            "goodbye",
-            "boost",
-            "store",
-            "status",
-            "staff-auth"
-        )) {
-            String fromLoose = looseChannels.getString(key, "").trim();
-            String fromTop = topChannels.getString(key, "").trim();
-            String val = !fromLoose.isBlank() ? fromLoose : fromTop;
-            channelMap.put(key, val);
-        }
-        YamlConfig staffChatYaml = discordYaml.section("STAFF-CHAT");
-        if (!staffChatYaml.getString("CHANNEL-ID", "").trim().isBlank()) {
-            channelMap.put("staff-chat", staffChatYaml.getString("CHANNEL-ID", "").trim());
-        }
-        YamlConfig welcomeYaml = discordYaml.section("WELCOME");
-        if (!welcomeYaml.getString("CHANNEL-ID", "").trim().isBlank()) {
-            channelMap.put("welcome", welcomeYaml.getString("CHANNEL-ID", "").trim());
-        }
-        YamlConfig goodbyeYaml = discordYaml.section("GOODBYE");
-        if (!goodbyeYaml.getString("CHANNEL-ID", "").trim().isBlank()) {
-            channelMap.put("goodbye", goodbyeYaml.getString("CHANNEL-ID", "").trim());
-        }
-        YamlConfig boostYaml = discordYaml.section("BOOST");
-        if (!boostYaml.getString("CHANNEL-ID", "").trim().isBlank()) {
-            channelMap.put("boost", boostYaml.getString("CHANNEL-ID", "").trim());
-        }
-        YamlConfig storeYaml = discordYaml.section("STORE");
-        if (!storeYaml.getString("CHANNEL-ID", "").trim().isBlank()) {
-            channelMap.put("store", storeYaml.getString("CHANNEL-ID", "").trim());
-        }
-        YamlConfig statusYaml = discordYaml.section("STATUS");
-        if (!statusYaml.getString("CHANNEL-ID", "").trim().isBlank()) {
-            channelMap.put("status", statusYaml.getString("CHANNEL-ID", "").trim());
-        }
-        YamlConfig punishYaml = discordYaml.section("PUNISHMENTS");
-        if (!punishYaml.getString("DEFAULT-CHANNEL-ID", "").trim().isBlank()) {
-            channelMap.put("punishments", punishYaml.getString("DEFAULT-CHANNEL-ID", "").trim());
-        }
-        YamlConfig staffAuthFlowYaml = discordYaml.section("STAFF-AUTH-FLOW");
-        if (!staffAuthFlowYaml.section("NOTIFY").getString("CHANNEL-ID", "").trim().isBlank()) {
-            channelMap.put("staff-auth", staffAuthFlowYaml.section("NOTIFY").getString("CHANNEL-ID", "").trim());
-        }
-        this.channels = Map.copyOf(channelMap);
-
-        YamlConfig cmdsLoose = loose.section("COMMANDS");
-        YamlConfig cmdsTop = discordYaml.section("COMMANDS");
-        String cmdChan = cmdsLoose.getString("channel-id", "").trim();
-        if (cmdChan.isBlank()) cmdChan = cmdsTop.getString("CHANNEL-ID", "").trim();
-        this.commandsChannelId = cmdChan;
-
-        List<String> roles = cmdsLoose.getStringList("role-ids");
-        if (roles.isEmpty()) roles = cmdsTop.getStringList("ROLE-IDS");
-        this.commandRoleIds = List.copyOf(roles);
-
-        Map<String, Boolean> toggles = new LinkedHashMap<>();
-        for (String key : List.of("ban", "tempban", "unban", "mute", "tempmute", "unmute", "warn", "kick")) {
-            String nk = YamlConfig.normalizeKey(key);
-            boolean def = cmdsTop.getBoolean(nk, true);
-            toggles.put(key, cmdsLoose.getBoolean(key, def));
-        }
-        this.commandToggles = Map.copyOf(toggles);
-        this.embeds = loadEmbeds(discordYaml.section("EMBEDS"), discordYaml.section("PUNISHMENTS"));
-        YamlConfig bridgeYaml = discordYaml.section("BRIDGE");
-        this.bridge = new BridgeConfig(
-            bridgeYaml.getBoolean("ENABLED", true),
-            bridgeYaml.getString("CHANNEL-IN", "royalctw:discord:in").trim(),
-            bridgeYaml.getString("CHANNEL-OUT", "royalctw:discord:out").trim(),
-            bridgeYaml.getBoolean("SIGN-EVENTS", true),
-            bridgeYaml.getString("SECRET-ENV", "ROYALCTW_BRIDGE_SECRET").trim(),
-            bridgeYaml.getInt("QUEUE-MAX", 500),
-            bridgeYaml.getInt("DROP-AFTER-SECONDS", 120)
+        this.channels = readStrings(yaml.section("CHANNELS"), CHANNEL_KEYS);
+        this.punishmentChannels = readStrings(
+            yaml.section("PUNISHMENT-CHANNELS"),
+            java.util.Arrays.stream(DiscordPunishmentType.values())
+                .map(type -> key(type.name()))
+                .toList()
         );
+        this.replies = readReplies(yaml.getSection("REPLIES"));
+        this.embeds = readEmbeds(yaml);
 
-        this.staffChat = new StaffChatBlock(
-            staffChatYaml.getBoolean("ENABLED", true),
-            staffChatYaml.getString("CHANNEL-ID", "").trim(),
-            staffChatYaml.getString("WEBHOOK-URL", "").trim(),
-            staffChatYaml.getBoolean("AUTO-CREATE-WEBHOOK", false),
-            staffChatYaml.getString("USERNAME", "%player%").trim(),
-            staffChatYaml.getString("AVATAR-URL", "https://visage.surgeplay.com/bust/152/%player%").trim(),
-            staffChatYaml.getString("FORMAT", "**[%server%]** %message%").trim()
-        );
+        YamlConfig events = yaml.section("EVENTS");
+        this.welcome = new Toggle(events.getBoolean("WELCOME", true));
+        this.goodbye = new Toggle(events.getBoolean("GOODBYE", true));
+        this.boost = new Toggle(events.getBoolean("BOOST", true));
+        this.status = new Toggle(command(DiscordCommandKey.STATUS).access() != DiscordAccess.DISABLED);
+        this.punishments = new Toggle(punishmentsModule && events.getBoolean("PUNISHMENTS", true));
+        this.store = new StoreBlock(events.getBoolean("STORE", true), donationsModule);
+        this.sendWebhookEvents = events.getBoolean("NETWORK-ALERTS", true);
 
-        this.welcome = new SimpleDiscordEvent(welcomeYaml.getBoolean("ENABLED", true));
-        this.goodbye = new SimpleDiscordEvent(goodbyeYaml.getBoolean("ENABLED", true));
-        this.boost = new SimpleDiscordEvent(boostYaml.getBoolean("ENABLED", true));
+        this.staffChat = new StaffChatBlock(yaml.section("STAFF-CHAT"));
+        this.link = new LinkBlock(yaml.section("LINK"));
+        this.bridge = new BridgeConfig(yaml.section("BRIDGE"));
+    }
 
-        this.store = new StoreBlock(storeYaml.getBoolean("ENABLED", true), donationsModule);
-
-        this.status = new StatusBlock(statusYaml.getBoolean("ENABLED", true));
-
-        Map<String, String> punishmentChannels = new LinkedHashMap<>();
-        for (DiscordPunishmentType t : DiscordPunishmentType.values()) {
-            String nk = t.name().toLowerCase(Locale.ROOT).replace("_", "-");
-            YamlConfig typeYaml = punishYaml.section(t.name());
-            String cid = typeYaml.getString("CHANNEL-ID", "").trim();
-            punishmentChannels.put(nk, cid);
-        }
-        this.punishments = new PunishmentsBlock(
-            punishYaml.getBoolean("ENABLED", punishmentsModule),
-            punishYaml.getString("DEFAULT-CHANNEL-ID", "").trim(),
-            Map.copyOf(punishmentChannels)
-        );
-
-        YamlConfig overrideYaml = staffAuthFlowYaml.section("OVERRIDE");
-        this.staffAuthFlow = new StaffAuthFlowBlock(
-            staffAuthFlowYaml.getBoolean("ENABLED", staffAuthModule),
-            staffAuthFlowYaml.section("NOTIFY").getString("CHANNEL-ID", "").trim(),
-            overrideYaml.getStringList("ROLE-IDS"),
-            overrideYaml.getString("MC-PERMISSION", "ioriproxy.staffauth.override").trim(),
-            overrideYaml.getString("LOG-CHANNEL-ID", "").trim(),
-            staffAuthFlowYaml.section("DM").getBoolean("ENABLED", true),
-            discordYaml.getString("BUTTON-SECRET-ENV", "ROYALCTW_BRIDGE_SECRET").trim()
+    public static boolean botEnabled(YamlConfig yaml) {
+        return (
+            yaml.getBoolean("ENABLED", false) ||
+            yaml.getBoolean("BOT.ENABLED", false) ||
+            yaml.getBoolean("BOTS.PRIMARY.ENABLED", false)
         );
     }
 
-    public String channel(String key) {
-        if (key == null) return "";
-        return channels.getOrDefault(key.toLowerCase(Locale.ROOT).replace("_", "-"), "");
-    }
-
-    public boolean commandEnabled(String name) {
-        if (name == null) return false;
-        return commandToggles.getOrDefault(name.toLowerCase(Locale.ROOT), false);
+    public static String credential(YamlConfig yaml, String key) {
+        for (String path : List.of(key, "BOTS.PRIMARY." + key, "BOT." + key)) {
+            String value = yaml.getString(path, "").trim();
+            if (!value.isBlank()) return value;
+        }
+        return "";
     }
 
     public boolean hasToken() {
-        return token != null && !token.isBlank();
+        return !token.isBlank();
     }
 
-    public EmbedTemplate embed(String key) {
-        if (key == null) return EmbedTemplate.EMPTY;
-        return embeds.getOrDefault(key.toLowerCase(Locale.ROOT).replace("_", "-"), EmbedTemplate.EMPTY);
+    public String channel(String name) {
+        return name == null ? "" : channels.getOrDefault(key(name), "");
+    }
+
+    public CommandRule command(DiscordCommandKey name) {
+        return commands.getOrDefault(name, CommandRule.DISABLED);
+    }
+
+    public boolean commandEnabled(String name) {
+        DiscordCommandKey found = DiscordCommandKey.fromId(name);
+        return found != null && command(found).access() != DiscordAccess.DISABLED;
+    }
+
+    public String reply(String name, Map<String, String> placeholders) {
+        String text = replies.getOrDefault(key(name), name);
+        for (Map.Entry<String, String> entry : placeholders.entrySet()) {
+            text = text.replace("%" + entry.getKey() + "%", entry.getValue() == null ? "" : entry.getValue());
+        }
+        return text;
+    }
+
+    public EmbedTemplate embed(String name) {
+        return name == null ? EmbedTemplate.EMPTY : embeds.getOrDefault(key(name), EmbedTemplate.EMPTY);
     }
 
     public String punishmentChannelId(DiscordPunishmentType type) {
-        if (punishments == null || type == null) return "";
-        String specific = punishments.channels.get(type.name().toLowerCase(Locale.ROOT).replace("_", "-"));
-        if (specific != null && !specific.isBlank()) return specific;
-        String def = punishments.defaultChannelId;
-        return def == null ? "" : def;
+        String specific = type == null ? "" : punishmentChannels.getOrDefault(key(type.name()), "");
+        return specific.isBlank() ? channel("punishments") : specific;
     }
 
-    private static Map<String, EmbedTemplate> loadEmbeds(YamlConfig embedsYaml, YamlConfig punishmentsYaml) {
-        if (embedsYaml == null) return Map.of();
-
-        Map<String, EmbedTemplate> out = new LinkedHashMap<>();
-        List<String> keys = new ArrayList<>(
-            List.of(
-                "staff-chat",
-                "welcome",
-                "goodbye",
-                "boost",
-                "store",
-                "status",
-                "staff-auth-notify",
-                "staff-auth",
-                "staff-reg",
-                "security"
-            )
-        );
-        if (punishmentsYaml != null) {
-            for (DiscordPunishmentType t : DiscordPunishmentType.values()) {
-                keys.add("punishment-" + t.name().toLowerCase(Locale.ROOT).replace("_", "-"));
-            }
+    private static Map<DiscordCommandKey, CommandRule> readCommands(YamlConfig list) {
+        Map<DiscordCommandKey, CommandRule> out = new EnumMap<>(DiscordCommandKey.class);
+        for (DiscordCommandKey command : DiscordCommandKey.values()) {
+            YamlConfig section = list.section(command.name());
+            String description = section.getString("DESCRIPTION", "").trim();
+            if (description.isEmpty()) description = command.id();
+            if (description.length() > 100) description = description.substring(0, 100);
+            out.put(
+                command,
+                new CommandRule(
+                    DiscordAccess.fromName(section.getString("ACCESS", ""), command.defaultAccess()),
+                    description
+                )
+            );
         }
-        keys.add("punishment");
+        return out;
+    }
 
-        for (String key : keys) {
-            EmbedTemplate t = readEmbed(embedsYaml.section(key));
-            if (isEmptyTemplate(t) && "punishment".equals(key)) {
-                t = readEmbed(embedsYaml.section("PUNISHMENT"));
-            }
-            out.put(key, t);
+    private static Map<String, String> readStrings(YamlConfig section, List<String> keys) {
+        Map<String, String> out = new LinkedHashMap<>();
+        for (String name : keys) {
+            out.put(name, section.getString(name, "").trim());
         }
         return Map.copyOf(out);
     }
 
-    private static boolean isEmptyTemplate(EmbedTemplate t) {
-        if (t == null) return true;
-        return (
-            t.authorName().isBlank() &&
-            t.authorIconUrl().isBlank() &&
-            t.title().isBlank() &&
-            t.description().isBlank() &&
-            t.footer().isBlank() &&
-            t.thumbnailUrl().isBlank()
-        );
+    private static Map<String, String> readReplies(Map<String, Object> section) {
+        Map<String, String> out = new LinkedHashMap<>();
+        section.forEach((name, value) -> {
+            if (value != null) out.put(key(name), String.valueOf(value));
+        });
+        return Map.copyOf(out);
     }
+
+    private static Map<String, EmbedTemplate> readEmbeds(YamlConfig yaml) {
+        Map<String, EmbedTemplate> out = new LinkedHashMap<>();
+        for (String name : yaml.getSection("EMBEDS").keySet()) {
+            out.put(key(name), new EmbedTemplate(yaml.section("EMBEDS").section(name)));
+        }
+        return Map.copyOf(out);
+    }
+
+    private static List<String> ids(List<String> raw) {
+        return raw
+            .stream()
+            .map(value -> String.valueOf(value).trim())
+            .filter(value -> !value.isEmpty())
+            .toList();
+    }
+
+    private static String key(String name) {
+        return name.trim().toLowerCase(Locale.ROOT).replace('_', '-');
+    }
+
+    public record CommandRule(DiscordAccess access, String description) {
+        static final CommandRule DISABLED = new CommandRule(DiscordAccess.DISABLED, "");
+    }
+
+    public record Toggle(boolean enabled) {}
+
+    public record StoreBlock(boolean enabled, boolean donationsModule) {}
 
     @Getter
     @Accessors(fluent = true)
     public static final class StaffChatBlock {
 
         private final boolean enabled;
-        private final String channelId;
         private final String webhookUrl;
-        private final boolean autoCreateWebhook;
         private final String username;
         private final String avatarUrl;
         private final String format;
 
-        public StaffChatBlock(
-            boolean enabled,
-            String channelId,
-            String webhookUrl,
-            boolean autoCreateWebhook,
-            String username,
-            String avatarUrl,
-            String format
-        ) {
-            this.enabled = enabled;
-            this.channelId = channelId == null ? "" : channelId;
-            this.webhookUrl = webhookUrl == null ? "" : webhookUrl;
-            this.autoCreateWebhook = autoCreateWebhook;
-            this.username = username == null ? "%player%" : username;
-            this.avatarUrl = avatarUrl == null ? "" : avatarUrl;
-            this.format = format == null ? "" : format;
+        StaffChatBlock(YamlConfig section) {
+            this.enabled = section.getBoolean("ENABLED", true);
+            this.webhookUrl = section.getString("WEBHOOK-URL", "").trim();
+            this.username = section.getString("USERNAME", "%player%").trim();
+            this.avatarUrl = section.getString("AVATAR-URL", "").trim();
+            this.format = section.getString("FORMAT", "**[%server%]** %message%").trim();
         }
     }
 
     @Getter
     @Accessors(fluent = true)
-    public static final class SimpleDiscordEvent {
+    public static final class LinkBlock {
 
-        private final boolean enabled;
+        private final int codeTtlSeconds;
+        private final int cooldownSeconds;
+        private final int redeemCooldownSeconds;
+        private final String linkedRoleId;
+        private final boolean syncNickname;
+        private final String nicknameFormat;
+        private final Map<String, String> rankRoles;
 
-        public SimpleDiscordEvent(boolean enabled) {
-            this.enabled = enabled;
+        LinkBlock(YamlConfig section) {
+            this.codeTtlSeconds = Math.max(60, section.getInt("CODE-TTL-SECONDS", 300));
+            this.cooldownSeconds = Math.max(0, section.getInt("COOLDOWN-SECONDS", 30));
+            this.redeemCooldownSeconds = Math.max(1, section.getInt("REDEEM-COOLDOWN-SECONDS", 5));
+            this.linkedRoleId = section.getString("LINKED-ROLE-ID", "").trim();
+            this.syncNickname = section.getBoolean("SYNC-NICKNAME", false);
+            this.nicknameFormat = section.getString("NICKNAME-FORMAT", "%player%").trim();
+
+            Map<String, String> roles = new LinkedHashMap<>();
+            section.getSection("RANK-ROLES").forEach((group, role) -> {
+                String id = role == null ? "" : String.valueOf(role).trim();
+                if (!id.isEmpty()) roles.put(key(group), id);
+            });
+            this.rankRoles = Map.copyOf(roles);
         }
-    }
 
-    @Getter
-    @Accessors(fluent = true)
-    public static final class StoreBlock {
-
-        private final boolean enabled;
-        private final boolean donationsModule;
-
-        public StoreBlock(boolean enabled, boolean donationsModule) {
-            this.enabled = enabled;
-            this.donationsModule = donationsModule;
-        }
-    }
-
-    @Getter
-    @Accessors(fluent = true)
-    public static final class StatusBlock {
-
-        private final boolean enabled;
-
-        public StatusBlock(boolean enabled) {
-            this.enabled = enabled;
-        }
-    }
-
-    @Getter
-    @Accessors(fluent = true)
-    public static final class PunishmentsBlock {
-
-        private final boolean enabled;
-        private final String defaultChannelId;
-        private final Map<String, String> channels;
-
-        public PunishmentsBlock(boolean enabled, String defaultChannelId, Map<String, String> channels) {
-            this.enabled = enabled;
-            this.defaultChannelId = defaultChannelId == null ? "" : defaultChannelId;
-            this.channels = channels == null ? Map.of() : channels;
-        }
-    }
-
-    @Getter
-    @Accessors(fluent = true)
-    public static final class StaffAuthFlowBlock {
-
-        private final boolean enabled;
-        private final String notifyChannelId;
-        private final List<String> overrideRoleIds;
-        private final String overrideMcPermission;
-        private final String overrideLogChannelId;
-        private final boolean dmEnabled;
-        private final String buttonSecretEnv;
-
-        public StaffAuthFlowBlock(
-            boolean enabled,
-            String notifyChannelId,
-            List<String> overrideRoleIds,
-            String overrideMcPermission,
-            String overrideLogChannelId,
-            boolean dmEnabled,
-            String buttonSecretEnv
-        ) {
-            this.enabled = enabled;
-            this.notifyChannelId = notifyChannelId == null ? "" : notifyChannelId;
-            this.overrideRoleIds = overrideRoleIds == null ? List.of() : List.copyOf(new ArrayList<>(overrideRoleIds));
-            this.overrideMcPermission = overrideMcPermission == null ? "" : overrideMcPermission;
-            this.overrideLogChannelId = overrideLogChannelId == null ? "" : overrideLogChannelId;
-            this.dmEnabled = dmEnabled;
-            this.buttonSecretEnv = buttonSecretEnv == null ? "" : buttonSecretEnv;
+        public String rankRole(String group) {
+            return group == null || group.isBlank() ? "" : rankRoles.getOrDefault(key(group), "");
         }
     }
 
@@ -398,45 +270,15 @@ public final class DiscordConfig {
 
         private final boolean enabled;
         private final String channelIn;
-        private final String channelOut;
         private final boolean signEvents;
         private final String secretEnv;
-        private final int queueMax;
-        private final int dropAfterSeconds;
 
-        public BridgeConfig(
-            boolean enabled,
-            String channelIn,
-            String channelOut,
-            boolean signEvents,
-            String secretEnv,
-            int queueMax,
-            int dropAfterSeconds
-        ) {
-            this.enabled = enabled;
-            this.channelIn = channelIn == null ? "" : channelIn;
-            this.channelOut = channelOut == null ? "" : channelOut;
-            this.signEvents = signEvents;
-            this.secretEnv = secretEnv == null ? "ROYALCTW_BRIDGE_SECRET" : secretEnv;
-            this.queueMax = queueMax;
-            this.dropAfterSeconds = dropAfterSeconds;
+        BridgeConfig(YamlConfig section) {
+            this.enabled = section.getBoolean("ENABLED", true);
+            this.channelIn = section.getString("CHANNEL-IN", "royalctw:discord:in").trim();
+            this.signEvents = section.getBoolean("SIGN-EVENTS", true);
+            this.secretEnv = section.getString("SECRET-ENV", "ROYALCTW_BRIDGE_SECRET").trim();
         }
-    }
-
-    private static EmbedTemplate readEmbed(YamlConfig section) {
-        if (section == null) {
-            return EmbedTemplate.EMPTY;
-        }
-        return new EmbedTemplate(
-            section.getString("color", "#5865F2"),
-            section.getString("author-name", ""),
-            section.getString("author-icon-url", ""),
-            section.getString("title", ""),
-            section.getString("description", ""),
-            section.getString("footer", ""),
-            section.getString("thumbnail-url", ""),
-            section.getBoolean("timestamp", true)
-        );
     }
 
     @Getter
@@ -453,6 +295,19 @@ public final class DiscordConfig {
         private final String footer;
         private final String thumbnailUrl;
         private final boolean timestamp;
+
+        EmbedTemplate(YamlConfig section) {
+            this(
+                section.getString("COLOR", "#5865F2"),
+                section.getString("AUTHOR-NAME", ""),
+                section.getString("AUTHOR-ICON-URL", ""),
+                section.getString("TITLE", ""),
+                section.getString("DESCRIPTION", ""),
+                section.getString("FOOTER", ""),
+                section.getString("THUMBNAIL-URL", ""),
+                section.getBoolean("TIMESTAMP", true)
+            );
+        }
 
         public EmbedTemplate(
             String color,
@@ -472,6 +327,17 @@ public final class DiscordConfig {
             this.footer = safe(footer);
             this.thumbnailUrl = safe(thumbnailUrl);
             this.timestamp = timestamp;
+        }
+
+        public boolean blank() {
+            return (
+                authorName.isBlank() &&
+                authorIconUrl.isBlank() &&
+                title.isBlank() &&
+                description.isBlank() &&
+                footer.isBlank() &&
+                thumbnailUrl.isBlank()
+            );
         }
 
         private static String safe(String value) {

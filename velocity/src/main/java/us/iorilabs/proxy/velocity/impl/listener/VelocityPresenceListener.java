@@ -133,7 +133,7 @@ public final class VelocityPresenceListener {
             }
 
             if (core.discordBot() != null) {
-                core.discordBot().onPlayerJoin(new VelocityProxyPlayer(proxy, player), server);
+                core.discordBot().onPlayerJoin(new VelocityProxyPlayer(proxy, player));
             }
         } else {
             String from = event.getPreviousServer().get().getServerInfo().getName();
@@ -177,10 +177,6 @@ public final class VelocityPresenceListener {
 
         if (core.staffAlerts() != null) {
             core.staffAlerts().quit(event.getPlayer().getUsername(), quitServer);
-        }
-
-        if (core.discordBot() != null) {
-            core.discordBot().onPlayerQuit(event.getPlayer().getUsername(), quitServer);
         }
 
         core.presence().localQuit(event.getPlayer().getUniqueId());

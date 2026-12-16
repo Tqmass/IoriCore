@@ -1,56 +1,83 @@
 # *************************************
-# *        IoriProxy | Donations      *
+# *       IoriProxy | Donations       *
 # *************************************
-# ~ Textos chat / bar: messages/{lang}.yml (DONATIONS.*)
-# ~ Discord embed: webhooks/donations.yml
+# ~ Anuncio de donaciones, meta global y oleada de "gg".
+# ~ Textos en messages/{lang}.yml (DONATIONS). Mensaje de Discord en webhooks/donations.yml.
 
+# ────────────────────────────
+# GENERAL
+# ────────────────────────────
+# ~ Enlace de tu tienda (placeholder <store> de los mensajes)
 STORE-URL: "https://store.iorilabs.com"
+# ~ Skin que se muestra si la donación no trae nombre de jugador
 DEFAULT-SKIN: Steve
 
 # ────────────────────────────
 # GOAL
 # ────────────────────────────
-# ~ META / COLLECTED vienen del webhook de la tienda (BuiltByBit / CraftingStore / Tebex).
-# ~ Si el payload no trae meta, se usa META-FALLBACK solo para la barra.
+# ~ Barra de progreso de la meta. Lo recaudado se guarda en la base de datos (database.yml).
+# ~ Sin base de datos, se cuenta desde el último arranque del proxy.
 GOAL:
+  # ~ true = mostrar la barra
   ENABLED: true
-  META-FALLBACK: 500
+  # ~ Cantidad que hay que alcanzar
+  META: 500
+  # ~ MONTHLY = vuelve a cero cada mes (hora UTC) | TOTAL = no se reinicia nunca
+  PERIOD: MONTHLY
+  # ~ Largo de la barra, en cuadros
   BAR-LENGTH: 20
 
 # ────────────────────────────
-# STORES (credenciales)
+# TEBEX
 # ────────────────────────────
+# ~ Anuncia solas las compras de tu tienda de Tebex. Necesita base de datos (database.yml).
+# ~ Las compras de hace más de una hora suman a la meta, pero no se anuncian.
 TEBEX:
+  # ~ true = activado
   ENABLED: false
+  # ~ Clave secreta del servidor (panel de Tebex → Integrations → Game Servers). No compartas este archivo.
   SECRET: ""
+  # ~ Cada cuántos segundos se mira si hay compras nuevas (mínimo 30)
+  INTERVAL-SECONDS: 60
+  # ~ Modalidad que se muestra en el anuncio
+  MODE: "Global"
+  # ~ Modalidad según el paquete. Ejemplo: "1234567": "SkyBlock" (el número es el ID del paquete).
+  PACKAGES: {}
 
-BUILTBYBIT:
-  ENABLED: false
-  SECRET: ""
-
-CRAFTINGSTORE:
-  ENABLED: false
-  SECRET: ""
+# ~ ¿Otra tienda? Haz que ejecute este comando en la consola del proxy con cada compra:
+#   donation announce <jugador> <modalidad> <precio> <paquete>
 
 # ────────────────────────────
 # GGWAVE
 # ────────────────────────────
+# ~ Tras una donación (o con /ggwave), los "gg" del chat salen con efecto durante unos segundos.
 GGWAVE:
+  # ~ true = activada
   ENABLED: true
+  # ~ Duración en segundos (mínimo 5)
   DURATION-SECONDS: 15
+  # ~ Veces que cuenta cada jugador por oleada
   MAX-PER-PLAYER: 1
+  # ~ Máximo entre todos los jugadores por oleada
   MAX-TOTAL: 40
+  # ~ Mensajes que cuentan. Deben escribirse tal cual; no importan las mayúsculas.
   INPUTS:
     - gg
+  # ~ true = mostrarlos con colores de arcoíris
   RAINBOW: true
+  # ~ true = colorear solo el mensaje
   RAINBOW-ONLY-MESSAGE: true
 
 # ────────────────────────────
 # SOUNDS
 # ────────────────────────────
+# ~ Sonido al anunciar una donación.
 SOUNDS:
   ENABLED: true
+  # ~ Volumen y tono: 1.0 = normal
   VOLUME: 1.0
   PITCH: 1.0
+  # ~ Sonido para clientes hasta 1.12.2
   LEGACY: random.levelup
+  # ~ Sonido para clientes 1.13 o superior
   MODERN: entity.player.levelup

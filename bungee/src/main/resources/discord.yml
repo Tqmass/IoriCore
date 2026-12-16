@@ -1,270 +1,285 @@
 # *************************************
-# *  RoyalCTW | Discord (JDA Proxy)   *
+# *        IoriProxy | Discord        *
 # *************************************
-# ~ Bot JDA ÚNICO en el PROXY (owner de red: staff-auth DM + /sync + botones). TOKEN solo aquí — nunca hardcode.
-# ~ Core/backends NO arrancan JDA: publican eventos por Redis (sección BRIDGE) y el proxy los envía a Discord.
-# ~ JDA en proxy: discord.yml ENABLED + BOTS.PRIMARY (o BOT) + TOKEN. Core/backends sin JDA.
-# ~ Fail soft sin TOKEN: el staff-auth cae a modo PASSWORD (el step-up sigue activo con contraseña).
-# ~ No arrancar dos JDA con el mismo TOKEN. Rollback = DISCORD-BOT al Core y apagarlo en el proxy.
-# ~ BOTS.PRIMARY puede sobrescribir TOKEN/GUILD-ID raíz.
-# ~ Extra BOTS (ALERTS, …): se arrancan si ENABLED + TOKEN; sin extras → PRIMARY-only.
-# ~ Placeholders embeds: %player% %uuid% %ip% %country% %region% %city% %previous_country% %previous_region%
-# ~                      %discord% %actor% %server% %fails% %duration% %token% %skin_url%
-# ~ Skin/IP no son comandos in-game: van en embeds (AUTHOR-ICON / THUMBNAIL / fields %ip% %skin_url%)
-# ~ La IP nunca se guarda en claro: solo HMAC en storage; en embeds siempre enmascarada.
+# ~ Bot de Discord de la network: vincular cuentas, staff chat, sanciones, avisos y login de staff.
+# ~ Primeros pasos:
+#   1. Crea el bot en https://discord.com/developers y activa los intents
+#      "Server Members" y "Message Content".
+#   2. Invítalo a tu servidor con permisos de gestionar roles y enviar mensajes.
+#   3. Rellena TOKEN y GUILD-ID, pon ENABLED: true y reinicia el proxy.
+# ~ Si tienes varios proxys, activa el bot en UNO SOLO. Los demás le pasan sus mensajes por Redis.
+# ~ Todas las ID se copian en Discord con el modo desarrollador (clic derecho → Copiar ID).
 
 # ────────────────────────────
-# CONNECTION
+# GENERAL
 # ────────────────────────────
 ENABLED: false
+# ~ Token del bot. Es una contraseña: no lo compartas ni lo subas a internet.
 TOKEN: ""
+# ~ ID de tu servidor de Discord. Sin ella no se registran los comandos /.
 GUILD-ID: ""
-SLASH-COMMANDS: true
-# ~ Intents JDA: welcome/goodbye/boost + staff-auth usan GUILD_MEMBERS (activar en Discord Developer Portal).
-BUTTON-SECRET-ENV: "ROYALCTW_BRIDGE_SECRET"
 
 # ────────────────────────────
-# STAFF-AUTH (geo / token staff — movido desde settings.yml)
+# ROLES
 # ────────────────────────────
-STAFF-AUTH:
-  STAFF-PERMISSION: ioriproxy.staff
-  MASK-IP: true
-  GEO-LOOKUP: true
-  GEO-URL: "http://ip-api.com/json/%ip%?fields=status,country,countryCode"
-  TOKEN-TTL-SECONDS: 900
-  GRACE-SECONDS: 2
-  WEBHOOK-ENABLE: true
+# ~ Roles de Discord que pueden usar los comandos de ACCESS: STAFF y ACCESS: ADMIN.
+# ~ Un ADMIN también puede usar todo lo de STAFF.
+ROLES:
+  # ~ Vacío = quien tenga en Discord el permiso de aislar o banear miembros.
+  STAFF: []
+  # ~ Vacío = quien tenga en Discord el permiso de administrador.
+  ADMIN: []
 
 # ────────────────────────────
-# STAFF-CHAT (webhook por mensaje — MC → Discord)
+# CHANNELS
 # ────────────────────────────
+# ~ ID del canal de cada aviso. Vacío = ese aviso no se envía.
+CHANNELS:
+  # ~ Staff chat: lo que se escribe aquí sale en el juego, y al revés.
+  STAFF-CHAT: ""
+  # ~ Sanciones puestas desde Discord.
+  PUNISHMENTS: ""
+  # ~ Avisos del login de staff (altas y cambios de lugar).
+  STAFF-AUTH: ""
+  # ~ Alertas de seguridad (bloqueos y "No fui yo").
+  SECURITY: ""
+  # ~ Registro de los comandos de staff usados desde Discord.
+  COMMAND-LOG: ""
+  WELCOME: ""
+  GOODBYE: ""
+  BOOST: ""
+  # ~ Donaciones.
+  STORE: ""
+  # ~ Estado de la network, reportes, peticiones de ayuda y directos.
+  STATUS: ""
+
+# ~ Canal propio para un tipo de sanción. Vacío = CHANNELS.PUNISHMENTS.
+PUNISHMENT-CHANNELS:
+  BAN: ""
+  TEMPBAN: ""
+  MUTE: ""
+  TEMPMUTE: ""
+  WARN: ""
+  KICK: ""
+
+# ────────────────────────────
+# EVENTS
+# ────────────────────────────
+# ~ Qué avisos publica el bot. Cada uno necesita además su canal en CHANNELS.
+EVENTS:
+  # ~ Entradas, salidas y boosts del servidor de Discord (no de Minecraft).
+  WELCOME: true
+  GOODBYE: true
+  BOOST: true
+  # ~ Necesita MODULES.DONATIONS en settings.yml.
+  STORE: true
+  # ~ Necesita MODULES.PUNISHMENTS en settings.yml.
+  PUNISHMENTS: true
+  # ~ Copia en Discord los avisos de la carpeta webhooks/ (reportes, directos, donaciones...).
+  NETWORK-ALERTS: true
+
+# ────────────────────────────
+# STAFF-CHAT
+# ────────────────────────────
+# ~ Une el staff chat del juego con el canal CHANNELS.STAFF-CHAT.
+# ~ Todo el que pueda escribir en ese canal habla con el staff: hazlo privado.
 STAFF-CHAT:
   ENABLED: true
-  CHANNEL-ID: ""
+  # ~ Opcional: con un webhook de ese canal, cada mensaje sale con el nombre y la skin del jugador.
+  # ~ Vacío = se envía como embed del bot (EMBEDS.STAFF-CHAT).
   WEBHOOK-URL: ""
-  AUTO-CREATE-WEBHOOK: false
+  # ~ Placeholders: %player% %rank% %server% %message%
   USERNAME: "%player%"
   AVATAR-URL: "https://visage.surgeplay.com/bust/152/%player%"
   FORMAT: "**[%server%]** %message%"
 
 # ────────────────────────────
-# WELCOME / GOODBYE / BOOST (solo Discord — GuildMember*, no Minecraft)
+# LINK
 # ────────────────────────────
-WELCOME:
-  ENABLED: true
-  CHANNEL-ID: ""
-
-GOODBYE:
-  ENABLED: true
-  CHANNEL-ID: ""
-
-BOOST:
-  ENABLED: true
-  CHANNEL-ID: ""
-
-# ────────────────────────────
-# STORE (embed donaciones — gated por MODULES.DONATIONS en settings.yml)
-# ────────────────────────────
-STORE:
-  ENABLED: true
-  CHANNEL-ID: ""
-
-# ────────────────────────────
-# STATUS (/status <server> slash — sin timer de proxy; sin STATUS-START/STOP)
-# ────────────────────────────
-STATUS:
-  ENABLED: true
-  CHANNEL-ID: ""
+# ~ Vincular cuentas: el jugador usa /link en Minecraft, recibe un código y lo pone en Discord
+# ~ con /link <código>. Necesita MySQL en database.yml.
+LINK:
+  # ~ Segundos que vale el código (mínimo 60).
+  CODE-TTL-SECONDS: 300
+  # ~ Segundos entre dos códigos pedidos por el mismo jugador.
+  COOLDOWN-SECONDS: 30
+  # ~ Segundos entre dos intentos de canjear un código desde la misma cuenta de Discord.
+  REDEEM-COOLDOWN-SECONDS: 5
+  # ~ Rol que recibe quien se vincula. Vacío = ninguno. El rol del bot debe estar por encima.
+  LINKED-ROLE-ID: ""
+  # ~ true = el apodo en Discord pasa a ser el nombre de Minecraft.
+  SYNC-NICKNAME: false
+  NICKNAME-FORMAT: "%player%"
+  # ~ Grupo de LuckPerms → ID del rol de Discord. Se actualiza al vincularse y en cada entrada.
+  # ~ Ejemplo: vip: "123456789012345678"
+  RANK-ROLES: {}
 
 # ────────────────────────────
-# PUNISHMENTS (canal por tipo; vacío = DEFAULT-CHANNEL-ID)
+# COMMANDS
 # ────────────────────────────
-PUNISHMENTS:
-  ENABLED: true
-  DEFAULT-CHANNEL-ID: ""
-  BAN:
-    CHANNEL-ID: ""
-  TEMPBAN:
-    CHANNEL-ID: ""
-  MUTE:
-    CHANNEL-ID: ""
-  TEMPMUTE:
-    CHANNEL-ID: ""
-  WARN:
-    CHANNEL-ID: ""
-  KICK:
-    CHANNEL-ID: ""
-
-# ────────────────────────────
-# STAFF-AUTH-FLOW (aviso canal informativo + MD con botones firmados; override visible)
-# ────────────────────────────
-# ~ DM: Approve/Deny con customId HMAC (un solo uso consume token vía StaffAuthService).
-# ~ Canal NOTIFY: solo embed informativo (sin botón approve).
-# ~ Botón legacy staffauth:approve (canal) sigue registrado para compat — migrar a MD.
-STAFF-AUTH-FLOW:
-  ENABLED: true
-  NOTIFY:
-    CHANNEL-ID: ""
-  DM:
-    ENABLED: true
-  OVERRIDE:
-    ROLE-IDS: []
-    MC-PERMISSION: "ioriproxy.staffauth.override"
-    LOG-CHANNEL-ID: ""
-
-# ────────────────────────────
-# BOT (JDA embeds / canales — ENABLED + TOKEN activan; ver BOTS.PRIMARY)
-# ────────────────────────────
-BOT:
-  ENABLED: false
-  TOKEN: ""
-  GUILD-ID: ""
+COMMANDS:
+  # ~ Comandos con / de Discord (recomendado).
+  SLASH: true
+  # ~ Comandos escritos como mensaje normal (!ban ...). Las respuestas las ve todo el canal.
+  PREFIX-ENABLED: false
   PREFIX: "!"
-  SEND-WEBHOOK-EVENTS: true
-  SLASH-COMMANDS: true
-  PREFIX-COMMANDS: true
-  CHANNELS:
-    STAFF-CHAT: ""
-    PUNISHMENTS: ""
-    WELCOME: ""
-    GOODBYE: ""
-    BOOST: ""
-    STORE: ""
-    STATUS: ""
-    STAFF-AUTH: ""
-  COMMANDS:
-    CHANNEL-ID: ""
-    ROLE-IDS: []
-    BAN: true
-    TEMPBAN: true
-    MUTE: true
-    TEMPMUTE: true
-    WARN: true
-    KICK: true
+  # ~ Único canal donde se pueden usar los comandos de STAFF y ADMIN. Vacío = cualquiera.
+  CHANNEL-ID: ""
+  # ~ ACCESS dice quién puede usar cada comando: EVERYONE | STAFF | ADMIN | DISABLED
+  # ~ DESCRIPTION es el texto que se ve en Discord (máximo 100 caracteres).
+  LIST:
+    # — CUENTAS ————————————————————————
+    LINK:
+      ACCESS: EVERYONE
+      DESCRIPTION: "Vincula tu cuenta de Minecraft con el código de /link"
+    UNLINK:
+      ACCESS: EVERYONE
+      DESCRIPTION: "Desvincula tu cuenta de Minecraft"
+    # ~ El servidor donde está un jugador solo lo ven él mismo y el staff.
+    PROFILE:
+      ACCESS: EVERYONE
+      DESCRIPTION: "Muestra tu perfil o el de otro jugador"
+
+    # — INFORMACIÓN ————————————————————
+    ONLINE:
+      ACCESS: EVERYONE
+      DESCRIPTION: "Jugadores conectados en cada servidor"
+    STATUS:
+      ACCESS: EVERYONE
+      DESCRIPTION: "Estado de un servidor"
+    FIND:
+      ACCESS: STAFF
+      DESCRIPTION: "Busca en qué servidor está un jugador"
+
+    HISTORY:
+      ACCESS: STAFF
+      DESCRIPTION: "Últimas sanciones de un jugador"
+
+    # — MODERACIÓN —————————————————————
+    # ~ El staff no puede sancionar a otro staff; un ADMIN sí.
+    BAN:
+      ACCESS: STAFF
+      DESCRIPTION: "Banea a un jugador para siempre"
+    TEMPBAN:
+      ACCESS: STAFF
+      DESCRIPTION: "Banea a un jugador durante un tiempo"
+    UNBAN:
+      ACCESS: STAFF
+      DESCRIPTION: "Quita el baneo a un jugador"
+    MUTE:
+      ACCESS: STAFF
+      DESCRIPTION: "Silencia a un jugador para siempre"
+    TEMPMUTE:
+      ACCESS: STAFF
+      DESCRIPTION: "Silencia a un jugador durante un tiempo"
+    UNMUTE:
+      ACCESS: STAFF
+      DESCRIPTION: "Quita el silencio a un jugador"
+    WARN:
+      ACCESS: STAFF
+      DESCRIPTION: "Advierte a un jugador"
+    KICK:
+      ACCESS: STAFF
+      DESCRIPTION: "Expulsa a un jugador"
+
+    # — ADMINISTRACIÓN —————————————————
+    # ~ Estos dos se configuran en discord-community.yml y solo aparecen si allí están activados.
+    TICKET-PANEL:
+      ACCESS: ADMIN
+      DESCRIPTION: "Publica aquí el menú para abrir tickets"
+    GIVEAWAY:
+      ACCESS: ADMIN
+      DESCRIPTION: "Crea, termina o repite un sorteo"
+    ANNOUNCE:
+      ACCESS: ADMIN
+      DESCRIPTION: "Envía un anuncio a toda la network"
+    # ~ Ejecuta un comando en la consola de un servidor. Para usarlo hace falta:
+    #   · el mismo SECURITY.SECRET en el redis.yml del proxy y de los servidores
+    #   · MODULES.DISCORD y REMOTE-COMMANDS en el servidor que lo recibe
+    EXECUTE:
+      ACCESS: DISABLED
+      DESCRIPTION: "Ejecuta un comando en un servidor"
+      # ~ Primera palabra de los comandos permitidos. Lo que no esté aquí se rechaza.
+      ALLOWED:
+        - "say"
+        - "list"
 
 # ────────────────────────────
-# BRIDGE (Core/backends → JDA del proxy)
+# BRIDGE
 # ────────────────────────────
-# ~ Reutiliza la conexión REDIS del proxy; aquí solo canales y límites.
-# ~ Todo lo que antes enviaba Core a Discord (staff-auth, punishments, store, status…) viaja por aquí.
+# ~ Canal Redis por el que los servidores y los demás proxys envían mensajes a este bot.
+# ~ Debe coincidir con la sección BRIDGE del discord.yml de los servidores.
 BRIDGE:
   ENABLED: true
-  # ~ backends → proxy (embeds, logs, peticiones de reto)
   CHANNEL-IN: "royalctw:discord:in"
-  # ~ proxy → backends (resultado de botones, sync OK, desbloqueos)
-  CHANNEL-OUT: "royalctw:discord:out"
-  # ~ Eventos firmados con HMAC; secreto SOLO por variable de entorno.
+  # ~ Rechaza los mensajes sin firma válida. Necesita el secreto de SECRET-ENV.
   SIGN-EVENTS: true
+  # ~ Nombre de la variable de entorno que guarda el secreto (no el secreto en sí).
   SECRET-ENV: "ROYALCTW_BRIDGE_SECRET"
-  # ~ Si JDA cae: se encola; al superar QUEUE-MAX se descarta lo más viejo.
-  QUEUE-MAX: 500
-  DROP-AFTER-SECONDS: 120
 
 # ────────────────────────────
-# SYNC (OTC in-game → slash /sync)
+# STAFFREG
 # ────────────────────────────
-SYNC:
-  # ~ Código alfanumérico ≥10; TTL por defecto 5 minutos. Un solo uso, guardado como hash.
-  CODE-TTL-SECONDS: 300
-  COOLDOWN-SECONDS: 30
-  # ~ Rate-limit de /sync redeem por Discord ID.
-  REDEEM-COOLDOWN-SECONDS: 5
-
-# ────────────────────────────
-# STAFFREG (alta por admin + vínculo obligatorio)
-# ────────────────────────────
-# ~ Un admin autenticado registra al staff: /staffreg create <nick> <password>.
-# ~ Se guarda: nick, uuid, hash de contraseña, y en el primer login IP(HMAC)/país/región/ciudad.
-# ~ Después se vincula Discord: OTC con /sync (SYNC) o asignación por admin (ADMIN-ASSIGN).
+# ~ Cuentas de staff (MODULES.STAFF-AUTH en settings.yml). Alta: /staffreg create <nick> <contraseña>.
 STAFFREG:
   CREATE:
     PERMISSION: "royalctw.staffreg.create"
-    # ~ El admin que crea debe estar autenticado y pasar STEP-UP.
+    # ~ true = el admin debe haber confirmado su identidad hace poco (sección STEP-UP).
     REQUIRE-STEP-UP: true
-    # ~ Nunca se muestra la contraseña en logs, Discord ni embeds.
-    LOG-PASSWORD: false
   PASSWORD:
-    ENABLED: true
-    ALGORITHM: "ARGON2ID"
     MIN-LENGTH: 12
-    # ~ La contraseña puesta por el admin es temporal: el staff debe cambiarla en su primer login.
+    # ~ true = la contraseña que pone el admin es temporal y el staff debe cambiarla.
     MUST-CHANGE-ON-FIRST-LOGIN: true
-  # ~ Vínculo con Discord obligatorio. Sin vincular: aviso + modo PASSWORD (ver UNLINKED).
-  REQUIRE-DISCORD-LINK: true
-  ONE-DISCORD-PER-ACCOUNT: true
-  # ~ Asignar Discord desde un admin (ID numérico o @usuario único). El dueño confirma por botón en MD.
-  ADMIN-ASSIGN:
-    ENABLED: true
-    ACCEPT-ID: true
-    ACCEPT-USERNAME: true
-    REQUIRE-OWNER-CONFIRM: true
-    CONFIRM-TTL-SECONDS: 300
-  # ~ Staff sin Discord vinculado
   UNLINKED:
+    # ~ Avisar al entrar si todavía no ha vinculado su Discord.
     NOTICE-ON-JOIN: true
-    REMINDER-SECONDS: 120
-    ALLOW-PASSWORD-LOGIN: true
-    # ~ Sin Discord el step-up se pide con contraseña.
-    STEP-UP-FALLBACK: "PASSWORD"
 
 # ────────────────────────────
-# AUTH (login, confianza, cambio de lugar)
+# AUTH
 # ────────────────────────────
-# ~ MODES: DISCORD = botón por MD · PASSWORD = /staff login <pass>. Funciona sin Discord.
-# ~ Solo se pide login la primera vez; se guarda IP(HMAC), país, región y ciudad.
-# ~ Mientras no cambie el país/lugar, no se vuelve a pedir.
+# ~ El staff con cuenta no puede hacer nada hasta confirmar que es él.
+# ~ Solo se pide al entrar desde una IP nueva o cuando caduca la anterior.
 AUTH:
-  MODES: [DISCORD, PASSWORD]
+  # ~ ANY = botón de Discord o contraseña | DISCORD = solo el botón | PASSWORD = solo contraseña | BOTH = las dos
+  METHOD: ANY
+  # ~ true = con METHOD: DISCORD, quien no tenga Discord vinculado puede usar la contraseña.
+  PASSWORD-WHEN-UNLINKED: true
+  # ~ true = bloquear también al staff que no tiene cuenta. Crea antes la tuya desde la consola.
+  REQUIRE-ACCOUNT: false
+  # ~ true = si la base de datos no responde, el staff se queda bloqueado.
+  FAIL-CLOSED: true
+  # ~ Segundos para confirmar antes de ser expulsado.
+  LOGIN-TIMEOUT-SECONDS: 180
+  # ~ Cada cuántos segundos se repite el aviso.
+  REMINDER-SECONDS: 20
+  # ~ Segundos que valen los botones de Discord.
+  CHALLENGE-TTL-SECONDS: 120
   TRUST:
-    # ~ 0 = no caduca nunca (solo se invalida por cambio de lugar, bloqueo o revocación). Recomendado 30 si quieres caducidad.
-    EXPIRE-DAYS: 0
-    STORE: [IP, COUNTRY, REGION, CITY]
-  CHANGE-DETECTION:
-    COUNTRY: true
-    REGION: true
-    # ~ Ciudad/pueblo: la geo por IP móvil falla mucho; activa solo si aceptas más falsos positivos.
-    CITY: false
-    # ~ VPN/proxy/hosting detectado = tratar como cambio de lugar.
-    VPN-PROXY: true
-  ON-CHANGE:
-    # ~ Se quitan TODOS los permisos hasta aprobar; se conserva solo el rango (tag).
-    STRIP-PERMISSIONS: true
-    KEEP-RANK-TAG: true
-    BLOCK-STAFF-COMMANDS: true
-    CHALLENGE-TTL-SECONDS: 120
-    # ~ 0 = no expulsar mientras espera.
-    KICK-AFTER-SECONDS: 0
-    # ~ Sin Discord vinculado o MD cerrado: permitir aprobar con contraseña.
-    ALLOW-PASSWORD-FALLBACK: true
-  # ~ Nadie con OP o permiso * entra sin estar vinculado/autenticado: se le retiran hasta autenticar.
-  ENFORCE-OP-AND-WILDCARD: true
+    # ~ true = recordar las IP confirmadas. Se guardan cifradas, nunca en claro.
+    # ~ La clave se crea sola en data/ip-pepper.key. Con varios proxys, copia ese archivo a todos.
+    ENABLED: true
+    # ~ Días sin entrar desde una IP para volver a pedirla.
+    EXPIRE-DAYS: 14
 
 # ────────────────────────────
-# FAILS (anti fuerza bruta)
+# FAILS
 # ────────────────────────────
+# ~ Contraseñas falladas antes de bloquear la cuenta, y en cuántos segundos se cuentan.
 FAILS:
-  MAX-FAILS: 3
+  MAX-FAILS: 5
   WINDOW-SECONDS: 900
-  # ~ BAN = baneo por seguridad + revocar sesiones + aviso a CHANNELS.SECURITY.
-  ACTION: "BAN"
-  # ~ Formato 30m / 24h / 7d / PERMANENT.
-  BAN-DURATION: "24h"
-  REVOKE-SESSIONS: true
-  ALERT-DISCORD: true
-  # ~ Botón Unban en el aviso (solo roles de COMMANDS.ROLE-IDS; nunca el propio afectado).
-  UNBAN-BUTTON: true
+  # ~ Minutos de bloqueo. 0 = hasta que un admin use /staffreg unlock.
+  LOCK-MINUTES: 60
 
 # ────────────────────────────
-# STEP-UP (aprobación fresca para acciones peligrosas)
+# STEP-UP
 # ────────────────────────────
-# ~ SIEMPRE activo. No desactivar en producción.
+# ~ Pide confirmar la identidad otra vez antes de usar comandos peligrosos.
 STEP-UP:
+  # ~ Solo afecta al staff con cuenta.
   ENABLED: true
+  # ~ Segundos que dura la confirmación.
   TTL-SECONDS: 300
-  # ~ DISCORD = botón por MD · PASSWORD = contraseña. Sin Discord vinculado usa STAFFREG.UNLINKED.STEP-UP-FALLBACK.
-  METHOD: "DISCORD"
-  CONSOLE: true
-  PERMANENT-BAN: true
   COMMANDS:
     - "op"
     - "deop"
@@ -274,297 +289,236 @@ STEP-UP:
     - "restart"
     - "reload"
     - "staffreg"
-  PERMISSION-NODES:
-    - "*"
-    - "minecraft.command.op"
+    - "transfer"
+    # ~ Cambiar el Discord vinculado
+    - "sync"
+    - "link"
+    - "vincular"
+    - "unsync"
+    - "unlink"
+    - "desvincular"
 
 # ────────────────────────────
-# COMMANDS (staff role gate — staff-auth buttons)
+# REPLIES
 # ────────────────────────────
-# ~ ROLE-IDS vacío = MODERATE_MEMBERS / BAN_MEMBERS. CHANNEL-ID vacío = cualquier canal.
-COMMANDS:
-  CHANNEL-ID: ""
-  ROLE-IDS: []
-
-# ────────────────────────────
-# BOTS
-# ────────────────────────────
-# ~ PRIMARY: slash/staff-auth. Si ENABLED+TOKEN → usa ese token; si no → TOKEN raíz.
-# ~ Otras claves (ALERTS, …): JDA extra solo si ENABLED + TOKEN no vacío. Sin ellas = PRIMARY-only.
-BOTS:
-  PRIMARY:
-    ENABLED: false
-    TOKEN: ""
-    GUILD-ID: ""
-  # ALERTS:
-  #   ENABLED: false
-  #   TOKEN: ""
-  #   GUILD-ID: ""
-
-# ────────────────────────────
-# CHANNELS (snowflake IDs)
-# ────────────────────────────
-# ~ STAFF-AUTH = fallback admin si el staff no tiene Discord vinculado (nunca self-approve).
-# ~ SECURITY = alertas de bloqueo, "No fui yo" y baneos por fallos.
-CHANNELS:
-  STAFF-AUTH: ""
-  SECURITY: ""
-  STAFF-CHAT: ""
-  PUNISHMENTS: ""
-  STATUS: ""
-  WELCOME: ""
-  GOODBYE: ""
-  BOOST: ""
-  STORE: ""
-
-# ────────────────────────────
-# BUTTONS (staff-auth / step-up / vínculo)
-# ────────────────────────────
-# ~ STYLE: PRIMARY | SECONDARY | SUCCESS | DANGER
-# ~ El customId va firmado (HMAC) con acción + token del reto; un solo uso; caduca con el TTL del reto.
-# ~ Solo puede pulsar el Discord vinculado de esa cuenta. En el canal fallback, un admin (nunca el propio staff).
-BUTTONS:
-  SIGN-CUSTOM-ID: true
-  DISABLE-AFTER-USE: true
-  ONLY-OWNER-CAN-PRESS: true
-  APPROVE:
-    LABEL: "Approve"
-    EMOJI: "✅"
-    STYLE: "SUCCESS"
-  DENY:
-    LABEL: "Deny"
-    EMOJI: "⛔"
-    STYLE: "DANGER"
-  NOT-ME:
-    LABEL: "No fui yo"
-    EMOJI: "🚨"
-    STYLE: "DANGER"
-  CONFIRM-LINK:
-    LABEL: "Confirmar vínculo"
-    EMOJI: "🔗"
-    STYLE: "PRIMARY"
-  UNBAN:
-    LABEL: "Unban"
-    EMOJI: "🔓"
-    STYLE: "SECONDARY"
-
-# ────────────────────────────
-# REPLIES (ephemeral Discord)
-# ────────────────────────────
+# ~ Respuestas del bot. Admiten formato de Discord (**negrita**, `código`).
 REPLIES:
-  SYNC-OK: "✅ Linked to **%player%**."
-  SYNC-INVALID: "❌ Invalid or expired code."
-  SYNC-ALREADY: "❌ Account already linked."
-  SYNC-UNAVAILABLE: "❌ Sync unavailable."
-  SYNC-RATE: "❌ Too many attempts. Try again shortly."
-  LINK-CONFIRMED: "✅ Linked to **%player%**."
-  LINK-NOT-OWNER: "❌ This link request is not for your account."
-  LINK-EXPIRED: "❌ Link request expired."
-  STAFF-AUTH-APPROVED: "✅ Approved by **%actor%**."
-  STAFF-AUTH-DENIED: "⛔ Denied by **%actor%**."
-  STAFF-AUTH-NOT-ME: "🚨 Reported by **%actor%**. Account locked and sessions revoked."
-  STAFF-AUTH-SELF: "❌ You cannot approve your own staff-auth request."
-  STAFF-AUTH-NOT-OWNER: "❌ Only the linked Discord account can answer this request."
-  STAFF-AUTH-INVALID: "❌ Token invalid or already used."
-  STAFF-AUTH-ROLE: "❌ Missing Discord staff role."
-  UNBAN-OK: "🔓 **%player%** unbanned by **%actor%**."
-  BOT-DISABLED: "Bot disabled."
+  # — GENERALES ——————————————————————
+  ERROR: "❌ Algo ha fallado. Avisa a un administrador."
+  NO-ACCESS: "❌ No tienes el rol necesario para usar este comando."
+  WRONG-CHANNEL: "❌ Usa este comando en %channel%."
+  COMMAND-DISABLED: "❌ Este comando está desactivado."
+  PLAYER-NOT-FOUND: "❌ No conozco a ningún jugador llamado **%player%**."
+  SERVER-NOT-FOUND: "❌ No existe el servidor **%server%**."
+
+  # — CUENTAS ————————————————————————
+  LINK-OK: "✅ Cuenta vinculada con **%player%**."
+  LINK-INVALID: "❌ El código no es válido o ha caducado. Usa `/link` en Minecraft para pedir otro."
+  LINK-RATE: "❌ Vas muy rápido. Espera unos segundos."
+  LINK-UNAVAILABLE: "❌ La vinculación no está disponible ahora mismo."
+  NOT-LINKED: "❌ Tu cuenta no está vinculada. Usa `/link` en Minecraft y te daré un código."
+  UNLINK-OK: "✅ Cuenta desvinculada."
+
+  # — LOGIN DE STAFF ————————————————
+  AUTH-BUTTON-APPROVE: "Sí, soy yo"
+  AUTH-BUTTON-DENY: "No fui yo"
+  AUTH-APPROVED: "✅ Confirmado. Ya puedes usar tu cuenta."
+  AUTH-REPORTED: "⛔ Cuenta bloqueada. Avisa a un administrador para recuperarla."
+  AUTH-EXPIRED: "⌛ Esta petición ya no vale. Usa `/staffauth` en Minecraft para pedir otra."
+  AUTH-NOT-YOURS: "❌ Esta petición no es tuya."
+  AUTH-REASON-FAILS: "Demasiadas contraseñas falladas"
+  AUTH-REASON-NOT-ME: "Ha marcado «No fui yo»: alguien más tiene acceso a su cuenta de Minecraft"
+
+  # — INFORMACIÓN ————————————————————
+  STATUS-ONLINE: "🟢 En **%server%**"
+  STATUS-OFFLINE: "⚫ Desconectado"
+  ONLINE-LINE: "• **%server%** — %count%"
+  FIND-OK: "🔎 **%player%** está en **%server%**."
+  FIND-OFFLINE: "⚫ **%player%** no está conectado."
+
+  # — MODERACIÓN —————————————————————
+  PUNISH-OK: "✅ **%type%** aplicado a **%player%** · %duration%"
+  PUNISH-UNAVAILABLE: "❌ No se puede aplicar: la network no tiene conexión con Redis o MySQL."
+  INVALID-DURATION: "❌ Duración no válida. Ejemplos: `30m`, `12h`, `7d`."
+  TARGET-PROTECTED: "❌ **%player%** es staff. Solo un administrador puede sancionarlo."
+  HISTORY-EMPTY: "✅ **%player%** no tiene sanciones."
+  HISTORY-LINE: "`#%id%` **%type%** · %date% · %status%\n> %reason% — %actor%"
+  HISTORY-ACTIVE: "🔴 Activa"
+  HISTORY-EXPIRED: "⚪ Terminada"
+  HISTORY-REVOKED: "🟢 Retirada por %actor%"
+  REVOKE-OK: "✅ Sanción de **%player%** retirada."
+  REVOKE-NONE: "❌ **%player%** no tiene ninguna sanción activa de ese tipo."
+
+  # — ADMINISTRACIÓN —————————————————
+  ANNOUNCE-OK: "📢 Anuncio enviado."
+  ANNOUNCE-EMPTY: "❌ Escribe el texto del anuncio."
+  EXECUTE-OK: "✅ Enviado a **%server%**: `%command%`"
+  EXECUTE-INVALID: "❌ El comando está vacío, es demasiado largo o tiene caracteres no válidos."
+  EXECUTE-NOT-ALLOWED: "❌ `%command%` no está en la lista de comandos permitidos."
+  EXECUTE-INSECURE: "❌ Hace falta Redis conectado y con SECURITY.SECRET para ejecutar comandos."
 
 # ────────────────────────────
 # EMBEDS
 # ────────────────────────────
+# ~ Aspecto de los mensajes. Campos: COLOR, AUTHOR-NAME, AUTHOR-ICON-URL, TITLE, DESCRIPTION,
+# ~ FOOTER, THUMBNAIL-URL y TIMESTAMP (muestra la hora). Un campo vacío no se enseña.
 EMBEDS:
-  STAFF-AUTH-NOTIFY:
-    COLOR: "#F1C40F"
-    AUTHOR-NAME: "RoyalCTW | Staff Auth"
-    AUTHOR-ICON-URL: ""
-    TITLE: "Cambio de lugar · %player%"
-    DESCRIPTION: |
-      🛡️ **Login de staff pendiente de aprobación** (aviso al staff)
-
-      👤 **Player:** %player%
-      🆔 **UUID:** %uuid%
-      🌐 **IP (masked):** %ip%
-      📍 **Ahora:** %country%
-      ↩️ **Antes:** %previous_country%
-    FOOTER: "%player% · staff-auth · notify"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  STAFF-AUTH:
-    COLOR: "#F1C40F"
-    AUTHOR-NAME: "RoyalCTW | Staff Auth"
-    AUTHOR-ICON-URL: ""
-    TITLE: "Cambio de lugar · %player%"
-    DESCRIPTION: |
-      🛡️ **Confirma que eres tú**
-
-      👤 **Player:** %player%
-      🆔 **UUID:** %uuid%
-      🌐 **IP (masked):** %ip%
-      📍 **Ahora:** %country%
-      ↩️ **Antes:** %previous_country%
-
-      Usa los botones de abajo (**Approve** / **Deny**).
-    FOOTER: "%player% · staff-auth · dm"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  STAFF-REG:
+  # — INFORMACIÓN ————————————————————
+  # ~ %player% %rank% %status% %first_join% %last_join% %playtime% %friends% %discord%
+  PROFILE:
     COLOR: "#3498DB"
-    AUTHOR-NAME: "RoyalCTW | Staffreg"
-    TITLE: "Staff Discord linked"
+    AUTHOR-NAME: "RoyalCTW · Perfil"
+    TITLE: "%player%"
     DESCRIPTION: |
-      ✅ **%player%** vinculó su Discord (%discord%).
-
-      El login solo se pedirá de nuevo si cambia el país o el lugar.
-    FOOTER: "staffreg"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  STAFF-CREATED:
-    COLOR: "#2ECC71"
-    AUTHOR-NAME: "RoyalCTW | Staffreg"
-    TITLE: "Staff registrado"
-    DESCRIPTION: |
-      🆕 **%actor%** registró a **%player%**.
-
-      🆔 **UUID:** %uuid%
-      🔗 **Discord:** pendiente de vincular
-    FOOTER: "staffreg"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  LINK-CONFIRM:
-    COLOR: "#3498DB"
-    AUTHOR-NAME: "RoyalCTW | Staffreg"
-    TITLE: "¿Confirmas este vínculo?"
-    DESCRIPTION: |
-      🔗 **%actor%** quiere vincular tu Discord a la cuenta **%player%**.
-
-      Si eres tú, pulsa **Confirmar vínculo**. Si no, ignora este mensaje.
-    FOOTER: "staffreg"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  UNLINKED:
-    COLOR: "#E67E22"
-    AUTHOR-NAME: "RoyalCTW | Staff Auth"
-    TITLE: "Discord sin vincular · %player%"
-    DESCRIPTION: |
-      ⚠️ **%player%** entró sin Discord vinculado.
-
-      Debe vincularlo con `/sync` o pedir a un admin que lo asigne.
-    FOOTER: "staff-auth"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  STEP-UP:
-    COLOR: "#E67E22"
-    AUTHOR-NAME: "RoyalCTW | Staff Auth"
-    TITLE: "Acción sensible · %player%"
-    DESCRIPTION: |
-      🔐 **%player%** quiere ejecutar una acción protegida.
-
-      🖥️ **Servidor:** %server%
-      🌐 **IP (masked):** %ip%
-      ⏱ **Válido:** %duration%
-
-      Pulsa **Approve** / **Deny**.
-    FOOTER: "%player% · step-up"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  SECURITY-ALERT:
-    COLOR: "#E74C3C"
-    AUTHOR-NAME: "RoyalCTW | Seguridad"
-    TITLE: "🚨 No fui yo · %player%"
-    DESCRIPTION: |
-      El dueño reportó un login que no reconoce.
-
-      👤 **Player:** %player%
-      🌐 **IP (masked):** %ip%
-      📍 **Lugar:** %city%, %region%, %country%
-      🔒 Cuenta bloqueada y sesiones revocadas.
-    FOOTER: "security"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  LOGIN-FAIL-BAN:
-    COLOR: "#E74C3C"
-    AUTHOR-NAME: "RoyalCTW | Seguridad"
-    TITLE: "Baneo por seguridad · %player%"
-    DESCRIPTION: |
-      ⛔ **%player%** falló la contraseña **%fails%** veces.
-
-      🌐 **IP (masked):** %ip%
-      📍 **Lugar:** %city%, %region%, %country%
-      ⏱ **Duración:** %duration%
-    FOOTER: "security"
-    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
-    TIMESTAMP: true
-
-  WELCOME:
-    COLOR: "#2ECC71"
-    AUTHOR-NAME: "RoyalCTW"
-    TITLE: "Bienvenido a %guild%"
-    DESCRIPTION: "👋 %mention% (**%user%**) · miembros: **%members%**"
-    FOOTER: "RoyalCTW · Discord"
-    THUMBNAIL-URL: ""
-    TIMESTAMP: true
-
-  GOODBYE:
-    COLOR: "#E74C3C"
-    AUTHOR-NAME: "RoyalCTW"
-    TITLE: "Salida de %guild%"
-    DESCRIPTION: "👋 **%user%** salió del Discord · miembros: **%members%**"
-    FOOTER: "RoyalCTW · Discord"
-    THUMBNAIL-URL: ""
-    TIMESTAMP: true
-
-  BOOST:
-    COLOR: "#F47FFF"
-    AUTHOR-NAME: "RoyalCTW"
-    TITLE: "¡Nuevo boost!"
-    DESCRIPTION: "🚀 **%booster%** impulsó **%guild%** · boosts: **%boosts%**"
-    FOOTER: "RoyalCTW · Discord"
-    TIMESTAMP: true
-
-  STORE:
-    COLOR: "#F73939"
-    AUTHOR-NAME: "RoyalCTW · Store"
-    TITLE: "Nueva donación"
-    DESCRIPTION: |
-      👤 **Comprador:** %player%
-      📦 **Paquete:** `%package%`
-      💰 **Precio:** %price%
+      🏷️ **Rango:** %rank%
+      📡 **Estado:** %status%
+      ⏱️ **Tiempo jugado:** %playtime%
+      👥 **Amigos:** %friends%
+      📅 **Primera entrada:** %first_join%
+      🕒 **Última entrada:** %last_join%
+      🔗 **Discord:** %discord%
     FOOTER: "RoyalCTW"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
+    TIMESTAMP: false
+
+  # ~ %player% %entries% (una línea REPLIES.HISTORY-LINE por sanción, máximo 15)
+  HISTORY:
+    COLOR: "#E67E22"
+    AUTHOR-NAME: "RoyalCTW · Sanciones"
+    TITLE: "%player%"
+    DESCRIPTION: "%entries%"
+    FOOTER: "RoyalCTW"
+    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
+    TIMESTAMP: false
+
+  # ~ %online% %servers% (una línea REPLIES.ONLINE-LINE por servidor)
+  ONLINE:
+    COLOR: "#2ECC71"
+    AUTHOR-NAME: "RoyalCTW"
+    TITLE: "%online% jugadores conectados"
+    DESCRIPTION: "%servers%"
+    FOOTER: "RoyalCTW"
     TIMESTAMP: true
 
+  # ~ %server% %server_online% %server_players% %online% %maintenance%
   STATUS:
     COLOR: "#5865F2"
     AUTHOR-NAME: "RoyalCTW"
     TITLE: "Estado · %server%"
     DESCRIPTION: |
-      🖥️ **Servidor:** %server%
-      📡 **En línea:** %server_online%
-      👥 **Jugadores (backend):** %server_players%
-      🌐 **Network online:** %online%
-      🛠️ **Mantenimiento (scope):** %maintenance%
-    FOOTER: "RoyalCTW · /status"
+      📡 **Estado:** %server_online%
+      👥 **Jugadores:** %server_players%
+      🌐 **En este proxy:** %online%
+      🛠️ **Mantenimiento:** %maintenance%
+    FOOTER: "RoyalCTW"
     TIMESTAMP: true
 
+  # — STAFF ——————————————————————————
+  # ~ Solo si STAFF-CHAT.WEBHOOK-URL está vacío. %player% %rank% %server% %message%
+  STAFF-CHAT:
+    COLOR: "#1ABC9C"
+    AUTHOR-NAME: "%player% · %server%"
+    AUTHOR-ICON-URL: "https://visage.surgeplay.com/face/%player%"
+    DESCRIPTION: "%message%"
+    TIMESTAMP: false
+
+  # ~ %actor% %mention% %action%
+  COMMAND-LOG:
+    COLOR: "#95A5A6"
+    AUTHOR-NAME: "RoyalCTW · Registro"
+    DESCRIPTION: "%mention% (**%actor%**) usó `%action%`"
+    TIMESTAMP: true
+
+  # ~ %player% %uuid% %type% %duration% %reason% %actor%
+  # ~ Puedes dar un embed propio a un tipo con PUNISHMENT-BAN, PUNISHMENT-TEMPMUTE...
   PUNISHMENT:
     COLOR: "#E67E22"
     AUTHOR-NAME: "RoyalCTW · Moderación"
     TITLE: "%type% · %player%"
     DESCRIPTION: |
       👤 **Jugador:** %player%
-      🛠️ **Tipo:** %type%
-      ⏱ **Duración:** %duration%
+      ⏱️ **Duración:** %duration%
       📝 **Razón:** %reason%
       👮 **Staff:** %actor%
     FOOTER: "RoyalCTW"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
+    TIMESTAMP: true
+
+  # — LOGIN DE STAFF —————————————————
+  # ~ %player% %uuid% %ip% %seconds%
+  STAFF-AUTH:
+    COLOR: "#F1C40F"
+    AUTHOR-NAME: "RoyalCTW · Login de staff"
+    TITLE: "¿Eres tú, %player%?"
+    DESCRIPTION: |
+      🛡️ Alguien ha entrado con tu cuenta de staff desde un sitio nuevo.
+
+      🌐 **IP:** %ip%
+      ⌛ Tienes %seconds% segundos para confirmarlo.
+    FOOTER: "RoyalCTW"
+    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
+    TIMESTAMP: true
+
+  # ~ Confirmación antes de un comando peligroso (STEP-UP). %player% %uuid% %ip% %seconds%
+  STAFF-STEP-UP:
+    COLOR: "#E67E22"
+    AUTHOR-NAME: "RoyalCTW · Login de staff"
+    TITLE: "Confirma un comando, %player%"
+    DESCRIPTION: |
+      🔐 Tu cuenta quiere usar un comando protegido.
+
+      ⌛ Tienes %seconds% segundos para confirmarlo.
+    FOOTER: "RoyalCTW"
+    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
+    TIMESTAMP: true
+
+  # ~ %player% %uuid%
+  STAFF-REG:
+    COLOR: "#3498DB"
+    AUTHOR-NAME: "RoyalCTW · Login de staff"
+    TITLE: "Cuenta de staff · %player%"
+    DESCRIPTION: "🆕 Se ha creado la cuenta de staff de **%player%**."
+    FOOTER: "RoyalCTW"
+    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
+    TIMESTAMP: true
+
+  # ~ %player% %uuid% %reason%
+  SECURITY:
+    COLOR: "#E74C3C"
+    AUTHOR-NAME: "RoyalCTW · Seguridad"
+    TITLE: "Cuenta bloqueada · %player%"
+    DESCRIPTION: |
+      ⛔ La cuenta de staff de **%player%** se ha bloqueado.
+
+      📝 **Motivo:** %reason%
+    FOOTER: "RoyalCTW"
+    THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
+    TIMESTAMP: true
+
+  # — COMUNIDAD ——————————————————————
+  # ~ %user% %mention% %guild% %members%
+  WELCOME:
+    COLOR: "#2ECC71"
+    AUTHOR-NAME: "RoyalCTW"
+    TITLE: "¡Bienvenido a %guild%!"
+    DESCRIPTION: "👋 %mention% ya está aquí. Somos **%members%**."
+    FOOTER: "RoyalCTW"
+    TIMESTAMP: true
+
+  # ~ %user% %mention% %guild% %members%
+  GOODBYE:
+    COLOR: "#E74C3C"
+    AUTHOR-NAME: "RoyalCTW"
+    TITLE: "Hasta pronto"
+    DESCRIPTION: "👋 **%user%** ha salido. Quedamos **%members%**."
+    FOOTER: "RoyalCTW"
+    TIMESTAMP: true
+
+  # ~ %booster% %guild% %boosts%
+  BOOST:
+    COLOR: "#F47FFF"
+    AUTHOR-NAME: "RoyalCTW"
+    TITLE: "¡Nuevo boost!"
+    DESCRIPTION: "🚀 **%booster%** ha mejorado **%guild%**. Ya son **%boosts%** boosts."
+    FOOTER: "RoyalCTW"
     TIMESTAMP: true

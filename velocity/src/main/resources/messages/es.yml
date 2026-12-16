@@ -193,6 +193,7 @@ BLACKLIST:
 # — PUNISHMENTS —————————————————
 PUNISHMENTS:
   BAN:
+    UNAVAILABLE: "&cNo podemos comprobar tu cuenta ahora mismo.\n&7Vuelve a intentarlo en unos minutos."
     DENY:
       - "&7&m------------------------------------------&r"
       - "&c&lEstás baneado"
@@ -201,6 +202,8 @@ PUNISHMENTS:
       - "&7&m------------------------------------------&r"
     NO-REASON: "Sin motivo"
     PERMANENT: "Permanente"
+  # ~ Pantalla de expulsión de las sanciones puestas desde Discord.
+  DISCORD-KICK: "&c&lHas sido sancionado &7(<type>)\n\n&7Razón: &f<reason>\n&7Duración: &f<expires>"
 
 # — MOTD ————————————————————————
 MOTD:
@@ -219,26 +222,88 @@ MOTD:
 
 # — STAFF-AUTH ——————————————————
 STAFF-AUTH:
-  USAGE: "&8• &f/staffauth approve <token> &7- &eAprobar login staff tras cambio IP/geo."
-  PENDING:
+  USAGE:
     - "&7&m------------------------------------------&r"
-    - "<prefix>&eAuth de staff requerida &7· cambió IP/geo."
-    - "&7IP: &f<ip> &8| &7País: &f<country>"
-    - "&7Solicitud de aprobación enviada al staff en Discord."
+    - "&8• &f/staffauth &7- &ePedir otro mensaje de Discord."
+    - "&8• &f/staffauth login <contraseña> &7- &eConfirmar con tu contraseña."
+    - "&8• &f/staffauth password <actual> <nueva> &7- &eCambiar tu contraseña."
+    - "&8• &f/staffauth logout &7- &eOlvidar las IP confirmadas."
     - "&7&m------------------------------------------&r"
-  APPROVED: "<prefix>&aSesión staff aprobada &7por &f<actor>&a."
-  DENIED: "<prefix>&cAuth de staff denegada &7por &f<actor>&c."
-  APPROVE-OK: "<prefix>&aAuth de staff aprobada para &f<uuid>&a."
-  UNKNOWN-TOKEN: "<prefix>&cToken de aprobación desconocido o caducado."
-  INVALID-TOKEN: "<prefix>&cFormato de token inválido."
-  SELF-APPROVE: "<prefix>&cNo puedes aprobar tu propia sesión de staff."
+  VERIFIED: "<prefix>&aIdentidad confirmada. ¡Bienvenido!"
+  ALREADY: "<prefix>&aYa has confirmado tu identidad."
+  STEP-UP-OK: "<prefix>&aConfirmado. Repite el comando; vale durante &f<minutes> min&a."
+  NO-ACCOUNT: "<prefix>&cNo tienes cuenta de staff."
+  ACCOUNT-REQUIRED: "<prefix>&cNecesitas una cuenta de staff para usar tus permisos. Pídesela a un administrador."
+  UNAVAILABLE: "<prefix>&cAhora mismo no se puede confirmar tu identidad. Avisa a un administrador."
+  LOCKED: "<prefix>&cTu cuenta de staff está bloqueada. Avisa a un administrador."
+  USE-DISCORD: "<prefix>&cTu cuenta se confirma desde Discord, no con contraseña."
+  WRONG-PASSWORD: "<prefix>&cContraseña incorrecta. Te quedan &f<left> &cintentos."
+  MUST-CHANGE: "<prefix>&eTu contraseña es temporal. Cámbiala: &f/staffauth password <actual> <nueva>"
+  LOGIN-FIRST: "<prefix>&cPrimero confirma tu identidad."
+  PASSWORD-SHORT: "<prefix>&cLa contraseña debe tener al menos &f<min> &ccaracteres."
+  PASSWORD-SAME: "<prefix>&cLa contraseña nueva debe ser distinta."
+  PASSWORD-CHANGED: "<prefix>&aContraseña cambiada."
+  LOGGED-OUT: "<prefix>&aIP olvidadas. Se te pedirá confirmar la próxima vez que entres."
+  UNLINKED-NOTICE: "<prefix>&eVincula tu Discord con &f/link &epara confirmar tu cuenta con un botón."
+  KICK-TIMEOUT: "&cNo has confirmado tu identidad a tiempo."
+  KICK-LOCKED: "&cTu cuenta de staff está bloqueada. Avisa a un administrador."
+  KICK-PASSWORD: "&eTienes una contraseña de staff temporal. &fVuelve a entrar y sigue los pasos del chat."
+  KICK-CHANGED: "&eTu cuenta de staff ha cambiado. Vuelve a entrar."
+  PROMPT-ANY:
+    - "&7&m------------------------------------------&r"
+    - "<prefix>&eConfirma que eres tú"
+    - '&8• &7Pulsa &f"Sí, soy yo" &7en el mensaje del bot de Discord'
+    - "&8• &7o usa &f/staffauth login <contraseña>"
+    - "&7&m------------------------------------------&r"
+  PROMPT-BOTH:
+    - "&7&m------------------------------------------&r"
+    - "<prefix>&eConfirma que eres tú"
+    - '&8• &7Pulsa &f"Sí, soy yo" &7en el mensaje del bot de Discord'
+    - "&8• &7y usa &f/staffauth login <contraseña>"
+    - "&7&m------------------------------------------&r"
+  PROMPT-DISCORD:
+    - "&7&m------------------------------------------&r"
+    - "<prefix>&eConfirma que eres tú"
+    - '&8• &7Pulsa &f"Sí, soy yo" &7en el mensaje del bot de Discord.'
+    - "&8• &7¿No te ha llegado? Usa &f/staffauth"
+    - "&7&m------------------------------------------&r"
+  PROMPT-PASSWORD:
+    - "&7&m------------------------------------------&r"
+    - "<prefix>&eConfirma que eres tú"
+    - "&8• &7Usa &f/staffauth login <contraseña>"
+    - "&7&m------------------------------------------&r"
+
+# — STAFFREG ————————————————————
+STAFFREG:
+  USAGE:
+    - "&7&m------------------------------------------&r"
+    - "&8• &f/staffreg create <nick> <contraseña> &7- &eCrear una cuenta de staff."
+    - "&8• &f/staffreg reset <nick> <contraseña> &7- &ePoner una contraseña temporal."
+    - "&8• &f/staffreg lock <nick> &7- &eBloquear la cuenta."
+    - "&8• &f/staffreg unlock <nick> &7- &eDesbloquear la cuenta."
+    - "&8• &f/staffreg info <nick> &7- &eVer el estado de la cuenta."
+    - "&7&m------------------------------------------&r"
+  INFO:
+    - "&7&m------------------------------------------&r"
+    - "&b<player>"
+    - "&8• &7Estado: &f<status>"
+    - "&8• &7Discord vinculado: &f<discord>"
+    - "&8• &7IP recordadas: &f<devices>"
+    - "&8• &7Contraseña temporal: &f<must_change>"
+    - "&7&m------------------------------------------&r"
+  CREATE-OK: "<prefix>&aCuenta de staff de &f<player> &acreada."
+  RESET-OK: "<prefix>&aContraseña temporal de &f<player> &aguardada."
+  LOCK-OK: "<prefix>&aCuenta de &f<player> &abloqueada."
+  UNLOCK-OK: "<prefix>&aCuenta de &f<player> &adesbloqueada."
+  ALREADY-REGISTERED: "<prefix>&c<player> ya tiene cuenta de staff."
+  NOT-REGISTERED: "<prefix>&c<player> no tiene cuenta de staff."
+  PLAYER-NEVER-JOINED: "<prefix>&cEse jugador nunca ha entrado a la network."
+  PASSWORD-TOO-SHORT: "<prefix>&cLa contraseña debe tener al menos &f<min> &ccaracteres."
+  STEP-UP-REQUIRED: "<prefix>&eConfirma que eres tú y repite el comando."
+  CONSOLE-ONLY: "<prefix>&cNo tienes cuenta de staff. Crea la primera desde la consola del proxy."
 
 # — STAFF ———————————————————————
 STAFF:
-  USAGE:
-    - "&7&m------------------------------------------&r"
-    - "&8• &f/staff list &7- &eVer staff online."
-    - "&7&m------------------------------------------&r"
   LIST-EMPTY: "<prefix>&7No hay staff en línea."
   LIST-HEADER:
     - "&7&m------------------------------------------&r"
@@ -511,7 +576,12 @@ FRIENDS:
 # — DONATIONS ———————————————————
 DONATIONS:
   GGWAVE-STARTED: "<prefix>&aOla GG iniciada."
-  TEST-USAGE: "&8• &f/donation test <jugador> <paquete> <precio>"
+  USAGE:
+    - "&8• &f/donation announce <jugador> <modalidad> <precio> <paquete> &7- &eAnunciar una compra y sumarla a la meta."
+    - "&8• &f/donation test <jugador> <paquete> <precio> &7- &eVer cómo queda el anuncio."
+    - "&8• &f/donation goal &7- &eVer la meta."
+  ANNOUNCE-OK: "<prefix>&aCompra de &f<player>&a enviada."
+  GOAL: "<prefix>&fMeta: &a<collected>$ &7/ &f<meta>$"
   TEST-OK: "<prefix>&aDonación de prueba para &f<player>&a."
   BAR-FILLED: "<green>■</green>"
   BAR-EMPTY: "<red>■</red>"
@@ -545,6 +615,11 @@ ANNOUNCE:
   SUBTITLE-MODERN: "<white><text></white>"
   TITLE-LEGACY: "&6&l<text>"
   SUBTITLE-LEGACY: "&f<text>"
+  # ~ Anuncio enviado desde Discord (/announce).
+  NETWORK:
+    - ""
+    - "&6&lANUNCIO &8» &f<message>"
+    - ""
 
 # — ALERT ———————————————————————
 ALERT:
@@ -577,7 +652,7 @@ SEEN:
     - "&7&m------------------------------------------&r"
     - "&b&lSeen &8• &f<player>"
   LINE-UUID: "&7· &bUUID&7: &f<uuid>"
-  LINE-IP-COUNTRY: "&7· &bDirección IP&7: &f<ip> &8| &bPaís&7: &f<country>"
+  LINE-IP: "&7· &bDirección IP&7: &f<ip>"
   LINE-NAME: "&7· &bNombre&7: &f<player>"
   LINE-STATUS: "&7· &bEstado&7: &f<status>"
   STATUS-ONLINE: "&aConectado"
@@ -639,8 +714,8 @@ PROFILE:
 # — SYNC ————————————————————————
 SYNC:
   CODE:
-    - "<prefix>&aTu código de sync Discord: &f<code>&a."
-    - "<prefix>&7Caduca en &f<minutes>&7 min. Usa &f/sync <code>&7 en Discord."
+    - "<prefix>&7Tu código para vincular Discord: &b&l<code>"
+    - "<prefix>&7En Discord escribe &f/link <code> &7(caduca en <minutes> min)."
   ALREADY-LINKED: "<prefix>&cTu cuenta ya está vinculada a Discord."
   NOT-LINKED: "<prefix>&cTu cuenta de Minecraft no está vinculada a Discord."
   UNLINKED: "<prefix>&aCuenta de Discord desvinculada."

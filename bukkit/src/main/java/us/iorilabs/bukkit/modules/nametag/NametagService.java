@@ -15,6 +15,7 @@ import us.iorilabs.bukkit.modules.staffmode.StaffModeService;
 import us.iorilabs.bukkit.ranks.RankDisplay;
 import us.iorilabs.bukkit.ranks.RankService;
 import us.iorilabs.bukkit.ranks.RanksModule;
+import us.iorilabs.bukkit.util.ColorUtil;
 import us.iorilabs.bukkit.util.ProtocolProbe;
 import us.iorilabs.proxy.utilities.ProtocolVersions;
 
@@ -22,6 +23,7 @@ import us.iorilabs.proxy.utilities.ProtocolVersions;
 public final class NametagService {
 
     private static final String TEAM_PREFIX = "icR";
+    private static final int HEX_LENGTH = 14;
 
     private final IoriCorePlugin plugin;
 
@@ -32,7 +34,7 @@ public final class NametagService {
         RankDisplay display = displayOf(player);
         String prefix = display == null ? "" : colored(display.prefix());
         String suffix = display == null ? "" : colored(display.suffix());
-        int limit = limitFor(player);
+        int limit = nameLimit();
         prefix = truncate(prefix, limit);
         suffix = truncate(suffix, limit);
         String teamName = teamName(display);
@@ -57,7 +59,7 @@ public final class NametagService {
             RankDisplay display = displayOf(player);
             String prefix = display == null ? "" : colored(display.prefix());
             String suffix = display == null ? "" : colored(display.suffix());
-            int limit = limitFor(player);
+            int limit = nameLimit();
             apply(board, player, teamName(display), truncate(prefix, limit), truncate(suffix, limit));
         }
     }
@@ -94,15 +96,17 @@ public final class NametagService {
         return team != null && team.hasPlayer(player);
     }
 
-    private int limitFor(Player player) {
-        int protocol = ProtocolProbe.protocol(player, plugin.fallbackProtocol());
-        return ProtocolVersions.isLegacy(protocol) ? 16 : 64;
+    private static int nameLimit() {
+        return ProtocolVersions.isLegacy(ProtocolProbe.serverFallbackProtocol()) ? 16 : 64;
     }
 
     @SuppressWarnings("deprecation")
     private void apply(Scoreboard board, Player player, String teamName, String prefix, String suffix) {
         if (board == null || player == null) return;
-        remove(board, player);
+        Team current = board.getPlayerTeam(player);
+        if (current != null && current.getName().startsWith(TEAM_PREFIX) && !current.getName().equals(teamName)) {
+            leave(current, player);
+        }
         Team team = board.getTeam(teamName);
         if (team == null) team = board.registerNewTeam(teamName);
         if (!prefix.equals(team.getPrefix())) team.setPrefix(prefix);
@@ -115,10 +119,14 @@ public final class NametagService {
     @SuppressWarnings("deprecation")
     private static void remove(Scoreboard board, Player player) {
         if (board == null || player == null) return;
-        for (Team team : board.getTeams()) {
-            if (team == null || !team.getName().startsWith(TEAM_PREFIX)) continue;
-            if (team.hasPlayer(player)) team.removePlayer(player);
-        }
+        Team team = board.getPlayerTeam(player);
+        if (team != null && team.getName().startsWith(TEAM_PREFIX)) leave(team, player);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void leave(Team team, Player player) {
+        team.removePlayer(player);
+        if (team.getSize() == 0) team.unregister();
     }
 
     private static String teamName(RankDisplay display) {
@@ -134,12 +142,15 @@ public final class NametagService {
 
     private static String colored(String input) {
         if (input == null || input.isEmpty()) return "";
-        return ChatColor.translateAlternateColorCodes('&', input);
+        return ColorUtil.translate(input);
     }
 
     private static String truncate(String value, int max) {
         if (value == null) return "";
         if (value.length() <= max) return value;
-        return value.substring(0, max);
+        int cut = value.charAt(max - 1) == ChatColor.COLOR_CHAR ? max - 1 : max;
+        int hex = value.lastIndexOf(ChatColor.COLOR_CHAR + "x", cut - 1);
+        if (hex >= 0 && hex + HEX_LENGTH > cut) cut = hex;
+        return value.substring(0, cut);
     }
 }

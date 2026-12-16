@@ -1,22 +1,27 @@
 # *************************************
 # *       IoriCore | ChatGames        *
 # *************************************
-# ~ Ronda automática cada INTERVAL-SECONDS · la pregunta caduca en TIMEOUT-SECONDS
-# ~ TYPES: TRIVIA | REACTION | UNSCRAMBLE | MATH | ALGEBRA (jugables reales)
-# ~ WORDS: pool para REACTION / UNSCRAMBLE
-# ~ MATH / ALGEBRA: rangos de generación
-# ~ Recompensa: MONEY vía EconomyService + COMMANDS de consola opcionales
-# ~ Placeholders en COMMANDS: %player%
-# ~ ANSWERS (trivia): cualquiera de la lista gana (sin distinguir mayúsculas)
+# ~ Minijuegos en el chat: el plugin lanza un reto y el primero que escribe la respuesta gana.
+# ~ Se activa con MODULES.CHAT-GAMES en settings.yml. Aplica cambios con /ioricore reload.
 
 # ────────────────────────────
-# AJUSTES
+# RONDAS
 # ────────────────────────────
+# ~ Segundos entre una ronda automática y la siguiente (mínimo 30).
 INTERVAL-SECONDS: 300
+# ~ Segundos para responder antes de que la ronda caduque (mínimo 10).
 TIMEOUT-SECONDS: 45
+# ~ Jugadores conectados necesarios para que empiece una ronda (mínimo 1).
 MIN-PLAYERS: 1
+# ~ Segundos que un ganador debe esperar para poder volver a ganar. 0 = sin espera.
 WINNER-COOLDOWN-SECONDS: 60
 
+# ~ Juegos activos; en cada ronda sale uno al azar. Borra de la lista los que no quieras.
+#   · TRIVIA: responder una pregunta de QUESTIONS
+#   · REACTION: escribir la palabra mostrada (sale de WORDS)
+#   · UNSCRAMBLE: ordenar las letras de una palabra (sale de WORDS)
+#   · MATH: resolver una operación
+#   · ALGEBRA: hallar el valor de x
 TYPES:
   - TRIVIA
   - REACTION
@@ -28,24 +33,34 @@ TYPES:
 # RECOMPENSA
 # ────────────────────────────
 REWARD:
+  # ~ Dinero para el ganador. Necesita MODULES.ECONOMY activo. 0 = sin dinero.
   MONEY: 50
+  # ~ Comandos que ejecuta la consola, sin "/". [] = ninguno. Ej: - "give %player% diamond 1"
+  # ~ Placeholders: %player%
   COMMANDS: []
 
 # ────────────────────────────
-# MATH / ALGEBRA
+# MATH
 # ────────────────────────────
+# ~ MIN y MAX: rango de los números que salen (mínimo 1).
+# ~ HARD: false = una operación (7 + 3) · true = operación con paréntesis ((7 + 3) * (4 - 2)).
 MATH:
   MIN: 1
   MAX: 20
   HARD: false
 
+# ────────────────────────────
+# ALGEBRA
+# ────────────────────────────
+# ~ MIN y MAX: rango del valor de x que hay que adivinar (ej. 3x + 4 = 19).
 ALGEBRA:
   MIN: 1
   MAX: 15
 
 # ────────────────────────────
-# WORDS (reaction / unscramble)
+# WORDS
 # ────────────────────────────
+# ~ Palabras para REACTION y UNSCRAMBLE. Siempre se muestran en minúsculas.
 WORDS:
   - royal
   - ctw
@@ -69,10 +84,14 @@ WORDS:
   - amigos
 
 # ────────────────────────────
-# PREGUNTAS (TRIVIA)
+# QUESTIONS
 # ────────────────────────────
+# ~ Preguntas para TRIVIA.
+#   · QUESTION: texto de la pregunta (admite colores con &)
+#   · ANSWERS: respuestas válidas; basta con acertar una. No importan las mayúsculas, sí las tildes
+#   ·   Los números van entre comillas: "2011"
 QUESTIONS:
-  # ── MINECRAFT ────────────────────────
+  # — MINECRAFT —————————————————————
   - QUESTION: "&e¿Quién creó Minecraft?"
     ANSWERS:
       - Notch
@@ -111,7 +130,7 @@ QUESTIONS:
       - Pico
       - Pickaxe
 
-  # ── CULTURA / NETWORK ────────────────
+  # — CULTURA / NETWORK —————————————
   - QUESTION: "&e¿Cuál es la capital de España?"
     ANSWERS:
       - Madrid

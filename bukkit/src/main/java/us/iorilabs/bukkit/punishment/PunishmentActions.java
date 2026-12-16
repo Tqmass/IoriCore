@@ -78,6 +78,10 @@ public final class PunishmentActions {
         }
 
         String targetName = target.getName() == null ? (inputName == null ? "unknown" : inputName) : target.getName();
+        if (!PunishGuard.canTarget(source, target)) {
+            source.sendMessage(language.raw("PUNISHMENTS.CANNOT-TARGET", Map.of("player", targetName)));
+            return;
+        }
         if (kickOnly && !target.isOnline()) {
             source.sendMessage(language.raw("PUNISHMENTS.PLAYER-OFFLINE", Map.of("player", targetName)));
             return;
@@ -216,7 +220,7 @@ public final class PunishmentActions {
         }
     }
 
-    private static String expiresLabel(CoreLanguage language, long expiresAt) {
+    public static String expiresLabel(CoreLanguage language, long expiresAt) {
         if (expiresAt <= 0L) return language.raw("PUNISHMENTS.EXPIRES-NEVER");
         long remaining = Math.max(0L, expiresAt - System.currentTimeMillis());
         long seconds = remaining / 1000L;
@@ -289,7 +293,7 @@ public final class PunishmentActions {
         }
 
         Punishment active = punishment.get();
-        if (!punishments.markRevoked(active)) {
+        if (!punishments.markRevoked(active, source.name())) {
             source.sendMessage(
                 language.raw(
                     "PUNISHMENTS.NOT-ACTIVE",

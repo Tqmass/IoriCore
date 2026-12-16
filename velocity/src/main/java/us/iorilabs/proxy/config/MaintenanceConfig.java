@@ -130,26 +130,6 @@ public final class MaintenanceConfig {
         return yaml.getBoolean("countdown.title", true);
     }
 
-    public String countdownChat() {
-        return yaml.getString("countdown.chat", "").stripTrailing();
-    }
-
-    public String countdownTitleMain() {
-        return yaml.getString("countdown.title_main", "").stripTrailing();
-    }
-
-    public String countdownTitleSub() {
-        return yaml.getString("countdown.title_sub", "").stripTrailing();
-    }
-
-    public String countdownStarted() {
-        return yaml.getString("countdown.started", "").stripTrailing();
-    }
-
-    public String countdownEnded() {
-        return yaml.getString("countdown.ended", "").stripTrailing();
-    }
-
     public List<String> whitelist() {
         return yaml.getStringList("whitelist");
     }

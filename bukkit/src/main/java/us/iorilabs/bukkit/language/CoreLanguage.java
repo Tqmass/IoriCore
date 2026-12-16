@@ -79,10 +79,12 @@ public final class CoreLanguage {
             Bundle bundle = new Bundle();
             flattenFile(modernMessagesPath(code), modernMessagesPath("en"), bundle.modern, bundle.modernLists);
             flattenFile(legacyMessagesPath(code), legacyMessagesPath("en"), bundle.legacy, bundle.legacyLists);
-            if (bundle.legacy.isEmpty()) {
-                bundle.legacy.putAll(bundle.modern);
-                bundle.legacyLists.putAll(bundle.modernLists);
-            }
+            bundle.modern.forEach((key, value) -> {
+                if (!bundle.legacyLists.containsKey(key)) bundle.legacy.putIfAbsent(key, value);
+            });
+            bundle.modernLists.forEach((key, value) -> {
+                if (!bundle.legacy.containsKey(key)) bundle.legacyLists.putIfAbsent(key, value);
+            });
             bundles.put(code, bundle);
         }
 

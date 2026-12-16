@@ -23,4 +23,7 @@ public final class Punishment {
     private long createdAt;
     private long expiresAt;
     private boolean silent;
+    private String networkId;
+    private String revokedBy;
+    private long revokedAt;
 }

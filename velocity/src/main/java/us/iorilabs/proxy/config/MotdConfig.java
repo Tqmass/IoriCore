@@ -19,10 +19,6 @@ public final class MotdConfig {
         return yaml.getBoolean("center", true);
     }
 
-    public String favicon() {
-        return yaml.getString("favicon", "");
-    }
-
     public List<String> modernEntries() {
         return multilineEntries("modern");
     }

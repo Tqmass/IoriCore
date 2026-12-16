@@ -26,8 +26,8 @@ public final class StaffAuthEnforceService {
     private final boolean requireLocalLogin;
     private final Set<UUID> authenticated = ConcurrentHashMap.newKeySet();
     private final Set<UUID> restricted = ConcurrentHashMap.newKeySet();
+    private final Set<UUID> proxyHeld = ConcurrentHashMap.newKeySet();
     private final Map<UUID, Integer> pendingTasks = new ConcurrentHashMap<>();
-    private final Map<UUID, String> restrictMessage = new ConcurrentHashMap<>();
     private StaffRegService staffReg;
 
     public StaffAuthEnforceService(IoriCorePlugin plugin, String staffPermission, int graceTicks) {
@@ -69,13 +69,20 @@ public final class StaffAuthEnforceService {
         }
 
         boolean ok = data.get(NetworkEventKeys.APPROVED).getAsBoolean();
+        if (ok && proxyHeld.contains(uuid)) return;
         Bukkit.getScheduler().runTask(plugin, () -> acceptSession(uuid, ok));
     }
 
     public void onJoin(Player player) {
-        if (player == null || !isStaffCandidate(player)) return;
+        if (player == null) return;
 
         UUID uuid = player.getUniqueId();
+        if (proxyHeld.contains(uuid)) {
+            restrict(player, null);
+            return;
+        }
+        if (!isStaffCandidate(player)) return;
+
         cancelPending(uuid);
         if (authenticated.contains(uuid) || (staffReg != null && staffReg.isLoggedIn(uuid))) {
             clearRestrict(player);
@@ -96,10 +103,24 @@ public final class StaffAuthEnforceService {
         if (uuid == null) return;
         cancelPending(uuid);
         authenticated.remove(uuid);
+        proxyHeld.remove(uuid);
         restricted.remove(uuid);
-        restrictMessage.remove(uuid);
         StaffRegService reg = staffReg;
         if (reg != null) reg.onQuit(uuid);
+    }
+
+    public void acceptProxySession(UUID uuid, boolean ok) {
+        if (uuid == null) return;
+        if (ok) {
+            proxyHeld.remove(uuid);
+            acceptSession(uuid, true);
+            return;
+        }
+        cancelPending(uuid);
+        proxyHeld.add(uuid);
+        authenticated.remove(uuid);
+        Player player = Bukkit.getPlayer(uuid);
+        if (player != null && player.isOnline()) restrict(player, null);
     }
 
     public void acceptSession(UUID uuid, boolean ok) {
@@ -117,7 +138,7 @@ public final class StaffAuthEnforceService {
     }
 
     public void acceptLocalLogin(UUID uuid) {
-        if (uuid == null) return;
+        if (uuid == null || proxyHeld.contains(uuid)) return;
         cancelPending(uuid);
         authenticated.add(uuid);
         Player player = Bukkit.getPlayer(uuid);
@@ -138,7 +159,7 @@ public final class StaffAuthEnforceService {
             if (player != null) clearRestrict(player);
         }
         restricted.clear();
-        restrictMessage.clear();
+        proxyHeld.clear();
         authenticated.clear();
     }
 
@@ -174,20 +195,18 @@ public final class StaffAuthEnforceService {
 
     private void restrict(Player player, String messageKey) {
         restricted.add(player.getUniqueId());
-        restrictMessage.put(player.getUniqueId(), messageKey == null ? "STAFF-AUTH.RESTRICTED" : messageKey);
         player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 20 * 60 * 60 * 24, 1));
         player.setWalkSpeed(0.0f);
         player.setFlySpeed(0.0f);
+        if (messageKey == null) return;
         Map<String, String> ph = Collections.singletonMap("player", player.getName());
-        String key = restrictMessage.getOrDefault(player.getUniqueId(), "STAFF-AUTH.RESTRICTED");
-        for (String line : plugin.language().list(key, ph)) {
+        for (String line : plugin.language().list(messageKey, ph)) {
             player.sendMessage(line);
         }
     }
 
     private void clearRestrict(Player player) {
-        restricted.remove(player.getUniqueId());
-        restrictMessage.remove(player.getUniqueId());
+        if (!restricted.remove(player.getUniqueId())) return;
         player.removePotionEffect(PotionEffectType.BLINDNESS);
         player.setWalkSpeed(0.2f);
         player.setFlySpeed(0.1f);

@@ -1,11 +1,17 @@
 # *************************************
 # *        IoriCore | Commands        *
 # *************************************
-# ~ Permisos → permissions.yml · ENABLED false = no se registra · ALIASES omite = defaults
+# ~ Activa/desactiva cada comando y elige sus alias. Aplica cambios con /ioricore reload.
+# ~ El permiso de cada comando se cambia en permissions.yml (misma clave).
 
 # ────────────────────────────
 # COMMANDS
 # ────────────────────────────
+# ~ Todos los comandos usan las mismas dos opciones:
+#   · ENABLED → false = el comando no se registra (no existe en el servidor).
+#   · ALIASES → nombres alternativos. [] = sin alias.
+#               Si borras la línea ALIASES, se usan los alias de fábrica del plugin.
+# ~ Un comando solo existe si su módulo está activo en settings.yml (MODULES).
 COMMANDS:
   # ── CORE ──────────────────────────
 
@@ -81,6 +87,11 @@ COMMANDS:
     ENABLED: true
     ALIASES: []
 
+  # — /history —————————————————————————
+  HISTORY:
+    ENABLED: true
+    ALIASES: [historial]
+
   # — /whitelist ———————————————————————
   WHITELIST:
     ENABLED: true
@@ -91,12 +102,18 @@ COMMANDS:
     ENABLED: true
     ALIASES: []
 
+  # — /staffchat ———————————————————————
+  STAFFCHAT:
+    ENABLED: true
+    ALIASES: [sc]
+
   # — /staffmode ———————————————————————
   STAFFMODE:
     ENABLED: true
     ALIASES: [sm, mod]
 
-  # — /staffreg (opcional; auth principal = /staff register|login|oauth) —
+  # — /staffreg ————————————————————————
+  # ~ Opcional. El registro normal de staff se hace con /staff register | login | oauth.
   STAFFREG:
     ENABLED: false
     ALIASES: []
@@ -126,7 +143,7 @@ COMMANDS:
     ENABLED: true
     ALIASES: []
 
-  # ── CORE ──────────────────────────
+  # ── ESSENTIALS ──────────────────────────
 
   # — /heal ————————————————————————————
   HEAL:
@@ -415,6 +432,11 @@ COMMANDS:
   SKULL:
     ENABLED: true
     ALIASES: [head]
+
+  # — /gender ——————————————————————————
+  GENDER:
+    ENABLED: true
+    ALIASES: []
 
   # ── DISCORD ──────────────────────────
 

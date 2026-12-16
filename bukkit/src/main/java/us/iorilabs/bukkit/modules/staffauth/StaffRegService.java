@@ -19,11 +19,11 @@ import us.iorilabs.bukkit.discord.DiscordBotService;
 import us.iorilabs.bukkit.discord.DiscordModule;
 import us.iorilabs.bukkit.discord.StaffRegRedisPublisher;
 import us.iorilabs.bukkit.discord.link.DiscordLinkService;
-import us.iorilabs.staffreg.DiscordEmbedDto;
-import us.iorilabs.staffreg.DiscordMessageRequest;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.modules.ModuleToggle;
 import us.iorilabs.bukkit.security.PasswordHasher;
+import us.iorilabs.staffreg.DiscordEmbedDto;
+import us.iorilabs.staffreg.DiscordMessageRequest;
 import us.iorilabs.staffreg.crypto.StaffPasswordHasher;
 
 public final class StaffRegService {
@@ -166,9 +166,7 @@ public final class StaffRegService {
             return;
         }
         Optional<String> hash = store.passwordHash(uuid);
-        boolean ok =
-            hash.isPresent() &&
-            (StaffPasswordHasher.verify(password, hash.get()) || PasswordHasher.verify(password, hash.get()));
+        boolean ok = hash.isPresent() && matches(password, hash.get());
         if (!ok) {
             recordFailure(uuid);
             player.sendMessage(language.rawFor(player, "STAFF-AUTH.LOGIN-WRONG"));
@@ -184,6 +182,43 @@ public final class StaffRegService {
         StaffAuthEnforceService localEnforce = enforce;
         if (localEnforce != null) localEnforce.acceptLocalLogin(uuid);
         player.sendMessage(language.rawFor(player, "STAFF-AUTH.LOGIN-OK"));
+    }
+
+    public void changePassword(Player player, String current, String next) {
+        if (player == null || !ensureStaff(player)) return;
+        UUID uuid = player.getUniqueId();
+        if (isLocked(uuid)) {
+            player.sendMessage(language.rawFor(player, "STAFF-AUTH.LOGIN-LOCKED"));
+            return;
+        }
+        Optional<String> hash = store.passwordHash(uuid);
+        if (hash.isEmpty()) {
+            player.sendMessage(language.rawFor(player, "STAFF-AUTH.NOT-REGISTERED"));
+            return;
+        }
+        if (next.length() < minPasswordLength) {
+            player.sendMessage(
+                language.rawFor(
+                    player,
+                    "STAFF-AUTH.PASSWORD-TOO-SHORT",
+                    Map.of("min", String.valueOf(minPasswordLength))
+                )
+            );
+            return;
+        }
+        if (!matches(current, hash.get())) {
+            recordFailure(uuid);
+            player.sendMessage(language.rawFor(player, "STAFF-AUTH.LOGIN-WRONG"));
+            return;
+        }
+        store.savePassword(uuid, StaffPasswordHasher.hash(next));
+        store.markMustChange(uuid, false);
+        player.sendMessage(language.rawFor(player, "STAFF-AUTH.PASSWORD-CHANGED"));
+        if (!isLoggedIn(uuid)) login(player, next);
+    }
+
+    private static boolean matches(String password, String hash) {
+        return StaffPasswordHasher.verify(password, hash) || PasswordHasher.verify(password, hash);
     }
 
     public void logout(Player player) {

@@ -255,8 +255,8 @@ public final class YamlMenuService {
         String[] ids = {
             "settings",
             "settings-sounds",
-            "settings-particles",
             "settings-lang",
+            "gender",
             "rank-list",
             "rank-edit",
             "rank-parents",

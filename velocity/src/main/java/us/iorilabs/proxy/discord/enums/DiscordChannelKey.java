@@ -10,7 +10,9 @@ public enum DiscordChannelKey {
     BOOST("boost"),
     STORE("store"),
     STATUS("status"),
-    STAFF_AUTH("staff-auth");
+    STAFF_AUTH("staff-auth"),
+    SECURITY("security"),
+    COMMAND_LOG("command-log");
 
     private final String id;
 

@@ -42,6 +42,21 @@ public final class SqlDeviceRepo implements DeviceRepo {
     }
 
     @Override
+    public CompletableFuture<Void> clear(UUID accountUuid) {
+        if (accountUuid == null) return CompletableFuture.completedFuture(null);
+        return sql.run(connection -> {
+            try (
+                PreparedStatement ps = connection.prepareStatement(
+                    "DELETE FROM ip_staff_devices WHERE account_uuid = ?"
+                )
+            ) {
+                ps.setString(1, accountUuid.toString());
+                ps.executeUpdate();
+            }
+        });
+    }
+
+    @Override
     public CompletableFuture<Void> upsert(DeviceRecord record) {
         if (record == null || record.accountUuid() == null) return CompletableFuture.completedFuture(null);
         return sql.run(connection -> {

@@ -26,3 +26,13 @@ AUTHENTICATION:
   ENABLED: false
   USERNAME: ""
   PASSWORD: ""
+
+# ────────────────────────────
+# SECURITY
+# ────────────────────────────
+# ~ Firma (HMAC-SHA256) de todos los eventos del bus. Pon el MISMO secreto largo y aleatorio
+# ~ en todos los proxies y backends; un mensaje sin firma válida se descarta.
+# ~ Vacío = sin firma (solo para pruebas en local). La variable de entorno IORI_REDIS_SECRET tiene prioridad.
+# ~ Los relojes de las máquinas no pueden diferir más de 2 minutos.
+SECURITY:
+  SECRET: ""

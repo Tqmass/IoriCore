@@ -1,9 +1,20 @@
 # *************************************
-# *        IoriCore | Sounds          *
+# *         IoriCore | Sounds         *
 # *************************************
-# ~ Primer NAMES que resuelva gana · VOLUME/PITCH float
+# ~ Catálogo de sonidos. Cada entrada es un nombre propio (MENU-CLICK, DENY…) que usan el plugin,
+# ~ los menús (SOUND / [sound]) y los mensajes de entrada de settings.yml. Aplica cambios con /ioricore reload.
 
+# ────────────────────────────
+# SOUNDS
+# ────────────────────────────
+# ~ Todas las entradas tienen los mismos campos:
+#   · NAMES: lista de sonidos de Minecraft; suena el primero que exista en la versión del servidor
+#   ·   (por eso se mezclan nombres nuevos y antiguos)
+#   · VOLUME: volumen. 1.0 = normal, 0 = silencio
+#   · PITCH: tono, de 0.5 (grave) a 2.0 (agudo). 1.0 = normal
+# ~ Puedes añadir entradas propias y usarlas por su nombre en los menús.
 SOUNDS:
+  # — MENÚS —————————————————————————
   MENU-OPEN:
     NAMES:
       - BLOCK_CHEST_OPEN
@@ -53,7 +64,7 @@ SOUNDS:
     VOLUME: 1.0
     PITCH: 0.5
 
-  # ── UI ───────────────────────────────
+  # — INTERFAZ ——————————————————————
   UI-CLICK:
     NAMES:
       - UI_BUTTON_CLICK
@@ -84,7 +95,7 @@ SOUNDS:
     VOLUME: 1.0
     PITCH: 0.8
 
-  # ── FEEDBACK ─────────────────────────
+  # — AVISOS ————————————————————————
   SUCCESS:
     NAMES:
       - ENTITY_PLAYER_LEVELUP
@@ -115,7 +126,7 @@ SOUNDS:
     VOLUME: 0.9
     PITCH: 1.3
 
-  # ── STAFF / WORLD ────────────────────
+  # — STAFF Y MUNDO —————————————————
   STAFF-ALERT:
     NAMES:
       - BLOCK_NOTE_BLOCK_PLING
@@ -131,58 +142,10 @@ SOUNDS:
     VOLUME: 1.0
     PITCH: 1.0
 
-  # ── CUSTOM-JOINS ─────────────────────
+  # — CUSTOM-JOINS ——————————————————
   CUSTOM-JOINS-DONOR:
     NAMES:
       - ENTITY_ENDER_DRAGON_GROWL
       - ENTITY_WITHER_SPAWN
     VOLUME: 0.85
     PITCH: 0.75
-
-  # ── JOIN-EFFECTS ─────────────────────
-  JOIN-EFFECTS-FIREWORK:
-    NAMES:
-      - ENTITY_FIREWORK_ROCKET_LAUNCH
-      - ENTITY_FIREWORK_LAUNCH
-      - FIREWORK_LAUNCH
-    VOLUME: 0.7
-    PITCH: 1.1
-
-  JOIN-EFFECTS-ZEUS:
-    NAMES:
-      - ENTITY_LIGHTNING_BOLT_THUNDER
-      - ENTITY_LIGHTNING_THUNDER
-      - AMBIENCE_THUNDER
-    VOLUME: 1.0
-    PITCH: 1.0
-
-  JOIN-EFFECTS-ENDER:
-    NAMES:
-      - ENTITY_ENDERMAN_TELEPORT
-      - ENDERMAN_TELEPORT
-    VOLUME: 1.0
-    PITCH: 0.8
-
-  JOIN-EFFECTS-WOOL:
-    NAMES:
-      - ENTITY_FIREWORK_ROCKET_LAUNCH
-      - ENTITY_FIREWORK_LAUNCH
-      - FIREWORK_LAUNCH
-    VOLUME: 0.45
-    PITCH: 1.4
-
-  JOIN-EFFECTS-TNT:
-    NAMES:
-      - ENTITY_TNT_PRIMED
-      - ENTITY_TNT_PRIMED
-      - FUSE
-    VOLUME: 0.6
-    PITCH: 1.0
-
-  JOIN-EFFECTS-MINING:
-    NAMES:
-      - BLOCK_BEACON_ACTIVATE
-      - BLOCK_NOTE_BLOCK_CHIME
-      - NOTE_PLING
-    VOLUME: 0.7
-    PITCH: 1.2

@@ -18,6 +18,7 @@ import lombok.experimental.Accessors;
 import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
+import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.entities.MessageEmbed;
@@ -34,9 +35,14 @@ import net.dv8tion.jda.api.utils.MemberCachePolicy;
 import us.iorilabs.proxy.config.DiscordConfig;
 import us.iorilabs.proxy.database.StorageService;
 import us.iorilabs.proxy.database.mysql.MySqlStorageService;
+import us.iorilabs.proxy.discord.command.DiscordCommandRouter;
+import us.iorilabs.proxy.discord.community.GiveawayService;
+import us.iorilabs.proxy.discord.community.TicketService;
 import us.iorilabs.proxy.discord.enums.DiscordChannelKey;
 import us.iorilabs.proxy.discord.enums.DiscordPunishmentType;
+import us.iorilabs.proxy.discord.link.DiscordLinkService;
 import us.iorilabs.proxy.discord.link.DiscordLinkSql;
+import us.iorilabs.proxy.discord.link.DiscordRoleSync;
 import us.iorilabs.proxy.language.LanguageManager;
 import us.iorilabs.proxy.logging.ProxyLogger;
 import us.iorilabs.proxy.maintenance.MaintenanceService;
@@ -46,6 +52,7 @@ import us.iorilabs.proxy.player.ProxyPlayer;
 import us.iorilabs.proxy.punishment.BanCheckService;
 import us.iorilabs.proxy.redis.RedisService;
 import us.iorilabs.proxy.staffchat.StaffChatService;
+import us.iorilabs.proxy.utilities.ColorUtil;
 import us.iorilabs.proxy.webhooks.WebhookFormat;
 import us.iorilabs.proxy.webhooks.WebhookRegistry;
 
@@ -68,7 +75,11 @@ public final class DiscordBotService {
     private volatile DiscordPunishmentHandler punishments;
     private volatile JDA jda;
     private final AtomicBoolean starting = new AtomicBoolean(false);
-    private final DiscordLinkSql linkSql;
+    private volatile DiscordCommandRouter router;
+    private volatile DiscordLinkService links;
+    private volatile DiscordRoleSync roles;
+    private volatile TicketService tickets;
+    private volatile GiveawayService giveaways;
     private final ConcurrentHashMap<String, String> staffChatWebhooks = new ConcurrentHashMap<>();
 
     public DiscordBotService(
@@ -93,8 +104,19 @@ public final class DiscordBotService {
         this.banCheck = banCheck;
         this.proxyId = proxyId;
         this.config = config;
-        this.punishments = new DiscordPunishmentHandler(platform, storage, redis, banCheck, logger, proxyId);
-        this.linkSql = new DiscordLinkSql(storage, logger);
+        this.punishments = new DiscordPunishmentHandler(platform, storage, redis, banCheck, logger, language, proxyId);
+    }
+
+    public void bindCommands(DiscordCommandRouter router, DiscordRoleSync roles, DiscordLinkService links) {
+        this.router = router;
+        this.roles = roles;
+        this.links = links;
+        if (links != null) links.onUnlink(roles::clear);
+    }
+
+    public void bindCommunity(TicketService tickets, GiveawayService giveaways) {
+        this.tickets = tickets;
+        this.giveaways = giveaways;
     }
 
     public void bindStaffChat(StaffChatService staffChat) {
@@ -133,11 +155,7 @@ public final class DiscordBotService {
                 built.awaitReady();
                 this.jda = built;
                 registerSlashCommands(built, cfg);
-                startStatusTimer();
-                logger.module(
-                    "Discord",
-                    "JDA ready (&7welcome/goodbye = guild members only; MC join/quit not mirrored&r)"
-                );
+                logger.module("Discord", "bot ready");
             } catch (Exception ex) {
                 this.jda = null;
                 logger.warn("Discord bot failed to start (fail soft): " + ex.getMessage());
@@ -150,7 +168,7 @@ public final class DiscordBotService {
     public void reload(DiscordConfig config) {
         this.config = config;
         this.staffChatWebhooks.clear();
-        this.punishments = new DiscordPunishmentHandler(platform, storage, redis, banCheck, logger, proxyId);
+        this.punishments = new DiscordPunishmentHandler(platform, storage, redis, banCheck, logger, language, proxyId);
         start();
     }
 
@@ -261,40 +279,11 @@ public final class DiscordBotService {
         );
     }
 
-    public void relayDiscordStaffChat(String discordName, String avatarUrl, String message) {
-        if (staffChat == null || language == null) return;
-
-        String formatted = language.raw(
-            "staffchat.format-discord",
-            Map.of(
-                "player",
-                discordName == null ? "Discord" : discordName,
-                "message",
-                message == null ? "" : message,
-                "rank",
-                "Discord",
-                "server",
-                "Discord"
-            )
-        );
-        if (
-            formatted == null ||
-            formatted.isBlank() ||
-            formatted.equalsIgnoreCase("STAFFCHAT.FORMAT-DISCORD") ||
-            formatted.equalsIgnoreCase("staffchat.format-discord")
-        ) {
-            formatted =
-                "&8[&dSC&8] &5DISCORD &e" +
-                (discordName == null ? "?" : discordName) +
-                " &8» &f" +
-                (message == null ? "" : message);
-        }
-
-        for (ProxyPlayer online : platform.onlinePlayers()) {
-            if (online.hasPermission("ioriproxy.staffchat.receive") || online.hasPermission("ioriproxy.staff")) {
-                online.sendMessage(formatted);
-            }
-        }
+    public void relayDiscordStaffChat(String discordName, String message) {
+        StaffChatService chat = staffChat;
+        DiscordConfig cfg = config;
+        if (chat == null || cfg == null || !cfg.staffChat().enabled()) return;
+        chat.fromDiscord(discordName, message);
     }
 
     public void emitBoost(String booster, String avatarUrl, int totalBoosts, String guildName) {
@@ -343,102 +332,39 @@ public final class DiscordBotService {
         return "queued";
     }
 
-    private static boolean isBlankEmbed(DiscordConfig.EmbedTemplate t) {
-        if (t == null) return true;
-        return (
-            t.authorName().isBlank() &&
-            t.authorIconUrl().isBlank() &&
-            t.title().isBlank() &&
-            t.description().isBlank() &&
-            t.footer().isBlank() &&
-            t.thumbnailUrl().isBlank()
-        );
-    }
-
-    public void handlePunishment(
-        DiscordPunishmentType type,
-        String player,
-        String duration,
-        String reason,
-        String actor,
-        MessageChannel replyChannel
-    ) {
-        platform.asyncExecutor().execute(() -> {
-            DiscordPunishmentHandler.Result result = punishments.apply(type, player, duration, reason, actor);
-            if (!result.success()) {
-                if (replyChannel != null) replyChannel.sendMessage("❌ " + result.error()).queue();
-                return;
-            }
-
-            sendPunishmentEmbed(type, result);
-            if (replyChannel != null) {
-                replyChannel
-                    .sendMessage(
-                        "✅ **" +
-                            result.type().name() +
-                            "** applied to **" +
-                            result.player() +
-                            "** (`" +
-                            result.duration() +
-                            "`)"
-                    )
-                    .queue();
-            }
-        });
-    }
-
-    public void handlePunishment(
-        DiscordPunishmentType type,
-        String player,
-        String duration,
-        String reason,
-        String actor,
-        InteractionHook hook
-    ) {
-        platform.asyncExecutor().execute(() -> {
-            DiscordPunishmentHandler.Result result = punishments.apply(type, player, duration, reason, actor);
-            if (!result.success()) {
-                hook.sendMessage("❌ " + result.error()).queue();
-                return;
-            }
-
-            sendPunishmentEmbed(type, result);
-            hook.sendMessage(
-                "✅ **" +
-                    result.type().name() +
-                    "** applied to **" +
-                    result.player() +
-                    "** (`" +
-                    result.duration() +
-                    "`)"
-            ).queue();
-        });
-    }
-
-    private void sendPunishmentEmbed(DiscordPunishmentType type, DiscordPunishmentHandler.Result result) {
+    public void sendPunishmentEmbed(DiscordPunishmentHandler.Result result) {
         DiscordConfig cfg = config;
-        if (cfg == null || cfg.punishments() == null || !cfg.punishments().enabled()) return;
+        if (!ready() || cfg == null || !cfg.punishments().enabled()) return;
 
-        String subKey = "punishment-" + type.name().toLowerCase(Locale.ROOT).replace('_', '-');
-        DiscordConfig.EmbedTemplate tmpl = cfg.embed(subKey);
-        if (isBlankEmbed(tmpl)) tmpl = cfg.embed("punishment");
-        MessageEmbed embed = DiscordEmbeds.fromTemplate(tmpl, result.placeholders());
-        String channelId = cfg.punishmentChannelId(type);
-        TextChannel ch = channelId == null || channelId.isBlank() ? null : jda.getTextChannelById(channelId);
-        if (ch == null) return;
-        ch.sendMessageEmbeds(embed).queue(null, err -> logger.warn("Discord punishment send failed"));
+        DiscordConfig.EmbedTemplate template = cfg.embed("punishment-" + result.type().name());
+        if (template.blank()) template = cfg.embed("punishment");
+        sendTo(cfg.punishmentChannelId(result.type()), DiscordEmbeds.fromTemplate(template, result.placeholders()));
     }
 
-    public void sendStatusReply(InteractionHook hook, String serverName) {
+    public void sendCommandLog(Map<String, String> placeholders) {
+        if (ready()) sendTemplate(DiscordChannelKey.COMMAND_LOG.id(), "command-log", placeholders);
+    }
+
+    public MessageEmbed embed(String key, Map<String, String> placeholders) {
+        return DiscordEmbeds.fromTemplate(config.embed(key), placeholders);
+    }
+
+    public MessageEmbed statusEmbed(String serverName) {
+        return embed("status", statusPlaceholders(serverName));
+    }
+
+    public Guild guild() {
+        JDA current = jda;
         DiscordConfig cfg = config;
-        if (cfg == null || !cfg.status().enabled()) {
-            hook.sendMessage("Status disabled.").setEphemeral(true).queue();
-            return;
+        if (current == null || cfg == null) return null;
+        if (!cfg.guildId().isBlank()) {
+            try {
+                return current.getGuildById(cfg.guildId());
+            } catch (NumberFormatException ex) {
+                return null;
+            }
         }
-
-        Map<String, String> ph = statusPlaceholders(serverName);
-        MessageEmbed embed = DiscordEmbeds.fromTemplate(cfg.embed("status"), ph);
-        hook.sendMessageEmbeds(embed).setEphemeral(true).queue();
+        return current.getGuilds().size() == 1 ? current.getGuilds().get(0) : null;
     }
 
     public List<String> statusChoices(String query) {
@@ -454,9 +380,17 @@ public final class DiscordBotService {
         return out;
     }
 
-    public void onPlayerJoin(ProxyPlayer player, String server) {}
+    public void onPlayerJoin(ProxyPlayer player) {
+        DiscordLinkService service = links;
+        DiscordRoleSync sync = roles;
+        if (player == null || service == null || sync == null || !ready()) return;
 
-    public void onPlayerQuit(String playerName, String server) {}
+        platform
+            .asyncExecutor()
+            .execute(() ->
+                service.discordId(player.uuid()).ifPresent(id -> sync.apply(player.uuid(), player.name(), id))
+            );
+    }
 
     private Map<String, String> statusPlaceholders(String serverName) {
         Map<String, String> ph = new LinkedHashMap<>();
@@ -497,61 +431,39 @@ public final class DiscordBotService {
     }
 
     private void sendEmbed(String channelKey, MessageEmbed embed) {
-        TextChannel channel = textChannel(channelKey);
-        if (channel == null || embed == null) return;
-        channel.sendMessageEmbeds(embed).queue(null, err -> logger.warn("Discord send failed (" + channelKey + ")"));
+        DiscordConfig cfg = config;
+        if (cfg != null) sendTo(cfg.channel(channelKey), embed);
     }
 
-    private TextChannel textChannel(String channelKey) {
+    private void sendTo(String channelId, MessageEmbed embed) {
         JDA current = jda;
-        DiscordConfig cfg = config;
-        if (current == null || cfg == null) return null;
-
-        String id = cfg.channel(channelKey);
-        if (id == null || id.isBlank()) return null;
+        if (current == null || embed == null || channelId == null || channelId.isBlank()) return;
 
         try {
-            return current.getTextChannelById(id);
-        } catch (Exception ex) {
-            return null;
+            TextChannel channel = current.getTextChannelById(channelId);
+            if (channel == null) return;
+            channel
+                .sendMessageEmbeds(embed)
+                .queue(null, err -> logger.warn("Discord send failed: " + err.getMessage()));
+        } catch (RuntimeException ex) {
+            logger.warn("Discord channel " + channelId + " unavailable: " + ex.getMessage());
         }
     }
 
     private void registerSlashCommands(JDA jda, DiscordConfig cfg) {
-        if (!cfg.slashCommands()) return;
+        if (!cfg.slashCommands() || router == null) return;
 
         try {
-            List<net.dv8tion.jda.api.interactions.commands.build.CommandData> commands = new ArrayList<>();
-            for (DiscordPunishmentType type : DiscordPunishmentType.values()) {
-                if (!cfg.commandEnabled(type.name())) continue;
-                SlashCommandData data = Commands.slash(type.name().toLowerCase(Locale.ROOT), "RoyalCTW " + type.name());
-                data.addOption(OptionType.STRING, "player", "Minecraft player name", true);
-                if (type.requiresDuration()) {
-                    data.addOption(OptionType.STRING, "duration", "Duration e.g. 1h 30m", true);
-                }
-                data.addOption(OptionType.STRING, "reason", "Reason", false);
-                commands.add(data);
+            Guild guild = guild();
+            if (guild == null) {
+                logger.warn(
+                    "Discord GUILD-ID is empty or the bot is not in that server: slash commands not registered"
+                );
+                return;
             }
-
-            if (cfg.status().enabled()) {
-                SlashCommandData status = Commands.slash("status", "RoyalCTW backend server status");
-                status.addOption(OptionType.STRING, "server", "Server name", true, true);
-                commands.add(status);
-            }
-
-            String guildId = cfg.guildId();
-            if (guildId != null && !guildId.isBlank()) {
-                var guild = jda.getGuildById(guildId);
-                if (guild != null) {
-                    guild.updateCommands().addCommands(commands).queue();
-                    return;
-                }
-            }
-            jda.updateCommands().addCommands(commands).queue();
+            guild.updateCommands().addCommands(router.definitions(cfg)).queue();
         } catch (Exception ex) {
             logger.warn("Discord slash register failed: " + ex.getMessage());
         }
     }
-
-    private void startStatusTimer() {}
 }

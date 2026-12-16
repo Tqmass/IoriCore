@@ -65,16 +65,30 @@ public final class EconomyService {
         if (uuid == null || amount <= 0.0D) return false;
         if (usingVault() && vault.deposit(uuid, amount)) return true;
 
-        double next = internalBalance(uuid) + amount;
-        return write(uuid, next);
+        if (sql.usable(uuid)) {
+            cache.merge(uuid, internalBalance(uuid) + amount, (old, ignored) -> old + amount);
+            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> sql.add(uuid, amount, startingBalance));
+            return true;
+        }
+
+        synchronized (cache) {
+            return write(uuid, internalBalance(uuid) + amount);
+        }
     }
 
     public boolean withdraw(UUID uuid, double amount) {
         if (uuid == null || amount <= 0.0D) return false;
         if (usingVault() && vault.withdraw(uuid, amount)) return true;
-        if (internalBalance(uuid) < amount) return false;
+        if (sql.usable(uuid)) {
+            boolean taken = sql.take(uuid, amount, startingBalance);
+            cache.put(uuid, sql.load(uuid, startingBalance));
+            return taken;
+        }
 
-        return write(uuid, internalBalance(uuid) - amount);
+        synchronized (cache) {
+            if (internalBalance(uuid) < amount) return false;
+            return write(uuid, internalBalance(uuid) - amount);
+        }
     }
 
     public boolean set(UUID uuid, double amount) {
@@ -113,24 +127,6 @@ public final class EconomyService {
         String path = english ? "ECONOMY.PRIMARY-NAME.EN" : "ECONOMY.PRIMARY-NAME.ES";
         String value = plugin.language().plainLang(lang, path);
         return value == null || value.isBlank() ? "Royales" : value;
-    }
-
-    public String creditsName() {
-        if (plugin.language() == null) return "Créditos";
-        String lang = plugin.language().language();
-        boolean english = lang != null && lang.toLowerCase(Locale.ROOT).startsWith("en");
-        String path = english ? "ECONOMY.CREDITS-NAME.EN" : "ECONOMY.CREDITS-NAME.ES";
-        String value = plugin.language().plainLang(lang, path);
-        return value == null || value.isBlank() ? (english ? "Credits" : "Créditos") : value;
-    }
-
-    public String gemsName() {
-        if (plugin.language() == null) return "Gemas";
-        String lang = plugin.language().language();
-        boolean english = lang != null && lang.toLowerCase(Locale.ROOT).startsWith("en");
-        String path = english ? "ECONOMY.GEMS-NAME.EN" : "ECONOMY.GEMS-NAME.ES";
-        String value = plugin.language().plainLang(lang, path);
-        return value == null || value.isBlank() ? (english ? "Gems" : "Gemas") : value;
     }
 
     public void unload(UUID uuid) {

@@ -23,7 +23,7 @@ public final class StorageFactory {
         try {
             return switch (type) {
                 case H2, NONE -> {
-                    logger.info("Persistent SQL disabled (DATABASE: NONE) · Core enforces bans via data/");
+                    logger.info("Persistent SQL disabled (TYPE: NONE) · Core enforces bans via data/");
                     yield new NoopStorageService();
                 }
                 case MYSQL -> {

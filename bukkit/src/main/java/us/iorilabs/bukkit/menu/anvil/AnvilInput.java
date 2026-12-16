@@ -1,6 +1,5 @@
 package us.iorilabs.bukkit.menu.anvil;
 
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import org.bukkit.entity.Player;
 import us.iorilabs.abstraction.VersionWrapper;
@@ -8,7 +7,7 @@ import us.iorilabs.bukkit.IoriCorePlugin;
 
 public final class AnvilInput {
 
-    private static final AtomicBoolean UNSUPPORTED_LOGGED = new AtomicBoolean();
+    private static volatile boolean broken;
 
     private AnvilInput() {}
 
@@ -23,27 +22,32 @@ public final class AnvilInput {
         if (plugin == null || player == null || onComplete == null) return false;
 
         VersionWrapper wrapper = plugin.abstraction();
-        if (wrapper == null || !wrapper.supportsAnvilInput()) {
-            if (UNSUPPORTED_LOGGED.compareAndSet(false, true)) {
-                String revision = wrapper == null ? "null" : wrapper.revision();
-                plugin.getLogger().warning("Anvil input unsupported · " + revision);
-            }
-            return false;
+        String safeTitle = title == null ? "" : title;
+        if (wrapper == null || broken || !wrapper.supportsAnvilInput()) {
+            ChatInput.open(plugin, player, safeTitle, onComplete, onCancel);
+            return true;
         }
 
-        wrapper.openAnvilInput(
-            player.getUniqueId(),
-            title == null ? "" : title,
-            initial == null ? "" : initial,
-            onComplete,
-            onCancel
-        );
+        try {
+            wrapper.openAnvilInput(
+                player.getUniqueId(),
+                safeTitle,
+                initial == null ? "" : initial,
+                onComplete,
+                onCancel
+            );
+        } catch (LinkageError | RuntimeException ex) {
+            broken = true;
+            plugin.getLogger().info("Anvil input is not available on this version · using chat instead");
+            ChatInput.open(plugin, player, safeTitle, onComplete, onCancel);
+        }
         return true;
     }
 
     public static void close(IoriCorePlugin plugin, Player player) {
         if (plugin == null || player == null) return;
+        ChatInput.close(player);
         VersionWrapper wrapper = plugin.abstraction();
-        if (wrapper != null) wrapper.closeAnvilInput(player.getUniqueId());
+        if (wrapper != null && !broken) wrapper.closeAnvilInput(player.getUniqueId());
     }
 }

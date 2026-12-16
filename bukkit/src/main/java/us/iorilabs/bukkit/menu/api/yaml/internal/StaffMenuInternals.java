@@ -13,6 +13,7 @@ import us.iorilabs.bukkit.menu.api.yaml.YamlMenuService;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeModule;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeService;
 import us.iorilabs.bukkit.modules.staffmode.freeze.FreezeService;
+import us.iorilabs.bukkit.punishment.PunishGuard;
 import us.iorilabs.bukkit.punishment.PunishmentConfig;
 import us.iorilabs.bukkit.punishment.PunishmentsModule;
 
@@ -107,6 +108,16 @@ public final class StaffMenuInternals {
             Player target = resolveTarget(ctx, null);
             if (target == null) return;
             String type = argument == null ? "" : argument.trim().toLowerCase(Locale.ROOT);
+            if (!PunishGuard.mayUse(player, type)) {
+                player.sendMessage(plugin.language().rawFor(player, "GENERAL.NO-PERMISSION"));
+                return;
+            }
+            if (!PunishGuard.canTarget(player, target)) {
+                player.sendMessage(
+                    plugin.language().rawFor(player, "PUNISHMENTS.CANNOT-TARGET", Map.of("player", target.getName()))
+                );
+                return;
+            }
             player.closeInventory();
             if (runConfiguredPunish(plugin, player, target, type)) return;
 

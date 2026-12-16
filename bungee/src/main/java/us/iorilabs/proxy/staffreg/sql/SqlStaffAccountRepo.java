@@ -9,6 +9,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import us.iorilabs.proxy.database.StorageService;
 import us.iorilabs.proxy.database.mysql.MySqlStorageService;
 import us.iorilabs.proxy.logging.ProxyLogger;
@@ -56,8 +57,7 @@ public final class SqlStaffAccountRepo implements StaffAccountRepo {
                     return Optional.of(mapRow(rs));
                 }
             } catch (Exception ex) {
-                logger.warn("StaffReg account load failed: " + ex.getMessage());
-                return Optional.empty();
+                throw new CompletionException(ex);
             }
         });
     }
@@ -169,7 +169,7 @@ public final class SqlStaffAccountRepo implements StaffAccountRepo {
                 else ps.setLong(16, trustAt);
                 ps.executeUpdate();
             } catch (Exception ex) {
-                logger.warn("StaffReg account save failed: " + ex.getMessage());
+                throw new CompletionException(ex);
             }
         });
     }

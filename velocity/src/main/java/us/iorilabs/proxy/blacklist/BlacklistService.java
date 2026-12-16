@@ -16,6 +16,7 @@ import us.iorilabs.proxy.platform.ProxyPlatform;
 import us.iorilabs.proxy.redis.ProxyEventType;
 import us.iorilabs.proxy.redis.RedisEvent;
 import us.iorilabs.proxy.redis.RedisService;
+import us.iorilabs.proxy.webhooks.WebhookRegistry;
 
 public final class BlacklistService {
 
@@ -27,6 +28,7 @@ public final class BlacklistService {
     private final ProxyLogger logger;
     private final String proxyId;
     private final Set<String> entries = ConcurrentHashMap.newKeySet();
+    private volatile WebhookRegistry webhooks;
 
     public BlacklistService(
         ProxyPlatform platform,
@@ -46,6 +48,10 @@ public final class BlacklistService {
         this.proxyId = proxyId;
         load();
         redis.subscribe(ProxyEventType.BLACKLIST_UPDATE.id(), this::onRemote);
+    }
+
+    public void webhooks(WebhookRegistry webhooks) {
+        this.webhooks = webhooks;
     }
 
     public void reloadConfig(BlacklistConfig config) {
@@ -77,6 +83,22 @@ public final class BlacklistService {
         }
 
         logger.module("Blacklist", "added " + entry + " by " + by);
+        WebhookRegistry alerts = webhooks;
+        if (alerts != null) {
+            alerts.send(
+                "blacklist",
+                Map.of(
+                    "player",
+                    entry,
+                    "reason",
+                    reason == null || reason.isBlank() ? "—" : reason,
+                    "staff",
+                    by == null ? "Console" : by,
+                    "silent",
+                    silent ? "✔" : "✘"
+                )
+            );
+        }
         String deny = denyMessage();
         platform.findPlayerByName(entry).ifPresent(player -> platform.kickPlayer(player.uuid(), deny));
 

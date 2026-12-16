@@ -7,6 +7,7 @@ import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import us.iorilabs.proxy.player.ProxyPlayer;
+import us.iorilabs.proxy.staffreg.StaffGate;
 import us.iorilabs.proxy.utilities.ColorUtil;
 
 public final class BungeeProxyPlayer implements ProxyPlayer {
@@ -38,7 +39,7 @@ public final class BungeeProxyPlayer implements ProxyPlayer {
 
     @Override
     public boolean hasPermission(String permission) {
-        return player.hasPermission(permission);
+        return !StaffGate.held(player.getUniqueId()) && player.hasPermission(permission);
     }
 
     @Override

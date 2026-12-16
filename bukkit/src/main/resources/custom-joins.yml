@@ -1,6 +1,22 @@
 # *************************************
-# *  IoriCore | Custom Joins (legacy) *
+# *      IoriCore | Custom Joins      *
 # *************************************
-# ~ Legacy fallback · VIP-MESSAGES viven en settings.yml
+# ~ Mensajes de entrada/salida para rangos VIP. Archivo de respaldo:
+# ~ solo se lee si settings.yml NO tiene la sección CUSTOM-JOINS.VIP-MESSAGES.
+# ~ Lo normal es configurarlos en settings.yml y dejar este archivo vacío. Aplica cambios con /ioricore reload.
 
+# ────────────────────────────
+# VIP-MESSAGES
+# ────────────────────────────
+# ~ Una entrada por rango. El nombre de la entrada es libre. Ejemplo:
+#   DONOR:
+#     PERMISSION: ioricore.rank.donor     (permiso que debe tener el jugador)
+#     JOIN:
+#       ENABLED: true
+#       MESSAGE: "&6+ &e{player} &7entró"
+#       SOUND: ORB_PICKUP                 (vacío = sin sonido)
+#     LEAVE:
+#       ENABLED: false
+#       MESSAGE: ""
+#       SOUND: ""
 VIP-MESSAGES: {}

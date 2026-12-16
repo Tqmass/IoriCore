@@ -1,45 +1,51 @@
 # *************************************
-# *    IoriProxy | Webhook donations   *
+# *   IoriProxy | Webhook Donations   *
 # *************************************
-# ~ Placeholders: %player% %package% %price% %mode% %collected% %meta% %store%
-# ~ También: <player> <package> <price> <mode> <collected> <meta> <store>
-
-# ────────────────────────────
-# CONFIGURACIÓN DE DISCORD WEBHOOK
-# ────────────────────────────
-# Puedes usar el avatar-url
-#  · https://minotar.net/helm/%player%/128.png
-# Para usar la cabeza del jugador, si no puedes usar:
-#  · https://visage.surgeplay.com/bust/152/%player% para usar la mitad de tu skin
+# ~ Aviso en Discord de cada donación anunciada.
+# ~ Placeholders: %player% %package% %price% %mode% %collected% %meta%
+# ~ También se aceptan como <nombre> o {nombre}.
 
 # ────────────────────────────
 # CONNECTION
 # ────────────────────────────
+# ~ true = enviar los mensajes (necesita URL)
 ENABLED: false
+# ~ Enlace del webhook: Discord → Ajustes del canal → Integraciones → Webhooks. Es privado, no lo compartas.
 URL: ""
+# ~ Nombre con el que aparece el mensaje
 USERNAME: "IoriProxy | Donaciones"
+# ~ Imagen de quien envía. Vacío = la del webhook.
+# ~ Busto del jugador: https://visage.surgeplay.com/bust/152/%player%
+# ~ Solo la cabeza: https://minotar.net/helm/%player%/128.png
 AVATAR-URL: "https://visage.surgeplay.com/bust/152/%player%"
 
 # ────────────────────────────
 # MESSAGE
 # ────────────────────────────
+# ~ Texto encima del recuadro. Vacío = solo el recuadro.
 CONTENT: "🛒 ¡OH! **META GLOBAL**: [**%collected%$**/**%meta%$**] 🎉"
 
 # ────────────────────────────
 # EMBED
 # ────────────────────────────
+# ~ Recuadro del mensaje. Deja "" en lo que no quieras mostrar.
 EMBED:
+  # ~ Color de la barra lateral, en hexadecimal (#RRGGBB)
   COLOR: "#F73939"
+  # ~ true = mostrar la fecha y hora
   TIMESTAMP: true
 
+  # ~ Línea pequeña de arriba: texto, enlace e icono
   AUTHOR:
     NAME: ""
     URL: ""
     ICON-URL: ""
 
+  # ~ Título y enlace al pulsarlo
   TITLE: "📦 **¡NUEVA DONACIÓN!**"
   TITLE-URL: ""
 
+  # ~ Texto principal. Admite formato de Discord (**negrita**).
   DESCRIPTION: |
 
     👤 **Comprador:** %player%
@@ -47,8 +53,10 @@ EMBED:
     💰 **Precio:** %price%
     🌎 **Modalidad:** %mode%
 
+  # ~ Imagen pequeña a la derecha e imagen grande abajo
   THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
   IMAGE-URL: ""
 
+  # ~ Texto e icono del pie
   FOOTER: "%player% · (%mode%)"
   FOOTER-ICON-URL: "https://visage.surgeplay.com/face/%player%"

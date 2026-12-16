@@ -26,6 +26,7 @@ public final class DiscordModule implements CoreModule {
     private DiscordConfig config;
     private DiscordLinkService links;
     private StaffRegRedisPublisher staffRegPublisher;
+    private RemoteCommandService remoteCommands;
 
     public DiscordModule(IoriCorePlugin plugin) {
         this.plugin = plugin;
@@ -59,6 +60,7 @@ public final class DiscordModule implements CoreModule {
         bot.bind(links);
         staffRegPublisher = new StaffRegRedisPublisher(plugin, yaml);
         bot.start();
+        remoteCommands = new RemoteCommandService(plugin, config);
 
         BukkitCommandBridge.register(plugin, new SyncCommand(plugin, links));
         BukkitCommandBridge.register(plugin, new UnsyncCommand(plugin, links));
@@ -70,6 +72,8 @@ public final class DiscordModule implements CoreModule {
             bot.stop();
             bot = null;
         }
+        if (remoteCommands != null) remoteCommands.stop();
+        remoteCommands = null;
         staffRegPublisher = null;
         links = null;
         config = null;
@@ -83,6 +87,7 @@ public final class DiscordModule implements CoreModule {
         FileConfiguration yaml = loadYaml();
         config = new DiscordConfig(yaml);
         staffRegPublisher = new StaffRegRedisPublisher(plugin, yaml);
+        if (remoteCommands != null) remoteCommands.reload(config);
         if (links != null) {
             links.reload(config.codeTtlSeconds(), config.cooldownSeconds(), config.redeemCooldownSeconds());
         }

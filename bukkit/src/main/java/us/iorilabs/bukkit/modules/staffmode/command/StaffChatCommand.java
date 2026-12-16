@@ -42,6 +42,11 @@ public final class StaffChatCommand extends CommandParent {
             return;
         }
 
+        if (args.length > 0) {
+            staffChat.send(player, String.join(" ", args));
+            return;
+        }
+
         staffChat.toggle(player);
     }
 

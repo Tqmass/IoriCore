@@ -49,8 +49,8 @@ public final class ScoreboardService {
     private final Map<UUID, Scoreboard> boards = new HashMap<>();
     private final Map<UUID, List<String>> rendered = new HashMap<>();
     private final Map<UUID, String> titles = new HashMap<>();
+    private final Map<UUID, CachedPlaceholders> values = new HashMap<>();
     private BukkitTask task;
-    private BukkitTask animTask;
     private long animationTicks;
     private final boolean animated;
     private final long refreshPeriod;
@@ -67,13 +67,14 @@ public final class ScoreboardService {
             DisplayYaml.hasGlobalAnimations(layout) ||
             sectionAnimated(layout, "MODERN") ||
             sectionAnimated(layout, "LEGACY");
-        this.refreshPeriod = animated ? 1L : updateTicks;
+        this.refreshPeriod = animated
+            ? Math.min(updateTicks, DisplayYaml.fastestInterval(layout, updateTicks))
+            : updateTicks;
     }
 
     public void start() {
         stop();
         animationTicks = 0L;
-        animTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> animationTicks++, 1L, 1L);
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, refreshPeriod);
         for (Player online : Bukkit.getOnlinePlayers()) {
             apply(online);
@@ -81,10 +82,6 @@ public final class ScoreboardService {
     }
 
     public void stop() {
-        if (animTask != null) {
-            animTask.cancel();
-            animTask = null;
-        }
         if (task != null) {
             task.cancel();
             task = null;
@@ -95,6 +92,7 @@ public final class ScoreboardService {
         boards.clear();
         rendered.clear();
         titles.clear();
+        values.clear();
         animationTicks = 0L;
     }
 
@@ -185,6 +183,7 @@ public final class ScoreboardService {
     }
 
     private void tick() {
+        animationTicks += refreshPeriod;
         for (Player online : Bukkit.getOnlinePlayers()) {
             if (!prefEnabled(online.getUniqueId())) {
                 if (boards.containsKey(online.getUniqueId())) clear(online);
@@ -192,6 +191,15 @@ public final class ScoreboardService {
             }
             apply(online);
         }
+    }
+
+    private Map<String, String> placeholders(Player player) {
+        CachedPlaceholders cached = values.get(player.getUniqueId());
+        if (cached != null && animationTicks - cached.tick() < updateTicks) return cached.map();
+
+        Map<String, String> map = BoardPlaceholders.of(plugin, player);
+        values.put(player.getUniqueId(), new CachedPlaceholders(animationTicks, map));
+        return map;
     }
 
     private void render(Player player, Scoreboard board) {
@@ -203,7 +211,7 @@ public final class ScoreboardService {
         String section = DisplayYaml.sectionKey(legacy);
         String style = styleOf(player);
 
-        Map<String, String> placeholders = BoardPlaceholders.of(plugin, player);
+        Map<String, String> placeholders = placeholders(player);
         String title = DisplayYaml.resolveTitle(layout, section, style, animationTicks, placeholders, protocol, plugin);
         title = PlaceholderApiBridge.set(player, title);
         title = safeCut(title, wide ? 128 : 32);
@@ -266,6 +274,7 @@ public final class ScoreboardService {
         boards.remove(id);
         rendered.remove(id);
         titles.remove(id);
+        values.remove(id);
     }
 
     private void syncTeams(Scoreboard board) {
@@ -362,4 +371,6 @@ public final class ScoreboardService {
         if (ids.isEmpty() && defaultStyle != null && !defaultStyle.isEmpty()) ids.add(defaultStyle);
         return ids;
     }
+
+    private record CachedPlaceholders(long tick, Map<String, String> map) {}
 }

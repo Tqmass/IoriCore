@@ -10,6 +10,7 @@ import org.bukkit.entity.Player;
 import us.iorilabs.api.hook.LuckPermsHook;
 import us.iorilabs.api.hook.VaultHook;
 import us.iorilabs.api.modules.ModuleId;
+import us.iorilabs.api.player.PlayerStats;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.modules.CoreModule;
 import us.iorilabs.bukkit.modules.core.vanish.VanishVisibility;
@@ -32,14 +33,14 @@ public final class BoardPlaceholders {
         map.put("max", String.valueOf(Bukkit.getMaxPlayers()));
         String server = plugin == null ? "lobby" : plugin.settings().getString("SETTINGS.SERVER-NAME", "lobby");
         map.put("server", server);
-        map.put("brand", plugin == null ? "RoyalCTW" : plugin.settings().getString("TAB.TEXT.BRAND", "RoyalCTW"));
-        map.put("promo", plugin == null ? "" : plugin.settings().getString("TAB.TEXT.PROMO", ""));
-        String modeKey = "TAB.TEXT.MODES." + server.toUpperCase(Locale.ROOT).replace('.', '-');
+        map.put("brand", plugin == null ? "RoyalCTW" : plugin.settings().getString("BRANDING.BRAND", "RoyalCTW"));
+        map.put("promo", plugin == null ? "" : plugin.settings().getString("BRANDING.PROMO", ""));
+        String modeKey = "BRANDING.MODES." + server.toUpperCase(Locale.ROOT).replace('.', '-');
         map.put(
             "mode",
             plugin == null
                 ? "Lobby"
-                : plugin.settings().getString(modeKey, plugin.settings().getString("TAB.TEXT.MODES.DEFAULT", "Lobby"))
+                : plugin.settings().getString(modeKey, plugin.settings().getString("BRANDING.MODES.DEFAULT", "Lobby"))
         );
         map.put("ping", String.valueOf(safePing(player)));
         map.put("world", player.getWorld() == null ? "?" : player.getWorld().getName());
@@ -64,14 +65,16 @@ public final class BoardPlaceholders {
         map.put("rank_color", color);
         map.put("rank_weight", weight);
 
-        map.put("friends", "-");
-        map.put("kills", "0");
-        map.put("deaths", "0");
-        map.put("playtime", "-");
-        map.put("playtime_raw", "-");
-        map.put("first_join", "-");
-        map.put("last_join", "-");
-        map.put("first_connection", "-");
+        PlayerStats stats =
+            plugin == null || plugin.stats() == null ? PlayerStats.EMPTY : plugin.stats().get(player.getUniqueId());
+        map.put("friends", String.valueOf(stats.friends()));
+        map.put("kills", String.valueOf(stats.kills()));
+        map.put("deaths", String.valueOf(stats.deaths()));
+        map.put("playtime", playtime(stats.playtimeMillis()));
+        map.put("playtime_raw", String.valueOf(stats.playtimeMillis() / 1000L));
+        map.put("first_join", date(stats.firstJoin()));
+        map.put("last_join", date(stats.lastJoin()));
+        map.put("first_connection", date(stats.firstJoin()));
 
         EconomySnapshot economy = economySnapshot(plugin, player);
         map.put("coins", economy.formatted);
@@ -80,6 +83,17 @@ public final class BoardPlaceholders {
         map.put("gems", economy.gems);
         map.put("credits", economy.credits);
         return map;
+    }
+
+    private static String playtime(long millis) {
+        long minutes = millis / 60_000L;
+        long hours = minutes / 60L;
+        if (hours >= 24L) return hours / 24L + "d " + (hours % 24L) + "h";
+        return hours > 0L ? hours + "h " + (minutes % 60L) + "m" : minutes + "m";
+    }
+
+    private static String date(long millis) {
+        return millis <= 0L ? "-" : new SimpleDateFormat("dd/MM/yyyy", Locale.ROOT).format(new Date(millis));
     }
 
     private static EconomySnapshot economySnapshot(IoriCorePlugin plugin, Player player) {

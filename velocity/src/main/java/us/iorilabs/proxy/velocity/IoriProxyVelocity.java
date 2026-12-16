@@ -24,7 +24,7 @@ import us.iorilabs.proxy.velocity.impl.listener.VelocityTabCompleteListener;
 @Plugin(
     id = "iorivelo",
     name = "IoriVelo",
-    version = "1.1.5",
+    version = BuildVersion.VALUE,
     description = "IoriVelo — IoriLabs Velocity proxy core",
     authors = { "Tqmass" },
     dependencies = { @Dependency(id = "luckperms", optional = true) }

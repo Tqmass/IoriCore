@@ -1,25 +1,53 @@
 # *************************************
 # *         IoriCore | Ranks          *
 # *************************************
-# ~ Fuente de semilla. Con RANKS.STORAGE=SQL se importa a ic_ranks si está vacía.
-# ~ PARENTS por KEY (no por nombre visible). Permisos se heredan: no repetir.
-# ~ Permiso con server: "perm@lobby-1" · negación: "-perm"
-# ~ Brand: RoyalCTW
+# ~ Lista de rangos: orden, aspecto, herencia y permisos.
+# ~ Con RANKS.STORAGE: SQL (settings.yml) este archivo solo es la semilla: se copia a la
+# ~ base de datos cuando la tabla de rangos está vacía. Después manda la base de datos.
 
+# ────────────────────────────
+# DEFAULTS
+# ────────────────────────────
+# ~ Valores que toma un rango cuando no define ese campo. Así no hay que repetirlos en cada rango.
 DEFAULTS:
+  # ~ GLOBAL = el rango vale en toda la network · SERVER = solo en este servidor.
   SCOPE: GLOBAL
+  # ~ Tipo de rango: NORMAL | STAFF | DONOR | MEDIA.
   TYPE: NORMAL
+  # ~ Marcas extra del rango: STAFF, ADMIN, MEDIA, DONOR, HIDDEN. Puede llevar varias.
   FLAGS: []
   VISUAL:
+    # ~ Color del nombre (nombre de color de Minecraft: GRAY, RED, DARK_GREEN...).
     COLOR: GRAY
     BOLD: false
     ITALIC: false
+    # ~ Texto que va detrás del nombre del jugador.
     SUFFIX: ""
 
+# ────────────────────────────
+# DEFAULT-RANK
+# ────────────────────────────
+# ~ Clave del rango que recibe todo jugador sin rango asignado.
 DEFAULT-RANK: default
 
+# ────────────────────────────
+# RANKS
+# ────────────────────────────
+# ~ Cada bloque es un rango. Su nombre (default, vip, mod...) es la CLAVE del rango:
+# ~ es lo que se usa en PARENTS, en DEFAULT-RANK y en /grant. Va en minúsculas.
+#   · WEIGHT      → peso. Cuanto más alto, más importante. Un staff solo puede
+#                   sancionar o dar rangos a quien tiene menos peso que él.
+#   · TYPE, FLAGS → igual que en DEFAULTS (si faltan, se usa DEFAULTS).
+#   · PARENTS     → claves de los rangos de los que hereda permisos.
+#   · VISUAL      → DISPLAY (nombre que se muestra), PREFIX (texto delante del nombre),
+#                   SUFFIX, COLOR, BOLD, ITALIC.
+#   · PERMISSIONS → permisos propios. Los heredados de PARENTS no hace falta repetirlos.
+# ~ Formato de un permiso:
+#   · "permiso"          → lo concede
+#   · "-permiso"         → lo niega (una negación siempre gana)
+#   · "permiso@lobby-1"  → solo en el servidor con ese SETTINGS.SERVER-NAME
 RANKS:
-  # ── Jugadores ────────────────────────
+  # — JUGADORES ————————————————————
   default:
     WEIGHT: 0
     VISUAL:
@@ -39,9 +67,8 @@ RANKS:
       COLOR: GREEN
     PERMISSIONS:
       - ioricore.chat.color
-      - ioricore.join.brand
 
-  # ── Staff ────────────────────────────
+  # — STAFF ————————————————————————
   mod:
     WEIGHT: 2600
     TYPE: STAFF

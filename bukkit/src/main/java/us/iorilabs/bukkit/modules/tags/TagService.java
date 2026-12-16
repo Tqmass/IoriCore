@@ -30,6 +30,9 @@ import us.iorilabs.bukkit.storage.StoragePaths;
 @Accessors(fluent = true)
 public final class TagService {
 
+    private static final String PROFILE_KEY = "tag.equipped";
+    private static final String NONE = "-";
+
     private static final int TAGS_CONFIG_VERSION = 1;
 
     private final IoriCorePlugin plugin;
@@ -54,11 +57,7 @@ public final class TagService {
     public void load() {
         tags.clear();
         if (!definitionsFile.exists()) {
-            if (plugin.getResource("tags.yml") != null) {
-                us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "tags.yml");
-            } else {
-                us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "data/tags.yml");
-            }
+            us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "data/tags.yml");
         }
 
         migrateCoinshopIntoTags(definitionsFile);
@@ -166,6 +165,18 @@ public final class TagService {
 
     private String loadEquipped(UUID uuid) {
         if (!persist) return null;
+        if (plugin.profiles().active()) {
+            String stored = plugin.profiles().get(uuid, PROFILE_KEY);
+            if (stored != null) return stored;
+
+            String legacy = loadEquippedYaml(uuid);
+            if (legacy != null) plugin.profiles().set(uuid, PROFILE_KEY, legacy);
+            return legacy;
+        }
+        return loadEquippedYaml(uuid);
+    }
+
+    private String loadEquippedYaml(UUID uuid) {
         File file = fileFor(uuid);
         if (!file.exists()) return null;
 
@@ -176,6 +187,10 @@ public final class TagService {
 
     private void saveEquipped(UUID uuid, String id) {
         if (!persist || uuid == null) return;
+        if (plugin.profiles().active()) {
+            plugin.profiles().set(uuid, PROFILE_KEY, id == null || id.isEmpty() ? NONE : id);
+            return;
+        }
         if (!playersFolder.exists()) playersFolder.mkdirs();
 
         File file = fileFor(uuid);

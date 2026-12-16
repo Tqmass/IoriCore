@@ -8,6 +8,7 @@ import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.menu.anvil.AnvilInput;
 import us.iorilabs.bukkit.menu.api.yaml.YamlMenuService;
+import us.iorilabs.bukkit.modules.scoreboard.ScoreboardModule;
 import us.iorilabs.bukkit.modules.settings.PlayerSettings;
 import us.iorilabs.bukkit.modules.settings.PlayerSettingsModule;
 import us.iorilabs.bukkit.modules.settings.PlayerSettingsStore;
@@ -24,10 +25,8 @@ public final class SettingsMenuInternals {
             CoreLanguage language = plugin.language();
             ctx.put("lang", settings.language() == null ? language.language() : settings.language());
             ctx.put("value-sounds", language.bool(player, settings.sounds()));
-            ctx.put("value-particles", language.bool(player, settings.particles()));
-            ctx.put("value-premium", language.bool(player, settings.premiumDisplay()));
+            ctx.put("value-scoreboard", language.bool(player, settings.scoreboard()));
             ctx.put("value", language.bool(player, settings.sounds()));
-            if (menuId.endsWith("particles")) ctx.put("value", language.bool(player, settings.particles()));
             if (menuId.endsWith("sounds")) ctx.put("value", language.bool(player, settings.sounds()));
         });
 
@@ -49,38 +48,15 @@ public final class SettingsMenuInternals {
             service.refresh(player);
         });
 
-        menus.internals().register("settings.toggle-particles", (player, argument, ctx, service) -> {
-            PlayerSettingsStore store = store(plugin);
-            if (store == null) return;
-            PlayerSettings data = store.get(player.getUniqueId());
-            data.particles(!data.particles());
-            store.save(data);
+        menus.internals().register("settings.toggle-scoreboard", (player, argument, ctx, service) -> {
+            ScoreboardModule module = plugin.modules() == null ? null : plugin.modules().get(ModuleId.SCOREBOARD);
+            if (module == null || !module.enabled() || module.service() == null) {
+                player.sendMessage(plugin.language().rawFor(player, "SETTINGS.SCOREBOARD-UNAVAILABLE"));
+                return;
+            }
+            boolean next = module.service().toggle(player);
             player.sendMessage(
-                plugin
-                    .language()
-                    .rawFor(
-                        player,
-                        "SETTINGS.TOGGLED-PARTICLES",
-                        Map.of("value", plugin.language().bool(player, data.particles()))
-                    )
-            );
-            service.refresh(player);
-        });
-
-        menus.internals().register("settings.toggle-premium", (player, argument, ctx, service) -> {
-            PlayerSettingsStore store = store(plugin);
-            if (store == null) return;
-            PlayerSettings data = store.get(player.getUniqueId());
-            data.premiumDisplay(!data.premiumDisplay());
-            store.save(data);
-            player.sendMessage(
-                plugin
-                    .language()
-                    .rawFor(
-                        player,
-                        "SETTINGS.TOGGLED-PREMIUM",
-                        Map.of("value", plugin.language().bool(player, data.premiumDisplay()))
-                    )
+                plugin.language().rawFor(player, next ? "SCOREBOARD.TOGGLE-ON" : "SCOREBOARD.TOGGLE-OFF")
             );
             service.refresh(player);
         });

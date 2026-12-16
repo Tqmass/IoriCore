@@ -3,6 +3,19 @@ plugins {
     id("com.gradleup.shadow") version "8.3.6" apply false
 }
 
+val spigotVersions: String =
+    listOfNotNull(
+        findProperty("iori.spigotVersions") as String?,
+        System.getenv("IORI_SPIGOT_VERSIONS"),
+        "${System.getProperty("user.home")}/Documents/BuildTools/Spigot Versions",
+    )
+        .firstOrNull { file("$it/spigot-1.8.8.jar").exists() }
+        ?: error(
+            "No encuentro los jars de Spigot. Define iori.spigotVersions en gradle.properties " +
+                "(o en ~/.gradle/gradle.properties) o la variable IORI_SPIGOT_VERSIONS."
+        )
+extra["spigotVersions"] = spigotVersions
+
 allprojects {
     group = "us.iorilabs"
     // Semver: patch=pequeño · minor=feature · major=breaking. Desktop jars = esta versión.
@@ -21,6 +34,12 @@ allprojects {
             mavenContent {
                 includeGroupByRegex("net\\.md-5.*")
             }
+        }
+        mavenLocal {
+            content { includeGroup("me.clip") }
+        }
+        maven("https://repo.extendedclip.com/releases/") {
+            content { includeGroup("me.clip") }
         }
         maven("https://jitpack.io")
     }

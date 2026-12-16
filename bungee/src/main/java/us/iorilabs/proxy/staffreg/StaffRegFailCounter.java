@@ -10,12 +10,16 @@ public final class StaffRegFailCounter {
 
     private final RedisService redis;
     private final String keyPrefix;
-    private final StaffRegConfig config;
+    private volatile StaffRegConfig config;
     private final Map<UUID, Window> local = new ConcurrentHashMap<>();
 
     public StaffRegFailCounter(RedisService redis, String keyPrefix, StaffRegConfig config) {
         this.redis = redis;
         this.keyPrefix = keyPrefix == null ? "" : keyPrefix;
+        this.config = config;
+    }
+
+    public void reload(StaffRegConfig config) {
         this.config = config;
     }
 
@@ -29,7 +33,7 @@ public final class StaffRegFailCounter {
                     if (count == 1L) jedis.expire(key, config.failWindowSeconds());
                     return (int) count;
                 })
-                .orElse(recordLocal(accountUuid));
+                .orElseGet(() -> recordLocal(accountUuid));
         }
         return recordLocal(accountUuid);
     }

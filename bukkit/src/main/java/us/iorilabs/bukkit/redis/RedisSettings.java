@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.Accessors;
 import org.bukkit.configuration.file.FileConfiguration;
 import us.iorilabs.api.redis.RedisEnvelope;
+import us.iorilabs.api.redis.RedisSigner;
 
 @Getter
 @Accessors(fluent = true)
@@ -22,6 +23,7 @@ public final class RedisSettings {
     private final boolean authEnabled;
     private final String username;
     private final String password;
+    private final String secret;
 
     public static RedisSettings from(FileConfiguration settings) {
         return fromRedisFile(null, settings);
@@ -42,7 +44,8 @@ public final class RedisSettings {
                 RedisEnvelope.DEFAULT_CHANNEL,
                 false,
                 "",
-                ""
+                "",
+                RedisSigner.secret("")
             );
         }
 
@@ -60,7 +63,8 @@ public final class RedisSettings {
             nonBlank(src.getString(p + "CHANNEL"), RedisEnvelope.DEFAULT_CHANNEL),
             src.getBoolean(p + "AUTHENTICATION.ENABLED", false),
             src.getString(p + "AUTHENTICATION.USERNAME", ""),
-            src.getString(p + "AUTHENTICATION.PASSWORD", "")
+            src.getString(p + "AUTHENTICATION.PASSWORD", ""),
+            RedisSigner.secret(src.getString(p + "SECURITY.SECRET", ""))
         );
     }
 

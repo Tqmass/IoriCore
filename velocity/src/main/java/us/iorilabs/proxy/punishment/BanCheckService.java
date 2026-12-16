@@ -6,9 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 import us.iorilabs.proxy.database.StorageService;
+import us.iorilabs.proxy.database.StorageType;
 import us.iorilabs.proxy.database.mysql.MySqlStorageService;
 import us.iorilabs.proxy.language.LanguageManager;
 import us.iorilabs.proxy.logging.ProxyLogger;
@@ -21,6 +23,8 @@ public final class BanCheckService {
     private final StorageService storage;
     private final LanguageManager language;
     private final ProxyLogger logger;
+    private final Map<UUID, ActiveBan> lastKnown = new ConcurrentHashMap<>();
+    private volatile boolean denyOnError;
 
     public BanCheckService(StorageService storage, LanguageManager language, ProxyLogger logger, long cacheTtlSeconds) {
         this.cache = new BanCheckCache(cacheTtlSeconds);
@@ -32,20 +36,35 @@ public final class BanCheckService {
     public Optional<String> denyJoinMessage(UUID playerId) {
         if (playerId == null) return Optional.empty();
 
-        if (cache.knownNotBanned(playerId) || !storageReady()) return Optional.empty();
+        if (cache.knownNotBanned(playerId)) return Optional.empty();
+        if (!storageReady()) return whenUnavailable(playerId);
 
         try {
             Optional<ActiveBan> ban = loadActiveBan(playerId);
             if (ban.isEmpty()) {
+                lastKnown.remove(playerId);
                 cache.markNotBanned(playerId);
                 return Optional.empty();
             }
 
-            return Optional.of(formatDeny(ban.get().reason(), ban.get().expiresLabel()));
+            lastKnown.put(playerId, ban.get());
+            return Optional.of(formatDeny(ban.get()));
         } catch (Exception ex) {
-            logger.warn("Ban check failed (fail-open) for " + playerId + ": " + ex.getMessage());
-            return Optional.empty();
+            logger.warn("Ban check failed for " + playerId + ": " + ex.getMessage());
+            return whenUnavailable(playerId);
         }
+    }
+
+    private Optional<String> whenUnavailable(UUID playerId) {
+        ActiveBan known = lastKnown.get(playerId);
+        if (known != null && !known.expired()) return Optional.of(formatDeny(known));
+        return denyOnError && storage != null && storage.type() == StorageType.MYSQL
+            ? Optional.of(language.raw("punishments.ban.unavailable"))
+            : Optional.empty();
+    }
+
+    public void denyOnError(boolean value) {
+        this.denyOnError = value;
     }
 
     private boolean storageReady() {
@@ -54,6 +73,7 @@ public final class BanCheckService {
 
     public void invalidate(UUID playerId) {
         cache.invalidate(playerId);
+        if (playerId != null) lastKnown.remove(playerId);
     }
 
     public void cacheTtl(long seconds) {
@@ -64,7 +84,9 @@ public final class BanCheckService {
         cache.clear();
     }
 
-    private String formatDeny(String reason, String expires) {
+    private String formatDeny(ActiveBan ban) {
+        String reason = ban.reason();
+        String expires = expiresLabel(ban.expiresAt());
         Map<String, String> placeholders = Map.of(
             "reason",
             reason == null || reason.isBlank() ? language.raw("punishments.ban.no_reason") : reason,
@@ -88,6 +110,7 @@ public final class BanCheckService {
                     PreparedStatement ps = connection.prepareStatement(
                         "SELECT reason, expires_at FROM ic_punishments " +
                             "WHERE target_uuid = ? AND status = ? AND type IN (?, ?) " +
+                            "AND (expires_at IS NULL OR expires_at <= 0 OR expires_at > ?) " +
                             "ORDER BY created_at DESC LIMIT 1"
                     )
                 ) {
@@ -95,6 +118,7 @@ public final class BanCheckService {
                     ps.setString(2, "ACTIVE");
                     ps.setString(3, "BAN");
                     ps.setString(4, "TEMPBAN");
+                    ps.setLong(5, System.currentTimeMillis());
                     try (ResultSet rs = ps.executeQuery()) {
                         if (!rs.next()) return Optional.empty();
 
@@ -103,7 +127,7 @@ public final class BanCheckService {
                         if (rs.wasNull()) expiresAt = 0L;
                         if (expiresAt > 0L && expiresAt <= System.currentTimeMillis()) return Optional.empty();
 
-                        return Optional.of(new ActiveBan(reason, expiresLabel(expiresAt)));
+                        return Optional.of(new ActiveBan(reason, expiresAt));
                     }
                 } catch (Exception ex) {
                     throw new RuntimeException(ex);
@@ -126,5 +150,9 @@ public final class BanCheckService {
         return hours / 24L + "d";
     }
 
-    private record ActiveBan(String reason, String expiresLabel) {}
+    private record ActiveBan(String reason, long expiresAt) {
+        boolean expired() {
+            return expiresAt > 0L && expiresAt <= System.currentTimeMillis();
+        }
+    }
 }

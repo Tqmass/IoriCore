@@ -12,9 +12,7 @@ public final class PlayerSettings {
 
     private final UUID uuid;
     private boolean sounds = true;
-    private boolean particles = true;
     private String language;
-    private boolean premiumDisplay = true;
     private boolean scoreboard = true;
     private String scoreboardStyle;
 

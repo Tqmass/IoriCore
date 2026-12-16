@@ -49,9 +49,7 @@ public final class SeenCommand implements ProxyCommand {
         }
 
         String targetName = args[0];
-        boolean admin = source.hasPermission(proxy.configs().commands().permission("seen-admin"));
-        boolean showIp = admin || source.hasPermission(proxy.configs().commands().permission("seen-ipaddress"));
-        boolean showCountry = admin || source.hasPermission(proxy.configs().commands().permission("seen-country"));
+        boolean showIp = source.hasPermission(proxy.configs().commands().permission("seen-ipaddress"));
 
         Optional<ProxyPlayer> online = proxy.platform().findPlayerByName(targetName);
         UUID uuid;
@@ -88,7 +86,6 @@ public final class SeenCommand implements ProxyCommand {
         long firstJoin = proxy.playerData() == null ? 0L : proxy.playerData().firstJoinMillis(uuid);
         long lastJoin = proxy.playerData() == null ? 0L : proxy.playerData().lastJoinMillis(uuid);
         long playtime = proxy.playtime() == null ? 0L : proxy.playtime().totalMillis(uuid);
-        String country = resolveCountry(ip);
 
         for (String line : proxy.language().rawList("seen.header", Map.of("player", name))) {
             source.sendMessage(line);
@@ -96,13 +93,7 @@ public final class SeenCommand implements ProxyCommand {
 
         source.sendMessage(proxy.language().raw("seen.line_uuid", Map.of("uuid", uuid.toString())));
 
-        if (showIp || showCountry) {
-            String ipPart = showIp ? ip : "—";
-            String countryPart = showCountry ? country : "—";
-            source.sendMessage(
-                proxy.language().raw("seen.line_ip_country", Map.of("ip", ipPart, "country", countryPart))
-            );
-        }
+        if (showIp) source.sendMessage(proxy.language().raw("seen.line_ip", Map.of("ip", ip)));
 
         source.sendMessage(proxy.language().raw("seen.line_name", Map.of("player", name)));
         source.sendMessage(proxy.language().raw("seen.line_status", Map.of("status", status)));
@@ -171,13 +162,5 @@ public final class SeenCommand implements ProxyCommand {
         if (epochMs <= 0L) return "—";
 
         return WHEN.format(Instant.ofEpochMilli(epochMs));
-    }
-
-    private static String resolveCountry(String ip) {
-        if (ip == null || ip.isBlank() || "—".equals(ip) || ip.startsWith("127.") || "0.0.0.0".equals(ip)) {
-            return "—";
-        }
-
-        return "—";
     }
 }

@@ -1,68 +1,54 @@
 # *************************************
-# * RoyalCTW | Discord (Core stub)    *
+# *        IoriCore | Discord         *
 # *************************************
-# ~ JDA vive SOLO en el proxy. Core publica por Redis (velocity discord.yml → BRIDGE).
-# ~ MODULES.DISCORD false aquí; no arrancar bot ni poner TOKEN en backends.
+# ~ El bot de Discord vive SOLO en el proxy. Este servidor no conecta con Discord:
+# ~ envía sus avisos al proxy por Redis (BRIDGE) y el proxy los publica.
+# ~ Se activa con MODULES.DISCORD en settings.yml. Aplica cambios con /ioricore reload.
 
+# ────────────────────────────
+# GENERAL
+# ────────────────────────────
+# ~ Permite al staff vincular su Discord desde el login de staff (necesita también BRIDGE.ENABLED).
+# ~ /sync y /unsync dependen de MODULES.DISCORD (settings.yml), no de esta opción.
 ENABLED: false
-TOKEN: ""
-GUILD-ID: ""
-SLASH-COMMANDS: false
 
-# ~ Core no arranca JDA: publica a BRIDGE.CHANNEL-IN; el proxy responde en CHANNEL-OUT.
+# ────────────────────────────
+# BRIDGE
+# ────────────────────────────
+# ~ Canal Redis por el que este servidor habla con el bot del proxy.
+# ~ Los valores deben coincidir con la sección BRIDGE del discord.yml del proxy.
 BRIDGE:
+  # ~ false = el login de staff no ofrece vincular Discord.
   ENABLED: true
+  # ~ Canal Redis donde este servidor publica sus mensajes para el bot.
   CHANNEL-IN: "royalctw:discord:in"
-  CHANNEL-OUT: "royalctw:discord:out"
+  # ~ Firma cada mensaje para que el proxy rechace los falsos. Necesita el secreto de SECRET-ENV.
   SIGN-EVENTS: true
+  # ~ Nombre de la variable de entorno que guarda el secreto de firma (no el secreto en sí).
+  # ~ Si la variable no existe se usa el SECURITY.SECRET de redis.yml.
   SECRET-ENV: "ROYALCTW_BRIDGE_SECRET"
 
+# ────────────────────────────
+# SYNC
+# ────────────────────────────
+# ~ Vinculación Minecraft ↔ Discord con un código (/sync).
 SYNC:
+  # ~ Segundos que vale el código antes de caducar (mínimo 60).
   CODE-TTL-SECONDS: 300
+  # ~ Segundos que debe esperar un jugador para pedir otro código.
   COOLDOWN-SECONDS: 30
+  # ~ Segundos de espera entre dos intentos de canjear un código desde la misma cuenta de Discord (mínimo 1).
   REDEEM-COOLDOWN-SECONDS: 5
 
-COMMANDS:
-  CHANNEL-ID: ""
-  ROLE-IDS: []
-
-BOTS:
-  PRIMARY:
-    ENABLED: false
-    TOKEN: ""
-    GUILD-ID: ""
-
-CHANNELS:
-  STAFF-AUTH: ""
-  SECURITY: ""
-  STAFF-CHAT: ""
-  PUNISHMENTS: ""
-  STATUS: ""
-  WELCOME: ""
-  GOODBYE: ""
-  BOOST: ""
-  STORE: ""
-
-REPLIES:
-  SYNC-OK: ""
-  SYNC-INVALID: ""
-  SYNC-ALREADY: ""
-  SYNC-UNAVAILABLE: ""
-  SYNC-RATE: ""
-  STAFF-AUTH-APPROVED: ""
-  STAFF-AUTH-DENIED: ""
-  STAFF-AUTH-SELF: ""
-  STAFF-AUTH-INVALID: ""
-  STAFF-AUTH-ROLE: ""
-  BOT-DISABLED: "Bot disabled."
-
-EMBEDS:
-  STAFF-AUTH:
-    COLOR: "#5865F2"
-    AUTHOR-NAME: ""
-    AUTHOR-ICON-URL: ""
-    TITLE: ""
-    DESCRIPTION: ""
-    FOOTER: ""
-    THUMBNAIL-URL: ""
-    TIMESTAMP: false
+# ────────────────────────────
+# REMOTE-COMMANDS
+# ────────────────────────────
+# ~ Deja que los administradores ejecuten comandos en la consola de este servidor desde Discord (/execute).
+# ~ Necesita el mismo SECURITY.SECRET en el redis.yml de este servidor y del proxy.
+REMOTE-COMMANDS:
+  ENABLED: false
+  # ~ Primera palabra de los comandos permitidos. Lo que no esté aquí se rechaza.
+  # ~ El proxy tiene su propia lista (COMMANDS.LIST.EXECUTE): el comando debe estar en las dos.
+  ALLOWED:
+    - "say"
+    - "list"

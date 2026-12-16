@@ -24,6 +24,7 @@ import redis.clients.jedis.JedisPoolConfig;
 import redis.clients.jedis.JedisPubSub;
 import us.iorilabs.api.redis.NetworkEventType;
 import us.iorilabs.api.redis.RedisEnvelope;
+import us.iorilabs.api.redis.RedisSigner;
 
 @Accessors(fluent = true)
 public final class CoreRedisService implements AutoCloseable {
@@ -58,6 +59,7 @@ public final class CoreRedisService implements AutoCloseable {
     private volatile JedisPool pool;
     private volatile JedisPubSub pubSub;
     private volatile Thread subscriber;
+    private volatile long lastRejectLog;
 
     @Getter
     private volatile boolean connected;
@@ -74,6 +76,11 @@ public final class CoreRedisService implements AutoCloseable {
 
     public void start() {
         if (!settings.enabled() || !running.compareAndSet(false, true)) return;
+        if (!RedisSigner.enabled(settings.secret())) {
+            logger.warning(
+                "Redis · SECURITY.SECRET is empty: network events are NOT signed. Set the same secret on every proxy and backend."
+            );
+        }
 
         Thread thread = new Thread(this::subscribeLoop, "IoriCore-Redis-Sub");
         thread.setDaemon(true);
@@ -101,7 +108,7 @@ public final class CoreRedisService implements AutoCloseable {
 
         publisher.execute(() -> {
             try (Jedis jedis = current.getResource()) {
-                jedis.publish(channel, payload);
+                jedis.publish(channel, RedisSigner.wrap(settings.secret(), payload));
             } catch (Exception ex) {
                 logger.warning("Redis · bridge publish failed: " + ex.getClass().getSimpleName());
             }
@@ -209,16 +216,26 @@ public final class CoreRedisService implements AutoCloseable {
         if (current == null || current.isClosed()) return;
 
         try (Jedis jedis = current.getResource()) {
-            jedis.publish(settings.channel(), event.toJson());
+            jedis.publish(settings.channel(), RedisSigner.wrap(settings.secret(), event.toJson()));
         } catch (Exception ex) {
             logger.warning("Redis · publish failed " + event.type() + ": " + ex.getClass().getSimpleName());
         }
     }
 
     private void handle(String message) {
+        String payload = RedisSigner.unwrap(settings.secret(), message);
+        if (payload == null) {
+            long now = System.currentTimeMillis();
+            if (now - lastRejectLog > 60_000L) {
+                lastRejectLog = now;
+                logger.warning("Redis · message rejected: missing or invalid signature (check SECURITY.SECRET)");
+            }
+            return;
+        }
+
         CoreRedisEvent event;
         try {
-            event = CoreRedisEvent.parse(message);
+            event = CoreRedisEvent.parse(payload);
         } catch (RuntimeException ex) {
             return;
         }

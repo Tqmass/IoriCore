@@ -20,6 +20,6 @@ public final class TabListener implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        service.clear(event.getPlayer());
+        service.handleQuit(event.getPlayer());
     }
 }

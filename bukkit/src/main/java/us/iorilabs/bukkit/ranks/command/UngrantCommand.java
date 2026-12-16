@@ -12,6 +12,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.modules.core.EssentialsPlayers;
+import us.iorilabs.bukkit.punishment.PunishGuard;
 import us.iorilabs.bukkit.ranks.Rank;
 import us.iorilabs.bukkit.ranks.RankService;
 import us.iorilabs.proxy.commands.CommandParent;
@@ -50,6 +51,10 @@ public final class UngrantCommand extends CommandParent {
         Rank rank = ranks.resolve(args[1]).orElse(null);
         if (rank == null) {
             source.sendMessage(language.raw(source, "RANKS.UNKNOWN", "rank", args[1]));
+            return;
+        }
+        if (!PunishGuard.canGrant(source, rank)) {
+            source.sendMessage(language.raw(source, "RANKS.GRANT-HIERARCHY", "rank", rank.key()));
             return;
         }
         String reason = join(args, 2);

@@ -1,6 +1,26 @@
-# ***
-# * IoriCore | Menu PUNISH (legacy)
-# ***
+# *************************************
+# *       IoriCore | Sancionar        *
+# *************************************
+# ~ Elige el tipo de sanción. Se abre con /punish <jugador>.
+# ~ Carpeta legacy: la ven los clientes 1.12.2 o inferior. El equivalente para 1.13+ está en modern.
+# ~ Aplica cambios con /ioricore reload.
+#
+# ~ Campos que usa este archivo:
+#   · ID / TYPE: internos, no los cambies
+#   · TITLE: título del inventario
+#   · ROWS: filas, de 1 a 6
+#   · SOUND: nombres de sounds.yml (CLICK al pulsar)
+#   · BORDER: true = rodea el menú con el ítem FILLER
+#   · ACCENT-FILLER: ítem decorativo que se pone en sus SLOTS
+#   · SLOT / SLOTS: huecos contados desde 0, de izquierda a derecha y de arriba abajo. "10-16" = del 10 al 16
+#   · MATERIAL: ítem de Minecraft. Si no existe en la versión del servidor se usa MATERIAL-FALLBACK
+#   · DATA: variante o color del ítem en servidores 1.8–1.12
+#   · GLOW: true = brillo de encantado
+#   · NAME / LORE: nombre y descripción del ítem, con colores &
+#   · ACTIONS: qué pasa al pulsar, según el clic (ANY cualquier clic)
+#   · Acciones usadas: [internal] función del plugin, no la renombres · [close] cierra
+#   · Otras disponibles: [player] <comando> · [console] <comando> · [message] <texto> · [sound] <nombre>
+# ~ Placeholders: {target}
 
 ID: punish
 TITLE: "&8Punish &7{target}"

@@ -16,8 +16,11 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
@@ -61,6 +64,7 @@ public final class ChatLogService {
     private boolean useUuidFolder;
     private int maxLines = 100_000;
     private int purgeDays = 60;
+    private Set<String> redactedCommands = new HashSet<>();
 
     public ChatLogService(IoriCorePlugin plugin) {
         this.plugin = plugin;
@@ -71,6 +75,10 @@ public final class ChatLogService {
         useUuidFolder = "UUID".equalsIgnoreCase(settings.getString("CHAT-LOGS.PLAYER-FOLDER", "NAME"));
         maxLines = Math.max(100, settings.getInt("CHAT-LOGS.MAX-LINES", 100_000));
         purgeDays = Math.max(0, settings.getInt("CHAT-LOGS.PURGE-DAYS", 60));
+        redactedCommands = new HashSet<>();
+        for (String entry : settings.getStringList("CHAT-LOGS.REDACT-COMMANDS")) {
+            if (entry != null && !entry.trim().isEmpty()) redactedCommands.add(entry.trim().toLowerCase(Locale.ROOT));
+        }
 
         File legacyChat = new File(plugin.getDataFolder(), "chat");
         logsRoot = StoragePaths.logs(plugin);
@@ -125,13 +133,25 @@ public final class ChatLogService {
         UUID uuid = player.getUniqueId();
         String rank = rankPrefix == null || rankPrefix.trim().isEmpty() ? "-" : rankPrefix;
         String status = blocked ? "[! BLOCKED]" : "[✓ ALLOWED]";
-        String cmd = command.startsWith("/") ? command : "/" + command;
+        String cmd = redact(command.startsWith("/") ? command : "/" + command);
         String line = formatLine(now, rank, name, cmd, status);
 
         executor.execute(() -> {
             appendPlayer(key, name, uuid, rank, "commands", commandTotals, line, now);
             appendGlobal(new File(logsRoot, "commands.log"), line);
         });
+    }
+
+    private String redact(String command) {
+        String[] parts = command.substring(1).trim().split("\\s+");
+        if (parts.length < 2) return command;
+        String label = parts[0].toLowerCase(Locale.ROOT);
+        int namespace = label.indexOf(':');
+        if (namespace >= 0) label = label.substring(namespace + 1);
+        String sub = parts[1].toLowerCase(Locale.ROOT);
+        if (redactedCommands.contains(label)) return "/" + parts[0] + " ***";
+        if (redactedCommands.contains(label + " " + sub)) return "/" + parts[0] + " " + parts[1] + " ***";
+        return command;
     }
 
     public void logStaffAction(String actor, String action) {

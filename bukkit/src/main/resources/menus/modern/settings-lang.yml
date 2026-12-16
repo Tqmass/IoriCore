@@ -1,6 +1,26 @@
-# ***
-# * IoriCore | Menu SETTINGS-LANG
-# ***
+# *************************************
+# *    IoriCore | Ajustes · idioma    *
+# *************************************
+# ~ El jugador elige su idioma. Se abre desde settings.
+# ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
+# ~ Aplica cambios con /ioricore reload.
+#
+# ~ Campos que usa este archivo:
+#   · ID / TYPE: internos, no los cambies
+#   · TITLE-KEY: título; es la ruta del texto en messages/
+#   · ROWS: filas, de 1 a 6
+#   · SOUND: nombres de sounds.yml (CLICK al pulsar)
+#   · BORDER: true = rodea el menú con el ítem FILLER
+#   · ACCENT-FILLER: ítem decorativo que se pone en sus SLOTS
+#   · SLOT / SLOTS: huecos contados desde 0, de izquierda a derecha y de arriba abajo. "10-16" = del 10 al 16
+#   · MATERIAL: ítem de Minecraft
+#   · DATA: variante o color del ítem en servidores 1.8–1.12
+#   · GLOW: true = brillo de encantado
+#   · NAME-KEY / LORE-KEY: igual, pero el texto está en messages/ en esa ruta
+#   · ACTIONS: qué pasa al pulsar, según el clic (ANY cualquier clic)
+#   · Acciones usadas: [internal] función del plugin, no la renombres · [back] vuelve al anterior
+#   · Otras disponibles: [player] <comando> · [console] <comando> · [message] <texto> · [sound] <nombre>
+# ~ Placeholders: {lang}
 
 ID: settings-lang
 TITLE-KEY: SETTINGS.LANG.TITLE

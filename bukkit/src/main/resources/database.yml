@@ -1,38 +1,42 @@
 # *************************************
-# *       IoriCore | Database         *
+# *        IoriCore | Database        *
 # *************************************
-# ~ NONE  = YAML en data/ (punishments.yml, etc.) — default local
-# ~ MYSQL = ic_* compartido con el proxy (bans de red)
-# ~ H2 eliminado
+# ~ Dónde guarda los datos el plugin y cómo conecta con la base de datos.
+# ~ Los cambios de este archivo necesitan reiniciar el servidor.
 
 # ────────────────────────────
-# TYPE (NONE | MYSQL | MONGODB) · prioridad: settings.yml DATABASE.TYPE
+# TYPE
 # ────────────────────────────
+#   · NONE: archivos YAML en la carpeta data/ (solo este servidor)
+#   · MYSQL: base de datos compartida con el proxy y los demás servidores. Guarda las sanciones y los datos
+#     de cada jugador (ajustes, género, tag equipado, compras de la tienda e ignorados)
+#   · MONGODB: equivale a NONE; las sanciones siguen en data/
 TYPE: NONE
 
-DATABASE: NONE
-
 # ────────────────────────────
-# MYSQL / MARIADB
+# MYSQL
 # ────────────────────────────
+# ~ Conexión a MySQL o MariaDB. Solo se usa con el tipo MYSQL.
+# ~ Pon los mismos datos que en el proxy para compartir la información.
 MYSQL:
   HOST: 127.0.0.1
   PORT: 3306
+  # ~ Nombre de la base de datos.
   DATABASE: ioricore
   USERNAME: root
   PASSWORD: ""
+  # ~ true = conexión cifrada (el servidor MySQL debe admitirla).
   SSL: false
+  # ~ Conexiones abiertas como máximo, de 1 a 32. 5 basta para la mayoría de servidores.
   POOL-SIZE: 5
-  MIN-IDLE: 1
-  CONNECTION-TIMEOUT-MS: 15000
-  MAX-LIFETIME-MS: 1800000
 
 # ────────────────────────────
-# MONGODB (soft paralelo; no sustituye sanciones)
+# MONGODB
 # ────────────────────────────
+# ~ Conexión opcional, independiente de TYPE. Ahora mismo no guarda sanciones ni otros datos.
 MONGODB:
   ENABLED: false
+  # ~ Dirección completa de conexión, con usuario y contraseña si los hay.
   URI: "mongodb://127.0.0.1:27017/ioricore"
-  HOST: 127.0.0.1
-  PORT: 27017
+  # ~ Nombre de la base de datos.
   DATABASE: ioricore

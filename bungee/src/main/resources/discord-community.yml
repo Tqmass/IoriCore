@@ -1,87 +1,178 @@
 # *************************************
-# *  RoyalCTW | Discord Community      *
+# *   IoriProxy | Discord Community   *
 # *************************************
-# ~ Paneles, tickets y sorteos (JDA en proxy). Persistencia: repositorios SQL/Mongo/H2 (fases siguientes).
-# ~ Patrones de comportamiento inspirados en Snowfall (Apache-2.0, https://github.com/v4lss/Snowfall) —
-#   no copiado literal; si se adapta fragmento concreto, conservar NOTICE en el fuente.
-# ~ Este archivo se carga junto a discord.yml; el bot aún no registra comandos community (ver DEFERRED).
-
-NOTICE: "Estructura alineada con mega-prompt; ideas de tickets/sorteos tipo Snowfall (Apache-2.0) solo como referencia de flujo."
-
-DEFERRED:
-  - "Comandos /panel, /ticket, /giveaway y listeners de componentes (OPEN_TICKET, etc.)."
-  - "Repositorios: ic_community_panels, ic_community_tickets, ic_community_giveaways + índices únicos participación."
-  - "Scheduler persistente de sorteos y re-hydrate al arranque."
+# ~ Tickets de soporte y sorteos en Discord. Usa el bot de discord.yml.
+# ~ Necesita base de datos (database.yml) y que el bot tenga el permiso "Gestionar canales".
+# ~ Quién puede usar /ticket-panel y /giveaway se elige en discord.yml (COMMANDS.LIST).
+# ~ Para copiar un ID: activa el modo desarrollador de Discord → clic derecho → Copiar ID.
 
 # ────────────────────────────
-# PANELS (mensajes persistentes con botones / selects)
+# TICKETS
 # ────────────────────────────
-PANELS:
-  ENABLED: false
-  support:
-    CHANNEL-ID: ""
-    EMBED:
-      COLOR: "#5865F2"
-      TITLE: "Soporte"
-      DESCRIPTION: "Abre un ticket o usa el menú rápido."
-    COMPONENTS:
-      - TYPE: BUTTON
-        ID: open
-        LABEL: "Abrir ticket"
-        STYLE: PRIMARY
-        ACTION: "OPEN_TICKET_MENU"
-      - TYPE: STRING_SELECT
-        ID: quick
-        PLACEHOLDER: "Acceso rápido"
-        OPTIONS:
-          - { LABEL: "Vincular cuenta", VALUE: link, ACTION: "LINK_ACCOUNT" }
-          - { LABEL: "Reglas", VALUE: rules, ACTION: "REPLY:RULES" }
-
-# ────────────────────────────
-# TICKETS (categorías Discord + staff roles)
-# ────────────────────────────
+# ~ Escribe /ticket-panel en el canal donde quieras publicar el menú.
 TICKETS:
+  # ~ true = activar los tickets
   ENABLED: false
-  SETTINGS:
-    MAX-OPEN-PER-USER: 1
-    COOLDOWN-SECONDS: 120
-    CLOSE-CONFIRMATION: true
-    DELETE-AFTER-SECONDS: 60
-    LOG-CHANNEL-ID: ""
+  # ~ Tickets abiertos a la vez por persona
+  MAX-OPEN-PER-USER: 1
+  # ~ Segundos de espera para abrir otro
+  COOLDOWN-SECONDS: 120
+  # ~ true = solo quien haya vinculado su cuenta de Minecraft
+  REQUIRE-LINKED: false
+  # ~ Canal donde se guarda la conversación al cerrar. Vacío = no se guarda.
+  LOG-CHANNEL-ID: ""
+  # ~ true = enviar también la conversación por privado a quien abrió el ticket
+  TRANSCRIPT-TO-USER: true
+  # ~ Segundos hasta borrar el canal después de cerrarlo (mínimo 3)
+  DELETE-AFTER-SECONDS: 10
+
+  # — CATEGORIES ——————————————————
+  # ~ Opciones del menú (máximo 25). Añade las que quieras, con el nombre que quieras.
+  #   · DISCORD-CATEGORY-ID: categoría donde se crea el canal. Vacío = fuera de cualquier categoría.
+  #   · STAFF-ROLE-IDS: roles que lo atienden. Vacío = ROLES.STAFF de discord.yml.
+  #   · CHANNEL-NAME: nombre del canal. Admite %number% y %user%.
+  #   · QUESTION: pregunta antes de abrirlo (máximo 45 caracteres). Vacío = no pregunta.
   CATEGORIES:
-    general:
+    GENERAL:
       NAME: "Soporte"
       EMOJI: "📩"
-      DESCRIPTION: "Incidencias generales"
+      DESCRIPTION: "Dudas y problemas generales"
       DISCORD-CATEGORY-ID: ""
       STAFF-ROLE-IDS: []
-      NAME-FORMAT: "ticket-%number%"
-      MODAL:
-        ENABLED: false
-        LABEL: "Motivo"
-        PLACEHOLDER: "Describe brevemente…"
-        MIN-LENGTH: 8
-        MAX-LENGTH: 256
+      CHANNEL-NAME: "ticket-%number%"
+      QUESTION: "¿En qué podemos ayudarte?"
+    APPEAL:
+      NAME: "Apelar una sanción"
+      EMOJI: "⚖️"
+      DESCRIPTION: "Pide que se revise tu baneo o silencio"
+      DISCORD-CATEGORY-ID: ""
+      STAFF-ROLE-IDS: []
+      CHANNEL-NAME: "apelacion-%number%"
+      QUESTION: "¿Por qué deberíamos retirarla?"
+    STORE:
+      NAME: "Tienda"
+      EMOJI: "🛒"
+      DESCRIPTION: "Problemas con una compra"
+      DISCORD-CATEGORY-ID: ""
+      STAFF-ROLE-IDS: []
+      CHANNEL-NAME: "tienda-%number%"
+      QUESTION: "Número de compra y qué ha pasado"
+
+  # — EMBEDS ——————————————————————
+  # ~ Mismos campos que los EMBEDS de discord.yml.
+  EMBEDS:
+    # ~ Mensaje con el menú para abrir un ticket
+    PANEL:
+      COLOR: "#E74C3C"
+      TITLE: "🎫 Soporte"
+      DESCRIPTION: |
+        ¿Necesitas ayuda? Elige una opción del menú y te atenderemos en un canal privado.
+      FOOTER: "RoyalCTW"
+      TIMESTAMP: false
+    # ~ %number% %mention% %user% %category% %player% (nick de Minecraft) %answer%
+    OPENED:
+      COLOR: "#3498DB"
+      TITLE: "Ticket #%number% · %category%"
+      DESCRIPTION: |
+        Hola %mention%, el staff te responderá pronto.
+
+        👤 **Minecraft:** %player%
+        📝 **Mensaje:** %answer%
+      FOOTER: "RoyalCTW"
+    # ~ %number% %owner% %category% %staff% %closed_by%
+    CLOSED:
+      COLOR: "#95A5A6"
+      TITLE: "Ticket #%number% cerrado"
+      DESCRIPTION: |
+        📂 **Tipo:** %category%
+        👤 **Abierto por:** %owner%
+        🛡️ **Atendido por:** %staff%
+        🔒 **Cerrado por:** %closed_by%
+      FOOTER: "RoyalCTW"
 
 # ────────────────────────────
-# GIVEAWAYS (participación por botón; sin reacciones)
+# GIVEAWAYS
 # ────────────────────────────
+# ~ /giveaway start <duración> <ganadores> <premio> · /giveaway end <id> · /giveaway reroll <id>
+# ~ Si el proxy se reinicia, los sorteos siguen donde estaban.
 GIVEAWAYS:
+  # ~ true = activar los sorteos
   ENABLED: false
-  SETTINGS:
-    MIN-UPDATE-INTERVAL-SECONDS: 30
-    REQUIRE-LINKED-MC: true
-    DEFAULT-ROLE-REQUIREMENTS: []
+  # ~ true = solo participa quien haya vinculado su cuenta de Minecraft (evita cuentas falsas)
+  REQUIRE-LINKED: true
+  # ~ Hace falta tener alguno de estos roles. Vacío = cualquiera.
+  REQUIRED-ROLE-IDS: []
+
+  # — EMBEDS ——————————————————————
+  EMBEDS:
+    # ~ %id% %prize% %amount% (ganadores) %host% %ends% %entries%
+    ACTIVE:
+      COLOR: "#F1C40F"
+      TITLE: "🎉 %prize%"
+      DESCRIPTION: |
+        Pulsa el botón para participar.
+
+        🏆 **Ganadores:** %amount%
+        👥 **Participantes:** %entries%
+        ⏰ **Termina:** %ends%
+      FOOTER: "Sorteo #%id%"
+      TIMESTAMP: false
+    # ~ Los mismos, más %winners% (menciones)
+    ENDED:
+      COLOR: "#95A5A6"
+      TITLE: "🎉 %prize%"
+      DESCRIPTION: |
+        Sorteo terminado.
+
+        🏆 **Ganadores:** %winners%
+        👥 **Participantes:** %entries%
+      FOOTER: "Sorteo #%id%"
 
 # ────────────────────────────
-# ROLE-SYNC (NO IMPLEMENTAR — solo documentación)
+# MESSAGES
 # ────────────────────────────
-# ROLE-SYNC:
-#   ENABLED: false
-#   # Futuro: cuenta vinculada + LuckPerms + GUILD_MEMBERS + sync en login / role update.
-#   # Ver docs/ROADMAP.md (Helium como referencia de código).
+MESSAGES:
+  # — GENERALES ———————————————————
+  NO-ACCESS: "❌ No tienes permiso para hacer esto."
+  UNAVAILABLE: "❌ No está disponible ahora mismo. Inténtalo en unos minutos."
+  WRONG-CHANNEL: "❌ Usa esto en un canal de texto normal."
+  NOT-LINKED: "❌ Vincula antes tu cuenta: usa `/link` en Minecraft."
 
-ROADMAP:
-  - "ROLE-SYNC: jugador con cuenta Discord vinculada; reflejar rangos LP según roles; re-sync al login y RoleUpdate."
-  - "Tickets: transcript adjunto a LOG-CHANNEL-ID; numeración atómica en DB."
-  - "Sorteos: reroll sin repetición; MD a ganadores con fallback a canal."
+  # — BOTONES —————————————————————
+  BUTTON-CLAIM: "Atender"
+  BUTTON-CLOSE: "Cerrar"
+  BUTTON-CONFIRM: "Sí, cerrar"
+  BUTTON-CANCEL: "Cancelar"
+  BUTTON-JOIN: "🎉 Participar"
+
+  # — TICKETS —————————————————————
+  TICKETS-DISABLED: "❌ Los tickets están desactivados."
+  TICKET-SELECT: "Elige el motivo"
+  PANEL-OK: "✅ Panel publicado."
+  TICKET-OPENED: "✅ Ticket abierto: %channel%"
+  TICKET-LIMIT: "❌ Ya tienes un ticket abierto. Ciérralo antes de abrir otro."
+  TICKET-WAIT: "⌛ Espera un poco antes de abrir otro ticket."
+  TICKET-FAILED: "❌ No se ha podido crear el canal. Avisa a un administrador."
+  TICKET-NOT-FOUND: "❌ Este ticket ya está cerrado."
+  TICKET-CLAIMED: "🛡️ %staff% atiende este ticket."
+  TICKET-ALREADY-CLAIMED: "❌ Alguien ya atiende este ticket."
+  TICKET-CLOSE-CONFIRM: "¿Cerrar el ticket? El canal se borrará."
+  TICKET-CLOSED: "🔒 Ticket cerrado. El canal se borra en %seconds% segundos."
+  TICKET-TRANSCRIPT-FAILED: "⚠️ Ticket cerrado, pero no se ha podido guardar la conversación. No borro el canal."
+
+  # — SORTEOS —————————————————————
+  GIVEAWAYS-DISABLED: "❌ Los sorteos están desactivados."
+  GIVEAWAY-INVALID: "❌ Revisa los datos: de 1 minuto a 60 días (`30m`, `12h`, `7d`) y de 1 a 20 ganadores."
+  GIVEAWAY-CREATED: "✅ Sorteo **#%id%** publicado."
+  GIVEAWAY-ENDED: "✅ Sorteo terminado."
+  GIVEAWAY-REROLLED: "✅ Nuevo ganador elegido."
+  GIVEAWAY-NOT-FOUND: "❌ No hay ningún sorteo con ese ID en ese estado."
+  GIVEAWAY-NO-ENTRIES: "❌ No quedan participantes para elegir otro ganador."
+  GIVEAWAY-OVER: "❌ Este sorteo ya ha terminado."
+  GIVEAWAY-ROLE: "❌ No tienes el rol necesario para participar."
+  GIVEAWAY-JOINED: "🎉 ¡Estás participando! Pulsa otra vez si quieres salir."
+  GIVEAWAY-LEFT: "👋 Has salido del sorteo."
+  GIVEAWAY-NOBODY: "Nadie ha participado"
+  # ~ %winners% %prize%
+  GIVEAWAY-WINNERS: "🎉 ¡Enhorabuena %winners%! Has ganado **%prize%**."
+  GIVEAWAY-REROLL: "🎉 Nuevo ganador: %winners%. Premio: **%prize%**."

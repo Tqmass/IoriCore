@@ -68,11 +68,7 @@ public final class ChatGamesService {
 
     public void load() {
         if (!configFile.exists()) {
-            if (plugin.getResource("chatgames.yml") != null) {
-                us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "chatgames.yml");
-            } else {
-                us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "data/chatgames.yml");
-            }
+            us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "data/chatgames.yml");
         }
 
         FileConfiguration yaml = YamlConfiguration.loadConfiguration(configFile);
@@ -305,21 +301,8 @@ public final class ChatGamesService {
         boolean showMoneyReward = false;
         if (rewardMoney > 0.0D) {
             EconomyModule module = plugin.modules().get(ModuleId.ECONOMY);
-            if (module == null) {
-                plugin.coreLogger().warn("ChatGames · REWARD.MONEY>0 but EconomyModule missing");
-            } else if (!module.enabled()) {
-                plugin
-                    .coreLogger()
-                    .warn("ChatGames · REWARD.MONEY>0 but MODULES.ECONOMY is false — enable economy or set MONEY to 0");
-            } else {
-                EconomyService economy = module.service();
-                if (economy == null) {
-                    plugin.coreLogger().warn("ChatGames · EconomyModule enabled but service unavailable");
-                } else {
-                    boolean deposited = economy.deposit(player.getUniqueId(), rewardMoney);
-                    showMoneyReward = deposited || module.enabled();
-                }
-            }
+            EconomyService economy = module == null || !module.enabled() ? null : module.service();
+            showMoneyReward = economy != null && economy.deposit(player.getUniqueId(), rewardMoney);
         }
 
         for (String command : rewardCommands) {

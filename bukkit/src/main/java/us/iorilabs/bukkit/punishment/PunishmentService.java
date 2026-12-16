@@ -1,5 +1,7 @@
 package us.iorilabs.bukkit.punishment;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -7,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 import org.bukkit.Bukkit;
@@ -22,6 +25,8 @@ import us.iorilabs.bukkit.punishment.enums.PunishmentStatus;
 @Getter
 @Accessors(fluent = true)
 public final class PunishmentService {
+
+    private static final int HISTORY_LIMIT = 200;
 
     private static final long MUTE_CACHE_TTL_MS = 30_000L;
 
@@ -141,7 +146,7 @@ public final class PunishmentService {
         long expiresAt,
         boolean silent
     ) {
-        return punish(type, targetId, targetName, actorId, actorName, reason, expiresAt, silent, true);
+        return punish(type, targetId, targetName, actorId, actorName, reason, expiresAt, silent, true, null);
     }
 
     public Punishment punishFromNetwork(
@@ -150,9 +155,10 @@ public final class PunishmentService {
         String targetName,
         String actorName,
         String reason,
-        long expiresAt
+        long expiresAt,
+        String networkId
     ) {
-        return punish(type, targetId, targetName, null, actorName, reason, expiresAt, false, false);
+        return punish(type, targetId, targetName, null, actorName, reason, expiresAt, false, false, networkId);
     }
 
     private Punishment punish(
@@ -164,7 +170,8 @@ public final class PunishmentService {
         String reason,
         long expiresAt,
         boolean silent,
-        boolean syncNetwork
+        boolean syncNetwork,
+        String networkId
     ) {
         PunishmentType resolved = type == null ? PunishmentType.WARN : type;
         Punishment punishment = new Punishment();
@@ -178,7 +185,8 @@ public final class PunishmentService {
             .reason(sanitizeReason(reason))
             .createdAt(System.currentTimeMillis())
             .expiresAt(Math.max(0L, expiresAt))
-            .silent(silent);
+            .silent(silent)
+            .networkId(networkId);
 
         if (resolved == PunishmentType.BAN || resolved == PunishmentType.TEMPBAN) {
             if (targetId != null) banCache.put(targetId, true);
@@ -230,10 +238,27 @@ public final class PunishmentService {
         return loadActiveForRevoke(targetId, primary, secondary);
     }
 
-    public boolean markRevoked(Punishment punishment) {
+    public List<Punishment> history(UUID targetId) {
+        if (targetId == null) return Collections.emptyList();
+        if (sqlMode) return sql.history(targetId, HISTORY_LIMIT);
+
+        return yaml
+            .all()
+            .stream()
+            .filter(entry -> targetId.equals(entry.targetId()))
+            .sorted((a, b) -> Long.compare(b.createdAt(), a.createdAt()))
+            .limit(HISTORY_LIMIT)
+            .collect(Collectors.toList());
+    }
+
+    public static boolean active(Punishment punishment) {
+        return punishment != null && punishment.type() != PunishmentType.KICK && !isExpired(punishment);
+    }
+
+    public boolean markRevoked(Punishment punishment, String revokedBy) {
         if (punishment == null || !isRevokable(punishment)) return false;
 
-        punishment.status(PunishmentStatus.REVOKED);
+        punishment.status(PunishmentStatus.REVOKED).revokedBy(revokedBy).revokedAt(System.currentTimeMillis());
         persistNow(punishment);
         revoked(punishment.targetId(), punishment.type());
         return true;

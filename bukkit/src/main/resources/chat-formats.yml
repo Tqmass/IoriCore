@@ -1,9 +1,45 @@
-# ***
-# * IoriCore | Chat formats
-# ***
-# ~ {LAYOUT} ordena partes · FORMATS colores + PARTS por rango
-# ~ {PLAYER} {MESSAGE} {TAG} + vault/LP/PAPI
+# *************************************
+# *      IoriCore | Chat formats      *
+# *************************************
+# ~ Cómo se ve cada mensaje del chat: orden de las piezas, colores, texto al pasar el ratón y clics.
+# ~ Se activa con MODULES.CHAT-FORMAT en settings.yml. Aplica cambios con /ioricore reload.
 
+# ────────────────────────────
+# CÓMO FUNCIONA
+# ────────────────────────────
+# ~ Hay un bloque por idioma (EN, ES). Se usa el de SETTINGS.LANGUAGE (settings.yml); si falta, EN.
+# ~ El bloque LEGACY es el mismo formato para clientes antiguos (1.12.2 o anterior).
+# ~ Dentro de cada idioma:
+#   · LAYOUT  → orden de las piezas del mensaje. Cada {nombre} es una pieza de PARTS.
+#   · FORMATS → un formato por rango. Se recorre de arriba abajo y se usa el primero
+#               cuyo PERMISSION tenga el jugador. Si no tiene ninguno, se usa "default".
+#               Los OP tienen todos los permisos: verán el primer formato de la lista.
+# ~ Dentro de cada formato:
+#   · PERMISSION    → permiso que da este formato ("default" no lleva).
+#   · RANK-COLOR    → color que sustituye a {RANK-COLOR} en las piezas.
+#   · NAME-COLOR    → color que sustituye a {NAME-COLOR}.
+#   · MESSAGE-COLOR → color que sustituye a {MESSAGE-COLOR}.
+#   · TAG-COLOR     → opcional, color que sustituye a {TAG-COLOR}.
+#   · PARTS         → las piezas: tag, rank, player, separator, message.
+# ~ Dentro de cada pieza:
+#   · TEXT  → lo que se escribe en el chat. Si queda vacío, la pieza no se muestra.
+#   · HOVER → opcional, líneas que salen al pasar el ratón por encima.
+#   · CLICK → opcional, qué pasa al hacer clic:
+#             TYPE: OPEN_URL (VALUE debe empezar por http:// o https://)
+#                   SUGGEST_COMMAND (escribe VALUE en el chat del jugador)
+#                   RUN_COMMAND (ejecuta VALUE como el jugador que hace clic)
+# ~ Si el jugador lleva un tag con descripción propia, esa descripción sustituye al HOVER de "tag".
+#
+#  Placeholder's ↓
+#   · {PLAYER} {MESSAGE} {TAG} {GENDER}
+#   · {RANK-COLOR} {NAME-COLOR} {MESSAGE-COLOR} {TAG-COLOR}
+#   · %rank_prefix% %rank_suffix% %rank_display%
+#   · %vault_prefix% %vault_suffix% %player_name% %player_ping%
+#  Also supports PlaceholderAPI if installed --
+
+# ────────────────────────────
+# EN
+# ────────────────────────────
 EN:
   LAYOUT: "{tag}{rank}{player}{separator}{message}"
   FORMATS:
@@ -98,6 +134,9 @@ EN:
         message:
           TEXT: "{MESSAGE-COLOR}{MESSAGE}"
 
+# ────────────────────────────
+# ES
+# ────────────────────────────
 ES:
   LAYOUT: "{tag}{rank}{player}{separator}{message}"
   FORMATS:
@@ -192,7 +231,13 @@ ES:
         message:
           TEXT: "{MESSAGE-COLOR}{MESSAGE}"
 
+# ────────────────────────────
+# LEGACY
+# ────────────────────────────
+# ~ Formatos para clientes 1.12.2 o anterior, con un bloque por idioma igual que arriba.
+# ~ Si un idioma no tiene bloque aquí, esos clientes ven el formato normal.
 LEGACY:
+  # — EN ———————————————————————————
   EN:
     LAYOUT: "{tag}{rank}{player}{separator}{message}"
     FORMATS:
@@ -275,6 +320,8 @@ LEGACY:
             TEXT: " &8» "
           message:
             TEXT: "{MESSAGE-COLOR}{MESSAGE}"
+
+  # — ES ———————————————————————————
   ES:
     LAYOUT: "{tag}{rank}{player}{separator}{message}"
     FORMATS:

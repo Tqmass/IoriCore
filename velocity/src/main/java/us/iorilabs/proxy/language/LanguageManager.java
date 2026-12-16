@@ -69,11 +69,12 @@ public final class LanguageManager {
             return;
         }
 
-        if (legacyMessages.isEmpty()) {
-            legacyMessages.putAll(modernMessages);
-            legacyLists.putAll(modernLists);
-            logger.warn("No legacy messages for '" + language + "', using modern as fallback");
-        }
+        modernMessages.forEach((key, value) -> {
+            if (!legacyLists.containsKey(key)) legacyMessages.putIfAbsent(key, value);
+        });
+        modernLists.forEach((key, value) -> {
+            if (!legacyMessages.containsKey(key)) legacyLists.putIfAbsent(key, value);
+        });
 
         applyDefaultPrefix(defaultPrefix);
 

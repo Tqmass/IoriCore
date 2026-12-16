@@ -1,13 +1,37 @@
 # *************************************
-# * IoriCore | Punishment reasons     *
+# *     IoriCore | Punish reasons     *
 # *************************************
-# ~ Catálogo de motivos para /punish (categorías WARN, MUTE, …)
-# ~ Registro de sanciones aplicadas: data/punishments.yml (YAML store)
-# ~ Placeholders: {player} {reason} {duration} · EXECUTOR: CONSOLE | PLAYER
-# ~ CONFIG-VERSION: migraciones con backup .bak
+# ~ Catálogo de motivos que aparecen en el menú /punish.
+# ~ Cada bloque de primer nivel (WARN, MUTE, BAN...) es una categoría con su lista de motivos.
+# ~ El historial de sanciones aplicadas NO está aquí: se guarda en data/punishments.yml.
+# ~ Aplica cambios con /ioricore reload.
 
+# ────────────────────────────
+# CÓMO SE ESCRIBE UN MOTIVO
+# ────────────────────────────
+#   · ID                → nombre interno único (sin espacios). Obligatorio.
+#   · MATERIAL          → ítem que se ve en el menú (nombre moderno, 1.13+).
+#   · MATERIAL-FALLBACK → ítem para servidores antiguos donde MATERIAL no existe.
+#   · NAME              → nombre del ítem, admite colores (&).
+#   · LORE              → opcional, lista de líneas de descripción del ítem.
+#   · REASON            → texto del motivo que se guarda en la sanción.
+#   · DURATION          → valor que sustituye a {duration}: 30s, 10m, 6h, 7d, 2w. Vacío si el comando no lo usa.
+#   · EXECUTOR          → CONSOLE = lo ejecuta la consola · PLAYER = lo ejecuta el staff.
+#   · COMMAND           → comando que se lanza al elegir el motivo. Obligatorio.
+# ~ Placeholders de COMMAND: {player} {target} {reason} {duration}
+# ~ Permiso para usar una categoría, según su nombre:
+#   · contiene BAN  → ioricore.punish.ban
+#   · contiene MUTE → ioricore.punish.mute
+#   · contiene WARN → ioricore.punish.warn
+#   · contiene KICK → ioricore.punish.kick
+#   · cualquier otro nombre → ioricore.admin
+
+# ~ Versión del formato del archivo. La gestiona el plugin (hace copia .bak al actualizar): no tocar.
 CONFIG-VERSION: 1
 
+# ────────────────────────────
+# WARN
+# ────────────────────────────
 WARN:
   - ID: warn-spam
     MATERIAL: PAPER
@@ -26,6 +50,9 @@ WARN:
     EXECUTOR: CONSOLE
     COMMAND: "warn {player} {reason}"
 
+# ────────────────────────────
+# MUTE
+# ────────────────────────────
 MUTE:
   - ID: mute-toxic
     MATERIAL: BOOK
@@ -36,6 +63,9 @@ MUTE:
     EXECUTOR: CONSOLE
     COMMAND: "mute {player} {reason}"
 
+# ────────────────────────────
+# TEMPMUTE
+# ────────────────────────────
 TEMPMUTE:
   - ID: tempmute-spam
     MATERIAL: WRITABLE_BOOK
@@ -54,6 +84,9 @@ TEMPMUTE:
     EXECUTOR: CONSOLE
     COMMAND: "tempmute {player} {duration} {reason}"
 
+# ────────────────────────────
+# BAN
+# ────────────────────────────
 BAN:
   - ID: ban-evasion
     MATERIAL: BARRIER
@@ -64,6 +97,9 @@ BAN:
     EXECUTOR: CONSOLE
     COMMAND: "ban {player} {reason}"
 
+# ────────────────────────────
+# TEMPBAN
+# ────────────────────────────
 TEMPBAN:
   - ID: tempban-hacking
     MATERIAL: REDSTONE_BLOCK
@@ -82,6 +118,9 @@ TEMPBAN:
     EXECUTOR: CONSOLE
     COMMAND: "tempban {player} {duration} {reason}"
 
+# ────────────────────────────
+# KICK
+# ────────────────────────────
 KICK:
   - ID: kick-spam
     MATERIAL: IRON_BOOTS

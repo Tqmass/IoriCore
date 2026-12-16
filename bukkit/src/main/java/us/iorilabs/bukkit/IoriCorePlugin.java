@@ -8,8 +8,11 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import us.iorilabs.abstraction.VersionWrapper;
+import us.iorilabs.api.IoriCoreApi;
+import us.iorilabs.api.IoriCoreProvider;
 import us.iorilabs.api.hook.ApolloHook;
 import us.iorilabs.api.hook.GeyserHook;
 import us.iorilabs.api.hook.LuckPermsHook;
@@ -61,6 +64,7 @@ import us.iorilabs.bukkit.modules.staffmode.StaffModeModule;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeRedisBridge;
 import us.iorilabs.bukkit.modules.tab.TabModule;
 import us.iorilabs.bukkit.modules.tags.TagsModule;
+import us.iorilabs.bukkit.profile.PlayerStatsService;
 import us.iorilabs.bukkit.protocol.ClientProtocolService;
 import us.iorilabs.bukkit.punishment.PunishmentsModule;
 import us.iorilabs.bukkit.ranks.RanksModule;
@@ -84,6 +88,8 @@ public final class IoriCorePlugin extends JavaPlugin {
     private FileConfiguration commands;
     private FileConfiguration permissions;
     private SqlStorage storage;
+    private us.iorilabs.bukkit.profile.PlayerProfileStore profiles;
+    private PlayerStatsService stats;
     private SoftMongoStorage softMongo;
     private CoreRedisService redis;
     private PunishmentRedisBridge punishmentSync;
@@ -110,8 +116,6 @@ public final class IoriCorePlugin extends JavaPlugin {
         saveDefaults(
             "settings.yml",
             "ranks.yml",
-            "tags.yml",
-            "chatgames.yml",
             "data/tags.yml",
             "data/chatgames.yml",
             "punishments.yml",
@@ -134,8 +138,14 @@ public final class IoriCorePlugin extends JavaPlugin {
         language = new CoreLanguage(this);
         language.load(settings.getString("SETTINGS.LANGUAGE", "ES"), ProtocolVersions.LEGACY_MAX_PROTOCOL);
 
-        DatabaseConfig database = DatabaseConfig.load(getDataFolder(), settings, getLogger());
+        DatabaseConfig database = DatabaseConfig.load(getDataFolder(), getLogger());
         storage = CoreSqlStorage.open(getDataFolder(), database, getLogger());
+        profiles = new us.iorilabs.bukkit.profile.PlayerProfileStore(this, storage);
+        getServer()
+            .getPluginManager()
+            .registerEvents(new us.iorilabs.bukkit.profile.PlayerProfileListener(profiles), this);
+        stats = new PlayerStatsService(this, storage);
+        stats.start();
         softMongo = SoftMongoStorage.tryOpen(settings, database.yaml(), getLogger());
         FileConfiguration redisYaml = loadYaml("redis.yml");
         redis = new CoreRedisService(serverName(), RedisSettings.fromRedisFile(redisYaml, settings), getLogger());
@@ -225,11 +235,27 @@ public final class IoriCorePlugin extends JavaPlugin {
         StaffAuthEnforceModule.registerCommands(this, settings);
         MenuYamlBootstrap.register(this, yamlMenus);
         BukkitCommandBridge.register(this, new IoriCoreCommand(this));
+        IoriCoreApi api = new IoriCoreApiImpl(this);
+        IoriCoreProvider.set(api);
+        getServer().getServicesManager().register(IoriCoreApi.class, api, this, ServicePriority.Normal);
+        registerExpansion();
         coreLogger.success("IoriCore enabled");
+    }
+
+    private void registerExpansion() {
+        if (!getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) return;
+        try {
+            new us.iorilabs.bukkit.hook.IoriCoreExpansion(this).register();
+        } catch (LinkageError | RuntimeException ex) {
+            coreLogger.warn("PlaceholderAPI expansion not registered: " + ex.getMessage());
+        }
     }
 
     @Override
     public void onDisable() {
+        IoriCoreProvider.set(null);
+        getServer().getServicesManager().unregisterAll(this);
+        if (stats != null) stats.stop();
         MenuApi.disable();
         if (modules != null) modules.disableAll();
         if (clientProtocols != null) {

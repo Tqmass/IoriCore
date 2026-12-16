@@ -2,6 +2,7 @@ package us.iorilabs.proxy.velocity.impl.listener;
 
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.command.CommandExecuteEvent;
+import com.velocitypowered.api.event.connection.DisconnectEvent;
 import com.velocitypowered.api.event.player.ServerPreConnectEvent;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
@@ -24,7 +25,13 @@ public final class VelocityStaffRegListener {
     public void onPreConnect(ServerPreConnectEvent event) {
         StaffRegService staffReg = core.staffReg();
         if (staffReg == null) return;
-        if (!staffReg.allowServerSwitch(event.getPlayer().getUniqueId())) {
+        Player player = event.getPlayer();
+        String current = player
+            .getCurrentServer()
+            .map(connection -> connection.getServerInfo().getName())
+            .orElse("");
+        String target = event.getOriginalServer().getServerInfo().getName();
+        if (!staffReg.allowServerSwitch(player.getUniqueId(), current, target)) {
             event.setResult(ServerPreConnectEvent.ServerResult.denied());
         }
     }
@@ -38,7 +45,13 @@ public final class VelocityStaffRegListener {
         VelocityProxyPlayer wrapped = new VelocityProxyPlayer(proxy, player);
         if (!staffReg.allowCommand(wrapped, event.getCommand())) {
             event.setResult(CommandExecuteEvent.CommandResult.denied());
-            staffReg.onCommandDenied(wrapped, !staffReg.isRestricted(player.getUniqueId()));
+            staffReg.onCommandDenied(wrapped);
         }
+    }
+
+    @Subscribe
+    public void onDisconnect(DisconnectEvent event) {
+        if (event.getLoginStatus() == DisconnectEvent.LoginStatus.CONFLICTING_LOGIN) return;
+        if (core.staffReg() != null) core.staffReg().onQuit(event.getPlayer().getUniqueId());
     }
 }
