@@ -33,6 +33,22 @@ public final class ColorUtil {
         }
     }
 
+    public static String escapeTags(String input) {
+        if (input == null || input.isEmpty()) return "";
+        return MINI.escapeTags(input.replace('§', '&'));
+    }
+
+    public static String escapeUser(String input) {
+        if (input == null || input.isEmpty()) return "";
+        String out = input.replace('§', '&');
+        String previous;
+        do {
+            previous = out;
+            out = LEGACY_CODE.matcher(HEX_AMP.matcher(out).replaceAll("")).replaceAll("");
+        } while (!out.equals(previous));
+        return MINI.escapeTags(out);
+    }
+
     public static String toLegacySection(String input) {
         return LEGACY_SECTION.serialize(parse(input));
     }

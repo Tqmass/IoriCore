@@ -8,6 +8,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import lombok.Getter;
@@ -27,6 +28,10 @@ public final class DisplayYaml {
     private static final Pattern SERVER_TOKEN = Pattern.compile(
         "<server_([^>_]+)(?:_(online|max|version|status))?>",
         Pattern.CASE_INSENSITIVE
+    );
+
+    private static final Map<ConfigurationSection, YamlAnimation> ANIMATION_CACHE = Collections.synchronizedMap(
+        new WeakHashMap<>()
     );
 
     private DisplayYaml() {}
@@ -126,6 +131,23 @@ public final class DisplayYaml {
         return lines;
     }
 
+    public static long fastestInterval(FileConfiguration config, long fallback) {
+        long fastest = Long.MAX_VALUE;
+        for (String path : config.getKeys(true)) {
+            if (!path.endsWith(".FRAMES")) continue;
+            YamlAnimation animation = animation(
+                config.getConfigurationSection(path.substring(0, path.length() - ".FRAMES".length()))
+            );
+            if (animation.enabled()) fastest = Math.min(fastest, animation.intervalTicks());
+        }
+        return fastest == Long.MAX_VALUE ? fallback : fastest;
+    }
+
+    private static YamlAnimation animation(ConfigurationSection section) {
+        if (section == null) return YamlAnimation.NONE;
+        return ANIMATION_CACHE.computeIfAbsent(section, YamlAnimation::from);
+    }
+
     public static boolean hasGlobalAnimations(FileConfiguration config) {
         ConfigurationSection section = config == null ? null : config.getConfigurationSection("ANIMATIONS");
         return section != null && !section.getKeys(false).isEmpty();
@@ -198,7 +220,7 @@ public final class DisplayYaml {
         int protocol,
         IoriCorePlugin plugin
     ) {
-        YamlAnimation animation = YamlAnimation.from(findAnimationSection(config, id));
+        YamlAnimation animation = animation(findAnimationSection(config, id));
         if (!animation.enabled() || animation.stringFrames().isEmpty()) return "";
         int index = frameIndex(serverTicks, animation.intervalTicks(), animation.stringFrames().size());
         return color(animation.stringFrames().get(index), null, 0L, placeholders, protocol, plugin);
@@ -211,10 +233,10 @@ public final class DisplayYaml {
         String key
     ) {
         if (styleSection != null && styleSection.isConfigurationSection(key)) {
-            return YamlAnimation.from(styleSection.getConfigurationSection(key));
+            return animation(styleSection.getConfigurationSection(key));
         }
         ConfigurationSection section = config.getConfigurationSection(sectionKey + "." + key);
-        return YamlAnimation.from(section);
+        return animation(section);
     }
 
     private static void appendLines(
@@ -270,6 +292,10 @@ public final class DisplayYaml {
         return ColorUtil.translate(substitute(resolved, placeholders, plugin), protocol);
     }
 
+    private static boolean hasToken(String text) {
+        return text.indexOf('<') >= 0 || text.indexOf('{') >= 0 || text.indexOf('%') >= 0;
+    }
+
     public static String substitute(String template, Map<String, String> placeholders) {
         return substitute(template, placeholders, null);
     }
@@ -277,15 +303,17 @@ public final class DisplayYaml {
     public static String substitute(String template, Map<String, String> placeholders, IoriCorePlugin plugin) {
         if (template == null) return "";
         String value = template;
-        if (placeholders != null) {
+        if (placeholders != null && hasToken(template)) {
             for (Map.Entry<String, String> entry : placeholders.entrySet()) {
                 String token = entry.getValue() == null ? "" : entry.getValue();
                 String key = entry.getKey();
                 value = value.replace("<" + key + ">", token).replace("{" + key + "}", token);
                 value = value.replace("%" + key + "%", token);
-                value = value.replace("<" + key.toLowerCase(Locale.ROOT) + ">", token);
-                value = value.replace("{" + key.toLowerCase(Locale.ROOT) + "}", token);
-                value = value.replace("%" + key.toLowerCase(Locale.ROOT) + "%", token);
+                String lower = key.toLowerCase(Locale.ROOT);
+                if (lower.equals(key)) continue;
+                value = value.replace("<" + lower + ">", token);
+                value = value.replace("{" + lower + "}", token);
+                value = value.replace("%" + lower + "%", token);
             }
         }
         value = applyTimeTokens(value);
@@ -356,6 +384,13 @@ public final class DisplayYaml {
     @Getter
     @Accessors(fluent = true)
     public static final class YamlAnimation {
+
+        private static final YamlAnimation NONE = new YamlAnimation(
+            false,
+            2,
+            Collections.emptyList(),
+            Collections.emptyList()
+        );
 
         private final boolean enabled;
         private final int intervalTicks;

@@ -54,9 +54,11 @@ public final class PunishmentRedisBridge {
         PunishmentService service = service();
         if (service == null) return;
 
-        if (event.data() != null &&
+        if (
+            event.data() != null &&
             event.data().has(NetworkEventKeys.PERSIST) &&
-            event.data().get(NetworkEventKeys.PERSIST).getAsBoolean()) {
+            event.data().get(NetworkEventKeys.PERSIST).getAsBoolean()
+        ) {
             persistFromProxy(service, event);
         }
 
@@ -90,7 +92,7 @@ public final class PunishmentRedisBridge {
         String reason = data.has(NetworkEventKeys.REASON) ? data.get(NetworkEventKeys.REASON).getAsString() : "";
         long expiresAt = data.has(NetworkEventKeys.EXPIRES_AT) ? data.get(NetworkEventKeys.EXPIRES_AT).getAsLong() : 0L;
 
-        service.punishFromNetwork(type, target, targetName, actor, reason, expiresAt);
+        service.punishFromNetwork(type, target, targetName, actor, reason, expiresAt, event.eventId());
     }
 
     private PunishmentService service() {

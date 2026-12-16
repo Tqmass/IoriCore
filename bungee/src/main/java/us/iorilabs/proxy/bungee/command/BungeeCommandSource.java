@@ -29,7 +29,7 @@ public final class BungeeCommandSource implements us.iorilabs.proxy.commands.Com
 
     @Override
     public boolean hasPermission(String permission) {
-        return sender.hasPermission(permission);
+        return permission == null || permission.isBlank() || sender.hasPermission(permission);
     }
 
     @Override

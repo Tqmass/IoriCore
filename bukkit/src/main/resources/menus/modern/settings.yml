@@ -1,8 +1,27 @@
-# ***
-# * IoriCore | Menu SETTINGS
-# ***
-# ~ Modern (protocol >340). 1.13–1.15 reciben modern; materiales 1.16+ con MATERIAL-FALLBACK.
-# ~ Textos: NAME/LORE aquí o NAME-KEY/LORE-KEY → messages
+# *************************************
+# *        IoriCore | Ajustes         *
+# *************************************
+# ~ Preferencias personales de cada jugador. Se abre con /settings.
+# ~ PASSWORD cambia la contraseña de nLogin y necesita ese plugin.
+# ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
+# ~ Aplica cambios con /ioricore reload.
+#
+# ~ Campos que usa este archivo:
+#   · ID / TYPE: internos, no los cambies
+#   · TITLE-KEY: título; es la ruta del texto en messages/
+#   · ROWS: filas, de 1 a 6
+#   · SOUND: nombres de sounds.yml (OPEN al abrir, CLICK al pulsar, DENY al pulsar sin cumplir los requisitos)
+#   · BORDER: true = rodea el menú con el ítem FILLER
+#   · ACCENT-FILLER: ítem decorativo que se pone en sus SLOTS
+#   · SLOT / SLOTS: huecos contados desde 0, de izquierda a derecha y de arriba abajo. "10-16" = del 10 al 16
+#   · MATERIAL: ítem de Minecraft. Si no existe en la versión del servidor se usa MATERIAL-FALLBACK
+#   · DATA: variante o color del ítem en servidores 1.8–1.12
+#   · GLOW: true = brillo de encantado
+#   · NAME-KEY / LORE-KEY: igual, pero el texto está en messages/ en esa ruta
+#   · ACTIONS: qué pasa al pulsar, según el clic (ANY cualquier clic)
+#   · Acciones usadas: [open] <menú> abre otro menú · [internal] función del plugin, no la renombres
+#   · Otras disponibles: [player] <comando> · [console] <comando> · [message] <texto> · [sound] <nombre>
+# ~ Placeholders: {lang} {value-sounds} {value-scoreboard}
 
 ID: settings
 TITLE-KEY: SETTINGS.MENU.TITLE
@@ -15,7 +34,6 @@ SOUND:
   CLICK: UI-CLICK
   DENY: DENY
 
-# ──── Decoración ────
 FILLER:
   MATERIAL: GRAY_STAINED_GLASS_PANE
   DATA: 0
@@ -29,43 +47,33 @@ ACCENT-FILLER:
   GLOW: false
   SLOTS: [0, 8, 26]
 
-# ──── Items ────
 ITEMS:
   SOUNDS:
-    SLOT: 11
+    SLOT: 10
     MATERIAL: NOTE_BLOCK
     NAME-KEY: SETTINGS.MENU.SOUNDS-NAME
     LORE-KEY: SETTINGS.MENU.SOUNDS-LORE
     ACTIONS:
       ANY:
         - "[open] settings-sounds"
-  PARTICLES:
+  SCOREBOARD:
     SLOT: 12
-    MATERIAL: BLAZE_POWDER
-    MATERIAL-FALLBACK: FIREWORK
-    NAME-KEY: SETTINGS.MENU.PARTICLES-NAME
-    LORE-KEY: SETTINGS.MENU.PARTICLES-LORE
+    MATERIAL: PAINTING
+    NAME-KEY: SETTINGS.MENU.SCOREBOARD-NAME
+    LORE-KEY: SETTINGS.MENU.SCOREBOARD-LORE
     ACTIONS:
       ANY:
-        - "[open] settings-particles"
+        - "[internal] settings.toggle-scoreboard"
   LANGUAGE:
-    SLOT: 13
+    SLOT: 14
     MATERIAL: BOOK
     NAME-KEY: SETTINGS.MENU.LANGUAGE-NAME
     LORE-KEY: SETTINGS.MENU.LANGUAGE-LORE
     ACTIONS:
       ANY:
         - "[open] settings-lang"
-  PREMIUM:
-    SLOT: 14
-    MATERIAL: GOLD_INGOT
-    NAME-KEY: SETTINGS.MENU.PREMIUM-NAME
-    LORE-KEY: SETTINGS.MENU.PREMIUM-LORE
-    ACTIONS:
-      ANY:
-        - "[internal] settings.toggle-premium"
   PASSWORD:
-    SLOT: 15
+    SLOT: 16
     MATERIAL: IRON_DOOR
     NAME-KEY: SETTINGS.MENU.PASSWORD-NAME
     LORE-KEY: SETTINGS.MENU.PASSWORD-LORE

@@ -1,93 +1,137 @@
 # *************************************
 # *      IoriProxy | Permissions      *
 # *************************************
-# ~ Nodos de permiso. commands.yml solo tiene labels/aliases.
+# ~ Nodo de permiso que pide cada función. A la izquierda la función, a la derecha el nodo.
+# ~ Cambia solo el nodo. "" = lo puede usar cualquier jugador, sin permiso. Los nombres y alias de los comandos están en commands.yml.
 
 # ────────────────────────────
 # PERMISSIONS
 # ────────────────────────────
 PERMISSIONS:
-  # ── Core ──
+  # — CORE —————————————————————
+  # ~ Comando principal /ioriproxy (incluye recargar)
   RELOAD: ioriproxy.reload
+  # ~ /redistest
   REDISTEST: ioriproxy.redistest
 
-  # ── Routing / servers ──
+  # — SERVIDORES ———————————————
+  # ~ /send
   SEND: ioriproxy.send
+  # ~ Enviar a otros jugadores con /send
   SEND-OTHER: ioriproxy.send.other
+  # ~ /goto
   GOTO: ioriproxy.goto
+  # ~ /find
   FIND: ioriproxy.find
-  WHEREIS: ioriproxy.find
+  # ~ /servers
   SERVERS: ioriproxy.servers
-  HUB: ioriproxy.hub
+  # ~ /hub
+  HUB: ""
 
-  # ── Player ──
-  PLAYTIME: ioriproxy.playtime
+  # — JUGADORES ————————————————
+  # ~ /playtime propio
+  PLAYTIME: ""
+  # ~ /playtime de otros jugadores
   PLAYTIME-OTHER: ioriproxy.playtime.others
-  PING: ioriproxy.ping
+  # ~ /ping propio
+  PING: ""
+  # ~ /ping de otros jugadores
   PING-OTHER: ioriproxy.ping.other
-  FRIENDS: ioriproxy.friends
-  GLIST: ioriproxy.glist
+  # ~ /friend
+  FRIENDS: ""
+  # ~ /glist
+  GLIST: ""
+  # ~ /announce
   ANNOUNCE: ioriproxy.announce
+  # ~ /alert
   ALERT: ioriproxy.alert
+  # ~ /seen
   SEEN: ioriproxy.seen
-  SEEN-ADMIN: ioriproxy.seen.admin
+  # ~ Ver la IP en /seen
   SEEN-IPADDRESS: ioriproxy.seen.ipaddress
-  SEEN-COUNTRY: ioriproxy.seen.country
-  PROFILE: ioriproxy.profile
+  # ~ /profile propio
+  PROFILE: ""
+  # ~ /profile de otros jugadores
   PROFILE-OTHER: ioriproxy.profile.other
-  SYNC: ioriproxy.sync
-  UNSYNC: ioriproxy.unsync
+  # ~ /sync
+  SYNC: ""
+  # ~ /unsync
+  UNSYNC: ""
+  # ~ /alts
   ALTS: ioriproxy.alts
+  # ~ /transfer
   TRANSFER: ioriproxy.transfer
+  # ~ Recibir avisos de servidores caídos o recuperados
   SERVER-HEALTH: ioriproxy.server.health
 
-  # ── Staff ──
+  # — STAFF ————————————————————
+  # ~ Marca al jugador como staff
   STAFF: ioriproxy.staff
-  STAFF-LIST: ioriproxy.staff.list
-  STAFFAUTH: ioriproxy.staffauth.approve
+  # ~ /stafflist
+  STAFFLIST: ioriproxy.stafflist
+  # ~ Recibir avisos de entradas, salidas, cambios de servidor, /send, mantenimiento y multicuentas
   ALERTS: ioriproxy.alerts
+  # ~ Escribir en el chat del staff
   STAFFCHAT-SEND: ioriproxy.staffchat.send
+  # ~ Leer el chat del staff
   STAFFCHAT-RECEIVE: ioriproxy.staffchat.receive
+  # ~ Escribir en el chat de administración
   ADMINCHAT-SEND: ioriproxy.adminchat.send
+  # ~ Leer el chat de administración
   ADMINCHAT-RECEIVE: ioriproxy.adminchat.receive
+  # ~ /analytics
   ANALYTICS: ioriproxy.analytics
+  # ~ Ver los mensajes privados entre amigos
   FRIENDS-SPY: ioriproxy.friends.spy
+  # ~ /friend broadcast
   FRIENDS-BROADCAST: ioriproxy.friends.broadcast
 
-  # ── Maintenance / blacklist ──
+  # — MANTENIMIENTO Y BLACKLIST ———
+  # ~ /maintenance, incluida su whitelist
   MAINTENANCE: ioriproxy.maintenance
-  WHITELIST: ioriproxy.whitelist
+  # ~ /blacklist y /unblacklist
   BLACKLIST: ioriproxy.blacklist
 
-  # ── Moderation ──
-  REPORT-SEND: ioriproxy.report.send
+  # — MODERACIÓN ———————————————
+  # ~ /report
+  REPORT-SEND: ""
+  # ~ Recibir los reportes y usar /reports
   REPORT-RECEIVE: ioriproxy.report.receive
+  # ~ Resolver reportes: /reports resolve
   REPORT-RESOLVE: ioriproxy.report.resolve
+  # ~ No mostrar el título en pantalla al llegar un reporte
   REPORT-TITLE-BYPASS: ioriproxy.report.title.bypass
-  REQUEST-SEND: ioriproxy.request.send
+  # ~ /request
+  REQUEST-SEND: ""
+  # ~ Recibir las peticiones de ayuda
   REQUEST-RECEIVE: ioriproxy.request.receive
+  # ~ Responder peticiones: /request reply (también permite move)
   REQUEST-REPLY: ioriproxy.request.reply
+  # ~ /request move
   REQUEST-MOVE: ioriproxy.request.move
 
-  # ── Content ──
+  # — CONTENIDO ————————————————
+  # ~ /stream
   STREAM: ioriproxy.stream
+  # ~ /youtube
   YOUTUBE: ioriproxy.youtube
+  # ~ /donation y /ggwave
   DONATIONS: ioriproxy.donations
 
 # ────────────────────────────
 # EXTRA-PERMISSIONS
 # ────────────────────────────
 EXTRA-PERMISSIONS:
-  # ── Bypass ──
-  MAINTENANCE-BYPASS: ioriproxy.maintenance.bypass
+  # — BYPASS ———————————————————
+  # ~ Saltarse el filtro de comandos de settings.yml
   COMMANDWHITELIST-BYPASS: ioriproxy.commandwhitelist.bypass
+  # ~ Recibir un aviso cuando alguien intenta usar un comando bloqueado
   COMMANDWHITELIST-NOTIFY: ioriproxy.commandwhitelist.notify
 
-  # ── Friends limits ──
-  FRIENDS-LIMIT-VIP: ioriproxy.friends.limit.vip
-  FRIENDS-LIMIT-STAFF: ioriproxy.friends.limit.staff
+  # — LÍMITE DE AMIGOS —————————
 
-  # ── Staff ranks (display fallback sin LuckPerms) ──
+  # — RANGOS DE STAFF ——————————
+  # ~ Solo se usan si STAFF.GROUPS (abajo) está vacío.
   STAFF-ADMIN: ioriproxy.staff.admin
   STAFF-MOD: ioriproxy.staff.mod
   STAFF-HELPER: ioriproxy.staff.helper
@@ -95,7 +139,7 @@ EXTRA-PERMISSIONS:
 # ────────────────────────────
 # STAFF
 # ────────────────────────────
-# ~ Rango → permiso para /staff list y staff chat (LP prefix manda si hay LuckPerms)
+# ~ Rangos de staff y su permiso. Quien tenga alguno de estos permisos cuenta como staff.
 STAFF:
   GROUPS:
     ADMIN: ioriproxy.staff.admin

@@ -3,6 +3,7 @@ package us.iorilabs.proxy.storage;
 import static us.iorilabs.proxy.storage.MigrationStep.column;
 import static us.iorilabs.proxy.storage.MigrationStep.index;
 import static us.iorilabs.proxy.storage.MigrationStep.sql;
+import static us.iorilabs.proxy.storage.MigrationStep.uniqueIndex;
 import static us.iorilabs.proxy.storage.MigrationStep.widenVarchar;
 
 import java.util.List;
@@ -66,7 +67,21 @@ public final class SchemaCatalog {
                 ),
                 index("ic_discord_sync_codes", "idx_ic_discord_sync_codes_uuid", "uuid")
             ),
-            Migration.of(SHARED, 3, "discord sync codes wider OTC", widenVarchar("ic_discord_sync_codes", "code", 32))
+            Migration.of(SHARED, 3, "discord sync codes wider OTC", widenVarchar("ic_discord_sync_codes", "code", 32)),
+            Migration.of(
+                SHARED,
+                4,
+                "punishments network id (one row per network event)",
+                column("ic_punishments", "network_id", "VARCHAR(36)"),
+                uniqueIndex("ic_punishments", "uq_ic_punishments_network", "network_id")
+            ),
+            Migration.of(
+                SHARED,
+                5,
+                "punishments: who removed it and when",
+                column("ic_punishments", "revoked_by", "VARCHAR(32)"),
+                column("ic_punishments", "revoked_at", "BIGINT")
+            )
         );
     }
 
@@ -303,6 +318,66 @@ public final class SchemaCatalog {
                 column("ip_staff_sessions", "step_up_expires_at", "BIGINT"),
                 column("ip_staff_accounts", "trust_vpn", "TINYINT(1) NOT NULL DEFAULT 0"),
                 column("ip_staff_accounts", "trust_expires_at", "BIGINT")
+            ),
+            Migration.of(
+                PROXY,
+                7,
+                "donations, discord tickets, discord giveaways",
+                sql(
+                    """
+                    CREATE TABLE IF NOT EXISTS ip_donations (
+                      external_id VARCHAR(64) NOT NULL PRIMARY KEY,
+                      player_name VARCHAR(32) NOT NULL,
+                      package_name VARCHAR(255) NOT NULL,
+                      cents BIGINT NOT NULL,
+                      mode VARCHAR(64) NOT NULL,
+                      created_at BIGINT NOT NULL
+                    )
+                    """
+                ),
+                index("ip_donations", "idx_ip_donations_created", "created_at"),
+                sql(
+                    """
+                    CREATE TABLE IF NOT EXISTS ip_tickets (
+                      id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                      channel_id VARCHAR(32),
+                      owner_id VARCHAR(32) NOT NULL,
+                      category VARCHAR(64) NOT NULL,
+                      status VARCHAR(16) NOT NULL,
+                      claimed_by VARCHAR(32),
+                      closed_by VARCHAR(32),
+                      opened_at BIGINT NOT NULL,
+                      closed_at BIGINT
+                    )
+                    """
+                ),
+                index("ip_tickets", "idx_ip_tickets_channel", "channel_id"),
+                index("ip_tickets", "idx_ip_tickets_owner", "owner_id, status"),
+                sql(
+                    """
+                    CREATE TABLE IF NOT EXISTS ip_giveaways (
+                      id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                      channel_id VARCHAR(32) NOT NULL,
+                      message_id VARCHAR(32),
+                      prize VARCHAR(255) NOT NULL,
+                      winners INT NOT NULL,
+                      host_id VARCHAR(32) NOT NULL,
+                      ends_at BIGINT NOT NULL,
+                      status VARCHAR(16) NOT NULL
+                    )
+                    """
+                ),
+                index("ip_giveaways", "idx_ip_giveaways_due", "status, ends_at"),
+                sql(
+                    """
+                    CREATE TABLE IF NOT EXISTS ip_giveaway_entries (
+                      giveaway_id BIGINT NOT NULL,
+                      user_id VARCHAR(32) NOT NULL,
+                      won TINYINT(1) NOT NULL DEFAULT 0,
+                      PRIMARY KEY (giveaway_id, user_id)
+                    )
+                    """
+                )
             )
         );
     }
@@ -389,7 +464,23 @@ public final class SchemaCatalog {
                 index("ic_grants", "idx_ic_grants_rank", "rank_id")
             ),
             Migration.of(CORE, 3, "discord links owned by shared (noop)"),
-            Migration.of(CORE, 4, "discord sync codes owned by shared (noop)")
+            Migration.of(CORE, 4, "discord sync codes owned by shared (noop)"),
+            Migration.of(
+                CORE,
+                5,
+                "player profile (network-wide per-player fields)",
+                sql(
+                    """
+                    CREATE TABLE IF NOT EXISTS ic_player_profile (
+                      player_uuid VARCHAR(36) NOT NULL,
+                      field VARCHAR(48) NOT NULL,
+                      field_value TEXT,
+                      updated_at BIGINT NOT NULL,
+                      PRIMARY KEY (player_uuid, field)
+                    )
+                    """
+                )
+            )
         );
     }
 }

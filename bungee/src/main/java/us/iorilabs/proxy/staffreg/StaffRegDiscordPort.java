@@ -1,5 +1,6 @@
 package us.iorilabs.proxy.staffreg;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.HashMap;
 import java.util.Map;
@@ -35,6 +36,18 @@ public final class StaffRegDiscordPort implements DiscordPort {
         this.redis = redis;
         this.logger = logger;
         this.bridgeSecret = bridgeSecret == null ? "" : bridgeSecret;
+    }
+
+    public boolean available() {
+        if (bot != null && bot.ready()) return true;
+        return (
+            redis != null &&
+            redis.isConnected() &&
+            config != null &&
+            config.enabled() &&
+            config.bridge() != null &&
+            config.bridge().enabled()
+        );
     }
 
     @Override
@@ -81,6 +94,17 @@ public final class StaffRegDiscordPort implements DiscordPort {
             }
         }
         payload.add("placeholders", placeholders);
+        if (request.buttons() != null && !request.buttons().isEmpty()) {
+            JsonArray buttons = new JsonArray();
+            for (DiscordButtonDto button : request.buttons()) {
+                JsonObject entry = new JsonObject();
+                entry.addProperty("id", button.signedCustomId());
+                entry.addProperty("label", button.label());
+                entry.addProperty("style", button.style());
+                buttons.add(entry);
+            }
+            payload.add("buttons", buttons);
+        }
 
         String body = payload.toString();
         JsonObject envelope = new JsonObject();
@@ -91,7 +115,7 @@ public final class StaffRegDiscordPort implements DiscordPort {
         }
 
         redis.withJedis(jedis -> {
-            jedis.publish(config.bridge().channelIn(), envelope.toString());
+            jedis.publish(config.bridge().channelIn(), redis.sign(envelope.toString()));
             return null;
         });
     }
@@ -107,7 +131,7 @@ public final class StaffRegDiscordPort implements DiscordPort {
     ) {
         DiscordEmbedDto dto = request.embed();
         Map<String, String> map = placeholdersFrom(request);
-        if (dto != null) {
+        if (dto != null && (dto.templateKey() == null || dto.templateKey().isBlank())) {
             DiscordConfig.EmbedTemplate template = new DiscordConfig.EmbedTemplate(
                 dto.color(),
                 dto.authorName(),

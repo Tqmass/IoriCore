@@ -40,7 +40,16 @@ public final class PunishmentYamlStore {
             return;
         }
         yaml = YamlConfiguration.loadConfiguration(file);
-        nextId.set(Math.max(1L, yaml.getLong("NEXT-ID", 1L)));
+        long next = Math.max(1L, yaml.getLong("NEXT-ID", 1L));
+        ConfigurationSection entries = yaml.getConfigurationSection("ENTRIES");
+        if (entries != null) {
+            for (String key : entries.getKeys(false)) {
+                try {
+                    next = Math.max(next, Long.parseLong(key) + 1L);
+                } catch (NumberFormatException ignored) {}
+            }
+        }
+        nextId.set(next);
     }
 
     public synchronized Optional<Punishment> load(long id) {
@@ -67,8 +76,10 @@ public final class PunishmentYamlStore {
 
         if (punishment.id() <= 0L) {
             punishment.id(nextId.getAndIncrement());
-            yaml.set("NEXT-ID", nextId.get());
+        } else {
+            nextId.accumulateAndGet(punishment.id() + 1L, Math::max);
         }
+        yaml.set("NEXT-ID", nextId.get());
 
         String path = "ENTRIES." + punishment.id();
         yaml.set(path + ".TYPE", punishment.type() == null ? PunishmentType.WARN.name() : punishment.type().name());
@@ -84,6 +95,8 @@ public final class PunishmentYamlStore {
         yaml.set(path + ".CREATED-AT", punishment.createdAt());
         yaml.set(path + ".EXPIRES-AT", punishment.expiresAt());
         yaml.set(path + ".SILENT", punishment.silent());
+        yaml.set(path + ".REVOKED-BY", punishment.revokedBy());
+        yaml.set(path + ".REVOKED-AT", punishment.revokedAt() > 0L ? punishment.revokedAt() : null);
         saveQuiet();
     }
 
@@ -96,7 +109,7 @@ public final class PunishmentYamlStore {
         Punishment best = null;
         for (String key : entries.getKeys(false)) {
             ConfigurationSection section = entries.getConfigurationSection(key);
-            if (section == null) continue;
+            if (section == null || !targetId.toString().equalsIgnoreCase(section.getString("TARGET-UUID"))) continue;
 
             long id;
             try {
@@ -137,7 +150,9 @@ public final class PunishmentYamlStore {
                 .reason(section.getString("REASON", "No reason provided"))
                 .createdAt(section.getLong("CREATED-AT", 0L))
                 .expiresAt(section.getLong("EXPIRES-AT", 0L))
-                .silent(section.getBoolean("SILENT", false));
+                .silent(section.getBoolean("SILENT", false))
+                .revokedBy(section.getString("REVOKED-BY"))
+                .revokedAt(section.getLong("REVOKED-AT", 0L));
             return punishment;
         } catch (Exception ex) {
             logger.log(Level.WARNING, "Bad punishment YAML entry id=" + id, ex);

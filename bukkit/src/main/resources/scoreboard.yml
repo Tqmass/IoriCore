@@ -1,26 +1,36 @@
 # *************************************
-# *     IoriCore | Scoreboard         *
+# *       IoriCore | Scoreboard       *
 # *************************************
+# ~ Panel lateral que ve cada jugador.
+# ~ Se activa con MODULES.SCOREBOARD en settings.yml. Aplica cambios con /ioricore reload.
 
 # ────────────────────────────
 # GENERAL SETTINGS
 # ────────────────────────────
+# ~ Cada cuántos ticks se refresca (20 ticks = 1s, mínimo 20).
+# ~ No se usa mientras haya animaciones en ANIMATIONS: entonces se refresca en cada tick.
 UPDATE-TICKS: 20
+# ~ true = oculta los números rojos de la derecha en Lunar Client (necesita el plugin Apollo).
 DISABLE-LUNAR-NUMBERS: true
+# ~ Diseño de STYLES que ve quien no ha elegido otro.
 DEFAULT-SCOREBOARD-STYLE: LOBBY
 
 # ────────────────────────────
-# PLACEHOLDERS
+# STYLES
 # ────────────────────────────
-# ~ Internal: {player} {online} {max} {server} {ping} {world}
-# ~ Custom: {friends} {coins} {kills} {deaths} {playtime} {balance} {gems} {credits}
-# ~ Profile: {first_join} {last_join} {first_connection}
-# ~ Rank: <rank> {rank_display} {rank_prefix} {rank_suffix}
-# ~ Time: <time> <time:HH:mm:ss> <time:dd.MM.yyyy> <time:dd/MM/yyyy>
-# ~ Server: <server_NAME> <server_NAME_online> <server_NAME_max> <server_NAME_version>
-# ~ External PAPI: %player_ping% %server_time_dd.MM.yyyy% %luckperms_prefix% …
-# ~ Anim: <animation:ID> · INTERVAL = ticks por frame (20 = 1s)
-
+# ~ Cada bloque es un diseño con nombre libre (LOBBY, …). Dentro de cada uno:
+#   · MODERN: lo ven los clientes 1.13 o superior · LEGACY: los clientes 1.12.2 o inferior
+#   · TITLE: título del panel · LINES: líneas, de arriba abajo ("" = línea vacía)
+# ~ Placeholders:
+#   · Jugador: {player} {ping} {world}
+#   · Servidor: {server} {online} {max} {brand} {mode} {promo}
+#   · Rango: {rank} {rank_prefix} {rank_suffix} {rank_color}
+#   · Economía: {balance} {coins} (iguales; necesitan MODULES.ECONOMY)
+#   · Hora: <time> <time:HH:mm> <time:dd/MM/yyyy>
+#   · Animación: <animation:ID> (ID de ANIMATIONS, más abajo)
+#   · Estadísticas: {kills} {deaths} (de este servidor) {playtime} {friends} {first_join} {last_join}
+#     Con la misma MySQL que el proxy son las de toda la network; si no, las de este servidor.
+# ~ También admite PlaceholderAPI si está instalado (ej. %luckperms_prefix%).
 STYLES:
   LOBBY:
     MODERN:
@@ -46,7 +56,7 @@ STYLES:
         - ""
         - " &f¡Hola &c@{player}&f!"
         - ""
-        - " &c❘ &fRango: &c&lPOBRE"
+        - " &c❘ &fRango: {rank_color}{rank}"
         - "<animation:PLAYER_CURRENCY>"
         - ""
         - " &c● &fAmigos: &c{friends}"
@@ -55,6 +65,12 @@ STYLES:
         - ""
         - " &7&oplay.royalctw.club"
 
+# ────────────────────────────
+# ANIMATIONS
+# ────────────────────────────
+# ~ Textos que cambian solos. Se usan en STYLES con <animation:ID>.
+#   · INTERVAL: ticks que dura cada texto (20 ticks = 1s)
+#   · FRAMES: textos que se muestran en orden y en bucle; admiten placeholders
 ANIMATIONS:
   SERVER_NAME:
     INTERVAL: 6
@@ -77,5 +93,5 @@ ANIMATIONS:
   PLAYER_CURRENCY:
     INTERVAL: 40
     FRAMES:
-      - " &c❘ &fCréditos: &c{credits} &6⛃"
-      - " &c❘ &fGemas: &a{gems} &2◆"
+      - " &c❘ &fRoyales: &c{balance} &6⛃"
+      - " &c❘ &fJugado: &a{playtime} &2⌚"

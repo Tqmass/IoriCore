@@ -6,7 +6,9 @@ import org.bukkit.plugin.messaging.PluginMessageListener;
 import us.iorilabs.api.messaging.ClientProtocolPayload;
 import us.iorilabs.api.messaging.PluginChannels;
 import us.iorilabs.api.messaging.PluginMessageType;
+import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
+import us.iorilabs.bukkit.modules.staffauth.StaffAuthEnforceModule;
 
 public final class PluginMessagingBridge implements PluginMessageListener {
 
@@ -51,6 +53,10 @@ public final class PluginMessagingBridge implements PluginMessageListener {
                 PluginMessageType.HANDSHAKE_PONG.id(),
             });
             case STAFF_AUTH_SESSION -> {
+                StaffAuthEnforceModule staffAuth =
+                    plugin.modules() == null ? null : plugin.modules().get(ModuleId.STAFF_AUTH);
+                if (message.length < 2 || staffAuth == null || staffAuth.service() == null) return;
+                staffAuth.service().acceptProxySession(player.getUniqueId(), message[1] == 1);
             }
             case CLIENT_PROTOCOL -> {
                 int protocol = ClientProtocolPayload.decode(message);

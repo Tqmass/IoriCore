@@ -38,31 +38,72 @@ public final class EconomySql {
     }
 
     public void save(UUID uuid, double balance) {
-        if (!persist || uuid == null || storage == null || !storage.isConnected()) return;
+        if (!usable(uuid)) return;
 
         try (
             Connection connection = storage.connection();
             PreparedStatement ps = connection.prepareStatement(
-                "MERGE INTO ic_balances (player_uuid, balance) KEY (player_uuid) VALUES (?, ?)"
+                "INSERT INTO ic_balances (player_uuid, balance) VALUES (?, ?) " +
+                    "ON DUPLICATE KEY UPDATE balance = VALUES(balance)"
             )
         ) {
             ps.setString(1, uuid.toString());
             ps.setDouble(2, balance);
             ps.executeUpdate();
-        } catch (Exception mergeEx) {
+        } catch (Exception ex) {
+            logger.log(Level.WARNING, "Economy SQL save failed · " + uuid, ex);
+        }
+    }
+
+    public void add(UUID uuid, double amount, double startingBalance) {
+        if (!usable(uuid)) return;
+
+        try (
+            Connection connection = storage.connection();
+            PreparedStatement ps = connection.prepareStatement(
+                "INSERT INTO ic_balances (player_uuid, balance) VALUES (?, ?) " +
+                    "ON DUPLICATE KEY UPDATE balance = balance + ?"
+            )
+        ) {
+            ps.setString(1, uuid.toString());
+            ps.setDouble(2, startingBalance + amount);
+            ps.setDouble(3, amount);
+            ps.executeUpdate();
+        } catch (Exception ex) {
+            logger.log(Level.WARNING, "Economy SQL deposit failed · " + uuid, ex);
+        }
+    }
+
+    public boolean take(UUID uuid, double amount, double startingBalance) {
+        if (!usable(uuid)) return false;
+
+        try (Connection connection = storage.connection()) {
             try (
-                Connection connection = storage.connection();
-                PreparedStatement upsert = connection.prepareStatement(
-                    "INSERT INTO ic_balances (player_uuid, balance) VALUES (?, ?) " +
-                        "ON DUPLICATE KEY UPDATE balance = VALUES(balance)"
+                PreparedStatement seed = connection.prepareStatement(
+                    "INSERT IGNORE INTO ic_balances (player_uuid, balance) VALUES (?, ?)"
                 )
             ) {
-                upsert.setString(1, uuid.toString());
-                upsert.setDouble(2, balance);
-                upsert.executeUpdate();
-            } catch (Exception ex) {
-                logger.log(Level.WARNING, "Economy SQL save failed · " + uuid, ex);
+                seed.setString(1, uuid.toString());
+                seed.setDouble(2, startingBalance);
+                seed.executeUpdate();
             }
+            try (
+                PreparedStatement ps = connection.prepareStatement(
+                    "UPDATE ic_balances SET balance = balance - ? WHERE player_uuid = ? AND balance >= ?"
+                )
+            ) {
+                ps.setDouble(1, amount);
+                ps.setString(2, uuid.toString());
+                ps.setDouble(3, amount);
+                return ps.executeUpdate() == 1;
+            }
+        } catch (Exception ex) {
+            logger.log(Level.WARNING, "Economy SQL withdraw failed · " + uuid, ex);
+            return false;
         }
+    }
+
+    public boolean usable(UUID uuid) {
+        return persist && uuid != null && storage != null && storage.isConnected();
     }
 }

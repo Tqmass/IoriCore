@@ -48,10 +48,10 @@ public final class StaffPasswordHasher {
 
     public static String hmacIp(String ip, String pepper) {
         if (ip == null || ip.isBlank()) return "";
-        String material = (pepper == null ? "" : pepper) + "|" + ip.trim();
         try {
+            if (pepper != null && !pepper.isBlank()) return BridgeEventSigner.sign(pepper, ip.trim());
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest(material.getBytes(StandardCharsets.UTF_8));
+            byte[] hash = digest.digest(ip.trim().getBytes(StandardCharsets.UTF_8));
             return Base64.getEncoder().encodeToString(hash);
         } catch (Exception ex) {
             return "";

@@ -22,6 +22,13 @@ public interface MigrationStep {
         };
     }
 
+    static MigrationStep uniqueIndex(String table, String name, String columns) {
+        return (connection, dialect) -> {
+            if (indexExists(connection, table, name)) return;
+            executeTolerant(connection, "CREATE UNIQUE INDEX " + name + " ON " + table + " (" + columns + ")");
+        };
+    }
+
     static MigrationStep column(String table, String column, String definition) {
         return (connection, dialect) -> {
             if (columnExists(connection, table, column)) return;

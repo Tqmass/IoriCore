@@ -38,7 +38,8 @@ public enum NetworkEventType {
     DISCORD_LINK_UPDATE,
     STAFF_AUTH_REQUEST,
     STAFF_AUTH_RESPONSE,
-    STAFF_AUTH_SESSION;
+    STAFF_AUTH_SESSION,
+    COMMAND_EXECUTE;
 
     public String id() {
         return name();

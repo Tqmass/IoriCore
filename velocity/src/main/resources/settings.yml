@@ -1,87 +1,126 @@
 # *************************************
 # *       IoriProxy | Settings        *
 # *************************************
+# ~ Ajustes generales del proxy: idioma, módulos, límites y anuncios.
+# ~ Los textos se editan en messages/{lang}.yml y los comandos en commands.yml.
 
 # ────────────────────────────
 # SETTINGS
 # ────────────────────────────
 SETTINGS:
-  CONFIG-VERSION: 1
+  # ~ Idioma de los mensajes: ES | EN (carga messages/{lang}.yml)
   LANGUAGE: ES
+  # ~ true = registros extra en consola y comando /redistest disponible
   DEBUG: false
-  # ~ Id único de este proxy en Redis (origen de eventos). Distinto en cada proxy de la red.
+  # ~ Nombre de este proxy en Redis. Debe ser distinto en cada proxy de la red.
   PROXY-ID: proxy-1
-  # ~ Versión MC máxima que usa messages/legacy y MOTD/announcements LEGACY
-  # ~ Legacy UI = 1.12.2 hardcoded (ProtocolVersions.LEGACY_MAX_PROTOCOL); clave ignorada
-  LEGACY-MAX-VERSION: 1.12.2
 
 # ────────────────────────────
 # MODULES
 # ────────────────────────────
+# ~ Enciende (true) o apaga (false) cada función. Al apagarla, sus comandos dejan de registrarse.
 MODULES:
+  # ~ Módulo base: solo muestra en consola el estado del almacenamiento y de Redis
   CORE: true
+  # ~ Comando /maintenance (maintenance.yml)
   MAINTENANCE: true
+  # ~ Texto de la lista de servidores (motd.yml)
   MOTD: true
+  # ~ Comando /hub (fallback.yml)
   LOBBY: true
-  MULTILOBBY: true
+  # ~ Amigos: /friend
   FRIENDS: true
+  # ~ Tiempo jugado: /playtime
   PLAYTIME: true
+  # ~ Estadísticas de la red: /analytics
   ANALYTICS: true
+  # ~ Chat del staff: /staffchat
   STAFFCHAT: true
+  # ~ Chat de administración: /adminchat
   ADMINCHAT: true
+  # ~ Anuncios automáticos (sección ANNOUNCEMENTS)
   ANNOUNCEMENTS: true
+  # ~ Avisos de directos y vídeos: /stream y /youtube
   STREAM: true
+  # ~ Reportes de jugadores: /report y /reports
   REPORT: true
+  # ~ Pedir ayuda al staff: /request
   HELPOP: true
+  # ~ Comando /ping
   PING: true
+  # ~ Comandos /blacklist y /unblacklist
   BLACKLIST: true
+  # ~ Filtro de comandos (sección COMMAND-WHITELIST)
   COMMAND-WHITELIST: true
+  # ~ Anuncio de donaciones: /donation (donations.yml)
   DONATIONS: true
+  # ~ Oleada de "gg" tras una donación: /ggwave (donations.yml)
   GGWAVE: true
+  # ~ Webhook de estado periódico (webhooks/status.yml) y vínculo con /sync
   DISCORD: true
+  # ~ Placeholders del proxy, también dentro de los anuncios
   PLACEHOLDERS: true
+  # ~ Comandos /send, /goto y /servers
   SEND: true
+  # ~ Comando /find
   WHEREIS: true
+  # ~ Detección de multicuentas por IP: /alts
   ALTS: true
+  # ~ Pasar los datos de una cuenta a otra: /transfer
   TRANSFER: true
+  # ~ Avisa al staff cuando un servidor se cae o vuelve
   SERVER-HEALTH: true
+  # ~ Comunicación directa entre el proxy y los servidores
   PLUGIN-MESSAGING: true
+  # ~ Login de staff: /staffauth y /staffreg. Se configura en discord.yml (AUTH). Requiere MYSQL
   STAFF-AUTH: true
+  # ~ Comprueba baneos y silencios en la base de datos (requiere MYSQL)
   PUNISHMENTS: true
 
 # ────────────────────────────
 # PLAYTIME
 # ────────────────────────────
 PLAYTIME:
-  # ~ Cada cuántos segundos se guarda el tiempo online
+  # ~ Cada cuántos segundos se guarda el tiempo jugado (mínimo 15)
   FLUSH-INTERVAL-SECONDS: 60
-  # ~ Seguir contando en memoria si la DB no responde
+  # ~ true = seguir contando en memoria si la base de datos no responde
   MEMORY-FALLBACK: true
 
 # ────────────────────────────
 # COOLDOWNS
 # ────────────────────────────
+# ~ Segundos de espera entre usos, por jugador. 0 = sin espera.
 COOLDOWNS:
+  # ~ /report
   REPORT: 30
+  # ~ /request
   HELPOP: 20
+  # ~ /stream y /youtube
   STREAM: 60
+  # ~ Enviar solicitudes de amistad
   FRIENDS-REQUEST: 10
 
 # ────────────────────────────
 # NOTIFICATIONS
 # ────────────────────────────
+# ~ Avisos en el chat sobre tus amigos: true = se envían.
 NOTIFICATIONS:
   FRIENDS:
+    # ~ Un amigo entra a la red
     JOIN: true
+    # ~ Un amigo sale de la red
     QUIT: true
+    # ~ Un amigo cambia de servidor
     SERVER-SWITCH: true
 
 # ────────────────────────────
 # FRIENDS
 # ────────────────────────────
 FRIENDS:
+  # ~ true = pedir confirmación antes de eliminar a un amigo
   CONFIRM-REMOVE: true
-  # ~ Límite base. Los grupos abajo pisan si el jugador tiene el permiso (gana el MAX más alto).
+  # ~ Máximo de amigos. DEFAULT es para todos; quien tenga el PERMISSION de un grupo usa su MAX.
+  # ~ Con varios grupos gana el MAX más alto. Puedes añadir más grupos con el mismo formato.
   MAX-FRIENDS:
     DEFAULT: 50
     GROUPS:
@@ -95,14 +134,17 @@ FRIENDS:
 # ────────────────────────────
 # COMMAND-WHITELIST
 # ────────────────────────────
-# ~ Qué comandos puede usar / tab-completar cada grupo. Bypass: permissions.yml
+# ~ Qué comandos puede usar y autocompletar cada grupo de jugadores.
+# ~ Quien tenga COMMANDWHITELIST-BYPASS (permissions.yml) se salta todo el filtro.
 COMMAND-WHITELIST:
-  # ~ WHITELIST = solo lo listado | BLACKLIST = todo menos GLOBAL-BLOCKED
+  # ~ WHITELIST = solo se permite lo que listan los grupos
+  # ~ BLACKLIST = se permite todo menos GLOBAL-BLOCKED (salvo que un grupo lo liste)
   MODE: WHITELIST
-  # ~ PROXY = WHITELIST solo filtra comandos de IoriProxy (los de los backends pasan) | ALL = filtra todo
-  # ~ GLOBAL-BLOCKED se aplica siempre, en cualquier SCOPE.
+  # ~ Solo para WHITELIST. PROXY = filtra los comandos de IoriProxy; los demás pasan | ALL = filtra todos
   SCOPE: PROXY
+  # ~ true = no sugerir con TAB los comandos para los que no hay permiso
   HIDE-WITHOUT-PERMISSION: true
+  # ~ Comandos bloqueados. En WHITELIST se bloquean incluso a los grupos con "*".
   GLOBAL-BLOCKED:
     - plugins
     - pl
@@ -111,11 +153,7 @@ COMMAND-WHITELIST:
     - about
     - "?"
     - icanhasbukkit
-    - bukkit:plugins
-    - bukkit:pl
-    - bukkit:version
-    - bukkit:ver
-    - minecraft:help
+  # ~ PERMISSION = quién pertenece al grupo (sin PERMISSION = todos). COMMANDS = sin barra; "*" = todos.
   GROUPS:
     DEFAULT:
       COMMANDS:
@@ -128,8 +166,9 @@ COMMAND-WHITELIST:
         - report
         - request
         - glist
-        - seen
-        - announce
+        - profile
+        - sync
+        - unsync
     STAFF:
       PERMISSION: ioriproxy.staff
       COMMANDS:
@@ -138,14 +177,18 @@ COMMAND-WHITELIST:
 # ────────────────────────────
 # ANNOUNCEMENTS
 # ────────────────────────────
-# ~ Textos por modalidad en messages/{lang}.yml → ANNOUNCEMENTS.<MODO>
-# ~ Modern 1.16+: messages/{lang}.yml | Legacy 1.8–1.12: messages/legacy/{lang}.yml
-# ~ Modo = nombre servidor sin -N (lobby-1 → LOBBY). Si no hay lista del modo → DEFAULT.
-# ~ RANDOM mezcla el orden por modalidad. SERVERS [] = todos (filtro opcional extra).
+# ~ Anuncios automáticos. Textos en messages/{lang}.yml → ANNOUNCEMENTS.<MODO>
+# ~ (hasta 1.12.2: messages/legacy/{lang}.yml).
+# ~ MODO = nombre del servidor sin el número final (lobby-1 → LOBBY). Si no existe se usa DEFAULT.
 ANNOUNCEMENTS:
+  # ~ Segundos entre anuncios (mínimo 5)
   INTERVAL-SECONDS: 180
+  # ~ true = orden aleatorio | false = en el orden de la lista
   RANDOM: true
+  # ~ Servidores donde se muestran. [] = todos.
   SERVERS: []
+  # ~ Sonido al anunciar. LEGACY = clientes hasta 1.12.2 | MODERN = 1.13 o superior
+  # ~ VOLUME y PITCH: 1.0 = normal
   SOUND:
     ENABLED: true
     LEGACY: note.pling
@@ -157,13 +200,16 @@ ANNOUNCEMENTS:
 # ANALYTICS
 # ────────────────────────────
 ANALYTICS:
-  # ~ Guardar agregados diarios en la DB configurada
+  # ~ true = guardar un resumen diario en la base de datos
   PERSIST-DAILY-SQL: true
 
 # ────────────────────────────
 # PUNISHMENTS
 # ────────────────────────────
 PUNISHMENTS:
-  # ~ Segundos que se recuerda "no baneado" en el login (0 = sin caché). Los baneados nunca se cachean.
-  # ~ Se invalida al llegar PUNISHMENT_APPLIED / PUNISHMENT_INVALIDATE por Redis.
+  # ~ Segundos que se recuerda que un jugador no está sancionado, para consultar menos la base de datos.
+  # ~ 0 = consultar siempre. Con Redis, una sanción nueva se aplica sin esperar.
   BAN-CHECK-CACHE-SECONDS: 60
+  # ~ Si la base de datos no responde: true = no dejar entrar a nadie | false = dejar entrar.
+  # ~ Los baneados que ya intentaron entrar siguen fuera en los dos casos.
+  DENY-WHEN-DATABASE-FAILS: false

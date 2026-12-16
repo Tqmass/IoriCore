@@ -12,12 +12,8 @@ public final class SettingsConfig {
 
     public SettingsConfig(YamlConfig yaml, YamlConfig discordYaml) {
         this.yaml = yaml;
-        YamlConfig primary = discordYaml.section("BOTS").section("PRIMARY");
-        YamlConfig loose = discordYaml.section("BOT");
-        boolean primaryOn = primary.getBoolean("ENABLED", false) && !primary.getString("TOKEN", "").isBlank();
-        boolean looseOn = loose.getBoolean("ENABLED", false) && !loose.getString("TOKEN", "").isBlank();
-        boolean rootOn = discordYaml.getBoolean("ENABLED", false) && !discordYaml.getString("TOKEN", "").isBlank();
-        this.discordBotEnabled = primaryOn || looseOn || rootOn;
+        this.discordBotEnabled =
+            DiscordConfig.botEnabled(discordYaml) && !DiscordConfig.credential(discordYaml, "TOKEN").isBlank();
     }
 
     public void validate(ConfigValidation validation) {
@@ -65,6 +61,10 @@ public final class SettingsConfig {
 
     public boolean discordBotEnabled() {
         return discordBotEnabled;
+    }
+
+    public boolean banCheckDenyOnError() {
+        return yaml.getBoolean("punishments.deny-when-database-fails", false);
     }
 
     public long banCheckCacheSeconds() {

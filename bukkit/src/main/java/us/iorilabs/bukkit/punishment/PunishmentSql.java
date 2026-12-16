@@ -5,6 +5,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.logging.Level;
@@ -29,7 +31,7 @@ public final class PunishmentSql {
         try (
             Connection connection = storage.connection();
             PreparedStatement ps = connection.prepareStatement(
-                "SELECT id, type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent " +
+                "SELECT id, type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, revoked_by, revoked_at " +
                     "FROM ic_punishments WHERE id = ? LIMIT 1"
             )
         ) {
@@ -42,6 +44,28 @@ public final class PunishmentSql {
             logger.log(Level.WARNING, "Punishment load failed id=" + id, ex);
             return Optional.empty();
         }
+    }
+
+    public List<Punishment> history(UUID targetId, int limit) {
+        List<Punishment> out = new ArrayList<>();
+        if (storage == null || !storage.isConnected() || targetId == null) return out;
+
+        try (
+            Connection connection = storage.connection();
+            PreparedStatement ps = connection.prepareStatement(
+                "SELECT id, type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, revoked_by, revoked_at " +
+                    "FROM ic_punishments WHERE target_uuid = ? ORDER BY created_at DESC, id DESC LIMIT ?"
+            )
+        ) {
+            ps.setString(1, targetId.toString());
+            ps.setInt(2, limit);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) out.add(map(rs));
+            }
+        } catch (Exception ex) {
+            logger.log(Level.WARNING, "Punishment history failed for " + targetId, ex);
+        }
+        return out;
     }
 
     public Optional<Punishment> loadActiveBan(UUID targetId) {
@@ -62,8 +86,9 @@ public final class PunishmentSql {
         try (
             Connection connection = storage.connection();
             PreparedStatement ps = connection.prepareStatement(
-                "SELECT id, type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent " +
+                "SELECT id, type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, revoked_by, revoked_at " +
                     "FROM ic_punishments WHERE target_uuid = ? AND status = ? AND type IN (?, ?) " +
+                    "AND (expires_at IS NULL OR expires_at <= 0 OR expires_at > ?) " +
                     "ORDER BY created_at DESC LIMIT 1"
             )
         ) {
@@ -71,6 +96,7 @@ public final class PunishmentSql {
             ps.setString(2, PunishmentStatus.ACTIVE.name());
             ps.setString(3, primary.name());
             ps.setString(4, secondary.name());
+            ps.setLong(5, System.currentTimeMillis());
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) return Optional.empty();
                 return Optional.of(map(rs));
@@ -95,12 +121,17 @@ public final class PunishmentSql {
         try (
             Connection connection = storage.connection();
             PreparedStatement ps = connection.prepareStatement(
-                "INSERT INTO ic_punishments (type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent) " +
-                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO ic_punishments (type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, network_id) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)",
                 Statement.RETURN_GENERATED_KEYS
             )
         ) {
             bind(ps, punishment);
+            if (punishment.networkId() == null) {
+                ps.setNull(11, Types.VARCHAR);
+            } else {
+                ps.setString(11, punishment.networkId());
+            }
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) punishment.id(keys.getLong(1));
@@ -115,11 +146,14 @@ public final class PunishmentSql {
             Connection connection = storage.connection();
             PreparedStatement ps = connection.prepareStatement(
                 "UPDATE ic_punishments SET type = ?, status = ?, target_uuid = ?, target_name = ?, actor_uuid = ?, " +
-                    "actor_name = ?, reason = ?, created_at = ?, expires_at = ?, silent = ? WHERE id = ?"
+                    "actor_name = ?, reason = ?, created_at = ?, expires_at = ?, silent = ?, revoked_by = ?, revoked_at = ? WHERE id = ?"
             )
         ) {
             bind(ps, punishment);
-            ps.setLong(11, punishment.id());
+            ps.setString(11, punishment.revokedBy());
+            if (punishment.revokedAt() <= 0L) ps.setNull(12, Types.BIGINT);
+            else ps.setLong(12, punishment.revokedAt());
+            ps.setLong(13, punishment.id());
             ps.executeUpdate();
         } catch (Exception ex) {
             logger.log(Level.WARNING, "Punishment update failed id=" + punishment.id(), ex);
@@ -160,7 +194,9 @@ public final class PunishmentSql {
             .reason(rs.getString("reason"))
             .createdAt(rs.getLong("created_at"))
             .expiresAt(rs.getLong("expires_at"))
-            .silent(rs.getInt("silent") == 1);
+            .silent(rs.getInt("silent") == 1)
+            .revokedBy(rs.getString("revoked_by"))
+            .revokedAt(rs.getLong("revoked_at"));
         return punishment;
     }
 

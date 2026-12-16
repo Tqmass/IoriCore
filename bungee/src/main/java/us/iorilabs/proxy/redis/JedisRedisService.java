@@ -24,6 +24,7 @@ import redis.clients.jedis.JedisPool;
 import redis.clients.jedis.JedisPoolConfig;
 import redis.clients.jedis.JedisPubSub;
 import us.iorilabs.api.redis.RedisEnvelope;
+import us.iorilabs.api.redis.RedisSigner;
 import us.iorilabs.proxy.config.RedisConfig;
 import us.iorilabs.proxy.logging.ProxyLogger;
 
@@ -49,6 +50,7 @@ public final class JedisRedisService implements RedisService {
     private volatile JedisPool pool;
     private volatile JedisPubSub pubSub;
     private volatile boolean connected;
+    private volatile long lastRejectLog;
 
     public JedisRedisService(String proxyId, RedisConfig config, ProxyLogger logger) {
         this.proxyId = proxyId;
@@ -95,6 +97,11 @@ public final class JedisRedisService implements RedisService {
         connected = true;
         running.set(true);
         startSubscriber();
+        if (!RedisSigner.enabled(config.signingSecret())) {
+            logger.warn(
+                "Redis SECURITY.SECRET is empty: network events are NOT signed. Set the same secret on every proxy and backend."
+            );
+        }
         logger.success(
             "Redis connected &f" +
                 config.host() +
@@ -152,8 +159,20 @@ public final class JedisRedisService implements RedisService {
     }
 
     private void handleMessage(String message) {
+        String payload = RedisSigner.unwrap(config.signingSecret(), message);
+        if (payload == null) {
+            long now = System.currentTimeMillis();
+            if (now - lastRejectLog > 60_000L) {
+                lastRejectLog = now;
+                logger.warn(
+                    "Redis message rejected: missing or invalid signature (check SECURITY.SECRET on every server)"
+                );
+            }
+            return;
+        }
+
         try {
-            JsonObject json = JsonParser.parseString(message).getAsJsonObject();
+            JsonObject json = JsonParser.parseString(payload).getAsJsonObject();
             RedisEvent event = RedisEvent.fromJson(json);
             if (proxyId.equals(event.originProxyId())) return;
             if (!recentEventIds.add(event.eventId())) return;
@@ -227,7 +246,7 @@ public final class JedisRedisService implements RedisService {
         }
 
         try (Jedis jedis = pool.getResource()) {
-            jedis.publish(config.channel(), gson.toJson(event.toJson()));
+            jedis.publish(config.channel(), RedisSigner.wrap(config.signingSecret(), gson.toJson(event.toJson())));
         } catch (Exception ex) {
             connected = false;
             logger.error("Failed to publish Redis event " + event.type(), ex);
@@ -237,6 +256,21 @@ public final class JedisRedisService implements RedisService {
     @Override
     public void subscribe(String type, RedisEventListener listener) {
         listeners.computeIfAbsent(type, key -> new CopyOnWriteArraySet<>()).add(listener);
+    }
+
+    @Override
+    public boolean secured() {
+        return isConnected() && RedisSigner.enabled(config.signingSecret());
+    }
+
+    @Override
+    public String sign(String message) {
+        return RedisSigner.wrap(config.signingSecret(), message);
+    }
+
+    @Override
+    public String verify(String message) {
+        return RedisSigner.unwrap(config.signingSecret(), message);
     }
 
     @Override

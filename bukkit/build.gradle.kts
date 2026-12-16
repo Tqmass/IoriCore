@@ -21,7 +21,7 @@ tasks.withType<JavaCompile>().configureEach {
 dependencies {
     compileOnly(
         files(
-            "${(findProperty("iori.spigotVersions") as String?) ?: "D:/Minecraft/BuildTools/Spigot Versions"}/spigot-1.8.8.jar"
+            "${rootProject.extra["spigotVersions"]}/spigot-1.8.8.jar"
         )
     )
     implementation(project(":common"))
@@ -38,6 +38,7 @@ dependencies {
     implementation("redis.clients:jedis:5.2.0")
     implementation("org.mindrot:jbcrypt:0.4")
     compileOnly("org.mongodb:mongodb-driver-sync:5.2.1")
+    compileOnly("me.clip:placeholderapi:2.11.6") { isTransitive = false }
 }
 
 tasks.jar {

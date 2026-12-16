@@ -52,6 +52,10 @@ public final class RedisConfig {
         return yaml.getString("authentication.password", "");
     }
 
+    public String signingSecret() {
+        return us.iorilabs.api.redis.RedisSigner.secret(yaml.getString("security.secret", ""));
+    }
+
     public void validate(ConfigValidation validation) {
         if (host().isBlank()) {
             validation.error(yaml.fileName(), "HOST", "Redis host cannot be blank");

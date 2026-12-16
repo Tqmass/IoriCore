@@ -11,23 +11,11 @@ public final class LobbyConfig {
         this.yaml = yaml;
     }
 
-    public int pingDelayMs() {
-        return Math.max(0, yaml.getInt("ping_delay", 1000));
-    }
-
-    public int pingTimeoutMs() {
-        return Math.max(100, yaml.getInt("ping_timeout", 3000));
-    }
-
     public List<String> fallbackServers() {
         List<String> grouped = yaml.getStringList("fallback.groups.default");
         if (!grouped.isEmpty()) return grouped;
 
         return yaml.getStringList("fallback_servers");
-    }
-
-    public String fallbackMode() {
-        return yaml.getString("fallback.mode", "DEFAULT").toUpperCase(Locale.ROOT);
     }
 
     public List<String> lobbies() {
@@ -51,10 +39,6 @@ public final class LobbyConfig {
         return yaml.getBoolean("on_server_kick", true);
     }
 
-    public boolean onServerDown() {
-        return yaml.getBoolean("on_server_down", true);
-    }
-
     public List<String> ignoredReasons() {
         return yaml
             .getStringList("ignored_reasons")
@@ -65,14 +49,6 @@ public final class LobbyConfig {
 
     public boolean clearChat() {
         return yaml.getBoolean("clear_chat", true);
-    }
-
-    public boolean joinBalancingEnabled() {
-        return yaml.getBoolean("join_balancing.enabled", true);
-    }
-
-    public String joinBalancingGroup() {
-        return yaml.getString("join_balancing.group", "DEFAULT");
     }
 
     public boolean isIgnoredKickReason(String plainReason) {

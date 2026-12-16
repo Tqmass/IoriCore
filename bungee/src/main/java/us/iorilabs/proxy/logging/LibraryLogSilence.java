@@ -1,18 +1,12 @@
 package us.iorilabs.proxy.logging;
 
+import java.util.logging.Level;
+import java.util.logging.LogManager;
+import java.util.logging.Logger;
+
 public final class LibraryLogSilence {
 
-    private static final String[] LOGGERS = {
-        "us.iorilabs.proxy.libs.hikari",
-        "us.iorilabs.proxy.libs.hikari.HikariDataSource",
-        "us.iorilabs.proxy.libs.hikari.pool",
-        "us.iorilabs.proxy.libs.hikari.pool.HikariPool",
-        "us.iorilabs.proxy.libs.h2",
-        "us.iorilabs.proxy.libs.jedis",
-        "com.zaxxer.hikari",
-        "org.h2",
-        "redis.clients.jedis",
-    };
+    private static final String[] LOGGERS = { "com.zaxxer.hikari", "org.h2", "redis.clients.jedis" };
 
     private LibraryLogSilence() {}
 
@@ -37,8 +31,10 @@ public final class LibraryLogSilence {
     }
 
     private static void silenceJul() {
+        if (LogManager.getLogManager().getClass() != LogManager.class) return;
+
         for (String name : LOGGERS) {
-            java.util.logging.Logger.getLogger(name).setLevel(java.util.logging.Level.WARNING);
+            Logger.getLogger(name).setLevel(Level.WARNING);
         }
     }
 }

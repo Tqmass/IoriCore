@@ -20,6 +20,12 @@ public final class MemoryDeviceRepo implements DeviceRepo {
     }
 
     @Override
+    public CompletableFuture<Void> clear(UUID accountUuid) {
+        if (accountUuid != null) byAccount.remove(accountUuid);
+        return CompletableFuture.completedFuture(null);
+    }
+
+    @Override
     public CompletableFuture<Void> upsert(DeviceRecord record) {
         if (record == null || record.accountUuid() == null) return CompletableFuture.completedFuture(null);
         byAccount.compute(record.accountUuid(), (uuid, current) -> {

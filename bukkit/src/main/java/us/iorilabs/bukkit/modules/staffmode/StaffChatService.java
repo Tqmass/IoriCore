@@ -8,10 +8,13 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.api.redis.NetworkEventKeys;
 import us.iorilabs.api.redis.NetworkEventType;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
+import us.iorilabs.bukkit.modules.chatformat.ChatText;
+import us.iorilabs.bukkit.modules.staffauth.StaffAuthEnforceModule;
 import us.iorilabs.bukkit.redis.CoreRedisEvent;
 import us.iorilabs.bukkit.redis.CoreRedisService;
 
@@ -55,12 +58,24 @@ public final class StaffChatService {
         return true;
     }
 
+    public void send(Player player, String message) {
+        if (player == null || message == null || message.isBlank()) return;
+        if (!player.hasPermission(sendPermission()) && !player.hasPermission("ioricore.admin")) {
+            player.sendMessage(language.rawFor(player, "GENERAL.NO-PERMISSION"));
+            return;
+        }
+
+        sendLocal(player, message);
+        publishRemote(player, message);
+    }
+
     public boolean intercept(Player player, String message) {
         if (player == null || message == null) return false;
         if (!toggled(player.getUniqueId())) return false;
         if (!player.hasPermission(sendPermission()) && !player.hasPermission("ioricore.admin")) return false;
 
         sendLocal(player, message);
+        publishRemote(player, message);
         return true;
     }
 
@@ -71,7 +86,7 @@ public final class StaffChatService {
     private void sendLocal(Player sender, String message) {
         String formatted = format(sender.getName(), serverName(), message);
         for (Player online : Bukkit.getOnlinePlayers()) {
-            if (!online.hasPermission(receivePermission()) && !online.hasPermission("ioricore.admin")) continue;
+            if (!receives(online)) continue;
             online.sendMessage(formatted);
         }
         Bukkit.getConsoleSender().sendMessage(formatted);
@@ -85,7 +100,8 @@ public final class StaffChatService {
         data.addProperty(NetworkEventKeys.PLAYER, sender.getName());
         data.addProperty(NetworkEventKeys.MESSAGE, message);
         data.addProperty(NetworkEventKeys.SERVER, serverName());
-        data.addProperty(NetworkEventKeys.RANK_KEY, "");
+        data.addProperty("rank", "");
+        data.addProperty(NetworkEventKeys.SOURCE, NetworkEventKeys.SOURCE_CORE);
         redis.publish(NetworkEventType.STAFFCHAT_MESSAGE, data);
     }
 
@@ -93,6 +109,11 @@ public final class StaffChatService {
         if (event == null || event.data() == null) return;
 
         JsonObject data = event.data();
+        if (
+            !data.has(NetworkEventKeys.SOURCE) ||
+            !NetworkEventKeys.SOURCE_CORE.equals(data.get(NetworkEventKeys.SOURCE).getAsString())
+        ) return;
+
         String player = data.has(NetworkEventKeys.PLAYER) ? data.get(NetworkEventKeys.PLAYER).getAsString() : "?";
         String message = data.has(NetworkEventKeys.MESSAGE) ? data.get(NetworkEventKeys.MESSAGE).getAsString() : "";
         String server = data.has(NetworkEventKeys.SERVER) ? data.get(NetworkEventKeys.SERVER).getAsString() : "";
@@ -100,7 +121,7 @@ public final class StaffChatService {
 
         Bukkit.getScheduler().runTask(plugin, () -> {
             for (Player online : Bukkit.getOnlinePlayers()) {
-                if (!online.hasPermission(receivePermission()) && !online.hasPermission("ioricore.admin")) continue;
+                if (!receives(online)) continue;
                 online.sendMessage(formatted);
             }
         });
@@ -113,7 +134,7 @@ public final class StaffChatService {
             "server",
             server == null ? "" : server,
             "message",
-            message == null ? "" : message
+            message == null ? "" : ChatText.sanitize(null, message)
         );
         String raw = language.raw("STAFFCHAT.FORMAT-PLAIN", ph);
         if (raw == null || raw.isEmpty() || raw.equals("STAFFCHAT.FORMAT-PLAIN")) {
@@ -129,6 +150,14 @@ public final class StaffChatService {
 
     private String sendPermission() {
         return permissionNode("STAFFCHAT.SEND", "STAFFCHAT.SEND-PERMISSION", "ioricore.staffchat.send");
+    }
+
+    private boolean receives(Player player) {
+        StaffAuthEnforceModule staffAuth = plugin.modules() == null ? null : plugin.modules().get(ModuleId.STAFF_AUTH);
+        if (
+            staffAuth != null && staffAuth.service() != null && staffAuth.service().isRestricted(player.getUniqueId())
+        ) return false;
+        return player.hasPermission(receivePermission()) || player.hasPermission("ioricore.admin");
     }
 
     private String receivePermission() {

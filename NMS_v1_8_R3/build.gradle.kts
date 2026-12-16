@@ -16,7 +16,7 @@ dependencies {
     implementation(project(":nms-api"))
     compileOnly(
         files(
-            "${(findProperty("iori.spigotVersions") as String?) ?: "D:/Minecraft/BuildTools/Spigot Versions"}/spigot-1.8.8.jar"
+            "${rootProject.extra["spigotVersions"]}/spigot-1.8.8.jar"
         )
     )
 }

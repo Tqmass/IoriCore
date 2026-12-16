@@ -16,9 +16,7 @@ public final class ActionBarRotatorModule implements CoreModule {
 
     public ActionBarRotatorModule(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        boolean moduleOn = plugin.settings().getBoolean("MODULES.ACTION-BAR", true);
-        boolean settingsOn = plugin.settings().getBoolean("ACTION-BAR.ENABLED", true);
-        this.enabledFlag = moduleOn && settingsOn;
+        this.enabledFlag = plugin.settings().getBoolean("MODULES.ACTION-BAR", true);
     }
 
     @Override

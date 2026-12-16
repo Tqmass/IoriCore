@@ -13,6 +13,7 @@ import us.iorilabs.proxy.redis.ProxyEventType;
 import us.iorilabs.proxy.redis.RedisEvent;
 import us.iorilabs.proxy.redis.RedisService;
 import us.iorilabs.proxy.staff.StaffGroups;
+import us.iorilabs.proxy.utilities.ColorUtil;
 import us.iorilabs.proxy.utilities.TextNames;
 
 public final class AdminChatService {
@@ -97,7 +98,7 @@ public final class AdminChatService {
                 "server",
                 TextNames.displayServer(player.currentServer()),
                 "message",
-                message
+                ColorUtil.escapeUser(message)
             )
         );
         broadcastRequest(formatted);
@@ -124,7 +125,14 @@ public final class AdminChatService {
             broadcastRequest(
                 language.raw(
                     "adminchat.request_alert",
-                    Map.of("player", player, "server", TextNames.displayServer(server), "message", message)
+                    Map.of(
+                        "player",
+                        player,
+                        "server",
+                        TextNames.displayServer(server),
+                        "message",
+                        ColorUtil.escapeUser(message)
+                    )
                 )
             );
             return;
@@ -152,7 +160,7 @@ public final class AdminChatService {
                 "server",
                 TextNames.displayServer(server == null || server.isBlank() ? "?" : server),
                 "message",
-                message
+                ColorUtil.escapeTags(message)
             )
         );
     }

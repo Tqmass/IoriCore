@@ -1,23 +1,32 @@
 # *************************************
 # *      IoriProxy | Maintenance      *
 # *************************************
-# ~ Feedback de comandos: messages/{lang}.yml
-# ~ Placeholders: <prefix> <scope> <reason> <time> <online> <max>
+# ~ Cierre temporal de la red, de una modalidad o de un servidor con /maintenance.
+# ~ Los mensajes del comando y de la cuenta atrás están en messages/{lang}.yml (MAINTENANCE).
 
 # ────────────────────────────
 # GENERAL
 # ────────────────────────────
+# ~ Motivo que se muestra si no se indica otro
 DEFAULT-REASON: Maintenance in progress
+# ~ true = al activarse, sacar a los jugadores sin acceso | false = solo impedir que entren nuevos
 KICK-NON-WHITELISTED: true
+# ~ Permiso para entrar durante el mantenimiento
 BYPASS-PERMISSION: ioriproxy.maintenance.bypass
 
 # ────────────────────────────
 # MOTD
 # ────────────────────────────
-# ~ Texto de la lista de servidores con mantenimiento global
+# ~ Texto en la lista de servidores durante el mantenimiento global. Si hay varios, se turnan según RANDOM de motd.yml.
+# ~ MODERN = clientes 1.13 o superior (MiniMessage) | LEGACY = hasta 1.12.2 (colores con &)
+# ~ Aquí el texto no se centra solo: usa espacios.
+# ~ Placeholders: <scope> <reason> <time>
 MOTD:
+  # ~ true = cambiar el MOTD normal por este
   OVERRIDE: true
+  # ~ true = usar los textos TIMER si el mantenimiento tiene hora de fin
   SHOW-END-TIMER: true
+  # ~ Mantenimiento sin hora de fin
   MODERN:
     - |-
       <reset>           <gold><bold>IoriLabs</bold></gold> <aqua>〻</aqua> <gray>[1.8 - 1.21]</gray>
@@ -32,6 +41,7 @@ MOTD:
     - |-
       &6&lIoriLabs &b〻 &7[1.8 - 1.21]
       &4✗ &c¡En mantenimiento!, volvemos pronto.
+  # ~ Mantenimiento con hora de fin (<time> = tiempo restante)
   TIMER-MODERN:
     - |-
       <reset>           <gold><bold>IoriLabs</bold></gold> <aqua>〻</aqua> <gray>[1.8 - 1.21]</gray>
@@ -44,29 +54,39 @@ MOTD:
 # ────────────────────────────
 # PLAYER-LIST
 # ────────────────────────────
-# ~ Contador / hover al pasar el ratón en la lista de servidores
+# ~ Contador de jugadores y texto al pasar el ratón en la lista de servidores, con mantenimiento global.
+# ~ Las opciones TIMER se usan si hay hora de fin.
+# ~ Placeholders: <scope> <reason> <time>
 PLAYER-LIST:
+  # ~ true = activado
   ENABLED: true
+  # ~ Texto en lugar del número de jugadores
   COUNT-MESSAGE: "<dark_red>✗ <bold>MANTENIMIENTO</bold>"
   COUNT-TIMER-MESSAGE: "<dark_red>✗ Volvemos en: <aqua><time>"
+  # ~ Líneas al pasar el ratón
   HOVER:
     - "<aqua><italic>¡No te quedes sin ver las novedades!"
     - "          <blue><italic>discord.IoriLabs.net"
   HOVER-TIMER:
     - "<red>Servidor en mantenimiento"
     - "<yellow>Vuelve en <time>"
+  # ~ Líneas extra que se añaden debajo de HOVER. [] = ninguna.
   SAMPLE-PLAYERS: []
 
 # ────────────────────────────
-# KICK MESSAGE
+# KICK
 # ────────────────────────────
-# ~ Servidores permitidos aunque haya mantenimiento de modo (ej. Lobby).
+# ~ Qué pasa con los jugadores sin acceso.
+# ~ Servidores que siguen abiertos durante el mantenimiento de una modalidad.
+# ~ El primero es también el destino de REDIRECT-LOBBY.
 ALLOW-DURING-MAINTENANCE:
   - lobby
 
 KICK:
-  # ~ Si el mantenimiento no es global - Mueve a todos al Lobby
+  # ~ true = si el mantenimiento no es global, mover al lobby en vez de expulsar
   REDIRECT-LOBBY: true
+  # ~ Mensaje de expulsión (clientes 1.13 o superior)
+  # ~ Placeholders: <reason> <scope>
   DESCRIPTION: |
     <aqua><bold>IoriLabs</bold></aqua> <gray><bold>NET</bold></gray><white>WORK</white> <aqua>〻</aqua> <dark_red><bold>MANTENIMIENTO</bold></dark_red>
 
@@ -74,6 +94,7 @@ KICK:
 
     <yellow><italic>¡Únete a nuestro Discord!</italic></yellow> <dark_gray>|</dark_gray> <blue><italic>discord.IoriLabs.net</italic></blue>
     <aqua><italic>¡Para ver las nuevas novedades!</italic></aqua>
+  # ~ Mensaje de expulsión (hasta 1.12.2). Vacío = usar DESCRIPTION.
   DESCRIPTION-LEGACY: |
     &b&lIoriLabs &7&lNET&fWORK &b〻 &4&lMANTENIMIENTO
 
@@ -85,8 +106,11 @@ KICK:
 # ────────────────────────────
 # COUNTDOWN
 # ────────────────────────────
+# ~ Cuenta atrás antes de empezar: /maintenance on countdown <tiempo>
 COUNTDOWN:
+  # ~ true = permitir la cuenta atrás | false = empezar al momento
   ENABLED: true
+  # ~ Segundos restantes en los que se avisa
   INTERVALS-SECONDS:
     - 60
     - 30
@@ -97,24 +121,21 @@ COUNTDOWN:
     - 3
     - 2
     - 1
+  # ~ Avisar también encima de la barra de objetos
   ACTIONBAR: true
+  # ~ Avisar también con un título en pantalla
   TITLE: true
-  # Textos en messages/{lang}.yml (legacy & modern). Dejar vacío aquí.
-  CHAT: ""
-  TITLE-MAIN: ""
-  TITLE-SUB: ""
-  STARTED: ""
-  ENDED: ""
 
 # ────────────────────────────
 # MODES
 # ────────────────────────────
-# ~ Vacío = auto desde servidores de Velocity/Bungee (lobby-1 → lobby, ctw-2 → ctw).
-# ~ Solo rellena si quieres agrupación distinta a los nombres del proxy.
+# ~ Modalidades para /maintenance. {} = automáticas según el nombre del servidor (ctw-1 y ctw-2 → ctw).
+# ~ Para agruparlas a mano: nombre de la modalidad y su lista de servidores.
 MODES: {}
 
 # ────────────────────────────
 # WHITELIST
 # ────────────────────────────
-# ~ Nombres/UUIDs con acceso durante mantenimiento (/maintenance whitelist)
+# ~ Jugadores (nombre o UUID) que pueden entrar durante el mantenimiento.
+# ~ El plugin actualiza esta lista con /maintenance whitelist add|remove.
 WHITELIST: []

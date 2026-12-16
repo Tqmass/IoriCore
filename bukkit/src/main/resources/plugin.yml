@@ -59,6 +59,10 @@ commands:
   unwarn:
     description: Revoke an active warn.
     permission: ioricore.punish.unwarn
+  history:
+    description: Show the punishments of a player.
+    aliases: [historial]
+    permission: ioricore.punish.history
   punish:
     description: Open punish menu for a player.
     permission: ioricore.punish.menu
@@ -195,9 +199,6 @@ commands:
     description: Toggle vanish.
     aliases: [v]
     permission: ioricore.essentials.vanish
-  whitelist:
-    description: Manage the server whitelist.
-    permission: ioricore.whitelist
   invsee:
     description: View a player inventory.
     permission: ioricore.essentials.invsee
@@ -335,6 +336,7 @@ permissions:
       ioricore.punish.unban: true
       ioricore.punish.unmute: true
       ioricore.punish.unwarn: true
+      ioricore.punish.history: true
       ioricore.staffmode.freeze: true
       ioricore.staffmode.freeze.bypass: true
       ioricore.staffmode.vanish: true
@@ -456,6 +458,7 @@ permissions:
       ioricore.punish.unban: true
       ioricore.punish.unmute: true
       ioricore.punish.unwarn: true
+      ioricore.punish.history: true
       ioricore.logs.staff: true
       ioricore.join.brand: true
       ioricore.essentials.vanish: true
@@ -531,6 +534,15 @@ permissions:
   ioricore.ranks.edit.flags:
     description: Edit rank flags in the rank editor.
     default: op
+  ioricore.punish.bypass:
+    description: Punish anyone regardless of rank weight or exemption.
+    default: op
+  ioricore.punish.exempt:
+    description: Cannot be punished by staff without ioricore.punish.bypass.
+    default: op
+  ioricore.ranks.grant.any:
+    description: Grant or remove ranks of any weight.
+    default: op
   ioricore.punish.ban:
     description: Use /ban and /tempban.
     default: op
@@ -554,6 +566,9 @@ permissions:
     default: op
   ioricore.punish.unwarn:
     description: Use /unwarn.
+    default: op
+  ioricore.punish.history:
+    description: Use /history.
     default: op
   ioricore.punish.menu:
     description: Open /punish menu.
@@ -767,9 +782,6 @@ permissions:
     default: true
   ioricore.essentials.vanish:
     description: Use /vanish.
-    default: op
-  ioricore.whitelist:
-    description: Use /whitelist.
     default: op
   ioricore.essentials.invsee:
     description: Use /invsee.

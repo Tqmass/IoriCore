@@ -2,6 +2,7 @@ package us.iorilabs.proxy.commands;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import us.iorilabs.proxy.config.CommandWhitelistConfig;
 import us.iorilabs.proxy.config.CommandsConfig;
 
@@ -55,13 +56,11 @@ public final class TabCompleteFilterService {
     }
 
     private boolean maySuggest(CommandSource source, String root) {
-        String primary = commands.resolvePrimary(root);
-        if (primary != null) return source.hasPermission(commands.permission(primary));
+        Optional<ProxyCommand> command = registry.find(root);
+        if (command.isPresent()) return source.hasPermission(command.get().permission());
 
-        return registry
-            .find(root)
-            .map(cmd -> source.hasPermission(cmd.permission()))
-            .orElse(true);
+        String primary = commands.resolvePrimary(root);
+        return primary == null || source.hasPermission(commands.permission(primary));
     }
 
     private static String rootOf(String suggestion, String partial) {

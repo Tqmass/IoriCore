@@ -151,7 +151,7 @@ public final class FreezeService {
             if (isStaff(online)) online.sendMessage(alert);
         }
 
-        if (config.getBoolean("FREEZE.ON-DISCONNECT-AUTOBAN", true)) {
+        if (config.getBoolean("FREEZE.ON-DISCONNECT-AUTOBAN", false)) {
             applyDisconnectAutoban(player, staffId, staffName);
         }
 

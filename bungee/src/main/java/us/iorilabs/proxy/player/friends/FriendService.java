@@ -395,9 +395,15 @@ public final class FriendService {
         if (!areFriends(fromUuid, toUuid)) return Optional.of("friends.msg_not_friend");
 
         String resolvedTarget = playerName(toUuid);
-        String outbound = language.raw("friends.msg_format_out", Map.of("player", resolvedTarget, "message", message));
+        String outbound = language.raw(
+            "friends.msg_format_out",
+            Map.of("player", resolvedTarget, "message", ColorUtil.escapeUser(message))
+        );
         platform.findPlayerByUuid(fromUuid).ifPresent(p -> p.sendMessage(outbound));
-        String inbound = language.raw("friends.msg_format_in", Map.of("player", fromName, "message", message));
+        String inbound = language.raw(
+            "friends.msg_format_in",
+            Map.of("player", fromName, "message", ColorUtil.escapeUser(message))
+        );
         platform
             .findPlayerByUuid(toUuid)
             .ifPresentOrElse(p -> p.sendMessage(inbound), () -> sourceOfflineMessage(toUuid, fromName, message));
@@ -411,10 +417,16 @@ public final class FriendService {
         Set<UUID> friends = friendsOf(fromUuid);
         if (friends.isEmpty()) return Optional.of("friends.list_empty");
 
-        String outbound = language.raw("friends.broadcast_format_out", Map.of("message", message));
+        String outbound = language.raw(
+            "friends.broadcast_format_out",
+            Map.of("message", ColorUtil.escapeUser(message))
+        );
         platform.findPlayerByUuid(fromUuid).ifPresent(p -> p.sendMessage(outbound));
 
-        String inbound = language.raw("friends.broadcast_format_in", Map.of("player", fromName, "message", message));
+        String inbound = language.raw(
+            "friends.broadcast_format_in",
+            Map.of("player", fromName, "message", ColorUtil.escapeUser(message))
+        );
         for (UUID friendUuid : friends) {
             platform.findPlayerByUuid(friendUuid).ifPresent(p -> p.sendMessage(inbound));
         }
@@ -428,7 +440,10 @@ public final class FriendService {
             us.iorilabs.proxy.IoriProxy.get() == null
                 ? "ioriproxy.friends.spy"
                 : us.iorilabs.proxy.IoriProxy.get().configs().commands().permission("friends_spy");
-        String line = language.raw("friends.msg_spy", Map.of("from", from, "to", to, "message", message));
+        String line = language.raw(
+            "friends.msg_spy",
+            Map.of("from", from, "to", to, "message", ColorUtil.escapeUser(message))
+        );
         for (ProxyPlayer online : platform.onlinePlayers()) {
             if (online.hasPermission(perm) && !online.name().equalsIgnoreCase(from)) {
                 online.sendMessage(line);

@@ -1,22 +1,32 @@
 # *************************************
-# *         IoriCore | TAB            *
+# *          IoriCore | Tab           *
 # *************************************
+# ~ Texto de arriba (HEADER) y de abajo (FOOTER) de la lista de jugadores (tecla TAB).
+# ~ Se activa con MODULES.TAB en settings.yml. Aplica cambios con /ioricore reload.
 
 # ────────────────────────────
 # GENERAL SETTINGS
 # ────────────────────────────
+# ~ Cada cuántos ticks se refresca (20 ticks = 1s, mínimo 20).
 UPDATE-TICKS: 40
 
 # ────────────────────────────
 # PLACEHOLDERS
 # ────────────────────────────
-# ~ Internal: {player} {online} {max} {server} {mode} {brand} {promo} {ping} {world}
-# ~ Custom: {friends} {coins} {balance} {gems} {credits} {playtime}
-# ~ Rank: {rank_display} {rank_prefix} {rank_suffix} <rank>
-# ~ Time: <time> <time:HH:mm:ss> <time:dd/MM/yyyy>
-# ~ External PAPI: %player_ping% %luckperms_prefix% %vault_rank% …
-# ~ Layouts: MODERN 1.13+ · LEGACY 1.8–1.12 (HEADER/FOOTER abajo)
+# ~ Válidos en MODERN y LEGACY:
+#   · Jugador: {player} {ping} {world}
+#   · Servidor: {server} {online} {max}
+#   · Textos de BRANDING en settings.yml: {brand} {promo} {mode}
+#   · Rango: {rank} {rank_prefix} {rank_suffix} {rank_color}
+#   · Economía: {balance} {coins} (iguales; necesitan MODULES.ECONOMY)
+#   · Hora: <time> <time:HH:mm> <time:dd/MM/yyyy>
+#   · Estadísticas: {kills} {deaths} {playtime} {friends} {first_join} {last_join}
+# ~ También admite PlaceholderAPI si está instalado (ej. %luckperms_prefix%).
 
+# ────────────────────────────
+# MODERN
+# ────────────────────────────
+# ~ Lo ven los clientes 1.13 o superior. "" = línea vacía.
 MODERN:
   HEADER:
     - ""
@@ -31,6 +41,10 @@ MODERN:
     - "{promo}"
     - ""
 
+# ────────────────────────────
+# LEGACY
+# ────────────────────────────
+# ~ Lo ven los clientes 1.12.2 o inferior.
 LEGACY:
   HEADER:
     - ""

@@ -13,13 +13,19 @@ import us.iorilabs.proxy.platform.ProxyPlatform;
 
 public final class AnalyticsService {
 
+    private static final String TASK = "ioriproxy-analytics";
+    private static final int SAVE_MINUTES = 5;
+
     private final ProxyPlatform platform;
     private final StorageService storage;
     private final AnalyticsConfig config;
     private final ProxyLogger logger;
     private final String proxyId;
     private final AtomicLong joinCount = new AtomicLong();
+    private final AtomicLong pendingJoins = new AtomicLong();
+    private final AtomicInteger dayPeak = new AtomicInteger();
     private final AtomicInteger peakCount = new AtomicInteger();
+    private int minutes;
     private volatile LocalDate lastPersistDay = LocalDate.now(ZoneOffset.UTC);
 
     public AnalyticsService(
@@ -34,15 +40,17 @@ public final class AnalyticsService {
         this.config = config;
         this.logger = logger;
         this.proxyId = proxyId;
-        platform.runTimer(this::tick, 60_000L, 60_000L, "ioriproxy-analytics");
+        platform.runTimer(this::tick, 60_000L, 60_000L, TASK);
     }
 
     public void recordJoin() {
         joinCount.incrementAndGet();
+        pendingJoins.incrementAndGet();
     }
 
     public void recordOnlineCount(int online) {
-        peakCount.updateAndGet(current -> Math.max(current, online));
+        peakCount.accumulateAndGet(online, Math::max);
+        dayPeak.accumulateAndGet(online, Math::max);
     }
 
     public long joins() {
@@ -60,23 +68,30 @@ public final class AnalyticsService {
     public void persistDay(LocalDate day) {
         if (!storage.isConnected()) return;
 
-        platform.asyncExecutor().execute(() ->
-            storage.mysql().ifPresent(mysql -> {
-                try {
-                    mysql.call(connection -> {
-                        try {
-                            upsertDay(connection, day);
-                        } catch (Exception ex) {
-                            throw new RuntimeException(ex);
-                        }
+        long joins = pendingJoins.getAndSet(0L);
+        int peak = dayPeak.get();
+        if (joins == 0L && peak == 0) return;
+        storage.mysql().ifPresent(mysql -> {
+            try {
+                mysql.call(connection -> {
+                    try {
+                        upsertDay(connection, day, joins, peak);
+                    } catch (Exception ex) {
+                        throw new RuntimeException(ex);
+                    }
 
-                        return null;
-                    });
-                } catch (Exception ex) {
-                    logger.error("Analytics SQL persist failed", ex);
-                }
-            })
-        );
+                    return null;
+                });
+            } catch (Exception ex) {
+                pendingJoins.addAndGet(joins);
+                logger.warn("Analytics save failed: " + ex.getMessage());
+            }
+        });
+    }
+
+    public void shutdown() {
+        platform.cancelTask(TASK);
+        if (config.persistDailySql()) persistDay(lastPersistDay);
     }
 
     private void tick() {
@@ -84,15 +99,18 @@ public final class AnalyticsService {
         if (!config.persistDailySql() || !storage.isConnected()) return;
 
         LocalDate today = LocalDate.now(ZoneOffset.UTC);
-        if (today.equals(lastPersistDay)) return;
+        boolean newDay = !today.equals(lastPersistDay);
+        if (!newDay && ++minutes % SAVE_MINUTES != 0) return;
 
-        persistDay(lastPersistDay);
+        LocalDate day = lastPersistDay;
         lastPersistDay = today;
+        platform.asyncExecutor().execute(() -> {
+            persistDay(day);
+            if (newDay) dayPeak.set(platform.onlinePlayers().size());
+        });
     }
 
-    private void upsertDay(Connection connection, LocalDate day) throws Exception {
-        long joinDelta = joinCount.get();
-        int peak = peakCount.get();
+    private void upsertDay(Connection connection, LocalDate day, long joinDelta, int peak) throws Exception {
         try (
             PreparedStatement ps = connection.prepareStatement(
                 """

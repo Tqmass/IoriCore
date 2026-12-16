@@ -11,7 +11,9 @@ import org.bukkit.entity.Player;
 import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.menu.api.yaml.YamlMenuService;
+import us.iorilabs.bukkit.punishment.PunishGuard;
 import us.iorilabs.bukkit.punishment.PunishReasonService;
+import us.iorilabs.bukkit.punishment.PunishmentActions;
 import us.iorilabs.bukkit.punishment.PunishmentsModule;
 
 public final class PunishMenuInternals {
@@ -66,6 +68,17 @@ public final class PunishMenuInternals {
 
             String targetName = ctx == null ? null : ctx.getOrDefault("target", ctx.get("player"));
             if (targetName == null || targetName.isBlank()) return;
+
+            if (!PunishGuard.mayUse(player, reason.type())) {
+                player.sendMessage(plugin.language().rawFor(player, "GENERAL.NO-PERMISSION"));
+                return;
+            }
+            if (!PunishGuard.canTarget(player, PunishmentActions.resolveTarget(targetName))) {
+                player.sendMessage(
+                    plugin.language().rawFor(player, "PUNISHMENTS.CANNOT-TARGET", Map.of("player", targetName))
+                );
+                return;
+            }
 
             player.closeInventory();
             String cmd = reason

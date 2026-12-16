@@ -5,6 +5,7 @@ import com.velocitypowered.api.proxy.ProxyServer;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import us.iorilabs.proxy.player.ProxyPlayer;
+import us.iorilabs.proxy.staffreg.StaffGate;
 import us.iorilabs.proxy.utilities.ColorUtil;
 
 public final class VelocityProxyPlayer implements ProxyPlayer {
@@ -37,7 +38,7 @@ public final class VelocityProxyPlayer implements ProxyPlayer {
 
     @Override
     public boolean hasPermission(String permission) {
-        return player.hasPermission(permission);
+        return !StaffGate.held(player.getUniqueId()) && player.hasPermission(permission);
     }
 
     @Override

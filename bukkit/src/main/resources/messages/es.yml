@@ -108,6 +108,7 @@ RANKS:
   GRANTS-UNAVAILABLE: "<prefix>&cLos grants requieren SQL (RANKS.STORAGE=SQL)."
   GRANT-OK: "<prefix>&aOtorgado &f<rank> &aa &f<player> &7(&f<duration>&7) &8· &f<reason>"
   GRANT-FAILED: "<prefix>&cNo se pudo otorgar &f<rank> &ca &f<player>&c."
+  GRANT-HIERARCHY: "<prefix>&cSolo puedes gestionar rangos inferiores al tuyo (&f<rank>&c)."
   GRANT-NOTIFY: "<prefix>&aRecibiste el rango &r<rank>&a. &7(&f<reason>&7)"
   UNGRANT-OK: "<prefix>&cEliminado &f<rank> &cde &f<player> &8· &f<reason>"
   UNGRANT-NONE: "<prefix>&cNo hay grant activo de &f<rank> &cpara &f<player>&c."
@@ -284,6 +285,7 @@ PUNISHMENTS:
   NO-REASON: "No se ha indicado un motivo."
   PLAYER-NOT-FOUND: "<prefix>&cJugador &f<player> &cno encontrado."
   PLAYER-OFFLINE: "<prefix>&cJugador &f<player> &cestá offline."
+  CANNOT-TARGET: "<prefix>&cNo puedes sancionar a &f<player>&c: rango igual o superior."
   DURATION-INVALID: "<prefix>&cDuración inválida. Usa &f1h&c, &f1d&c, &f7d&c…"
   PUNISHMENT-NOT-FOUND: "<prefix>&cNo hay sanción con id &f<id>&c."
   NOT-ACTIVE: "<prefix>&cNo hay &f<type> &cactivo para &f<player>&c."
@@ -389,6 +391,27 @@ PUNISHMENTS:
       - "&a   ●&8・&fPor: &a<actor>"
       - "&a   ●&8・&fSanción: &a#<id>"
       - "&a"
+  HISTORY:
+    USAGE:
+      - "&7&m------------------------------------------&r"
+      - "&8• &f/history <jugador> [página] &7- &eVer las sanciones de un jugador."
+      - "&7&m------------------------------------------&r"
+    DATE-FORMAT: "dd/MM/yyyy HH:mm"
+    EMPTY: "<prefix>&aEl jugador &f<player> &ano tiene sanciones."
+    HEADER:
+      - "&7&m------------------------------------------&r"
+      - "&c&lHistorial de &f<player> &8(&7<total>&8)"
+      - ""
+    ENTRY:
+      - "&8#<id> &c<type> &8· &f<reason>"
+      - "   &7Por &f<actor> &8· &7<date> &8· <status>"
+    FOOTER:
+      - ""
+      - "&7Página &f<page>&7/&f<pages>"
+      - "&7&m------------------------------------------&r"
+    ACTIVE: "&cActiva &8(&f<expires>&8)"
+    EXPIRED: "&7Terminada"
+    REVOKED: "&aRetirada por <actor>"
   UNWARN:
     USAGE:
       - "&7&m------------------------------------------&r"
@@ -407,6 +430,8 @@ ACCOUNT-BRAND:
 
 # — STAFF-AUTH ——————————————————
 STAFF-AUTH:
+  PASSWORD-USAGE: "<prefix>&7Uso: &f/staff password <actual> <nueva>"
+  PASSWORD-CHANGED: "<prefix>&aContraseña cambiada."
   MODULE-DISABLED: "<prefix>&cEl módulo de login staff está desactivado."
   NOT-STAFF: "<prefix>&cNo tienes marca de staff."
   REGISTER-USAGE: "<prefix>&7Uso: &f/staff register <contraseña>"
@@ -427,7 +452,7 @@ STAFF-AUTH:
   DISCORD-LINK-CODE:
     - "&7&m------------------------------------------&r"
     - "<prefix>&eCódigo de vínculo Discord: &f&l{CODE}"
-    - "&8• &7En Discord: &f/sync code:{CODE}"
+    - "&8• &7En Discord: &f/link code:{CODE}"
     - "&8• &7Expira en &f{MINUTES} &7minutos."
     - "&7&m------------------------------------------&r"
   RESTRICTED:
@@ -439,6 +464,7 @@ STAFF-AUTH:
     - "<prefix>&cDebes iniciar sesión staff &7· &f/staff login <contraseña>"
     - "&7&m------------------------------------------&r"
 
+# — STAFFREG ——————————————————————
 STAFFREG:
   USAGE:
     - "&7&m------------------------------------------&r"
@@ -455,9 +481,10 @@ STAFFREG:
   ALREADY-REGISTERED: "<prefix>&cEsa cuenta staff ya existe."
   NOT-FOUND: "<prefix>&cJugador &f{player} &cno encontrado."
   ADMIN-NOT-AUTHENTICATED: "<prefix>&cAutentícate con &f/staff login &cantes de crear staff."
-  MUST-CHANGE-PASSWORD: "<prefix>&eDebes cambiar la contraseña temporal antes de continuar."
+  MUST-CHANGE-PASSWORD: "<prefix>&eTu contraseña es temporal. Cámbiala: &f/staff password <actual> <nueva>"
   STATUS: "<prefix>&7{player} &8· &7registered=&f{registered} &8· &7logged_in=&f{logged_in}"
 
+# — STAFFCHAT —————————————————————
 STAFFCHAT:
   FORMAT: "&8[&bSC&8] &f{player} &8» &7{message}"
   FORMAT-PLAIN: "&b[SC] &f{player} &7({server}) &8» &f{message}"
@@ -465,6 +492,7 @@ STAFFCHAT:
   TOGGLE-OFF: "<prefix>&cStaff chat desactivado &7· vuelves al chat público."
   TOGGLE-HINT: "<prefix>&7Usa &f/staffchat &7(o &f/staffmode chat&7) para alternar staff chat."
 
+# — STAFF-COMMAND —————————————————
 STAFF-COMMAND:
   USAGE:
     - "&7&m------------------------------------------&r"
@@ -551,7 +579,6 @@ STAFF-MODE:
   INSPECT: "<prefix>&eInspeccionando a &f<player>&e."
   RANDOM-TP: "<prefix>&eTeletransportado a &f<player>&e."
   NO-TARGET: "<prefix>&cNo hay jugadores disponibles."
-  GLOW-FALLBACK: "<prefix>&7Glow de Apollo no disponible · usando póción."
   NAMETAG-PREFIX: "&7[&bStaff Mode&7] &f"
   FREEZE-BYPASS: "<prefix>&cNo puedes congelar a &f<player>&c."
   FREEZE-REQUIRE-MODE: "<prefix>&cEntra en modo staff antes de congelar."
@@ -637,9 +664,8 @@ SETTINGS:
     - "&8• &f/settings &7- &eAbrir menú de ajustes."
     - "&7&m------------------------------------------&r"
   TOGGLED-SOUNDS: "<prefix>&eSonidos → <value>"
-  TOGGLED-PARTICLES: "<prefix>&ePartículas → <value>"
   TOGGLED-LANG: "<prefix>&eIdioma → &f<lang>"
-  TOGGLED-PREMIUM: "<prefix>&eMostrar premium → <value>"
+  SCOREBOARD-UNAVAILABLE: "<prefix>&cEl scoreboard está desactivado en este servidor."
   PASSWORD-UNAVAILABLE: "<prefix>&cnLogin no está disponible."
   PASSWORD-ANVIL-TITLE: "Nueva contraseña"
   PASSWORD-INVALID: "<prefix>&cLa contraseña debe tener al menos 4 caracteres."
@@ -654,24 +680,18 @@ SETTINGS:
       - "&7&m-----&r"
       - "&8• &7Actual: {value-sounds}"
       - "&8• &eClick para abrir"
-    PARTICLES-NAME: "&bPartículas"
-    PARTICLES-LORE:
+    SCOREBOARD-NAME: "&bScoreboard"
+    SCOREBOARD-LORE:
       - ""
       - "&7&m-----&r"
-      - "&8• &7Actual: {value-particles}"
-      - "&8• &eClick para abrir"
+      - "&8• &7Actual: {value-scoreboard}"
+      - "&8• &eClick para alternar"
     LANGUAGE-NAME: "&bIdioma"
     LANGUAGE-LORE:
       - ""
       - "&7&m-----&r"
       - "&8• &7Actual: &f<lang>"
       - "&8• &eClick para cambiar"
-    PREMIUM-NAME: "&bMostrar premium"
-    PREMIUM-LORE:
-      - ""
-      - "&7&m-----&r"
-      - "&8• &7Actual: {value-premium}"
-      - "&8• &eClick para alternar"
     PASSWORD-NAME: "&bCambiar contraseña"
     PASSWORD-LORE:
       - ""
@@ -690,13 +710,6 @@ SETTINGS:
       - ""
       - "&7&m-----&r"
       - "&8• &eClick para alternar"
-  PARTICLES:
-    TITLE: "&8Partículas"
-    TOGGLE-NAME: "&bPartículas: <value>"
-    TOGGLE-LORE:
-      - ""
-      - "&7&m-----&r"
-      - "&8• &eClick para alternar"
   LANG:
     TITLE: "&8Idioma"
     EN-NAME: "&fEnglish"
@@ -705,49 +718,6 @@ SETTINGS:
     ES-NAME: "&fEspañol"
     ES-LORE:
       - "&eClick para seleccionar"
-
-# — JOIN-EFFECTS ————————————————
-#  Placeholder's ↓
-#   · {effect} {id} {status} {locked}
-JOIN-EFFECTS:
-  USAGE:
-    - "&7&m------------------------------------------&r"
-    - "&8• &f/joineffects &7- &eAbrir el menú de efectos de entrada."
-    - "&8• &f/joineffects select <id> &7- &eElegir efecto de entrada."
-    - "&8• &f/joineffects clear &7- &eDesactivar tu efecto."
-    - "&7&m------------------------------------------&r"
-  SELECTED: "<prefix>&aEfecto de entrada: &f<effect>&a."
-  CLEARED: "<prefix>&eEfecto de entrada desactivado."
-  NONE-ACTIVE: "<prefix>&cNo tienes ningún efecto activo."
-  UNKNOWN: "<prefix>&cEfecto desconocido &f<id>&c."
-  NO-PERMISSION: "<prefix>&cNo puedes usar ese efecto."
-  SELECT-FAILED: "<prefix>&cNo se pudo seleccionar ese efecto."
-  STATUS:
-    SELECTED: "&aSeleccionado"
-    AVAILABLE: "&7Clic para elegir"
-    UNLOCKED: "&aDesbloqueado"
-    LOCKED: "&cBloqueado"
-    NONE: "&7Ninguno"
-    ACTIVE: "&a<effect>"
-  NAMES:
-    FIREWORK: "Fuegos artificiales"
-    ZEUS: "Zeus"
-    ZEUS-FIREWORKS: "Zeus + fuegos"
-    ENDER-TELEPORT: "Teletransporte Ender"
-    WOOL-VOLCANO: "Volcán de lanas"
-    TNT-VOLCANO: "Volcán de TNT"
-    MINING: "Millonario"
-  MENU:
-    TITLE: "&8Efectos de entrada"
-    EFFECT-NAME: "&b<effect>"
-    EFFECT-LORE:
-      - "&7Estado: <status>"
-      - "&7Acceso: <locked>"
-      - "&8Id: <id>"
-    CLEAR-NAME: "&cDesactivar efecto"
-    CLEAR-LORE:
-      - "&7Actual: <status>"
-      - "&7Clic para quitar tu efecto de entrada."
 
 # — JOIN-MOTD ———————————————————
 JOIN-MOTD:
@@ -779,28 +749,6 @@ JOIN-MOTD:
   HEAD-LORE:
     - "&7Cabeza de bienvenida"
     - "&8<url>"
-
-# — WHITELIST ————————————————————
-WHITELIST:
-  USAGE:
-    - "&7&m------------------------------------------&r"
-    - "&8• &f/whitelist &7- &eListar jugadores en whitelist."
-    - "&8• &f/whitelist list &7- &eListar jugadores en whitelist."
-    - "&8• &f/whitelist add <jugador> &7- &eAñadir jugador."
-    - "&8• &f/whitelist remove <jugador> &7- &eQuitar jugador."
-    - "&8• &f/whitelist on|off &7- &eActivar/desactivar whitelist del servidor."
-    - "&7&m------------------------------------------&r"
-  HEADER: "<prefix>&bWhitelist &7(&f<count>&7) · &7estado: &f<state>"
-  ENTRY: "&8• &f<player>"
-  FOOTER: "&7&m------------------------------------------&r"
-  EMPTY: "<prefix>&7No hay jugadores en la whitelist."
-  ON: "<prefix>&aWhitelist del servidor &eactivada&a."
-  OFF: "<prefix>&cWhitelist del servidor &edesactivada&c."
-  ADDED: "<prefix>&a<player> &aañadido a la whitelist."
-  REMOVED: "<prefix>&c<player> &celiminado de la whitelist."
-  ALREADY: "<prefix>&e<player> &eya está en la whitelist."
-  NOT-FOUND: "<prefix>&c<player> &cno está en la whitelist."
-  INVALID-NAME: "<prefix>&cNombre inválido: &f<player>"
 
 # — ESSENTIALS ——————————————————
 ESSENTIALS:
@@ -1219,12 +1167,6 @@ ECONOMY:
   PRIMARY-NAME:
     EN: Royales
     ES: Royales
-  CREDITS-NAME:
-    EN: Credits
-    ES: Créditos
-  GEMS-NAME:
-    EN: Gems
-    ES: Gemas
   PLAYER-NOT-FOUND: "<prefix>&cJugador &f<player> &cno encontrado."
   INVALID-AMOUNT: "<prefix>&cCantidad inválida."
   INSUFFICIENT: "<prefix>&cFondos insuficientes. &7Saldo: &f<balance>"
@@ -1440,7 +1382,7 @@ DISCORD:
     - "&8• &f/unsync &7- &eDesvincula tu cuenta de Discord."
   SYNC-CODE:
     - "<prefix>&aTu código Discord: &f{CODE}&a."
-    - "<prefix>&7Caduca en &f{MINUTES}&7 min. Usa &f/sync {CODE}&7 en Discord."
+    - "<prefix>&7Caduca en &f{MINUTES}&7 min. Usa &f/link {CODE}&7 en Discord."
   ALREADY-LINKED: "<prefix>&cTu cuenta ya está vinculada a Discord."
   NOT-LINKED: "<prefix>&cTu cuenta de Minecraft no está vinculada a Discord."
   LINKED: "<prefix>&aVinculado a Discord &f{DISCORD}&a."
@@ -1449,6 +1391,7 @@ DISCORD:
 
 # — MENU-API ———————————————————————
 MENU-API:
+  CHAT-INPUT: "<prefix>&e{title} &8· &7Escríbelo en el chat, o escribe &fcancelar&7."
   BACK: "&cVolver"
   CLOSE: "&cCerrar"
   CONFIRM: "&a&lConfirmar"

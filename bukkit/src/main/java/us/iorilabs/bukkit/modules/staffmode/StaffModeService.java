@@ -444,10 +444,6 @@ public final class StaffModeService {
             }
             return;
         }
-        if (enable && !config.getBoolean("NIGHT-VISION", true)) {
-            player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, Integer.MAX_VALUE, 0, false), true);
-            player.sendMessage(language.raw("STAFF-MODE.GLOW-FALLBACK"));
-        }
     }
 
     @SuppressWarnings("deprecation")

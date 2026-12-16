@@ -1,142 +1,186 @@
 # *************************************
-# *        IoriProxy | Commands       *
+# *       IoriProxy | Commands        *
 # *************************************
-# ~ Labels y aliases. Permisos en permissions.yml.
+# ~ Nombres alternativos (ALIASES) de cada comando. Los permisos están en permissions.yml.
+# ~ Para usar otro permiso en un comando, añade PERMISSION: "nodo" dentro de él.
 
 # ────────────────────────────
 # MAIN COMMAND
 # ────────────────────────────
 ROOT:
+  # ~ Nombre del comando principal del plugin. Admite una lista ALIASES opcional.
   NAME: ioriproxy
 
 # ────────────────────────────
 # COMMANDS
 # ────────────────────────────
+# ~ {} o ALIASES: [] = sin alias. El nombre principal no se puede cambiar, solo sus alias.
+# ~ <obligatorio> [opcional]
 COMMANDS:
   # — /send ————————————————————
+  # ~ /send <servidor> o /send <jugador> <servidor>: enviar a un servidor
   SEND: {}
 
   # — /goto ————————————————————
+  # ~ /goto <jugador>: ir al servidor de un jugador
   GOTO: {}
 
   # — /servers —————————————————
-  # ~ Sin alias "server": pisaría el /server nativo del proxy.
+  # ~ Ver los servidores y su estado. No añadas el alias "server": pisaría el /server de Velocity.
   SERVERS:
     ALIASES: []
 
   # — /find ————————————————————
+  # ~ /find <jugador>: ver en qué servidor está
   FIND:
     ALIASES:
       - whereis
 
   # — /playtime ————————————————
+  # ~ /playtime [jugador]: ver el tiempo jugado
   PLAYTIME: {}
 
   # — /ping ————————————————————
+  # ~ /ping [jugador]: ver la latencia
   PING:
     ALIASES:
       - latency
       - ms
 
   # — /glist ———————————————————
+  # ~ Ver cuántos jugadores hay en cada servidor
   GLIST:
     ALIASES:
       - gcount
 
   # — /announce ————————————————
+  # ~ /announce [servidor|all] <título> | <subtítulo>: mostrar un título
   ANNOUNCE:
     ALIASES:
       - announcer
 
   # — /alert ———————————————————
-  # ~ Sin "broadcast"/"bc" por defecto: los usa el /broadcast del Core. Añádelos aquí si los quieres en el proxy.
+  # ~ /alert <mensaje>: alerta a toda la red
+  # ~ "broadcast" y "bc" no están puestos porque los usa el Core en los servidores.
   ALERT:
     ALIASES: []
 
   # — /seen ————————————————————
+  # ~ /seen <jugador>: información del jugador
   SEEN:
     ALIASES:
       - inspect
       - info
 
   # — /alts ————————————————————
+  # ~ /alts <jugador>: ver sus multicuentas por IP
   ALTS:
     ALIASES:
       - alt
       - accounts
 
   # — /transfer ————————————————
+  # ~ /transfer <origen> <destino>: pasar amigos, tiempo jugado, whitelist e IPs a otra cuenta
   TRANSFER:
     ALIASES:
       - migrate
 
   # — /analytics ———————————————
+  # ~ Ver las estadísticas de la red
   ANALYTICS: {}
 
   # — /report ——————————————————
+  # ~ /report <jugador> <motivo>: reportar a un jugador
   REPORT:
     ALIASES:
       - reportar
 
   # — /reports —————————————————
+  # ~ Ver y resolver los reportes: /reports resolve <id>
   REPORTS:
     ALIASES:
       - reportes
 
   # — /request —————————————————
+  # ~ /request <mensaje>: pedir ayuda al staff
   REQUEST:
     ALIASES:
       - ayuda
 
+  # — /staffauth ———————————————
+  # ~ Confirmar que eres tú: /staffauth, /staffauth login <contraseña>
+  STAFFAUTH:
+    ALIASES:
+      - slogin
+
+  # — /stafflist ———————————————
+  # ~ Ver el staff conectado a este proxy
+  STAFFLIST:
+    ALIASES:
+      - staffonline
+
   # — /staffchat ———————————————
+  # ~ /sc = activar o desactivar; /sc <mensaje> = enviar uno
   STAFFCHAT:
     ALIASES:
       - sc
 
   # — /adminchat ———————————————
+  # ~ /ac = activar o desactivar; /ac <mensaje> = enviar uno
   ADMINCHAT:
     ALIASES:
       - ac
 
   # — /stream ——————————————————
+  # ~ /stream <url>: anunciar un directo
   STREAM:
     ALIASES:
       - directo
 
   # — /youtube —————————————————
+  # ~ /youtube <url>: anunciar un vídeo
   YOUTUBE:
     ALIASES:
       - video
 
   # — /hub —————————————————————
+  # ~ Volver al lobby (fallback.yml)
   HUB:
     ALIASES:
       - lobby
       - vestibulo
 
   # — /redistest ———————————————
+  # ~ Probar la conexión con Redis. Solo existe con SETTINGS.DEBUG: true en settings.yml.
   REDISTEST: {}
 
   # — /maintenance —————————————
+  # ~ Activar o quitar el mantenimiento (maintenance.yml)
   MAINTENANCE:
     ALIASES:
       - mantenimiento
 
   # — /blacklist ———————————————
+  # ~ /blacklist <jugador> [-s] [motivo]: -s = sin aviso público
   BLACKLIST: {}
 
   # — /unblacklist —————————————
+  # ~ /unblacklist <jugador> [-s] [motivo]: quitar de la blacklist
   UNBLACKLIST: {}
 
   # — /donation ————————————————
+  # ~ /donation announce <jugador> <modalidad> <precio> <paquete>: anunciar una compra
+  # ~ /donation test <jugador> <paquete> <precio>: anuncio de prueba · /donation goal: ver la meta
   DONATION:
     ALIASES:
       - donacion
 
   # — /ggwave ——————————————————
+  # ~ Iniciar una oleada de "gg" a mano (donations.yml)
   GGWAVE: {}
 
   # — /friend ——————————————————
+  # ~ Sistema de amigos: /friend help
   FRIEND:
     ALIASES:
       - friends
@@ -145,12 +189,21 @@ COMMANDS:
       - f
 
   # — /profile —————————————————
+  # ~ /profile [jugador]: ver el perfil de red
   PROFILE:
     ALIASES:
       - perfil
 
-  # — /sync ————————————————————
-  SYNC: {}
+  # — /sync (/link) ————————————
+  # ~ Obtener el código para vincular la cuenta con Discord
+  SYNC:
+    ALIASES:
+      - link
+      - vincular
 
-  # — /unsync ——————————————————
-  UNSYNC: {}
+  # — /unsync (/unlink) ————————
+  # ~ Desvincular la cuenta de Discord
+  UNSYNC:
+    ALIASES:
+      - unlink
+      - desvincular

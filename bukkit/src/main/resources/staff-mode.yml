@@ -1,27 +1,67 @@
 # *************************************
-# *      IoriCore | Staff mode        *
+# *       IoriCore | Staff mode       *
 # *************************************
+# ~ Qué pasa al entrar en /staffmode, qué hace /staff y cómo funciona el freeze.
+# ~ Se activa con MODULES.STAFF-MODE en settings.yml. Aplica cambios con /ioricore reload.
 
+# ────────────────────────────
+# AL ENTRAR EN STAFF MODE
+# ────────────────────────────
+# ~ El staff puede volar.
 FLIGHT: true
+# ~ Visión nocturna permanente mientras dure el modo.
 NIGHT-VISION: true
+# ~ El staff no recibe daño.
 INVULNERABLE: true
-FREEZE-ACTIONBAR-TICKS: 20
-GAMEMODE: NONE
-RESTORE-LOCATION: true
+# ~ Entra en vanish automáticamente.
 VANISH-ON-ENTER: true
-CLICK-COOLDOWN-MS: 150
-REDIS-SYNC: true
+# ~ Modo de juego que se pone al entrar: SURVIVAL | CREATIVE | ADVENTURE | SPECTATOR.
+# ~ NONE = no se cambia.
+GAMEMODE: NONE
+# ~ Al salir del modo, el staff vuelve al sitio donde estaba al entrar.
+RESTORE-LOCATION: true
+# ~ Nametag especial de staff. Solo funciona con el hook de Apollo (Lunar Client) activo.
 NAMETAG: true
 
+# ────────────────────────────
+# GENERAL
+# ────────────────────────────
+# ~ Tiempo mínimo entre dos clics con los ítems de staff, en milisegundos (evita dobles clics).
+CLICK-COOLDOWN-MS: 150
+# ~ Cada cuántos ticks se repite el aviso en la action bar del jugador congelado (20 ticks = 1 s, mínimo 5).
+FREEZE-ACTIONBAR-TICKS: 20
+# ~ Comparte freeze y vanish con los demás servidores de la network. Necesita Redis activo (redis.yml).
+REDIS-SYNC: true
+
+# ────────────────────────────
+# STAFF-COMMAND
+# ────────────────────────────
+# ~ Qué hace /staff cuando se escribe sin argumentos.
 STAFF-COMMAND:
+  # ~ STAFFCHAT = activa/desactiva el chat de staff · MENU = abre el menú de MENU-ID.
   DEFAULT: STAFFCHAT
+  # ~ Id del menú (carpeta menus/) que se abre como panel de staff.
   MENU-ID: staff-players
 
+# ────────────────────────────
+# FREEZE
+# ────────────────────────────
+# ~ El jugador congelado no puede moverse ni saltar hasta que el staff lo libere.
 FREEZE:
+  # ~ true = solo se puede congelar estando en staff mode.
   REQUIRE-STAFF-MODE: true
+  # ~ Aplica ceguera al congelado.
   BLIND: true
+  # ~ Le pone un bloque de hielo en la cabeza (su casco se devuelve al descongelar).
   ICE-HELMET: true
+  # ~ Comandos que el congelado sí puede usar. Solo el nombre, sin "/" ni argumentos.
+  # ~ Ejemplo: [msg, r, helpop]
   ALLOWED-COMMANDS: []
-  ON-DISCONNECT-AUTOBAN: true
-  ON-DISCONNECT-BAN-DURATION: "0"
+  # ~ Banea a quien se desconecta congelado. No distingue un crash de una huida: actívalo a conciencia.
+  ON-DISCONNECT-AUTOBAN: false
+  # ~ Duración del autoban (7d, 12h...). "0" = permanente.
+  ON-DISCONNECT-BAN-DURATION: "7d"
+  # ~ Comandos que ejecuta la consola cuando un congelado se desconecta.
+  # ~ Placeholders: <player> <staff>
+  # ~ Ejemplo: ["broadcast <player> salió congelado"]
   ON-DISCONNECT: []

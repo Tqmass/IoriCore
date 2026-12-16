@@ -15,7 +15,10 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
+import us.iorilabs.bukkit.modules.settings.PlayerSettingsModule;
+import us.iorilabs.bukkit.modules.settings.PlayerSettingsStore;
 
 public final class SoundService {
 
@@ -76,13 +79,20 @@ public final class SoundService {
     }
 
     public void play(Player player, String logicalKey) {
-        if (player == null || !player.isOnline() || logicalKey == null) return;
+        if (player == null || !player.isOnline() || logicalKey == null || muted(player)) return;
         SoundEntry entry = entries.get(normalizeKey(logicalKey));
         if (entry != null) {
             playResolved(player, player.getLocation(), entry);
             return;
         }
         playRaw(player, player.getLocation(), logicalKey.trim(), 1.0F, 1.0F);
+    }
+
+    private boolean muted(Player player) {
+        if (plugin.modules() == null) return false;
+        PlayerSettingsModule module = plugin.modules().get(ModuleId.PLAYER_SETTINGS);
+        PlayerSettingsStore store = module == null ? null : module.store();
+        return store != null && !store.soundsEnabled(player.getUniqueId());
     }
 
     public void playAt(Location location, SoundKey key) {

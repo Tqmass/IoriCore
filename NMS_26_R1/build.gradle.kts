@@ -14,8 +14,7 @@ tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.add("-proc:none")
 }
 
-val spigotVersions =
-    (findProperty("iori.spigotVersions") as String?) ?: "D:/Minecraft/BuildTools/Spigot Versions"
+val spigotVersions = rootProject.extra["spigotVersions"] as String
 
 dependencies {
     implementation(project(":nms-api"))

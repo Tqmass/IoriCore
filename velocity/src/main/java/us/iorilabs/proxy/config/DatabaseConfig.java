@@ -13,7 +13,7 @@ public final class DatabaseConfig {
     }
 
     public String type() {
-        return yaml.getString("database", "h2").toLowerCase(Locale.ROOT);
+        return yaml.getString("type", "none").toLowerCase(Locale.ROOT);
     }
 
     public String host() {

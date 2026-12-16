@@ -8,6 +8,7 @@ import us.iorilabs.proxy.utilities.ProtocolVersions;
 public final class ProtocolProbe {
 
     private static volatile ToIntFunction<Player> resolver;
+    private static volatile int serverProtocol;
 
     private ProtocolProbe() {}
 
@@ -24,6 +25,14 @@ public final class ProtocolProbe {
     }
 
     public static int serverFallbackProtocol() {
+        int cached = serverProtocol;
+        if (cached > 0) return cached;
+        cached = detectServerProtocol();
+        serverProtocol = cached;
+        return cached;
+    }
+
+    private static int detectServerProtocol() {
         String version = Bukkit.getBukkitVersion();
         if (version == null) return ProtocolVersions.maxProtocol("1.8.9");
         int dash = version.indexOf('-');

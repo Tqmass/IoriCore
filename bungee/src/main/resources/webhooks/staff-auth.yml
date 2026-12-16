@@ -1,8 +1,8 @@
 # *************************************
 # *  RoyalCTW | Webhook staff-auth    *
 # *************************************
-# ~ Placeholders: %player% %uuid% %ip% %country% %previous_country% %token%
-# ~ Webhook opcional. Approve JDA vive en Core (Redis); proxy JDA solo si MODULES.DISCORD-BOT.
+# ~ Aviso cuando se bloquea una cuenta de staff.
+# ~ Placeholders: %player% %uuid% %reason%
 
 # ────────────────────────────
 # CONNECTION
@@ -15,13 +15,13 @@ AVATAR-URL: "https://visage.surgeplay.com/bust/152/%player%"
 # ────────────────────────────
 # MESSAGE
 # ────────────────────────────
-CONTENT: "🔐 **Staff auth required** · approve `/staffauth approve %token%`"
+CONTENT: ""
 
 # ────────────────────────────
 # EMBED
 # ────────────────────────────
 EMBED:
-  COLOR: "#F1C40F"
+  COLOR: "#E74C3C"
   TIMESTAMP: true
 
   AUTHOR:
@@ -29,19 +29,12 @@ EMBED:
     URL: ""
     ICON-URL: ""
 
-  TITLE: "IP/geo change · %player%"
+  TITLE: "Cuenta de staff bloqueada · %player%"
   TITLE-URL: ""
 
   DESCRIPTION: |
-    🛡️ **Staff login needs approval**
-
-    👤 **Player:** %player%
-    🆔 **UUID:** %uuid%
-    🌐 **IP (masked):** %ip%
-    📍 **Country:** %country%
-    ↩ **Previous country:** %previous_country%
-
-    ✅ Approve: `/staffauth approve %token%`
+    👤 **Jugador:** %player%
+    📝 **Motivo:** %reason%
 
   THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
   IMAGE-URL: ""

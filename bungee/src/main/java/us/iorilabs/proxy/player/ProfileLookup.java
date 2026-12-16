@@ -37,6 +37,24 @@ public final class ProfileLookup {
         }
     }
 
+    public Optional<String> nameOf(UUID uuid) {
+        Optional<MySqlStorageService> sql = sql();
+        if (sql.isEmpty() || uuid == null) return Optional.empty();
+
+        try (
+            Connection connection = sql.get().connection();
+            PreparedStatement ps = connection.prepareStatement("SELECT name FROM ip_players WHERE uuid = ?")
+        ) {
+            ps.setString(1, uuid.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.ofNullable(rs.getString(1)) : Optional.empty();
+            }
+        } catch (Exception ex) {
+            logger.warn("Profile name lookup failed: " + ex.getMessage());
+            return Optional.empty();
+        }
+    }
+
     public int friendCount(UUID uuid) {
         Optional<MySqlStorageService> sql = sql();
         if (sql.isEmpty() || uuid == null) return -1;

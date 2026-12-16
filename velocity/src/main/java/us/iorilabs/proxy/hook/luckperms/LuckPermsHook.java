@@ -10,12 +10,14 @@ public final class LuckPermsHook {
     private Method getCachedData;
     private Method getMetaData;
     private Method getPrefix;
+    private Method getPrimaryGroup;
 
     public LuckPermsHook() {
         try {
             Object luckPerms = Class.forName("net.luckperms.api.LuckPermsProvider").getMethod("get").invoke(null);
             userManager = Class.forName("net.luckperms.api.LuckPerms").getMethod("getUserManager").invoke(luckPerms);
             getUser = Class.forName("net.luckperms.api.model.user.UserManager").getMethod("getUser", UUID.class);
+            getPrimaryGroup = Class.forName("net.luckperms.api.model.user.User").getMethod("getPrimaryGroup");
             getCachedData = Class.forName("net.luckperms.api.model.user.User").getMethod("getCachedData");
             getMetaData = Class.forName("net.luckperms.api.cacheddata.CachedDataManager").getMethod("getMetaData");
             getPrefix = Class.forName("net.luckperms.api.cacheddata.CachedMetaData").getMethod("getPrefix");
@@ -37,6 +39,18 @@ public final class LuckPermsHook {
 
             Object prefix = getPrefix.invoke(getMetaData.invoke(getCachedData.invoke(user)));
             return prefix == null ? "" : String.valueOf(prefix);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            return "";
+        }
+    }
+
+    public String getPrimaryGroup(UUID uuid) {
+        if (userManager == null || uuid == null) return "";
+
+        try {
+            Object user = getUser.invoke(userManager, uuid);
+            Object group = user == null ? null : getPrimaryGroup.invoke(user);
+            return group == null ? "" : String.valueOf(group);
         } catch (ReflectiveOperationException | RuntimeException ex) {
             return "";
         }

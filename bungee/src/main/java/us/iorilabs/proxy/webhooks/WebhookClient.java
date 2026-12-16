@@ -108,6 +108,9 @@ public final class WebhookClient {
 
     private JsonObject basePayload(WebhookEndpoint endpoint, Map<String, String> placeholders) {
         JsonObject root = new JsonObject();
+        JsonObject allowedMentions = new JsonObject();
+        allowedMentions.add("parse", new JsonArray());
+        root.add("allowed_mentions", allowedMentions);
         if (endpoint.username() != null && !endpoint.username().isBlank()) {
             root.addProperty("username", apply(endpoint.username(), placeholders));
         }

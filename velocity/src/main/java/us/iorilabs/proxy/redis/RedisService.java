@@ -16,6 +16,18 @@ public interface RedisService extends AutoCloseable {
 
     void subscribe(String type, RedisEventListener listener);
 
+    default boolean secured() {
+        return false;
+    }
+
+    default String sign(String message) {
+        return message;
+    }
+
+    default String verify(String message) {
+        return message;
+    }
+
     <T> Optional<T> withJedis(Function<redis.clients.jedis.Jedis, T> function);
 
     void reconnect();

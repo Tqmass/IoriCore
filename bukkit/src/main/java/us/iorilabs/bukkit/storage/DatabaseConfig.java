@@ -17,19 +17,10 @@ public final class DatabaseConfig {
         this.yaml = yaml;
     }
 
-    public static DatabaseConfig load(File dataFolder, FileConfiguration settings, Logger logger) {
+    public static DatabaseConfig load(File dataFolder, Logger logger) {
         File file = new File(dataFolder, "database.yml");
         FileConfiguration yaml = YamlConfiguration.loadConfiguration(file);
-        String fromYaml = yaml.getString("DATABASE", "NONE");
-        String fromYamlType = yaml.getString("TYPE", "");
-        String fromSettings = settings == null ? "" : settings.getString("DATABASE.TYPE", "");
-        String effective = fromYaml;
-        if (fromSettings != null && !fromSettings.trim().isEmpty()) {
-            effective = fromSettings.trim();
-        } else if (fromYamlType != null && !fromYamlType.trim().isEmpty()) {
-            effective = fromYamlType.trim();
-        }
-        StorageBackend backend = parse(effective, logger);
+        StorageBackend backend = parse(yaml.getString("TYPE", "NONE"), logger);
         return new DatabaseConfig(backend, yaml);
     }
 

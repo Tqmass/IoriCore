@@ -160,7 +160,7 @@ public final class BungeePresenceListener implements Listener {
             }
 
             if (core.discordBot() != null) {
-                core.discordBot().onPlayerJoin(wrapped, server);
+                core.discordBot().onPlayerJoin(wrapped);
             }
         } else {
             String from = core
@@ -205,10 +205,6 @@ public final class BungeePresenceListener implements Listener {
 
         if (core.staffAlerts() != null) {
             core.staffAlerts().quit(event.getPlayer().getName(), quitServer);
-        }
-
-        if (core.discordBot() != null) {
-            core.discordBot().onPlayerQuit(event.getPlayer().getName(), quitServer);
         }
 
         core.presence().localQuit(event.getPlayer().getUniqueId());

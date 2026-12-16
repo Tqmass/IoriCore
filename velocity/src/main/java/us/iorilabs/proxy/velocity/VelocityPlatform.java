@@ -69,7 +69,7 @@ public final class VelocityPlatform implements ProxyPlatform {
 
     @Override
     public String version() {
-        return "1.0.0-SNAPSHOT";
+        return BuildVersion.VALUE;
     }
 
     @Override

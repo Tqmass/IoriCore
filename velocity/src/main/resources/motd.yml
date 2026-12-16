@@ -1,10 +1,20 @@
 # *************************************
 # *         IoriProxy | MOTD          *
 # *************************************
-RANDOM: true
-CENTER: true
-FAVICON: ""
+# ~ Texto que se ve en la lista de servidores de Minecraft. El de mantenimiento está en maintenance.yml.
 
+# ────────────────────────────
+# GENERAL
+# ────────────────────────────
+# ~ true = mostrar un texto al azar | false = mostrar siempre el primero
+RANDOM: true
+# ~ true = centrar las líneas automáticamente
+CENTER: true
+
+# ────────────────────────────
+# MODERN
+# ────────────────────────────
+# ~ Clientes 1.13 o superior. Formato MiniMessage. Cada elemento es un MOTD de dos líneas.
 MODERN:
   - |
     <aqua><bold>RoyalCTW</bold></aqua> <gray>NETWORK</gray> <aqua>ゝ</aqua>  <white>[</white><aqua>1.8 - 1.21</aqua><white>]</white>
@@ -19,6 +29,10 @@ MODERN:
     <aqua><bold>RoyalCTW</bold></aqua> <gray>NETWORK</gray> <aqua>ゝ</aqua>  <white>[</white><aqua>1.8 - 1.21</aqua><white>]</white>
     <white><bold>¡BIENVENIDO!</bold></white> <dark_gray>▾</dark_gray> <gold>¡COMIENZA TU AVENTURA!</gold>
 
+# ────────────────────────────
+# LEGACY
+# ────────────────────────────
+# ~ Clientes hasta 1.12.2. Colores con &. Vacío = usar MODERN.
 LEGACY:
   - |
     &b&lRoyalCTW &7NETWORK &bゝ &f[&b1.8 - 1.21&f]

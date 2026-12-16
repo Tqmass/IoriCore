@@ -166,6 +166,7 @@ public final class MaintenanceService {
         }
 
         alertStaff(true, displayScope(state), by);
+        alertWebhook("ON", state, durationMillis, by);
     }
 
     public void enable(
@@ -201,6 +202,28 @@ public final class MaintenanceService {
         broadcastScopedMessage(state, "maintenance.countdown.ended");
         logger.module("Maintenance", "disabled " + state.key() + " by " + by);
         alertStaff(false, displayScope(state), by);
+        alertWebhook("OFF", state, 0L, by);
+    }
+
+    private void alertWebhook(String action, MaintenanceState state, long durationMillis, String by) {
+        us.iorilabs.proxy.IoriProxy core = us.iorilabs.proxy.IoriProxy.get();
+        if (core == null || core.webhooks() == null) return;
+
+        core.webhooks().send(
+            "maintenance",
+            Map.of(
+                "action",
+                action,
+                "scope",
+                displayScope(state),
+                "duration",
+                durationMillis > 0L ? us.iorilabs.proxy.utilities.DurationParser.format(durationMillis) : "—",
+                "by",
+                by == null ? "Console" : by,
+                "reason",
+                state.reason()
+            )
+        );
     }
 
     private void alertStaff(boolean enabled, String scope, String by) {

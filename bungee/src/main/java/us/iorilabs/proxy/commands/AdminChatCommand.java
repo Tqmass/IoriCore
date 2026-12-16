@@ -64,8 +64,7 @@ public final class AdminChatCommand implements ProxyCommand {
             return;
         }
 
-        // Jugadores / staff sin AC send → alerta de solicitud a request.receive
-        if (!player.hasPermission(proxy.configs().commands().permission("request_send"))) {
+        if (!source.hasPermission(proxy.configs().commands().permission("request_send"))) {
             source.sendMessage(proxy.language().raw("general.no_permission"));
             return;
         }

@@ -1,8 +1,19 @@
-# ***
-# * IoriCore | Menu STAFF-MODE
-# ***
-# ~ Hotbar only (TYPE: HOTBAR). No inventory ACTIONS.
-# ~ ENABLED: false skips that tool. Textos → messages STAFF-MODE.HOTBAR.*
+# *************************************
+# *     IoriCore | Staff · hotbar     *
+# *************************************
+# ~ Ítems que recibe el staff en la hotbar al entrar en /staffmode. No es un inventario que se abra.
+# ~ Nombre y descripción de los ítems: STAFF-MODE.HOTBAR en messages/.
+# ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
+# ~ Aplica cambios con /ioricore reload.
+#
+# ~ Campos que usa este archivo:
+#   · ENABLED: false = no se entrega ese ítem
+#   · SLOT: hueco de la hotbar, de 0 (izquierda) a 8 (derecha)
+#   · MATERIAL: ítem de Minecraft
+#   · MATERIAL-FALLBACK: ítem que se usa si MATERIAL no existe en la versión del servidor
+#   · DATA: variante o color del ítem en servidores 1.8–1.12
+#   · VANISH y VANISH-ON son el mismo ítem (vanish apagado / encendido): ENABLED y SLOT se leen de VANISH
+#   · TYPE: HOTBAR no se cambia. TITLE, ROWS, BORDER y SOUND no tienen efecto en la hotbar
 
 ID: staff-mode
 TITLE: "&8Staff Mode"

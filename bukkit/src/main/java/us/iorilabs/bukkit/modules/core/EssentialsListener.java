@@ -24,6 +24,11 @@ public final class EssentialsListener implements Listener {
     private final VanishService vanish;
     private final boolean spawnOnJoin;
     private final boolean spawnOnDeath;
+    private us.iorilabs.bukkit.modules.core.ignore.IgnoreService ignore;
+
+    public void ignore(us.iorilabs.bukkit.modules.core.ignore.IgnoreService ignore) {
+        this.ignore = ignore;
+    }
 
     public EssentialsListener(
         EssentialsState state,
@@ -85,8 +90,18 @@ public final class EssentialsListener implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         homes.unload(player.getUniqueId());
+        if (ignore != null) ignore.unload(player.getUniqueId());
         tpa.clear(player.getUniqueId());
         state.clear(player.getUniqueId());
         if (vanish != null) vanish.cleanup(player);
+        closeInventoryViewers(player);
+    }
+
+    private static void closeInventoryViewers(Player target) {
+        for (Player viewer : org.bukkit.Bukkit.getOnlinePlayers()) {
+            if (viewer.equals(target)) continue;
+            org.bukkit.inventory.InventoryHolder holder = viewer.getOpenInventory().getTopInventory().getHolder();
+            if (target.equals(holder)) viewer.closeInventory();
+        }
     }
 }

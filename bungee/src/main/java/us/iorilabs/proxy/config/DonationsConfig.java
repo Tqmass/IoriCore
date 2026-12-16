@@ -23,8 +23,12 @@ public final class DonationsConfig {
         return yaml.getBoolean("goal.enabled", true);
     }
 
-    public int goalMetaFallback() {
-        return Math.max(1, yaml.getInt("goal.meta_fallback", yaml.getInt("goal.meta", 500)));
+    public int goalMeta() {
+        return Math.max(1, yaml.getInt("goal.meta", yaml.getInt("goal.meta_fallback", 500)));
+    }
+
+    public boolean goalMonthly() {
+        return !"TOTAL".equalsIgnoreCase(yaml.getString("goal.period", "MONTHLY").trim());
     }
 
     public int barLength() {
@@ -72,23 +76,19 @@ public final class DonationsConfig {
     }
 
     public String tebexSecret() {
-        return yaml.getString("tebex.secret", "");
+        return yaml.getString("tebex.secret", "").trim();
     }
 
-    public boolean builtByBitEnabled() {
-        return yaml.getBoolean("builtbybit.enabled", false);
+    public int tebexIntervalSeconds() {
+        return Math.max(30, yaml.getInt("tebex.interval_seconds", 60));
     }
 
-    public String builtByBitSecret() {
-        return yaml.getString("builtbybit.secret", "");
+    public String tebexMode() {
+        return yaml.getString("tebex.mode", "Global");
     }
 
-    public boolean craftingStoreEnabled() {
-        return yaml.getBoolean("craftingstore.enabled", false);
-    }
-
-    public String craftingStoreSecret() {
-        return yaml.getString("craftingstore.secret", "");
+    public String tebexPackageMode(String packageId, String fallback) {
+        return packageId.isBlank() ? fallback : yaml.getString("tebex.packages." + packageId, fallback);
     }
 
     public boolean soundsEnabled() {

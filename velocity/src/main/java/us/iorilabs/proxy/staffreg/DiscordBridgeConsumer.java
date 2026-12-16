@@ -1,8 +1,12 @@
 package us.iorilabs.proxy.staffreg;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -12,6 +16,7 @@ import us.iorilabs.proxy.discord.DiscordBotService;
 import us.iorilabs.proxy.logging.ProxyLogger;
 import us.iorilabs.proxy.platform.ProxyPlatform;
 import us.iorilabs.proxy.redis.RedisService;
+import us.iorilabs.staffreg.DiscordButtonDto;
 import us.iorilabs.staffreg.DiscordEmbedDto;
 import us.iorilabs.staffreg.DiscordMessageRequest;
 import us.iorilabs.staffreg.crypto.BridgeEventSigner;
@@ -60,6 +65,7 @@ public final class DiscordBridgeConsumer {
                     jedis.subscribe(pubSub, channel);
                     return null;
                 });
+                if (running.get()) pause();
             }
         });
     }
@@ -68,8 +74,36 @@ public final class DiscordBridgeConsumer {
         running.set(false);
     }
 
-    private void handle(String raw) {
-        if (raw == null || raw.isBlank()) return;
+    private static void pause() {
+        try {
+            Thread.sleep(3_000L);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private static List<DiscordButtonDto> buttons(JsonArray raw) {
+        List<DiscordButtonDto> buttons = new ArrayList<>();
+        for (JsonElement element : raw) {
+            JsonObject entry = element.getAsJsonObject();
+            buttons.add(
+                new DiscordButtonDto()
+                    .signedCustomId(entry.get("id").getAsString())
+                    .label(entry.get("label").getAsString())
+                    .style(entry.get("style").getAsString())
+            );
+        }
+        return buttons;
+    }
+
+    private void handle(String message) {
+        if (message == null || message.isBlank()) return;
+
+        String raw = redis.verify(message);
+        if (raw == null) {
+            logger.warn("Discord bridge event rejected (unsigned or expired)");
+            return;
+        }
         try {
             JsonObject envelope = JsonParser.parseString(raw).getAsJsonObject();
             if (!envelope.has("payload")) return;
@@ -96,6 +130,8 @@ public final class DiscordBridgeConsumer {
                 embed.placeholders(map);
             }
             request.embed(embed);
+            if (payload.has("channel_id")) request.channelId(payload.get("channel_id").getAsString());
+            if (payload.has("buttons")) request.buttons(buttons(payload.getAsJsonArray("buttons")));
             boolean direct = payload.has("kind") && "dm".equalsIgnoreCase(payload.get("kind").getAsString());
             bot.sendStaffRegMessage(request, direct);
         } catch (Exception ex) {

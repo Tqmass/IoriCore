@@ -19,8 +19,18 @@ public class ChatText {
     public static String sanitize(CommandSender sender, String message) {
         if (message == null) return "";
         String stripped = ChatColor.stripColor(message).replace(SLOT, "");
-        if (sender == null || !sender.hasPermission(COLOR_PERMISSION)) return stripped;
+        if (sender == null || !sender.hasPermission(COLOR_PERMISSION)) return stripAmpersandCodes(stripped);
         return colorize(stripped);
+    }
+
+    private static String stripAmpersandCodes(String input) {
+        String out = input;
+        String previous;
+        do {
+            previous = out;
+            out = ChatColor.stripColor(ChatColor.translateAlternateColorCodes('&', out));
+        } while (!out.equals(previous));
+        return out;
     }
 
     public static String inject(String rendered, String playerText) {

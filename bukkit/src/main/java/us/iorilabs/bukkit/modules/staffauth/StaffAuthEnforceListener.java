@@ -1,5 +1,6 @@
 package us.iorilabs.bukkit.modules.staffauth;
 
+import java.util.List;
 import java.util.Locale;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -24,6 +25,8 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 
 public final class StaffAuthEnforceListener implements Listener {
+
+    private static final List<String> LOGIN_COMMANDS = List.of("/staff login ", "/staff register ", "/staff password ");
 
     private final StaffAuthEnforceService service;
 
@@ -66,9 +69,7 @@ public final class StaffAuthEnforceListener implements Listener {
         String message = event.getMessage();
         if (message == null || message.isBlank()) return;
         String lower = message.toLowerCase(Locale.ROOT);
-        if (lower.startsWith("/staff ") || lower.equals("/staff")) return;
-        if (lower.startsWith("/staffreg")) return;
-        if (lower.startsWith("/login ") || lower.equals("/login")) return;
+        if (LOGIN_COMMANDS.stream().anyMatch(lower::startsWith)) return;
         event.setCancelled(true);
     }
 

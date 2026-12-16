@@ -9,6 +9,8 @@ import us.iorilabs.proxy.config.CommandWhitelistConfig;
 
 public final class CommandBlockerService {
 
+    private static final String LOGIN = "staffauth";
+
     private final CommandRegistry registry;
     private CommandWhitelistConfig config;
 
@@ -34,6 +36,7 @@ public final class CommandBlockerService {
         String normalized = normalizeRoot(root);
         boolean globallyBlocked = config.globalBlocked().contains(normalized);
         Optional<ProxyCommand> owned = registry.find(normalized);
+        if (owned.filter(command -> LOGIN.equals(command.name())).isPresent()) return true;
 
         if (
             config.mode() == CommandBlockerMode.WHITELIST &&

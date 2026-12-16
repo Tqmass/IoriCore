@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import us.iorilabs.api.redis.NetworkEventKeys;
 import us.iorilabs.proxy.config.CommandsConfig;
 import us.iorilabs.proxy.language.LanguageManager;
 import us.iorilabs.proxy.platform.ProxyPlatform;
@@ -13,9 +14,12 @@ import us.iorilabs.proxy.redis.ProxyEventType;
 import us.iorilabs.proxy.redis.RedisEvent;
 import us.iorilabs.proxy.redis.RedisService;
 import us.iorilabs.proxy.staff.StaffGroups;
+import us.iorilabs.proxy.utilities.ColorUtil;
 import us.iorilabs.proxy.utilities.TextNames;
 
 public final class StaffChatService {
+
+    private static final int MAX_DISCORD_LENGTH = 256;
 
     private final ProxyPlatform platform;
     private final RedisService redis;
@@ -84,20 +88,28 @@ public final class StaffChatService {
         if (!player.hasPermission(sendPermission)) return;
 
         String rank = resolveRank(player);
-        String formatted = format(rank, player.name(), player.currentServer(), message);
-        broadcastLocal(formatted);
+        broadcastLocal(format(rank, player.name(), player.currentServer(), message));
+        forwardToDiscord(player.name(), rank, player.currentServer(), message);
+        publish(NetworkEventKeys.SOURCE_PROXY, player.name(), rank, player.currentServer(), message);
+    }
 
-        StaffChatDiscordSink sink = discordSink;
-        if (sink != null) {
-            try {
-                sink.accept(player.name(), rank, player.currentServer(), message);
-            } catch (Exception ignored) {}
-        }
+    public void fromDiscord(String author, String message) {
+        if (message == null || message.isBlank()) return;
 
+        String clean = message.replaceAll("\\s+", " ").trim();
+        if (clean.length() > MAX_DISCORD_LENGTH) clean = clean.substring(0, MAX_DISCORD_LENGTH);
+        String name = author == null || author.isBlank() ? "Discord" : author;
+
+        broadcastLocal(formatDiscord(name, clean));
+        publish(NetworkEventKeys.SOURCE_DISCORD, name, "", "", clean);
+    }
+
+    private void publish(String source, String player, String rank, String server, String message) {
         JsonObject data = new JsonObject();
-        data.addProperty("player", player.name());
+        data.addProperty(NetworkEventKeys.SOURCE, source);
+        data.addProperty("player", player);
         data.addProperty("rank", rank);
-        data.addProperty("server", player.currentServer());
+        data.addProperty("server", server);
         data.addProperty("message", message);
         redis.publish(new RedisEvent(ProxyEventType.STAFFCHAT_MESSAGE.id(), proxyId, data));
     }
@@ -106,11 +118,49 @@ public final class StaffChatService {
         if (proxyId.equals(event.originProxyId())) return;
 
         JsonObject data = event.data();
-        String player = data.has("player") ? data.get("player").getAsString() : "?";
-        String rank = data.has("rank") ? data.get("rank").getAsString() : "";
-        String server = data.has("server") ? data.get("server").getAsString() : "";
-        String message = data.has("message") ? data.get("message").getAsString() : "";
-        broadcastLocal(format(rank, player, server, message));
+        String source = read(data, NetworkEventKeys.SOURCE, NetworkEventKeys.SOURCE_PROXY);
+        String player = read(data, "player", "?");
+        String rank = read(data, "rank", "");
+        String server = read(data, "server", "");
+        String message = read(data, "message", "");
+
+        if (NetworkEventKeys.SOURCE_DISCORD.equals(source)) {
+            broadcastLocal(formatDiscord(player, message));
+            return;
+        }
+
+        if (NetworkEventKeys.SOURCE_PROXY.equals(source)) {
+            broadcastLocal(format(rank, player, server, message));
+        }
+        forwardToDiscord(player, rank, server, message);
+    }
+
+    private void forwardToDiscord(String player, String rank, String server, String message) {
+        StaffChatDiscordSink sink = discordSink;
+        if (sink == null) return;
+        try {
+            sink.accept(player, rank, server, message);
+        } catch (RuntimeException ignored) {}
+    }
+
+    private static String read(JsonObject data, String key, String fallback) {
+        return data.has(key) && !data.get(key).isJsonNull() ? data.get(key).getAsString() : fallback;
+    }
+
+    private String formatDiscord(String player, String message) {
+        return language.raw(
+            "staffchat.format-discord",
+            Map.of(
+                "player",
+                ColorUtil.escapeUser(player),
+                "message",
+                ColorUtil.escapeTags(message),
+                "rank",
+                "Discord",
+                "server",
+                "Discord"
+            )
+        );
     }
 
     private String resolveRank(ProxyPlayer player) {
@@ -133,7 +183,7 @@ public final class StaffChatService {
                 "server",
                 TextNames.displayServer(server == null || server.isBlank() ? "?" : server),
                 "message",
-                message
+                ColorUtil.escapeTags(message)
             )
         );
     }

@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 import us.iorilabs.proxy.config.CommandsConfig;
 import us.iorilabs.proxy.config.ReportConfig;
 import us.iorilabs.proxy.database.StorageService;
@@ -24,6 +23,8 @@ import us.iorilabs.proxy.player.ProxyPlayer;
 import us.iorilabs.proxy.redis.ProxyEventType;
 import us.iorilabs.proxy.redis.RedisEvent;
 import us.iorilabs.proxy.redis.RedisService;
+import us.iorilabs.proxy.utilities.ColorUtil;
+import us.iorilabs.proxy.utilities.ShortId;
 import us.iorilabs.proxy.webhooks.WebhookRegistry;
 
 public final class ReportService {
@@ -37,7 +38,6 @@ public final class ReportService {
     private final CommandsConfig commands;
     private final String proxyId;
     private final Map<String, Report> byId = new ConcurrentHashMap<>();
-    private final AtomicInteger idSequence = new AtomicInteger(1);
     private final java.util.Set<UUID> titleMuted = ConcurrentHashMap.newKeySet();
     private ReportConfig reportConfig;
 
@@ -124,7 +124,7 @@ public final class ReportService {
     }
 
     public Optional<Report> find(String id) {
-        return Optional.ofNullable(byId.get(id));
+        return Optional.ofNullable(byId.get(ShortId.normalize(id)));
     }
 
     public boolean toggleTitleMute(UUID uuid) {
@@ -142,7 +142,7 @@ public final class ReportService {
     }
 
     public boolean resolve(String id, String resolverName) {
-        Report report = byId.get(id);
+        Report report = byId.get(ShortId.normalize(id));
         if (report == null || report.status() != ReportStatus.PENDING) return false;
 
         report.resolve(resolverName);
@@ -162,9 +162,9 @@ public final class ReportService {
             "target",
             report.targetName(),
             "reason",
-            report.reason(),
+            ColorUtil.escapeUser(report.reason()),
             "detail",
-            report.detail().isBlank() ? "-" : report.detail(),
+            report.detail().isBlank() ? "-" : ColorUtil.escapeUser(report.detail()),
             "server",
             report.server()
         );
@@ -263,7 +263,7 @@ public final class ReportService {
     }
 
     private String nextId() {
-        return String.format("%06d", idSequence.getAndIncrement() % 1_000_000);
+        return ShortId.next(6, byId::containsKey);
     }
 
     private JsonObject toJson(Report report) {

@@ -44,7 +44,8 @@ public enum ProxyEventType {
     DISCORD_LINK_UPDATE(NetworkEventType.DISCORD_LINK_UPDATE),
     STAFF_AUTH_REQUEST(NetworkEventType.STAFF_AUTH_REQUEST),
     STAFF_AUTH_RESPONSE(NetworkEventType.STAFF_AUTH_RESPONSE),
-    STAFF_AUTH_SESSION(NetworkEventType.STAFF_AUTH_SESSION);
+    STAFF_AUTH_SESSION(NetworkEventType.STAFF_AUTH_SESSION),
+    COMMAND_EXECUTE(NetworkEventType.COMMAND_EXECUTE);
 
     private final NetworkEventType network;
 

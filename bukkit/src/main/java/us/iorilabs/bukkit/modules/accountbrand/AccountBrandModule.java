@@ -19,9 +19,7 @@ public final class AccountBrandModule implements CoreModule {
 
     public AccountBrandModule(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        boolean moduleOn = plugin.settings().getBoolean("MODULES.ACCOUNT-BRAND", true);
-        boolean settingsOn = plugin.settings().getBoolean("ACCOUNT-BRAND.ENABLED", true);
-        this.enabledFlag = moduleOn && settingsOn;
+        this.enabledFlag = plugin.settings().getBoolean("MODULES.ACCOUNT-BRAND", true);
     }
 
     @Override

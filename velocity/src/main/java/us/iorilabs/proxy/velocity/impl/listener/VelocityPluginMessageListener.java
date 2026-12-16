@@ -12,7 +12,6 @@ import us.iorilabs.api.messaging.PluginChannels;
 import us.iorilabs.api.messaging.PluginMessageType;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.redis.RedisEvent;
-import us.iorilabs.proxy.velocity.player.VelocityProxyPlayer;
 
 public final class VelocityPluginMessageListener {
 
@@ -91,12 +90,13 @@ public final class VelocityPluginMessageListener {
 
     private void pushStaffAuthSession(Player player, ServerConnection server) {
         if (core.staffReg() == null) return;
-        VelocityProxyPlayer wrapped = new VelocityProxyPlayer(proxy, player);
-        boolean staff = core.staffGroups() != null && core.staffGroups().isStaff(wrapped);
-        if (!staff) return;
-
-        byte ok = (byte) (core.staffReg().isRestricted(player.getUniqueId()) ? 0 : 1);
-        server.sendPluginMessage(CHANNEL, new byte[] { PluginMessageType.STAFF_AUTH_SESSION.id(), ok });
+        core.staffReg()
+            .sessionState(player.getUniqueId())
+            .ifPresent(approved ->
+                server.sendPluginMessage(CHANNEL, new byte[] {
+                    PluginMessageType.STAFF_AUTH_SESSION.id(),
+                    (byte) (approved ? 1 : 0),
+                })
+            );
     }
 }
-

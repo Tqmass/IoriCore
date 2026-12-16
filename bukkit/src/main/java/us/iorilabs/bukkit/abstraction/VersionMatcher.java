@@ -22,9 +22,10 @@ public final class VersionMatcher {
     public static VersionWrapper load(Logger logger) {
         String revision = detectRevision();
         VersionWrapper wrapper = instantiate(revision);
+        if (wrapper == null) wrapper = ReflectiveVersionWrapper.create(revision);
         if (wrapper == null) {
             wrapper = new NoopVersionWrapper(revision == null ? "unknown" : revision);
-            logger.warning("VersionWrapper missing for " + wrapper.revision() + " · using noop");
+            logger.info("No native wrapper for " + wrapper.revision() + " · using the Bukkit API");
         } else {
             logger.fine("VersionWrapper · " + wrapper.revision());
         }
@@ -70,14 +71,14 @@ public final class VersionMatcher {
         try {
             Class<?> type = Class.forName(className);
             return (VersionWrapper) type.getDeclaredConstructor().newInstance();
-        } catch (ReflectiveOperationException ignored) {}
+        } catch (ReflectiveOperationException | LinkageError ignored) {}
 
         try {
             ClassLoader loader = embeddedLoader(revision);
             if (loader == null) return null;
             Class<?> type = Class.forName(className, true, loader);
             return (VersionWrapper) type.getDeclaredConstructor().newInstance();
-        } catch (ReflectiveOperationException | IOException ex) {
+        } catch (ReflectiveOperationException | LinkageError | IOException ex) {
             return null;
         }
     }

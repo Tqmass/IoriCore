@@ -41,6 +41,7 @@ public final class DiscordLinkService {
     private volatile int codeTtlSeconds;
     private volatile int cooldownSeconds;
     private volatile int redeemCooldownSeconds;
+    private volatile Consumer<String> unlinkListener;
 
     private final Map<UUID, String> linkCache = new ConcurrentHashMap<>();
     private final Map<UUID, Long> lastRequest = new ConcurrentHashMap<>();
@@ -139,14 +140,26 @@ public final class DiscordLinkService {
     }
 
     public void unlink(UUID uuid, Consumer<Boolean> callback) {
-        platform.asyncExecutor().execute(() -> {
-            boolean removed = sql.unlink(uuid);
-            if (removed) {
-                applyUpdate(uuid, NOT_LINKED, false);
-                publish(uuid, NOT_LINKED, "", STATE_UNLINKED);
-            }
-            callback.accept(removed);
-        });
+        platform.asyncExecutor().execute(() -> callback.accept(unlinkNow(uuid)));
+    }
+
+    public boolean unlinkNow(UUID uuid) {
+        String previous = sql.discordId(uuid).orElse(NOT_LINKED);
+        if (!sql.unlink(uuid)) return false;
+
+        applyUpdate(uuid, NOT_LINKED, false);
+        publish(uuid, previous, "", STATE_UNLINKED);
+        notifyUnlink(previous);
+        return true;
+    }
+
+    public void onUnlink(Consumer<String> listener) {
+        this.unlinkListener = listener;
+    }
+
+    private void notifyUnlink(String discordId) {
+        Consumer<String> listener = unlinkListener;
+        if (listener != null && discordId != null && !discordId.isBlank()) listener.accept(discordId);
     }
 
     public Optional<String> discordId(UUID uuid) {
@@ -212,6 +225,7 @@ public final class DiscordLinkService {
                 data.has(NetworkEventKeys.STATE) && STATE_LINKED.equals(data.get(NetworkEventKeys.STATE).getAsString());
             String discordId = linked && data.has("discord_id") ? data.get("discord_id").getAsString() : NOT_LINKED;
             applyUpdate(uuid, discordId, linked);
+            if (!linked && data.has("discord_id")) notifyUnlink(data.get("discord_id").getAsString());
         } catch (RuntimeException ignored) {}
     }
 

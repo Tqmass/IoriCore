@@ -28,7 +28,7 @@ public final class VelocityCommandSource implements us.iorilabs.proxy.commands.C
 
     @Override
     public boolean hasPermission(String permission) {
-        return source.hasPermission(permission);
+        return permission == null || permission.isBlank() || source.hasPermission(permission);
     }
 
     @Override

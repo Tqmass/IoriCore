@@ -1,36 +1,50 @@
 # *************************************
 # *       IoriProxy | Database        *
 # *************************************
-# ~ NONE  = sin SQL (bans los enforce el Core con data/punishments.yml)
-# ~ MYSQL = misma BD que IoriCore (ic_punishments compartida)
-# ~ H2 eliminado (no compartía bans entre proxy y core)
+# ~ Dónde guarda el proxy sus datos. Para compartir sanciones con IoriCore usa la misma base MySQL.
 
 # ────────────────────────────
 # TYPE
 # ────────────────────────────
-DATABASE: NONE
+# ~ NONE = sin base de datos; los baneos los aplica el Core en cada servidor
+# ~ MYSQL = MySQL o MariaDB (recomendado para redes)
+# ~ MONGODB = conecta con MongoDB, pero las funciones que necesitan SQL (como las sanciones) no estarán disponibles
+TYPE: NONE
 
 # ────────────────────────────
 # MYSQL / MARIADB
 # ────────────────────────────
+# ~ Solo se usa con TYPE: MYSQL.
 MYSQL:
+  # ~ Dirección y puerto del servidor MySQL
   HOST: 127.0.0.1
   PORT: 3306
+  # ~ Nombre de la base de datos: la misma que usa IoriCore
   DATABASE: ioricore
+  # ~ Usuario y contraseña
   USERNAME: root
   PASSWORD: ""
+  # ~ true = conexión cifrada (el servidor MySQL debe admitirla)
   SSL: false
+  # ~ Máximo de conexiones abiertas a la vez (1 a 32)
   POOL-SIZE: 5
+  # ~ Conexiones libres que se mantienen preparadas
   MIN-IDLE: 1
+  # ~ Espera máxima para conectar, en milisegundos (mínimo 1000)
   CONNECTION-TIMEOUT-MS: 15000
+  # ~ Vida máxima de cada conexión, en milisegundos (mínimo 30000; 1800000 = 30 minutos)
   MAX-LIFETIME-MS: 1800000
 
 # ────────────────────────────
-# MONGODB (document store opcional)
+# MONGODB
 # ────────────────────────────
+# ~ Solo se usa con TYPE: MONGODB.
 MONGODB:
+  # ~ true = conectar con URI | false = conectar con HOST y PORT
   URI-ENABLED: true
   URI: "mongodb://127.0.0.1:27017/ioricore"
+  # ~ Solo si URI-ENABLED es false o URI está vacía
   HOST: 127.0.0.1
   PORT: 27017
+  # ~ Nombre de la base de datos (se usa siempre, también con URI)
   DATABASE: ioricore

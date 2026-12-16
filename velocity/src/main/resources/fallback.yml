@@ -1,36 +1,26 @@
 # *************************************
-# *     IoriProxy | Fallback / Hub    *
+# *    IoriProxy | Fallback / Hub     *
 # *************************************
-# ~ Texts from chat/titles: messages/{lang}.yml (LOBBY.*)
-
-# ────────────────────────────
-# PING
-# ────────────────────────────
-PING-DELAY: 1000
-PING-TIMEOUT: 3000
+# ~ A qué lobby van los jugadores con /hub y cuando un servidor los expulsa.
+# ~ Los nombres deben ser iguales a los de velocity.toml. Textos en messages/{lang}.yml (LOBBY).
 
 # ────────────────────────────
 # HUB
 # ────────────────────────────
-# ~ /hub (aliases en commands.yml)
 HUB:
+  # ~ true = permitir /hub (alias en commands.yml)
   ENABLED: true
-
-# ────────────────────────────
-# JOIN-BALANCING
-# ────────────────────────────
-JOIN-BALANCING:
-  ENABLED: true
-  GROUP: DEFAULT
 
 # ────────────────────────────
 # MULTILOBBY
 # ────────────────────────────
+# ~ Repartir a los jugadores entre varios lobbies al usar /hub.
 MULTILOBBY:
+  # ~ true = usar LOBBIES | false = usar FALLBACK.GROUPS.DEFAULT
   ENABLED: false
-  # ~ LEAST_PLAYERS | RANDOM
+  # ~ least_players = el lobby con menos jugadores | random = uno al azar
   BALANCING: least_players
-  # ~ Vacío = FALLBACK.GROUPS.DEFAULT
+  # ~ Lobbies disponibles. Vacío = FALLBACK.GROUPS.DEFAULT.
   LOBBIES:
     - lobby
     - lobby-1
@@ -39,18 +29,23 @@ MULTILOBBY:
 # ────────────────────────────
 # FALLBACK
 # ────────────────────────────
+# ~ Servidores de respaldo. Se elige el que esté encendido y tenga menos jugadores.
 FALLBACK:
-  # ~ LEAST_PLAYERS | RANDOM | FIRST (DEFAULT = LEAST_PLAYERS)
-  MODE: DEFAULT
+  # ~ Solo se usa el grupo DEFAULT.
   GROUPS:
     DEFAULT:
       - lobby
 
+# ────────────────────────────
+# KICK
+# ────────────────────────────
+# ~ Qué hacer cuando un servidor expulsa a un jugador.
+# ~ true = enviarlo a un servidor de respaldo en vez de sacarlo de la red
 ON-SERVER-KICK: true
-ON-SERVER-DOWN: true
+# ~ true = limpiar su chat al moverlo
 CLEAR-CHAT: true
 
-# ~ Reasons for a kick where we do NOT fall back to the lobby
+# ~ Si el motivo contiene alguna de estas palabras, el jugador sale de la red y no va al lobby.
 IGNORED-REASONS:
   - ban
   - banned

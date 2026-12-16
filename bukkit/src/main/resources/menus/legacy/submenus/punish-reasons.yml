@@ -1,6 +1,27 @@
-# ***
-# * IoriCore | Menu PUNISH-REASONS (submenu, legacy)
-# ***
+# *************************************
+# *  IoriCore | Sancionar · motivos   *
+# *************************************
+# ~ Motivos del tipo de sanción elegido en punish. Al pulsar uno se aplica la sanción.
+# ~ Los motivos se definen en punishments.yml.
+# ~ Carpeta legacy: la ven los clientes 1.12.2 o inferior. El equivalente para 1.13+ está en modern.
+# ~ Aplica cambios con /ioricore reload.
+#
+# ~ Campos que usa este archivo:
+#   · ID y PARENT / TYPE: internos, no los cambies (PARENT = menú al que vuelve [back])
+#   · TITLE: título del inventario
+#   · ROWS: filas, de 1 a 6
+#   · THEME: tema de MENUS.THEMES en settings.yml; pone el relleno y los sonidos que falten aquí
+#   · SOUND: nombres de sounds.yml (CLICK al pulsar)
+#   · BORDER: true = rodea el menú con el ítem de relleno del tema
+#   · DYNAMIC: lista que se rellena sola. SOURCE es interno; SLOTS son los huecos y TEMPLATE el aspecto de cada entrada
+#   · SLOT / SLOTS: huecos contados desde 0, de izquierda a derecha y de arriba abajo. "10-16" = del 10 al 16
+#   · MATERIAL: ítem de Minecraft. Si no existe en la versión del servidor se usa MATERIAL-FALLBACK
+#   · DATA: variante o color del ítem en servidores 1.8–1.12
+#   · NAME / LORE: nombre y descripción del ítem, con colores &
+#   · ACTIONS: qué pasa al pulsar, según el clic (ANY cualquier clic)
+#   · Acciones usadas: [internal] función del plugin, no la renombres · [back] vuelve al anterior
+#   · Otras disponibles: [player] <comando> · [console] <comando> · [message] <texto> · [sound] <nombre>
+# ~ Placeholders: {target} {category} {name} {reason} {duration} {type}
 
 ID: punish-reasons
 PARENT: punish

@@ -125,6 +125,7 @@ public final class CoreFeaturesModule implements CoreModule {
             CoreFeatureSettings.getBoolean(plugin.settings(), "SPAWN-ON-JOIN", false),
             CoreFeatureSettings.getBoolean(plugin.settings(), "SPAWN-ON-DEATH", true)
         );
+        essentialsListener.ignore(ignore);
         worldListener = new WorldManagementListener(plugin.settings());
         Bukkit.getPluginManager().registerEvents(essentialsListener, plugin);
         Bukkit.getPluginManager().registerEvents(worldListener, plugin);

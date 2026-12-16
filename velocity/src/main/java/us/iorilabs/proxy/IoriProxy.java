@@ -7,6 +7,7 @@ import us.iorilabs.proxy.adminchat.AdminChatService;
 import us.iorilabs.proxy.alts.AltService;
 import us.iorilabs.proxy.analytics.AnalyticsService;
 import us.iorilabs.proxy.announcements.AnnouncementService;
+import us.iorilabs.proxy.announcements.NetworkBroadcastService;
 import us.iorilabs.proxy.blacklist.BlacklistService;
 import us.iorilabs.proxy.commands.AdminChatCommand;
 import us.iorilabs.proxy.commands.AlertCommand;
@@ -36,7 +37,9 @@ import us.iorilabs.proxy.commands.RootCommand;
 import us.iorilabs.proxy.commands.SeenCommand;
 import us.iorilabs.proxy.commands.SendCommand;
 import us.iorilabs.proxy.commands.ServersCommand;
+import us.iorilabs.proxy.commands.StaffAuthCommand;
 import us.iorilabs.proxy.commands.StaffChatCommand;
+import us.iorilabs.proxy.commands.StaffListCommand;
 import us.iorilabs.proxy.commands.StaffRegCommand;
 import us.iorilabs.proxy.commands.StreamCommand;
 import us.iorilabs.proxy.commands.SyncCommand;
@@ -48,6 +51,11 @@ import us.iorilabs.proxy.database.NoopStorageService;
 import us.iorilabs.proxy.database.StorageFactory;
 import us.iorilabs.proxy.database.StorageService;
 import us.iorilabs.proxy.discord.DiscordBotService;
+import us.iorilabs.proxy.discord.command.DiscordCommandRouter;
+import us.iorilabs.proxy.discord.community.CommunitySql;
+import us.iorilabs.proxy.discord.community.GiveawayService;
+import us.iorilabs.proxy.discord.community.TicketService;
+import us.iorilabs.proxy.discord.link.DiscordRoleSync;
 import us.iorilabs.proxy.donations.DonationService;
 import us.iorilabs.proxy.helpop.HelpOpService;
 import us.iorilabs.proxy.hook.luckperms.LuckPermsHook;
@@ -118,8 +126,11 @@ public final class IoriProxy {
     private ReportService reportService;
     private HelpOpService helpOpService;
     private DonationService donationService;
+
+    private GiveawayService giveaways;
     private StatusWebhookService statusWebhook;
     private DiscordBotService discordBot;
+    private NetworkBroadcastService broadcasts;
     private us.iorilabs.proxy.discord.link.DiscordLinkService discordLinks;
     private PlaytimeService playtime;
     private AnalyticsService analytics;
@@ -189,6 +200,7 @@ public final class IoriProxy {
             logger,
             configs.settings().proxyId()
         );
+        blacklist.webhooks(webhooks);
         vanishPresence = new VanishPresenceService(redis);
         luckPerms = new LuckPermsHook();
         commandBlocker = new CommandBlockerService(configs.commandWhitelist(), commandRegistry);
@@ -285,7 +297,8 @@ public final class IoriProxy {
                 webhooks,
                 logger,
                 configs.settings().proxyId(),
-                configs.donations()
+                configs.donations(),
+                storage
             );
         }
 
@@ -302,6 +315,7 @@ public final class IoriProxy {
 
         if (configs.settings().moduleEnabled("punishments")) {
             banCheck = new BanCheckService(storage, language, logger, configs.settings().banCheckCacheSeconds());
+            banCheck.denyOnError(configs.settings().banCheckDenyOnError());
             muteCheck = new MuteCheckService(storage, logger, configs.settings().banCheckCacheSeconds());
             us.iorilabs.proxy.redis.RedisEventListener invalidatePunishment = event -> {
                 if (event.data() == null) return;
@@ -319,6 +333,8 @@ public final class IoriProxy {
             redis.subscribe(ProxyEventType.PUNISHMENT_APPLIED.id(), invalidatePunishment);
         }
 
+        broadcasts = new NetworkBroadcastService(platform, redis, language, configs.settings().proxyId());
+
         if (configs.settings().moduleEnabled("discord") || configs.settings().moduleEnabled("sync")) {
             discordLinks = new us.iorilabs.proxy.discord.link.DiscordLinkService(
                 platform,
@@ -327,8 +343,9 @@ public final class IoriProxy {
                 logger,
                 storage,
                 configs.settings().proxyId(),
-                300,
-                30
+                configs.discord().link().codeTtlSeconds(),
+                configs.discord().link().cooldownSeconds(),
+                configs.discord().link().redeemCooldownSeconds()
             );
         }
 
@@ -345,6 +362,12 @@ public final class IoriProxy {
                 configs.settings().proxyId(),
                 configs.discord()
             );
+            DiscordRoleSync roleSync = new DiscordRoleSync(this, discordBot);
+            discordBot.bindCommands(new DiscordCommandRouter(this, discordBot, roleSync), roleSync, discordLinks);
+            CommunitySql communitySql = new CommunitySql(storage);
+            giveaways = new GiveawayService(this, discordBot, communitySql);
+            discordBot.bindCommunity(new TicketService(this, discordBot, communitySql), giveaways);
+            giveaways.start();
             webhooks.botMirror(discordBot::mirrorWebhook);
             if (staffChat != null) {
                 discordBot.bindStaffChat(staffChat);
@@ -417,10 +440,12 @@ public final class IoriProxy {
                 redis,
                 configs.settings().proxyId()
             );
-            staffReg.bindBanCheck(banCheck);
+            staffReg.bindWebhooks(webhooks);
+            staffReg.bindLoginAliases(configs.commands().aliases("staffauth"));
+            staffReg.bindSafeServers(this::staffSafeServer);
             String bridgeSecret = bridgeSecret(configs.discord());
             if (discordBot != null) {
-                staffReg.bindDiscord(discordBot, discordLinks, bridgeSecret);
+                staffReg.bindDiscord(discordBot, configs.discord(), discordLinks, bridgeSecret);
                 staffRegBridge = new DiscordBridgeConsumer(
                     platform,
                     redis,
@@ -431,7 +456,7 @@ public final class IoriProxy {
                 );
                 staffRegBridge.start();
             } else {
-                staffReg.bindDiscord(null, discordLinks, bridgeSecret);
+                staffReg.bindDiscord(null, configs.discord(), discordLinks, bridgeSecret);
             }
         }
 
@@ -475,6 +500,18 @@ public final class IoriProxy {
         }
 
         modules.disableAll();
+
+        if (analytics != null) {
+            analytics.shutdown();
+        }
+
+        if (giveaways != null) {
+            giveaways.stop();
+        }
+
+        if (donationService != null) {
+            donationService.shutdown();
+        }
 
         if (banCheck != null) {
             banCheck.shutdown();
@@ -527,6 +564,7 @@ public final class IoriProxy {
 
         if (banCheck != null) {
             banCheck.cacheTtl(configs.settings().banCheckCacheSeconds());
+            banCheck.denyOnError(configs.settings().banCheckDenyOnError());
         }
 
         if (muteCheck != null) {
@@ -568,6 +606,14 @@ public final class IoriProxy {
             statusWebhook.reload();
         }
 
+        if (discordLinks != null) {
+            discordLinks.reload(
+                configs.discord().link().codeTtlSeconds(),
+                configs.discord().link().cooldownSeconds(),
+                configs.discord().link().redeemCooldownSeconds()
+            );
+        }
+
         if (discordBot != null && configs.settings().discordBotEnabled() && configs.discord().enabled()) {
             discordBot.reload(configs.discord());
             webhooks.botMirror(discordBot::mirrorWebhook);
@@ -591,8 +637,9 @@ public final class IoriProxy {
 
         if (staffReg != null) {
             staffReg.reload(configs.staffReg());
+            staffReg.bindLoginAliases(configs.commands().aliases("staffauth"));
             String bridgeSecret = bridgeSecret(configs.discord());
-            staffReg.bindDiscord(discordBot, discordLinks, bridgeSecret);
+            staffReg.bindDiscord(discordBot, configs.discord(), discordLinks, bridgeSecret);
         }
 
         modules.reloadAll(this);
@@ -641,6 +688,13 @@ public final class IoriProxy {
         if (env == null || env.isBlank()) return "";
         String value = System.getenv(env);
         return value == null ? "" : value;
+    }
+
+    private boolean staffSafeServer(String server) {
+        return (
+            configs.lobby().lobbies().stream().anyMatch(server::equalsIgnoreCase) ||
+            configs.lobby().fallbackServers().stream().anyMatch(server::equalsIgnoreCase)
+        );
     }
 
     private void registerCommands() {
@@ -717,6 +771,7 @@ public final class IoriProxy {
         }
 
         registerConfigured(new GlistCommand(this));
+        registerConfigured(new StaffListCommand(this));
         registerConfigured(new AnnounceCommand(this));
         registerConfigured(new AlertCommand(this));
         registerConfigured(new SeenCommand(this));
@@ -735,6 +790,7 @@ public final class IoriProxy {
 
         if (configs.settings().moduleEnabled("staff-auth") && staffReg != null) {
             registerConfigured(new StaffRegCommand(this));
+            registerConfigured(new StaffAuthCommand(this));
         }
 
         if (discordLinks != null) {

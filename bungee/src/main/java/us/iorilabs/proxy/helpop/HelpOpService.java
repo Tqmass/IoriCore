@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextReplacementConfig;
 import net.kyori.adventure.text.event.ClickEvent;
@@ -26,6 +25,7 @@ import us.iorilabs.proxy.redis.RedisEvent;
 import us.iorilabs.proxy.redis.RedisService;
 import us.iorilabs.proxy.server.PresenceService;
 import us.iorilabs.proxy.utilities.ColorUtil;
+import us.iorilabs.proxy.utilities.ShortId;
 import us.iorilabs.proxy.utilities.TextNames;
 import us.iorilabs.proxy.webhooks.WebhookRegistry;
 
@@ -44,7 +44,6 @@ public final class HelpOpService {
     private final String proxyId;
     private final Map<String, HelpOpTicket> byId = new ConcurrentHashMap<>();
     private final Map<UUID, Long> cooldownMs = new ConcurrentHashMap<>();
-    private final AtomicInteger idSequence = new AtomicInteger(1);
     private HelpOpConfig helpOpConfig;
 
     public HelpOpService(
@@ -92,7 +91,7 @@ public final class HelpOpService {
         Optional<Long> cd = cooldownRemainingSeconds(player.uuid());
         if (cd.isPresent()) return Optional.empty();
 
-        String id = String.format("%05d", idSequence.getAndIncrement() % 100_000);
+        String id = ShortId.next(5, byId::containsKey);
         String server = player.currentServer() == null ? "unknown" : player.currentServer();
         HelpOpTicket ticket = new HelpOpTicket(
             id,
@@ -113,11 +112,11 @@ public final class HelpOpService {
     }
 
     public Optional<HelpOpTicket> find(String id) {
-        return Optional.ofNullable(byId.get(id));
+        return Optional.ofNullable(byId.get(ShortId.normalize(id)));
     }
 
     public boolean reply(ProxyPlayer staff, String id, String replyMessage) {
-        HelpOpTicket ticket = byId.get(id);
+        HelpOpTicket ticket = byId.get(ShortId.normalize(id));
         if (ticket == null || !ticket.open()) return false;
 
         deliverReply(ticket.playerUuid(), ticket.playerName(), staff.name(), replyMessage);
@@ -131,7 +130,7 @@ public final class HelpOpService {
     }
 
     public boolean moveStaffToTicket(ProxyPlayer staff, String id) {
-        HelpOpTicket ticket = byId.get(id);
+        HelpOpTicket ticket = byId.get(ShortId.normalize(id));
         if (ticket == null) return false;
 
         Optional<String> server = presence.findByName(ticket.playerName()).map(p -> p.server());
@@ -149,7 +148,12 @@ public final class HelpOpService {
             .findPlayerByUuid(targetUuid)
             .ifPresentOrElse(
                 player ->
-                    player.sendMessage(language.raw("helpop.replied", Map.of("staff", staffName, "message", message))),
+                    player.sendMessage(
+                        language.raw(
+                            "helpop.replied",
+                            Map.of("staff", staffName, "message", ColorUtil.escapeTags(message))
+                        )
+                    ),
                 () -> logger.module("HelpOp", "reply for offline " + targetName)
             );
     }
@@ -162,7 +166,7 @@ public final class HelpOpService {
             "player",
             ticket.playerName(),
             "message",
-            ticket.message(),
+            ColorUtil.escapeUser(ticket.message()),
             "server",
             TextNames.displayServer(ticket.server())
         );

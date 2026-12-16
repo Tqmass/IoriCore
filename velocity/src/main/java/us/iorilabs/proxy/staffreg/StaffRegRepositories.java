@@ -97,9 +97,7 @@ public final class StaffRegRepositories {
         @Override
         public CompletableFuture<Optional<StaffAccount>> findByUuid(UUID uuid) {
             if (!sql.available()) return memory.findByUuid(uuid);
-            return sql
-                .findByUuid(uuid)
-                .thenCompose(opt -> opt.isPresent() ? CompletableFuture.completedFuture(opt) : memory.findByUuid(uuid));
+            return sql.findByUuid(uuid);
         }
 
         @Override

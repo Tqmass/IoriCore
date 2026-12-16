@@ -3,41 +3,32 @@ package us.iorilabs.proxy.commands;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.player.ProxyPlayer;
 import us.iorilabs.proxy.staff.StaffGroups;
 
-public final class StaffCommand implements ProxyCommand {
+public final class StaffListCommand implements ProxyCommand {
 
     private final IoriProxy proxy;
-    private final StaffGroups staffGroups;
 
-    public StaffCommand(IoriProxy proxy, StaffGroups staffGroups) {
+    public StaffListCommand(IoriProxy proxy) {
         this.proxy = proxy;
-        this.staffGroups = staffGroups;
     }
 
     @Override
     public String name() {
-        return "staff";
+        return "stafflist";
     }
 
     @Override
     public String permission() {
-        return proxy.configs().commands().permission("staff_list");
+        return proxy.configs().commands().permission("stafflist");
     }
 
     @Override
     public void execute(CommandSource source, String label, String[] args) {
-        if (args.length > 0 && !args[0].equalsIgnoreCase("list")) {
-            for (String line : proxy.language().rawList("staff.usage")) {
-                source.sendMessage(line);
-            }
-            return;
-        }
-
+        StaffGroups staffGroups = proxy.staffGroups();
         Map<String, List<ProxyPlayer>> grouped = new LinkedHashMap<>();
 
         for (Map.Entry<String, String> group : staffGroups.groups().entrySet()) {
@@ -96,16 +87,6 @@ public final class StaffCommand implements ProxyCommand {
         for (String line : proxy.language().rawList("staff.list_footer")) {
             source.sendMessage(line);
         }
-    }
-
-    @Override
-    public List<String> suggest(CommandSource source, String label, String[] args) {
-        if (args.length == 1) {
-            String prefix = args[0].toLowerCase(Locale.ROOT);
-            if ("list".startsWith(prefix)) return List.of("list");
-        }
-
-        return List.of();
     }
 
     private static String blankToQuestion(String server) {

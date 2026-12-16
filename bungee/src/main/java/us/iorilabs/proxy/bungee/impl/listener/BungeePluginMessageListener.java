@@ -93,12 +93,13 @@ public final class BungeePluginMessageListener implements Listener {
     private void pushStaffAuthSession(ProxiedPlayer player, Server server) {
         if (server == null || core.staffReg() == null) return;
 
-        BungeeProxyPlayer wrapped = new BungeeProxyPlayer(proxy, player, audiences);
-        boolean staff = core.staffGroups() != null && core.staffGroups().isStaff(wrapped);
-        if (!staff) return;
-
-        byte ok = (byte) (core.staffReg().isRestricted(player.getUniqueId()) ? 0 : 1);
-        server.sendData(PluginChannels.MAIN, new byte[] { PluginMessageType.STAFF_AUTH_SESSION.id(), ok });
+        core.staffReg()
+            .sessionState(player.getUniqueId())
+            .ifPresent(approved ->
+                server.sendData(PluginChannels.MAIN, new byte[] {
+                    PluginMessageType.STAFF_AUTH_SESSION.id(),
+                    (byte) (approved ? 1 : 0),
+                })
+            );
     }
 }
-

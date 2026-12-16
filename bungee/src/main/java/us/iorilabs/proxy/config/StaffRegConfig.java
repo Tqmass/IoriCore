@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Locale;
 import lombok.Getter;
 import lombok.experimental.Accessors;
-import us.iorilabs.staffreg.StaffRegEnums.TrustField;
+import us.iorilabs.proxy.staffreg.enums.StaffAuthMethod;
 
 @Getter
 @Accessors(fluent = true)
@@ -14,81 +14,57 @@ public final class StaffRegConfig {
     private final boolean requireStepUpOnCreate;
     private final int passwordMinLength;
     private final boolean mustChangeOnFirstLogin;
-    private final boolean requireDiscordLink;
     private final boolean unlinkedNoticeOnJoin;
-    private final int unlinkedReminderSeconds;
-    private final boolean allowPasswordLoginUnlinked;
-    private final int trustExpireDays;
-    private final List<TrustField> trustStoreFields;
-    private final boolean detectCountry;
-    private final boolean detectRegion;
-    private final boolean detectCity;
-    private final boolean detectVpn;
+    private final StaffAuthMethod method;
+    private final boolean requireAccount;
+    private final boolean passwordWhenUnlinked;
+    private final boolean failClosed;
+    private final int loginTimeoutSeconds;
+    private final int reminderSeconds;
     private final int challengeTtlSeconds;
+    private final boolean trustEnabled;
+    private final int trustExpireDays;
     private final int maxFails;
     private final int failWindowSeconds;
-    private final String failBanDuration;
+    private final int failLockMinutes;
     private final boolean stepUpEnabled;
     private final int stepUpTtlSeconds;
     private final List<String> stepUpCommands;
-    private final List<String> stepUpPermissions;
 
     public StaffRegConfig(YamlConfig discordYaml) {
         YamlConfig staffreg = discordYaml.section("STAFFREG");
         YamlConfig auth = discordYaml.section("AUTH");
+        YamlConfig trust = auth.section("TRUST");
         YamlConfig fails = discordYaml.section("FAILS");
         YamlConfig stepUp = discordYaml.section("STEP-UP");
 
         this.createPermission = staffreg.section("CREATE").getString("PERMISSION", "royalctw.staffreg.create");
         this.requireStepUpOnCreate = staffreg.section("CREATE").getBoolean("REQUIRE-STEP-UP", true);
-        this.passwordMinLength = staffreg.section("PASSWORD").getInt("MIN-LENGTH", 12);
+        this.passwordMinLength = Math.max(8, staffreg.section("PASSWORD").getInt("MIN-LENGTH", 12));
         this.mustChangeOnFirstLogin = staffreg.section("PASSWORD").getBoolean("MUST-CHANGE-ON-FIRST-LOGIN", true);
-        this.requireDiscordLink = staffreg.getBoolean("REQUIRE-DISCORD-LINK", true);
         this.unlinkedNoticeOnJoin = staffreg.section("UNLINKED").getBoolean("NOTICE-ON-JOIN", true);
-        this.unlinkedReminderSeconds = staffreg.section("UNLINKED").getInt("REMINDER-SECONDS", 120);
-        this.allowPasswordLoginUnlinked = staffreg.section("UNLINKED").getBoolean("ALLOW-PASSWORD-LOGIN", true);
 
-        this.trustExpireDays = auth.section("TRUST").getInt("EXPIRE-DAYS", 0);
-        this.trustStoreFields = parseTrustFields(auth.section("TRUST").getStringList("STORE"));
-        this.detectCountry = auth.section("CHANGE-DETECTION").getBoolean("COUNTRY", true);
-        this.detectRegion = auth.section("CHANGE-DETECTION").getBoolean("REGION", true);
-        this.detectCity = auth.section("CHANGE-DETECTION").getBoolean("CITY", false);
-        this.detectVpn = auth.section("CHANGE-DETECTION").getBoolean("VPN-PROXY", true);
-        this.challengeTtlSeconds = auth.section("ON-CHANGE").getInt("CHALLENGE-TTL-SECONDS", 120);
+        this.method = StaffAuthMethod.from(auth.getString("METHOD", "ANY"));
+        this.requireAccount = auth.getBoolean("REQUIRE-ACCOUNT", false);
+        this.passwordWhenUnlinked = auth.getBoolean("PASSWORD-WHEN-UNLINKED", true);
+        this.failClosed = auth.getBoolean("FAIL-CLOSED", true);
+        this.loginTimeoutSeconds = Math.max(30, auth.getInt("LOGIN-TIMEOUT-SECONDS", 180));
+        this.reminderSeconds = Math.max(5, auth.getInt("REMINDER-SECONDS", 20));
+        this.challengeTtlSeconds = Math.max(30, auth.getInt("CHALLENGE-TTL-SECONDS", 120));
+        this.trustEnabled = trust.getBoolean("ENABLED", true);
+        this.trustExpireDays = Math.max(0, trust.getInt("EXPIRE-DAYS", 14));
 
-        this.maxFails = fails.getInt("MAX-FAILS", 3);
-        this.failWindowSeconds = fails.getInt("WINDOW-SECONDS", 900);
-        this.failBanDuration = fails.getString("BAN-DURATION", "24h");
+        this.maxFails = Math.max(1, fails.getInt("MAX-FAILS", 5));
+        this.failWindowSeconds = Math.max(30, fails.getInt("WINDOW-SECONDS", 900));
+        this.failLockMinutes = Math.max(0, fails.getInt("LOCK-MINUTES", 60));
 
         this.stepUpEnabled = stepUp.getBoolean("ENABLED", true);
-        this.stepUpTtlSeconds = stepUp.getInt("TTL-SECONDS", 300);
-        this.stepUpCommands = stepUp.getStringList("COMMANDS");
-        this.stepUpPermissions = stepUp.getStringList("PERMISSION-NODES");
-    }
-
-    public boolean hasCreatePermission(String permission) {
-        if (permission == null || permission.isBlank()) return false;
-        String normalized = permission.toLowerCase(Locale.ROOT);
-        return (
-            normalized.equals(createPermission.toLowerCase(Locale.ROOT)) ||
-            normalized.equals("ioricore.staffreg.create")
-        );
-    }
-
-    private static List<TrustField> parseTrustFields(List<String> raw) {
-        if (raw == null || raw.isEmpty()) {
-            return List.of(TrustField.IP, TrustField.COUNTRY, TrustField.REGION);
-        }
-        return raw
+        this.stepUpTtlSeconds = Math.max(30, stepUp.getInt("TTL-SECONDS", 300));
+        this.stepUpCommands = stepUp
+            .getStringList("COMMANDS")
             .stream()
-            .map(value -> {
-                try {
-                    return TrustField.valueOf(value.trim().toUpperCase(Locale.ROOT));
-                } catch (IllegalArgumentException ex) {
-                    return null;
-                }
-            })
-            .filter(field -> field != null)
+            .map(command -> command.trim().toLowerCase(Locale.ROOT))
+            .filter(command -> !command.isEmpty())
             .toList();
     }
 }

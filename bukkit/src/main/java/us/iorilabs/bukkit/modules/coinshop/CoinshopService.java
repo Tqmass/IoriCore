@@ -33,6 +33,8 @@ import us.iorilabs.bukkit.storage.StoragePaths;
 @Accessors(fluent = true)
 public final class CoinshopService {
 
+    private static final String PROFILE_PREFIX = "coinshop.";
+
     private final IoriCorePlugin plugin;
     private final File playersFolder;
     private final Map<String, CoinshopOffer> offers = new LinkedHashMap<>();
@@ -191,6 +193,26 @@ public final class CoinshopService {
     }
 
     private List<String> loadOwned(UUID uuid, String key) {
+        if (plugin.profiles().active()) {
+            String stored = plugin.profiles().get(uuid, PROFILE_PREFIX + key);
+            if (stored != null) return split(stored);
+
+            List<String> legacy = loadOwnedYaml(uuid, key);
+            if (!legacy.isEmpty()) plugin.profiles().set(uuid, PROFILE_PREFIX + key, String.join(",", legacy));
+            return legacy;
+        }
+        return loadOwnedYaml(uuid, key);
+    }
+
+    private static List<String> split(String stored) {
+        List<String> out = new ArrayList<>();
+        for (String value : stored.split(",")) {
+            if (!value.trim().isEmpty()) out.add(value.trim().toLowerCase(Locale.ROOT));
+        }
+        return out;
+    }
+
+    private List<String> loadOwnedYaml(UUID uuid, String key) {
         File file = fileFor(uuid);
         if (!file.exists()) return Collections.emptyList();
 
@@ -208,6 +230,13 @@ public final class CoinshopService {
 
     private void saveOwned(UUID uuid) {
         if (uuid == null) return;
+        if (plugin.profiles().active()) {
+            Map<String, String> fields = new java.util.HashMap<>();
+            fields.put(PROFILE_PREFIX + "tags", String.join(",", owned(uuid, ownedTags)));
+            fields.put(PROFILE_PREFIX + "cosmetics", String.join(",", owned(uuid, ownedCosmetics)));
+            plugin.profiles().setAll(uuid, fields);
+            return;
+        }
         if (!playersFolder.exists()) playersFolder.mkdirs();
 
         File file = fileFor(uuid);

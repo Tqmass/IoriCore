@@ -1,8 +1,10 @@
 package us.iorilabs.bukkit.modules.tab;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.StringJoiner;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
@@ -23,6 +25,7 @@ public final class TabService {
     private final IoriCorePlugin plugin;
     private final FileConfiguration layout;
     private final int updateTicks;
+    private final Map<UUID, String> sent = new HashMap<>();
     private BukkitTask task;
 
     public TabService(IoriCorePlugin plugin) {
@@ -61,20 +64,28 @@ public final class TabService {
         List<String> headerLines = DisplayYaml.resolveLines(layout, section, "HEADER", placeholders, protocol, plugin);
         List<String> footerLines = DisplayYaml.resolveLines(layout, section, "FOOTER", placeholders, protocol, plugin);
 
-        send(
-            player,
-            PlaceholderApiBridge.set(player, join(headerLines)),
-            PlaceholderApiBridge.set(player, join(footerLines))
-        );
+        String header = PlaceholderApiBridge.set(player, join(headerLines));
+        String footer = PlaceholderApiBridge.set(player, join(footerLines));
+        String content = header + '\0' + footer;
+        if (content.equals(sent.get(player.getUniqueId()))) return;
+
+        send(player, header, footer);
+        sent.put(player.getUniqueId(), content);
     }
 
     public void clear(Player player) {
         if (player == null) return;
+        sent.remove(player.getUniqueId());
         send(player, "", "");
+    }
+
+    public void handleQuit(Player player) {
+        sent.remove(player.getUniqueId());
     }
 
     public void handleJoin(Player player) {
         if (player == null) return;
+        sent.remove(player.getUniqueId());
         Bukkit.getScheduler().runTaskLater(
             plugin,
             () -> {
