@@ -15,6 +15,7 @@ import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.modules.core.vanish.VanishVisibility;
 import us.iorilabs.bukkit.util.BoardPlaceholders;
+import us.iorilabs.bukkit.util.ColorUtil;
 import us.iorilabs.bukkit.util.LegacyMaterials;
 import us.iorilabs.bukkit.util.PictureLoginFace;
 import us.iorilabs.proxy.utilities.ProtocolVersions;
@@ -78,7 +79,7 @@ public final class CustomJoinsMotdService {
         }
 
         if (image != null) {
-            boolean hex = protocol >= 735;
+            boolean hex = ColorUtil.hexFor(protocol);
             for (String line : PictureLoginFace.compose(image, side, hex)) {
                 player.sendMessage(ChatColor.translateAlternateColorCodes('&', line));
             }

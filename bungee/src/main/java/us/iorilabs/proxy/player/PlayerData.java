@@ -16,6 +16,18 @@ public final class PlayerData {
     private long firstJoin;
     private long lastJoin;
     private String lastIp;
+    private String country;
+    private String accountType;
+    private String device;
+    private int joins;
+    private int joinNumber;
+    private boolean networkJoin;
+
+    public synchronized boolean takeNetworkJoin() {
+        boolean pending = networkJoin;
+        networkJoin = false;
+        return pending;
+    }
 
     public PlayerData(UUID uuid, String name) {
         this.uuid = Objects.requireNonNull(uuid, "uuid");

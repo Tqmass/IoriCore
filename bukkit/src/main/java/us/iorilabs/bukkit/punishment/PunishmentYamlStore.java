@@ -89,6 +89,7 @@ public final class PunishmentYamlStore {
         );
         yaml.set(path + ".TARGET-UUID", punishment.targetId() == null ? "" : punishment.targetId().toString());
         yaml.set(path + ".TARGET-NAME", nullToEmpty(punishment.targetName()));
+        yaml.set(path + ".TARGET-IP", punishment.targetIp());
         yaml.set(path + ".ACTOR-UUID", punishment.actorId() == null ? "" : punishment.actorId().toString());
         yaml.set(path + ".ACTOR-NAME", nullToEmpty(punishment.actorName()));
         yaml.set(path + ".REASON", nullToEmpty(punishment.reason()));
@@ -98,6 +99,16 @@ public final class PunishmentYamlStore {
         yaml.set(path + ".REVOKED-BY", punishment.revokedBy());
         yaml.set(path + ".REVOKED-AT", punishment.revokedAt() > 0L ? punishment.revokedAt() : null);
         saveQuiet();
+    }
+
+    public synchronized Optional<Punishment> loadActiveIpBan(String ip) {
+        if (ip == null) return Optional.empty();
+        return all()
+            .stream()
+            .filter(entry -> ip.equals(entry.targetIp()))
+            .filter(entry -> entry.type() == PunishmentType.BAN || entry.type() == PunishmentType.TEMPBAN)
+            .filter(entry -> entry.status() == PunishmentStatus.ACTIVE && !isExpired(entry))
+            .findFirst();
     }
 
     private Optional<Punishment> loadActive(UUID targetId, PunishmentType primary, PunishmentType secondary) {
@@ -145,6 +156,7 @@ public final class PunishmentYamlStore {
                 .status(status)
                 .targetId(parseUuid(section.getString("TARGET-UUID")))
                 .targetName(section.getString("TARGET-NAME", ""))
+                .targetIp(section.getString("TARGET-IP"))
                 .actorId(parseUuid(section.getString("ACTOR-UUID")))
                 .actorName(section.getString("ACTOR-NAME", "Console"))
                 .reason(section.getString("REASON", "No reason provided"))

@@ -6,6 +6,7 @@ import net.kyori.adventure.text.Component;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.config.ServerInfo;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
+import us.iorilabs.api.messaging.PluginChannels;
 import us.iorilabs.proxy.player.ProxyPlayer;
 import us.iorilabs.proxy.staffreg.StaffGate;
 import us.iorilabs.proxy.utilities.ColorUtil;
@@ -63,6 +64,16 @@ public final class BungeeProxyPlayer implements ProxyPlayer {
     @Override
     public int protocolVersion() {
         return player.getPendingConnection().getVersion();
+    }
+
+    @Override
+    public boolean premium() {
+        return player.getPendingConnection().isOnlineMode();
+    }
+
+    @Override
+    public void sendToServer(byte[] message) {
+        if (player.getServer() != null) player.getServer().sendData(PluginChannels.MAIN, message);
     }
 
     @Override

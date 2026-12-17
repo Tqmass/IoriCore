@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import us.iorilabs.api.hook.LuckPermsHook;
 import us.iorilabs.api.hook.VaultHook;
+import us.iorilabs.api.messaging.PlayerProfilePayload;
 import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.api.player.PlayerStats;
 import us.iorilabs.bukkit.IoriCorePlugin;
@@ -16,6 +17,7 @@ import us.iorilabs.bukkit.modules.CoreModule;
 import us.iorilabs.bukkit.modules.core.vanish.VanishVisibility;
 import us.iorilabs.bukkit.modules.economy.EconomyModule;
 import us.iorilabs.bukkit.modules.economy.EconomyService;
+import us.iorilabs.bukkit.profile.ArrivalService;
 import us.iorilabs.bukkit.ranks.RankDisplay;
 import us.iorilabs.bukkit.ranks.RankService;
 import us.iorilabs.bukkit.ranks.RanksModule;
@@ -70,6 +72,15 @@ public final class BoardPlaceholders {
         map.put("first_join", date(stats.firstJoin()));
         map.put("last_join", date(stats.lastJoin()));
         map.put("first_connection", date(stats.firstJoin()));
+
+        PlayerProfilePayload profile =
+            plugin == null || plugin.arrivals() == null ? null : plugin.arrivals().get(player.getUniqueId());
+        map.put(
+            "country",
+            ArrivalService.countryName(profile, plugin == null ? "es" : plugin.language().languageOf(player))
+        );
+        map.put("joins", profile == null ? "0" : String.valueOf(profile.joins()));
+        map.put("join_number", profile == null ? "0" : String.valueOf(profile.joinNumber()));
 
         EconomySnapshot economy = economySnapshot(plugin, player);
         map.put("coins", economy.amount);

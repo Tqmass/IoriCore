@@ -5,6 +5,7 @@ import java.util.Map;
 import org.bukkit.entity.Player;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.commands.BukkitCommandSource;
+import us.iorilabs.bukkit.modules.chatfilter.ChatFilterModule;
 import us.iorilabs.bukkit.modules.chatformat.ChatText;
 import us.iorilabs.bukkit.modules.core.EssentialsPlayers;
 import us.iorilabs.bukkit.modules.core.EssentialsState;
@@ -55,6 +56,9 @@ public final class MsgCommand extends EssentialsCommand {
             sendUsage(source);
             return;
         }
+
+        message = ChatFilterModule.filterPrivate(plugin, player, message);
+        if (message == null) return;
 
         String text = ChatText.sanitize(player, message);
         state.setReply(player.getUniqueId(), target.getUniqueId());

@@ -47,7 +47,7 @@ public final class VelocityPresenceListener {
         }
 
         if (core.banCheck() != null) {
-            Optional<String> banDeny = core.banCheck().denyJoinMessage(player.getUniqueId());
+            Optional<String> banDeny = core.banCheck().denyJoinMessage(player.getUniqueId(), address(player));
             if (banDeny.isPresent()) {
                 event.setResult(LoginEvent.ComponentResult.denied(ColorUtil.parse(banDeny.get())));
                 return;
@@ -71,6 +71,12 @@ public final class VelocityPresenceListener {
                 event.setResult(LoginEvent.ComponentResult.denied(ColorUtil.parse(message)));
             }
         }
+    }
+
+    private static String address(Player player) {
+        return player.getRemoteAddress() != null && player.getRemoteAddress().getAddress() != null
+            ? player.getRemoteAddress().getAddress().getHostAddress()
+            : "";
     }
 
     @Subscribe
@@ -129,13 +135,10 @@ public final class VelocityPresenceListener {
                 core.playtime().onJoin(player.getUniqueId(), server);
             }
 
-            String ip =
-                player.getRemoteAddress() != null && player.getRemoteAddress().getAddress() != null
-                    ? player.getRemoteAddress().getAddress().getHostAddress()
-                    : "";
+            String ip = address(player);
 
-            if (core.playerData() != null) {
-                core.playerData().onJoin(player.getUniqueId(), player.getUsername(), ip);
+            if (core.arrivals() != null) {
+                core.arrivals().join(new VelocityProxyPlayer(proxy, player), ip);
             }
 
             if (core.alts() != null) {

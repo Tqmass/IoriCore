@@ -2,6 +2,7 @@ package us.iorilabs.proxy.hook.luckperms;
 
 import java.lang.reflect.Method;
 import java.util.UUID;
+import java.util.function.Function;
 
 public final class LuckPermsHook {
 
@@ -11,6 +12,7 @@ public final class LuckPermsHook {
     private Method getMetaData;
     private Method getPrefix;
     private Method getPrimaryGroup;
+    private Function<UUID, String> fallbackPrefix = uuid -> "";
 
     public LuckPermsHook() {
         try {
@@ -30,8 +32,19 @@ public final class LuckPermsHook {
         return userManager != null;
     }
 
+    public LuckPermsHook fallbackPrefix(Function<UUID, String> fallback) {
+        this.fallbackPrefix = fallback;
+        return this;
+    }
+
     public String getPrefix(UUID uuid) {
-        if (userManager == null || uuid == null) return "";
+        if (uuid == null) return "";
+        String prefix = luckPermsPrefix(uuid);
+        return prefix.isEmpty() ? fallbackPrefix.apply(uuid) : prefix;
+    }
+
+    private String luckPermsPrefix(UUID uuid) {
+        if (userManager == null) return "";
 
         try {
             Object user = getUser.invoke(userManager, uuid);

@@ -27,22 +27,30 @@ public final class PunishmentRedisBridge {
     }
 
     public void applied(Punishment punishment) {
-        if (punishment == null || punishment.targetId() == null) return;
+        if (!addressed(punishment)) return;
         redis.publish(NetworkEventType.PUNISHMENT_APPLIED, describe(punishment, punishment.actorName()));
     }
 
     public void revoked(Punishment punishment) {
-        if (punishment == null || punishment.targetId() == null) return;
+        if (!addressed(punishment)) return;
 
         JsonObject data = describe(punishment, punishment.revokedBy());
-        data.addProperty(NetworkEventKeys.UUID, punishment.targetId().toString());
+        data.addProperty(NetworkEventKeys.UUID, data.get(NetworkEventKeys.TARGET_UUID).getAsString());
         redis.publish(NetworkEventType.PUNISHMENT_INVALIDATE, data);
+    }
+
+    private static boolean addressed(Punishment punishment) {
+        return punishment != null && (punishment.targetId() != null || punishment.targetIp() != null);
     }
 
     private static JsonObject describe(Punishment punishment, String actor) {
         JsonObject data = new JsonObject();
         data.addProperty(NetworkEventKeys.TYPE, punishment.type().name());
-        data.addProperty(NetworkEventKeys.TARGET_UUID, punishment.targetId().toString());
+        data.addProperty(
+            NetworkEventKeys.TARGET_UUID,
+            punishment.targetId() == null ? "" : punishment.targetId().toString()
+        );
+        if (punishment.targetIp() != null) data.addProperty(NetworkEventKeys.TARGET_IP, punishment.targetIp());
         data.addProperty(NetworkEventKeys.TARGET_NAME, punishment.targetName() == null ? "" : punishment.targetName());
         data.addProperty(NetworkEventKeys.ACTOR, actor == null ? "" : actor);
         data.addProperty(NetworkEventKeys.REASON, punishment.reason() == null ? "" : punishment.reason());
@@ -64,7 +72,7 @@ public final class PunishmentRedisBridge {
     private void onRemote(CoreRedisEvent event) {
         UUID target = event.uuid(NetworkEventKeys.TARGET_UUID);
         if (target == null) target = event.uuid(NetworkEventKeys.UUID);
-        if (target == null) return;
+        if (target == null && !event.data().has(NetworkEventKeys.TARGET_IP)) return;
 
         PunishmentService service = service();
         if (service == null) return;
@@ -89,7 +97,7 @@ public final class PunishmentRedisBridge {
         UUID refresh = target;
         Bukkit.getScheduler().runTask(plugin, () -> {
             if (punishment != null) announce(event, punishment);
-            if (Bukkit.getPlayer(refresh) == null) return;
+            if (refresh == null || Bukkit.getPlayer(refresh) == null) return;
             Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> service.refreshMute(refresh));
         });
     }
@@ -112,6 +120,7 @@ public final class PunishmentRedisBridge {
                 .type(PunishmentType.valueOf(text(data, NetworkEventKeys.TYPE).trim().toUpperCase(Locale.ROOT)))
                 .targetId(target)
                 .targetName(text(data, NetworkEventKeys.TARGET_NAME))
+                .targetIp(data.has(NetworkEventKeys.TARGET_IP) ? text(data, NetworkEventKeys.TARGET_IP) : null)
                 .actorName(text(data, NetworkEventKeys.ACTOR))
                 .reason(text(data, NetworkEventKeys.REASON))
                 .expiresAt(

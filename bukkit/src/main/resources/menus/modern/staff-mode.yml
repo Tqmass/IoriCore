@@ -1,7 +1,7 @@
 # *************************************
 # *     IoriCore | Staff · hotbar     *
 # *************************************
-# ~ Ítems que recibe el staff en la hotbar al entrar en /staffmode. No es un inventario que se abra.
+# ~ Ítems que recibe el staff en la hotbar al activar el staff mode con /staff. No es un inventario que se abra.
 # ~ Nombre y descripción de los ítems: STAFF-MODE.HOTBAR en messages/.
 # ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
 # ~ Aplica cambios con /ioricore reload.

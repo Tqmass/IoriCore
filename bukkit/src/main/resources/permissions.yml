@@ -15,6 +15,7 @@ COMMANDS:
   RANKS: ioricore.ranks
   GRANT: ioricore.ranks.grant
   UNGRANT: ioricore.ranks.ungrant
+  DEMOTE: ioricore.ranks.demote
   GRANTS: ioricore.ranks.grants
   SETTINGS: ioricore.settings
   GENDER: ioricore.gender
@@ -26,12 +27,12 @@ COMMANDS:
   WARN: ioricore.punish.warn
   KICK: ioricore.punish.kick
   STAFFCHAT: ioricore.staffchat.send
+  BANIP: ioricore.punish.banip
   UNBAN: ioricore.punish.unban
   UNMUTE: ioricore.punish.unmute
   UNWARN: ioricore.punish.unwarn
   HISTORY: ioricore.punish.history
   STAFF: ioricore.staff
-  STAFFMODE: ioricore.staffmode
   STAFFREG: ioricore.staffreg
   PUNISH: ioricore.punish.menu
   VANISH: ioricore.essentials.vanish
@@ -120,6 +121,13 @@ ACCOUNT-BRAND:
   STAFF: ioricore.staff
   # ~ Permiso para ver los avisos sin ser staff.
   SEE: ioricore.join.brand
+
+# ────────────────────────────
+# COMMAND-FILTER
+# ────────────────────────────
+COMMAND-FILTER:
+  # ~ Usar y ver los comandos bloqueados en settings.yml
+  BYPASS: ioricore.commandfilter.bypass
 
 # ────────────────────────────
 # STAFFCHAT

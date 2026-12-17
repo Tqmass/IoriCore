@@ -27,6 +27,12 @@ public interface ProxyPlayer {
         return Integer.MAX_VALUE;
     }
 
+    default boolean premium() {
+        return false;
+    }
+
+    default void sendToServer(byte[] message) {}
+
     default int ping() {
         return -1;
     }

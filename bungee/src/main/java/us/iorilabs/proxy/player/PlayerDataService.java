@@ -23,13 +23,25 @@ public final class PlayerDataService {
         this.sql = new PlayerDataSql(storage, logger);
     }
 
-    public void onJoin(UUID uuid, String name, String ip) {
-        if (uuid == null || name == null) return;
+    public PlayerData recordJoin(PlayerData joined) {
+        sql.recordJoin(joined);
+        PlayerData data = sql.load(joined.uuid()).orElse(joined);
+        data.name(joined.name());
+        data.lastIp(joined.lastIp());
+        data.country(joined.country());
+        data.accountType(joined.accountType());
+        data.device(joined.device());
+        data.networkJoin(true);
+        cache.put(data.uuid(), data);
+        return data;
+    }
 
-        long now = System.currentTimeMillis();
-        PlayerData data = cache.computeIfAbsent(uuid, id -> new PlayerData(id, name));
-        data.touchJoin(name, ip, now);
-        platform.asyncExecutor().execute(() -> sql.upsert(data));
+    public Optional<PlayerData> cached(UUID uuid) {
+        return uuid == null ? Optional.empty() : Optional.ofNullable(cache.get(uuid));
+    }
+
+    public void forget(UUID uuid) {
+        if (uuid != null) cache.remove(uuid);
     }
 
     public Optional<PlayerData> get(UUID uuid) {
@@ -38,9 +50,7 @@ public final class PlayerDataService {
         PlayerData cached = cache.get(uuid);
         if (cached != null) return Optional.of(cached);
 
-        Optional<PlayerData> loaded = sql.load(uuid);
-        loaded.ifPresent(data -> cache.put(uuid, data));
-        return loaded;
+        return sql.load(uuid);
     }
 
     public long firstJoinMillis(UUID uuid) {

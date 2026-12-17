@@ -51,6 +51,14 @@ public final class CommandWhitelistConfig {
         return yaml.getBoolean("hide_without_permission", true);
     }
 
+    public boolean tabListedOnly() {
+        return yaml.getBoolean("tab_listed_only", true);
+    }
+
+    public boolean blockNamespaced() {
+        return yaml.getBoolean("block_namespaced", true);
+    }
+
     public Set<String> globalBlocked() {
         return normalizeAll(yaml.getStringList("global_blocked"));
     }

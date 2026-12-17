@@ -1,6 +1,7 @@
 package us.iorilabs.proxy;
 
 import com.google.gson.JsonObject;
+import java.util.UUID;
 import lombok.Getter;
 import lombok.experimental.Accessors;
 import us.iorilabs.proxy.adminchat.AdminChatService;
@@ -68,11 +69,14 @@ import us.iorilabs.proxy.motd.MotdService;
 import us.iorilabs.proxy.placeholders.PlaceholderService;
 import us.iorilabs.proxy.platform.ProxyPlatform;
 import us.iorilabs.proxy.player.PlayerDataService;
+import us.iorilabs.proxy.player.arrival.CountryService;
+import us.iorilabs.proxy.player.arrival.PlayerArrivalService;
 import us.iorilabs.proxy.player.friends.FriendService;
 import us.iorilabs.proxy.player.playtime.PlaytimeService;
 import us.iorilabs.proxy.player.transfer.AccountTransferService;
 import us.iorilabs.proxy.punishment.BanCheckService;
 import us.iorilabs.proxy.punishment.MuteCheckService;
+import us.iorilabs.proxy.ranks.NetworkRankService;
 import us.iorilabs.proxy.redis.JedisRedisService;
 import us.iorilabs.proxy.redis.NoopRedisService;
 import us.iorilabs.proxy.redis.ProxyEventType;
@@ -137,12 +141,15 @@ public final class IoriProxy {
     private PlaceholderService placeholders;
     private FriendService friendService;
     private PlayerDataService playerData;
+    private CountryService countries;
+    private PlayerArrivalService arrivals;
     private AltService alts;
     private AccountTransferService accountTransfer;
     private StaffRegService staffReg;
     private DiscordBridgeConsumer staffRegBridge;
     private BanCheckService banCheck;
     private MuteCheckService muteCheck;
+    private NetworkRankService ranks;
     private VanishPresenceService vanishPresence;
     private boolean enabled;
 
@@ -202,7 +209,8 @@ public final class IoriProxy {
         );
         blacklist.webhooks(webhooks);
         vanishPresence = new VanishPresenceService(redis);
-        luckPerms = new LuckPermsHook();
+        if (configs.settings().moduleEnabled("ranks")) enableRanks();
+        luckPerms = luckPermsHook();
         commandBlocker = new CommandBlockerService(configs.commandWhitelist(), commandRegistry);
         staffGroups = new StaffGroups(configs.permissions(), configs.commands().permission("staff"), luckPerms);
         staffAlerts = new StaffAlertService(platform, language, configs.commands());
@@ -319,12 +327,13 @@ public final class IoriProxy {
             muteCheck = new MuteCheckService(storage, logger, configs.settings().banCheckCacheSeconds());
             us.iorilabs.proxy.redis.RedisEventListener invalidatePunishment = event -> {
                 if (event.data() == null) return;
+                if (event.data().has("target_ip") && banCheck != null) banCheck.invalidateAll();
                 String raw = null;
                 if (event.data().has("uuid")) raw = event.data().get("uuid").getAsString();
                 else if (event.data().has("target_uuid")) raw = event.data().get("target_uuid").getAsString();
                 if (raw == null || raw.isBlank()) return;
                 try {
-                    java.util.UUID id = java.util.UUID.fromString(raw);
+                    UUID id = UUID.fromString(raw);
                     if (banCheck != null) banCheck.invalidate(id);
                     if (muteCheck != null) muteCheck.invalidate(id);
                 } catch (IllegalArgumentException ignored) {}
@@ -380,6 +389,9 @@ public final class IoriProxy {
         }
 
         playerData = new PlayerDataService(platform, storage, logger);
+        countries = new CountryService(platform, logger);
+        countries.load(configs.settings().yaml());
+        arrivals = new PlayerArrivalService(platform, playerData, countries, logger);
 
         if (configs.settings().moduleEnabled("analytics")) {
             analytics = new AnalyticsService(
@@ -544,7 +556,8 @@ public final class IoriProxy {
         configs.reloadAll();
         loadLanguage();
         webhooks.load();
-        luckPerms = new LuckPermsHook();
+        luckPerms = luckPermsHook();
+        if (ranks != null) ranks.refreshAll();
 
         if (presence != null) {
             router = new ServerRouter(platform, presence, configs.lobby());
@@ -631,6 +644,10 @@ public final class IoriProxy {
             }
         }
 
+        if (countries != null) {
+            countries.load(configs.settings().yaml());
+        }
+
         if (friendService != null) {
             friendService.reloadConfig(configs.friends());
         }
@@ -654,6 +671,22 @@ public final class IoriProxy {
 
     private void loadLanguage() {
         language.load(configs.settings().language(), configs.settings().legacyProtocolMax());
+    }
+
+    private void enableRanks() {
+        ranks = new NetworkRankService(platform, storage, logger);
+        redis.subscribe(ProxyEventType.RANK_UPDATE.id(), event -> ranks.refreshAll());
+        redis.subscribe(ProxyEventType.GRANT_UPDATE.id(), event -> {
+            if (event.data() == null || !event.data().has("uuid")) return;
+            try {
+                ranks.refresh(UUID.fromString(event.data().get("uuid").getAsString()));
+            } catch (IllegalArgumentException ignored) {}
+        });
+    }
+
+    private LuckPermsHook luckPermsHook() {
+        LuckPermsHook hook = new LuckPermsHook();
+        return ranks == null ? hook : hook.fallbackPrefix(ranks::prefix);
     }
 
     private void connectStorage() {

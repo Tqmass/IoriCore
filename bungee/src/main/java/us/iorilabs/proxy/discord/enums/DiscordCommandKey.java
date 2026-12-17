@@ -23,7 +23,9 @@ public enum DiscordCommandKey {
     TEMPMUTE(DiscordAccess.STAFF),
     UNMUTE(DiscordAccess.STAFF),
     WARN(DiscordAccess.STAFF),
+    UNWARN(DiscordAccess.STAFF),
     KICK(DiscordAccess.STAFF),
+    TICKET(DiscordAccess.EVERYONE),
     TICKET_PANEL(DiscordAccess.ADMIN),
     GIVEAWAY(DiscordAccess.ADMIN),
     ANNOUNCE(DiscordAccess.ADMIN),
@@ -33,6 +35,13 @@ public enum DiscordCommandKey {
 
     public String id() {
         return name().toLowerCase(Locale.ROOT).replace('_', '-');
+    }
+
+    public boolean punishment() {
+        return switch (this) {
+            case HISTORY, BAN, TEMPBAN, UNBAN, MUTE, TEMPMUTE, UNMUTE, WARN, UNWARN, KICK -> true;
+            default -> false;
+        };
     }
 
     public static DiscordCommandKey fromId(String raw) {

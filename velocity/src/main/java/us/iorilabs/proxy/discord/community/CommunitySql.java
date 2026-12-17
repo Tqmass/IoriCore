@@ -17,7 +17,8 @@ public final class CommunitySql {
     private static final String GIVEAWAY =
         "SELECT id, channel_id, message_id, prize, winners, host_id, ends_at, status FROM ip_giveaways ";
     private static final String TICKET =
-        "SELECT id, channel_id, owner_id, category, claimed_by, opened_at FROM ip_tickets ";
+        "SELECT id, channel_id, owner_id, category, claimed_by, opened_at, closed_by, rating, rating_comment, " +
+        "log_message_id FROM ip_tickets ";
 
     private final StorageService storage;
 
@@ -45,6 +46,24 @@ public final class CommunitySql {
     public boolean claimTicket(long id, String staffId) throws SQLException {
         String sql = "UPDATE ip_tickets SET claimed_by = ? WHERE id = ? AND status = 'OPEN' AND claimed_by IS NULL";
         return update(sql, staffId, id) > 0;
+    }
+
+    public boolean releaseTicket(long id) throws SQLException {
+        return update("UPDATE ip_tickets SET claimed_by = NULL WHERE id = ? AND claimed_by IS NOT NULL", id) > 0;
+    }
+
+    public boolean rateTicket(long id, String ownerId, int rating, String comment) throws SQLException {
+        String sql =
+            "UPDATE ip_tickets SET rating = ?, rating_comment = ? WHERE id = ? AND owner_id = ? AND rating IS NULL";
+        return update(sql, rating, comment, id, ownerId) > 0;
+    }
+
+    public void ticketLog(long id, String messageId) throws SQLException {
+        update("UPDATE ip_tickets SET log_message_id = ? WHERE id = ?", messageId, id);
+    }
+
+    public Optional<Ticket> ticket(long id) throws SQLException {
+        return tickets("WHERE id = ?", id).stream().findFirst();
     }
 
     public boolean closeTicket(long id, String closedBy) throws SQLException {
@@ -123,7 +142,11 @@ public final class CommunitySql {
                     rs.getString(3),
                     rs.getString(4),
                     rs.getString(5),
-                    rs.getLong(6)
+                    rs.getLong(6),
+                    rs.getString(7),
+                    rs.getInt(8),
+                    rs.getString(9),
+                    rs.getString(10)
                 ),
             args
         );
@@ -195,7 +218,18 @@ public final class CommunitySql {
         T read(ResultSet rs) throws SQLException;
     }
 
-    public record Ticket(long id, String channelId, String ownerId, String category, String claimedBy, long openedAt) {}
+    public record Ticket(
+        long id,
+        String channelId,
+        String ownerId,
+        String category,
+        String claimedBy,
+        long openedAt,
+        String closedBy,
+        int rating,
+        String comment,
+        String logMessageId
+    ) {}
 
     public record Giveaway(
         long id,

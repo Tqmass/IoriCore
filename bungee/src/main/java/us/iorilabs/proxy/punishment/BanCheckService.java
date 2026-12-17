@@ -33,14 +33,14 @@ public final class BanCheckService {
         this.logger = logger;
     }
 
-    public Optional<String> denyJoinMessage(UUID playerId) {
+    public Optional<String> denyJoinMessage(UUID playerId, String ip) {
         if (playerId == null) return Optional.empty();
 
         if (cache.knownNotBanned(playerId)) return Optional.empty();
         if (!storageReady()) return whenUnavailable(playerId);
 
         try {
-            Optional<ActiveBan> ban = loadActiveBan(playerId);
+            Optional<ActiveBan> ban = loadActiveBan(playerId, ip);
             if (ban.isEmpty()) {
                 lastKnown.remove(playerId);
                 cache.markNotBanned(playerId);
@@ -76,6 +76,11 @@ public final class BanCheckService {
         if (playerId != null) lastKnown.remove(playerId);
     }
 
+    public void invalidateAll() {
+        cache.clear();
+        lastKnown.clear();
+    }
+
     public void cacheTtl(long seconds) {
         cache.ttl(seconds);
     }
@@ -98,7 +103,7 @@ public final class BanCheckService {
         return language.raw("punishments.ban.deny", placeholders);
     }
 
-    private Optional<ActiveBan> loadActiveBan(UUID playerId) {
+    private Optional<ActiveBan> loadActiveBan(UUID playerId, String ip) {
         if (playerId == null || storage == null || !storage.isConnected()) return Optional.empty();
 
         Optional<MySqlStorageService> mysql = storage.mysql();
@@ -109,16 +114,17 @@ public final class BanCheckService {
                 try (
                     PreparedStatement ps = connection.prepareStatement(
                         "SELECT reason, expires_at FROM ic_punishments " +
-                            "WHERE target_uuid = ? AND status = ? AND type IN (?, ?) " +
+                            "WHERE (target_uuid = ? OR target_ip = ?) AND status = ? AND type IN (?, ?) " +
                             "AND (expires_at IS NULL OR expires_at <= 0 OR expires_at > ?) " +
                             "ORDER BY created_at DESC LIMIT 1"
                     )
                 ) {
                     ps.setString(1, playerId.toString());
-                    ps.setString(2, "ACTIVE");
-                    ps.setString(3, "BAN");
-                    ps.setString(4, "TEMPBAN");
-                    ps.setLong(5, System.currentTimeMillis());
+                    ps.setString(2, ip == null || ip.isBlank() ? "-" : ip);
+                    ps.setString(3, "ACTIVE");
+                    ps.setString(4, "BAN");
+                    ps.setString(5, "TEMPBAN");
+                    ps.setLong(6, System.currentTimeMillis());
                     try (ResultSet rs = ps.executeQuery()) {
                         if (!rs.next()) return Optional.empty();
 

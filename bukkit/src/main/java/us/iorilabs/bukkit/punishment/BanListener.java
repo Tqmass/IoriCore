@@ -20,7 +20,9 @@ public final class BanListener implements Listener {
         if (event.getLoginResult() != AsyncPlayerPreLoginEvent.Result.ALLOWED) return;
         if (punishments == null) return;
 
-        Optional<Punishment> ban = punishments.activeBan(event.getUniqueId());
+        Optional<Punishment> ban = punishments
+            .activeBan(event.getUniqueId())
+            .or(() -> punishments.activeIpBan(event.getAddress().getHostAddress()));
         if (ban.isEmpty()) return;
 
         Punishment punishment = ban.get();

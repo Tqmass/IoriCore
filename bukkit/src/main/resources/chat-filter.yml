@@ -1,0 +1,160 @@
+# *************************************
+# *       IoriCore | Chat Filter      *
+# *************************************
+# ~ Revisa lo que escriben los jugadores: insultos, enlaces, mayúsculas, flood y spam.
+# ~ Se activa con MODULES.CHAT-FILTER en settings.yml. Aplica cambios con /ioricore reload.
+# ~ Los avisos se editan en messages/{lang}.yml (CHAT-FILTER).
+# ~ Con el permiso ioricore.chatfilter.bypass (o "*") el filtro no se aplica.
+
+# ────────────────────────────
+# GENERAL
+# ────────────────────────────
+# ~ true = revisar también los mensajes privados (/msg y /r)
+PRIVATE-MESSAGES: true
+# ~ true = avisar al jugador de que debe comportarse
+WARN-PLAYER: true
+# ~ true = enseñar al staff el mensaje original (permiso ioricore.chatfilter.alerts)
+ALERT-STAFF: true
+
+# ────────────────────────────
+# REPLACEMENTS
+# ────────────────────────────
+# ~ Con ACTION: REPLACE, el mensaje malo se cambia por uno de estos al azar.
+# ~ Los demás lo ven como si lo hubiera escrito el propio jugador.
+REPLACEMENTS:
+  - "¡Qué buena comunidad hay aquí!"
+  - "Os quiero mucho a todos <3"
+  - "Hoy estoy de muy buen humor :)"
+  - "¡Suerte a todos en la partida!"
+  - "Perdón, voy a portarme mejor."
+  - "¿Alguien quiere jugar conmigo?"
+
+# ────────────────────────────
+# RULES
+# ────────────────────────────
+# ~ ACTION, qué pasa con el mensaje:
+#   · REPLACE: se cambia por uno de REPLACEMENTS
+#   · CENSOR: se tapa con asteriscos
+#   · FIX: se arregla (quita mayúsculas o letras repetidas)
+#   · BLOCK: no se envía
+# ~ STRIKE: true = suma un aviso (sección STRIKES) y lo ve el staff
+RULES:
+  # — Insultos (listas WORDS y PATTERNS) —
+  WORDS:
+    ENABLED: true
+    ACTION: REPLACE
+    STRIKE: true
+
+  # — Enlaces e IP de otros servidores ———
+  LINKS:
+    ENABLED: true
+    ACTION: BLOCK
+    STRIKE: true
+    # ~ Permitidos: una web entera (royalctw.net) o un enlace concreto (discord.gg/royalctw)
+    ALLOWED:
+      - royalctw.net
+      - discord.gg/royalctw
+      - youtube.com
+      - youtu.be
+      - twitch.tv
+      - tiktok.com
+
+  # — Mayúsculas —————————————————————————
+  CAPS:
+    ENABLED: true
+    ACTION: FIX
+    STRIKE: false
+    MIN-LETTERS: 8
+    PERCENT: 70
+
+  # — Letras repetidas: holaaaaaaa ———————
+  FLOOD:
+    ENABLED: true
+    ACTION: FIX
+    STRIKE: false
+    MAX-REPEATED: 4
+
+  # — Repetir el mismo mensaje ———————————
+  REPEAT:
+    ENABLED: true
+    ACTION: BLOCK
+    STRIKE: false
+    SECONDS: 20
+
+  # — Escribir demasiado rápido ——————————
+  SPEED:
+    ENABLED: true
+    ACTION: BLOCK
+    STRIKE: false
+    SECONDS: 1
+
+# ────────────────────────────
+# STRIKES
+# ────────────────────────────
+STRIKES:
+  # ~ Minutos sin faltas para que la cuenta vuelva a cero
+  RESET-MINUTES: 30
+  # ~ Comandos de consola al llegar a cada número de avisos. {player} = jugador
+  COMMANDS:
+    3:
+      - "warn {player} Lenguaje inapropiado en el chat"
+    5:
+      - "tempmute {player} 10m Lenguaje inapropiado en el chat"
+    8:
+      - "tempmute {player} 1d Lenguaje inapropiado en el chat"
+
+# ────────────────────────────
+# WORDS
+# ────────────────────────────
+# ~ Da igual escribirlas con mayúsculas, tildes, números o espacios: "PuT4", "p u t a" y "puuuta" cuentan.
+# ~ Palabra normal = tiene que ser la palabra entera. Con * delante = vale dentro de otra palabra.
+WORDS:
+  - "puta"
+  - "puto"
+  - "putas"
+  - "putos"
+  - "*hijodeputa"
+  - "hijo de puta"
+  - "hija de puta"
+  - "hdp"
+  - "ptm"
+  - "mierda"
+  - "pendejo"
+  - "pendeja"
+  - "cabron"
+  - "cabrona"
+  - "gilipollas"
+  - "imbecil"
+  - "subnormal"
+  - "retrasado"
+  - "malparido"
+  - "gonorrea"
+  - "mamaguevo"
+  - "mamahuevo"
+  - "maricon"
+  - "marica"
+  - "zorra"
+  - "perra"
+  - "verga"
+  - "conchatumadre"
+  - "ctm"
+  - "chinga tu madre"
+  - "boludo"
+  - "pelotudo"
+  - "matate"
+  - "suicidate"
+  - "kys"
+  - "*fuck"
+  - "shit"
+  - "*bitch"
+  - "asshole"
+  - "retard"
+  - "nigger"
+  - "nigga"
+  - "faggot"
+
+# ────────────────────────────
+# PATTERNS
+# ────────────────────────────
+# ~ Solo para usuarios avanzados: expresiones regulares extra. [] = ninguna.
+PATTERNS: []

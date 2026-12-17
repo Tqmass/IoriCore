@@ -123,8 +123,12 @@ COMMANDS:
   # ~ Comandos escritos como mensaje normal (!ban ...). Las respuestas las ve todo el canal.
   PREFIX-ENABLED: false
   PREFIX: "!"
-  # ~ Único canal donde se pueden usar los comandos de STAFF y ADMIN. Vacío = cualquiera.
-  CHANNEL-ID: ""
+  # ~ Dónde se pueden usar. Vale el ID de un canal o el de una categoría entera. [] = en cualquier sitio.
+  CHANNELS:
+    # ~ Comandos de ACCESS: STAFF y ADMIN
+    STAFF: []
+    # ~ Sanciones: ban, tempban, mute, tempmute, warn, kick, sus retiradas e history. [] = los de STAFF
+    PUNISHMENTS: []
   # ~ ACCESS dice quién puede usar cada comando: EVERYONE | STAFF | ADMIN | DISABLED
   # ~ DESCRIPTION es el texto que se ve en Discord (máximo 100 caracteres).
   LIST:
@@ -178,12 +182,19 @@ COMMANDS:
     WARN:
       ACCESS: STAFF
       DESCRIPTION: "Advierte a un jugador"
+    UNWARN:
+      ACCESS: STAFF
+      DESCRIPTION: "Quita la última advertencia a un jugador"
     KICK:
       ACCESS: STAFF
       DESCRIPTION: "Expulsa a un jugador"
 
     # — ADMINISTRACIÓN —————————————————
-    # ~ Estos dos se configuran en discord-community.yml y solo aparecen si allí están activados.
+    # ~ Tickets y sorteos se configuran en discord-community.yml y solo aparecen si allí están activados.
+    # ~ /ticket claim | unclaim | add | remove | close: lo usa el staff del ticket. Quien lo abrió puede cerrarlo.
+    TICKET:
+      ACCESS: EVERYONE
+      DESCRIPTION: "Gestiona el ticket de este canal"
     TICKET-PANEL:
       ACCESS: ADMIN
       DESCRIPTION: "Publica aquí el menú para abrir tickets"

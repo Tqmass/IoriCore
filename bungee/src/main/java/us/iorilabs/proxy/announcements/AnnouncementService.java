@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import us.iorilabs.proxy.config.AnnouncementsConfig;
 import us.iorilabs.proxy.language.LanguageManager;
@@ -27,6 +28,7 @@ public final class AnnouncementService {
 
     private static final String TASK_ID = "ioriproxy-announcements";
     private static final String DEFAULT_MODE = "DEFAULT";
+    private static final Pattern LINK = Pattern.compile("(?i)(https?://[^\\s<']+)");
 
     private final ProxyPlatform platform;
     private final RedisService redis;
@@ -178,15 +180,7 @@ public final class AnnouncementService {
             int pick = picks.computeIfAbsent(pickKey, k -> nextIndex(mode, pool.size()));
             List<String> lines = pool.get(pick % pool.size());
             for (String rawLine : lines) {
-                String line = rawLine;
-                if (line != null && !line.isBlank() && !line.toLowerCase(Locale.ROOT).contains("<center>")) {
-                    line = "<center>" + line + "</center>";
-                }
-                String rendered = TextCenter.apply(line);
-                if (placeholders != null) {
-                    rendered = placeholders.apply(rendered, player);
-                }
-                sendAnnouncementLine(player, rendered);
+                sendLine(player, rawLine);
             }
             recipients.add(player);
         }
@@ -215,31 +209,19 @@ public final class AnnouncementService {
         return Collections.emptyList();
     }
 
-    private void sendAnnouncementLine(ProxyPlayer player, String line) {
-        if (line == null || line.isBlank()) return;
-
-        String trimmed = line.strip();
-        if (trimmed.matches("(?i).*(https?://\\S+).*")) {
-            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?i)(https?://\\S+)").matcher(trimmed);
-            if (m.find()) {
-                String url = m.group(1);
-                String before = trimmed.substring(0, m.start());
-                String after = trimmed.substring(m.end());
-                net.kyori.adventure.text.Component msg = net.kyori.adventure.text.Component.empty();
-                if (!before.isBlank()) msg = msg.append(us.iorilabs.proxy.utilities.ColorUtil.parse(before));
-                msg = msg.append(
-                    net.kyori.adventure.text.Component.text(
-                        url,
-                        net.kyori.adventure.text.format.NamedTextColor.BLUE
-                    ).clickEvent(net.kyori.adventure.text.event.ClickEvent.openUrl(url))
-                );
-                if (!after.isBlank()) msg = msg.append(us.iorilabs.proxy.utilities.ColorUtil.parse(after));
-                player.sendMessage(msg);
-                return;
-            }
+    private void sendLine(ProxyPlayer player, String raw) {
+        if (raw.isBlank()) {
+            player.sendMessage(" ");
+            return;
         }
+        String line = placeholders == null ? raw : placeholders.apply(raw, player);
+        if (!line.toLowerCase(Locale.ROOT).contains("<center>")) line = "<center>" + line + "</center>";
+        player.sendMessage(TextCenter.apply(clickable(line)));
+    }
 
-        player.sendMessage(line);
+    private static String clickable(String line) {
+        if (line.contains("<click:")) return line;
+        return LINK.matcher(line).replaceAll("<click:open_url:'$1'>$1</click>");
     }
 
     private int nextIndex(String mode, int size) {

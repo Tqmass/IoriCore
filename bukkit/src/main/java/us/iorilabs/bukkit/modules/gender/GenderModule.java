@@ -23,7 +23,7 @@ public final class GenderModule implements CoreModule {
 
     public GenderModule(IoriCorePlugin plugin, FileConfiguration settings, BukkitLogger logger) {
         this.plugin = plugin;
-        this.enabledFlag = settings.getBoolean("MODULES.GENDER", false);
+        this.enabledFlag = settings.getBoolean("MODULES.GENDER", true);
     }
 
     @Override

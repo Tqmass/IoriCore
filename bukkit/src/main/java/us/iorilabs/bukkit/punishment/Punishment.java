@@ -17,6 +17,7 @@ public final class Punishment {
     private PunishmentStatus status = PunishmentStatus.ACTIVE;
     private UUID targetId;
     private String targetName;
+    private String targetIp;
     private UUID actorId;
     private String actorName;
     private String reason;

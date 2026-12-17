@@ -1,5 +1,6 @@
 package us.iorilabs.bukkit.modules.staffmode.command;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import lombok.Getter;
@@ -11,7 +12,6 @@ import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.modules.core.EssentialsPlayers;
 import us.iorilabs.bukkit.modules.staffauth.StaffAuthEnforceModule;
 import us.iorilabs.bukkit.modules.staffauth.StaffRegService;
-import us.iorilabs.bukkit.modules.staffmode.StaffChatService;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeService;
 import us.iorilabs.proxy.commands.CommandParent;
 import us.iorilabs.proxy.commands.CommandSource;
@@ -20,22 +20,26 @@ import us.iorilabs.proxy.commands.CommandSource;
 @Accessors(fluent = true)
 public final class StaffCommand extends CommandParent {
 
+    private static final List<String> SUBCOMMANDS = List.of(
+        "menu",
+        "freeze",
+        "login",
+        "register",
+        "password",
+        "oauth",
+        "logout",
+        "help"
+    );
+
     private final IoriCorePlugin plugin;
     private final CoreLanguage language;
     private final StaffModeService staffMode;
-    private final StaffChatService staffChat;
 
-    public StaffCommand(
-        IoriCorePlugin plugin,
-        CoreLanguage language,
-        StaffModeService staffMode,
-        StaffChatService staffChat
-    ) {
+    public StaffCommand(IoriCorePlugin plugin, CoreLanguage language, StaffModeService staffMode) {
         super("staff", java.util.Collections.emptyList(), "ioricore.staff");
         this.plugin = plugin;
         this.language = language;
         this.staffMode = staffMode;
-        this.staffChat = staffChat;
     }
 
     @Override
@@ -46,7 +50,7 @@ public final class StaffCommand extends CommandParent {
         }
 
         if (args.length == 0) {
-            runDefault(source);
+            toggleMode(source);
             return;
         }
 
@@ -77,14 +81,6 @@ public final class StaffCommand extends CommandParent {
         }
         if (sub.equals("menu")) {
             openMenu(source);
-            return;
-        }
-        if (sub.equals("chat") || sub.equals("sc")) {
-            toggleChat(source);
-            return;
-        }
-        if (sub.equals("mode") || sub.equals("toggle")) {
-            toggleMode(source);
             return;
         }
         if (sub.equals("freeze")) {
@@ -183,24 +179,6 @@ public final class StaffCommand extends CommandParent {
         return module == null ? null : module.staffReg();
     }
 
-    private void runDefault(CommandSource source) {
-        String action = staffChat.defaultStaffAction();
-        if ("MENU".equals(action)) {
-            openMenu(source);
-            return;
-        }
-        toggleChat(source);
-    }
-
-    private void toggleChat(CommandSource source) {
-        Player player = EssentialsPlayers.player(source);
-        if (player == null) {
-            source.sendMessage(language.raw("GENERAL.PLAYER-ONLY"));
-            return;
-        }
-        staffChat.toggle(player);
-    }
-
     private void toggleMode(CommandSource source) {
         Player player = EssentialsPlayers.player(source);
         if (player == null) {
@@ -243,6 +221,18 @@ public final class StaffCommand extends CommandParent {
             return;
         }
         staffMode.toggleFreeze(staff, target);
+    }
+
+    @Override
+    public List<String> suggest(CommandSource source, String label, String[] args) {
+        if (args.length == 2 && "freeze".equalsIgnoreCase(args[0])) {
+            return EssentialsPlayers.suggestOnline(source, args[1]);
+        }
+        if (args.length > 1) return List.of();
+        String typed = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
+        return SUBCOMMANDS.stream()
+            .filter(sub -> sub.startsWith(typed))
+            .toList();
     }
 
     @Override

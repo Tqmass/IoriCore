@@ -13,6 +13,7 @@ import us.iorilabs.bukkit.commands.BukkitCommandBridge;
 import us.iorilabs.bukkit.hook.SoftLiteBansHook;
 import us.iorilabs.bukkit.modules.CoreModule;
 import us.iorilabs.bukkit.punishment.command.BanCommand;
+import us.iorilabs.bukkit.punishment.command.BanIpCommand;
 import us.iorilabs.bukkit.punishment.command.HistoryCommand;
 import us.iorilabs.bukkit.punishment.command.KickCommand;
 import us.iorilabs.bukkit.punishment.command.MuteCommand;
@@ -62,6 +63,7 @@ public final class PunishmentsModule implements CoreModule {
 
         BukkitCommandBridge.register(plugin, new PunishCommand(plugin));
         BukkitCommandBridge.register(plugin, new BanCommand(plugin.language(), punishments));
+        BukkitCommandBridge.register(plugin, new BanIpCommand(plugin, punishments));
         BukkitCommandBridge.register(plugin, new MuteCommand(plugin.language(), punishments));
         BukkitCommandBridge.register(plugin, new WarnCommand(plugin.language(), punishments));
         BukkitCommandBridge.register(plugin, new KickCommand(plugin.language(), punishments));

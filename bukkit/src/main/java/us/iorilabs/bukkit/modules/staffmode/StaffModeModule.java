@@ -12,7 +12,6 @@ import us.iorilabs.bukkit.commands.BukkitCommandBridge;
 import us.iorilabs.bukkit.modules.CoreModule;
 import us.iorilabs.bukkit.modules.staffmode.command.StaffChatCommand;
 import us.iorilabs.bukkit.modules.staffmode.command.StaffCommand;
-import us.iorilabs.bukkit.modules.staffmode.command.StaffModeCommand;
 import us.iorilabs.bukkit.modules.staffmode.freeze.FreezeListener;
 
 @Getter
@@ -51,8 +50,7 @@ public final class StaffModeModule implements CoreModule {
         service.apollo(plugin.apolloHook());
         staffChat = new StaffChatService(plugin, config);
 
-        BukkitCommandBridge.register(plugin, new StaffModeCommand(plugin.language(), service, staffChat));
-        BukkitCommandBridge.register(plugin, new StaffCommand(plugin, plugin.language(), service, staffChat));
+        BukkitCommandBridge.register(plugin, new StaffCommand(plugin, plugin.language(), service));
         BukkitCommandBridge.register(plugin, new StaffChatCommand(plugin.language(), staffChat));
 
         listener = new StaffModeListener(service, staffChat, plugin.language());

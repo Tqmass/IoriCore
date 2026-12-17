@@ -170,11 +170,6 @@ public final class StaffChatService {
         return node == null || node.isBlank() ? fallback : node.trim();
     }
 
-    public String defaultStaffAction() {
-        String mode = config.getString("STAFF-COMMAND.DEFAULT", "STAFFCHAT");
-        return mode == null ? "STAFFCHAT" : mode.trim().toUpperCase(Locale.ROOT);
-    }
-
     public String staffMenuId() {
         String id = config.getString("STAFF-COMMAND.MENU-ID", "staff-players");
         return id == null || id.isBlank() ? "staff-players" : id.trim();

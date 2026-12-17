@@ -17,6 +17,10 @@ import us.iorilabs.bukkit.punishment.enums.PunishmentStatus;
 
 public final class PunishmentSql {
 
+    private static final String SELECT =
+        "SELECT id, type, status, target_uuid, target_name, target_ip, actor_uuid, actor_name, reason, created_at, " +
+        "expires_at, silent, revoked_by, revoked_at ";
+
     private final SqlStorage storage;
     private final Logger logger;
 
@@ -30,10 +34,7 @@ public final class PunishmentSql {
 
         try (
             Connection connection = storage.connection();
-            PreparedStatement ps = connection.prepareStatement(
-                "SELECT id, type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, revoked_by, revoked_at " +
-                    "FROM ic_punishments WHERE id = ? LIMIT 1"
-            )
+            PreparedStatement ps = connection.prepareStatement(SELECT + "FROM ic_punishments WHERE id = ? LIMIT 1")
         ) {
             ps.setLong(1, id);
             try (ResultSet rs = ps.executeQuery()) {
@@ -53,8 +54,7 @@ public final class PunishmentSql {
         try (
             Connection connection = storage.connection();
             PreparedStatement ps = connection.prepareStatement(
-                "SELECT id, type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, revoked_by, revoked_at " +
-                    "FROM ic_punishments WHERE target_uuid = ? ORDER BY created_at DESC, id DESC LIMIT ?"
+                SELECT + "FROM ic_punishments WHERE target_uuid = ? ORDER BY created_at DESC, id DESC LIMIT ?"
             )
         ) {
             ps.setString(1, targetId.toString());
@@ -80,19 +80,54 @@ public final class PunishmentSql {
         return loadActive(targetId, PunishmentType.WARN, PunishmentType.WARN);
     }
 
-    private Optional<Punishment> loadActive(UUID targetId, PunishmentType primary, PunishmentType secondary) {
-        if (storage == null || !storage.isConnected() || targetId == null) return Optional.empty();
+    public Optional<Punishment> loadActiveIpBan(String ip) {
+        return loadActive("target_ip", ip, PunishmentType.BAN, PunishmentType.TEMPBAN);
+    }
+
+    public Optional<String> lastIp(UUID playerId) {
+        if (storage == null || !storage.isConnected() || playerId == null) return Optional.empty();
 
         try (
             Connection connection = storage.connection();
             PreparedStatement ps = connection.prepareStatement(
-                "SELECT id, type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, revoked_by, revoked_at " +
-                    "FROM ic_punishments WHERE target_uuid = ? AND status = ? AND type IN (?, ?) " +
+                "SELECT ip FROM ip_account_ips WHERE uuid = ? ORDER BY last_seen DESC LIMIT 1"
+            )
+        ) {
+            ps.setString(1, playerId.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? Optional.of(rs.getString(1)) : Optional.empty();
+            }
+        } catch (Exception ex) {
+            logger.log(Level.FINE, "No known IP for " + playerId, ex);
+            return Optional.empty();
+        }
+    }
+
+    private Optional<Punishment> loadActive(UUID targetId, PunishmentType primary, PunishmentType secondary) {
+        if (targetId == null) return Optional.empty();
+        return loadActive("target_uuid", targetId.toString(), primary, secondary);
+    }
+
+    private Optional<Punishment> loadActive(
+        String column,
+        String target,
+        PunishmentType primary,
+        PunishmentType secondary
+    ) {
+        if (storage == null || !storage.isConnected() || target == null) return Optional.empty();
+
+        try (
+            Connection connection = storage.connection();
+            PreparedStatement ps = connection.prepareStatement(
+                SELECT +
+                    "FROM ic_punishments WHERE " +
+                    column +
+                    " = ? AND status = ? AND type IN (?, ?) " +
                     "AND (expires_at IS NULL OR expires_at <= 0 OR expires_at > ?) " +
                     "ORDER BY created_at DESC LIMIT 1"
             )
         ) {
-            ps.setString(1, targetId.toString());
+            ps.setString(1, target);
             ps.setString(2, PunishmentStatus.ACTIVE.name());
             ps.setString(3, primary.name());
             ps.setString(4, secondary.name());
@@ -102,7 +137,7 @@ public final class PunishmentSql {
                 return Optional.of(map(rs));
             }
         } catch (Exception ex) {
-            logger.log(Level.WARNING, "Punishment active load failed for " + targetId, ex);
+            logger.log(Level.WARNING, "Punishment active load failed for " + target, ex);
             return Optional.empty();
         }
     }
@@ -121,8 +156,8 @@ public final class PunishmentSql {
         try (
             Connection connection = storage.connection();
             PreparedStatement ps = connection.prepareStatement(
-                "INSERT INTO ic_punishments (type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, network_id) " +
-                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)",
+                "INSERT INTO ic_punishments (type, status, target_uuid, target_name, actor_uuid, actor_name, reason, created_at, expires_at, silent, network_id, target_ip) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)",
                 Statement.RETURN_GENERATED_KEYS
             )
         ) {
@@ -132,6 +167,7 @@ public final class PunishmentSql {
             } else {
                 ps.setString(11, punishment.networkId());
             }
+            ps.setString(12, punishment.targetIp());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) punishment.id(keys.getLong(1));
@@ -189,6 +225,7 @@ public final class PunishmentSql {
             .status(PunishmentStatus.from(rs.getString("status")))
             .targetId(parseUuid(rs.getString("target_uuid")))
             .targetName(rs.getString("target_name"))
+            .targetIp(rs.getString("target_ip"))
             .actorId(parseUuid(rs.getString("actor_uuid")))
             .actorName(rs.getString("actor_name"))
             .reason(rs.getString("reason"))

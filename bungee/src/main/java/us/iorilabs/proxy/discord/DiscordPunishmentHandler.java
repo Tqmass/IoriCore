@@ -170,7 +170,7 @@ public final class DiscordPunishmentHandler {
         return Optional.of(out);
     }
 
-    public int revoke(ProfileLookup.Known target, boolean ban, String actor) {
+    public int revoke(ProfileLookup.Known target, String type, String actor) {
         Optional<MySqlStorageService> mysql = storage == null ? Optional.empty() : storage.mysql();
         if (mysql.isEmpty() || !storage.isConnected()) return -1;
 
@@ -179,14 +179,15 @@ public final class DiscordPunishmentHandler {
             Connection connection = mysql.get().connection();
             PreparedStatement ps = connection.prepareStatement(
                 "UPDATE ic_punishments SET status = 'REVOKED', revoked_by = ?, revoked_at = ? " +
-                    "WHERE target_uuid = ? AND status = 'ACTIVE' AND type IN (?, ?)"
+                    "WHERE target_uuid = ? AND status = 'ACTIVE' AND type IN (?, ?) ORDER BY id DESC" +
+                    ("WARN".equals(type) ? " LIMIT 1" : "")
             )
         ) {
             ps.setString(1, truncate(actor, 32));
             ps.setLong(2, System.currentTimeMillis());
             ps.setString(3, target.uuid().toString());
-            ps.setString(4, ban ? "BAN" : "MUTE");
-            ps.setString(5, ban ? "TEMPBAN" : "TEMPMUTE");
+            ps.setString(4, type);
+            ps.setString(5, "TEMP" + type);
             revoked = ps.executeUpdate();
         } catch (SQLException ex) {
             logger.warn("Discord punishment revoke failed: " + ex.getMessage());
@@ -196,7 +197,7 @@ public final class DiscordPunishmentHandler {
         if (revoked > 0 && redis != null) {
             JsonObject data = new JsonObject();
             data.addProperty("uuid", target.uuid().toString());
-            data.addProperty("type", ban ? "BAN" : "MUTE");
+            data.addProperty("type", type);
             redis.publish(new RedisEvent(ProxyEventType.PUNISHMENT_INVALIDATE.id(), proxyId, data));
         }
         return revoked;

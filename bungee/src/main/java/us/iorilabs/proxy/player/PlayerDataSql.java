@@ -36,14 +36,14 @@ public final class PlayerDataSql {
         }
     }
 
-    public void upsert(PlayerData data) {
+    public void recordJoin(PlayerData data) {
         if (!storage.isConnected() || data == null) return;
 
         storage.mysql().ifPresent(mysql -> {
             try {
                 mysql.call(connection -> {
                     try {
-                        upsert(connection, data);
+                        recordJoin(connection, data);
                     } catch (Exception ex) {
                         throw new RuntimeException(ex);
                     }
@@ -51,7 +51,7 @@ public final class PlayerDataSql {
                     return null;
                 });
             } catch (Exception ex) {
-                logger.error("PlayerData upsert failed for " + data.uuid(), ex);
+                logger.error("PlayerData join record failed for " + data.uuid(), ex);
             }
         });
     }
@@ -79,7 +79,11 @@ public final class PlayerDataSql {
     private static Optional<PlayerData> load(Connection connection, UUID uuid) throws Exception {
         try (
             PreparedStatement ps = connection.prepareStatement(
-                "SELECT name, first_join, last_join FROM ip_players WHERE uuid = ? LIMIT 1"
+                """
+                SELECT p.name, p.first_join, p.last_join, p.country, p.account_type, p.joins, p.join_number,
+                  (SELECT i.ip FROM ip_account_ips i WHERE i.uuid = p.uuid ORDER BY i.last_seen DESC LIMIT 1)
+                FROM ip_players p WHERE p.uuid = ?
+                """
             )
         ) {
             ps.setString(1, uuid.toString());
@@ -89,24 +93,46 @@ public final class PlayerDataSql {
                 PlayerData data = new PlayerData(uuid, rs.getString(1));
                 data.firstJoin(rs.getLong(2));
                 data.lastJoin(rs.getLong(3));
+                data.country(rs.getString(4));
+                data.accountType(rs.getString(5));
+                data.joins(rs.getInt(6));
+                data.joinNumber(rs.getInt(7));
+                data.lastIp(rs.getString(8));
                 return Optional.of(data);
             }
         }
     }
 
-    private static void upsert(Connection connection, PlayerData data) throws Exception {
+    private static void recordJoin(Connection connection, PlayerData data) throws Exception {
         try (
             PreparedStatement ps = connection.prepareStatement(
                 """
-                INSERT INTO ip_players (uuid, name, first_join, last_join) VALUES (?, ?, ?, ?)
-                ON DUPLICATE KEY UPDATE name = VALUES(name), last_join = VALUES(last_join)
+                INSERT INTO ip_players (uuid, name, first_join, last_join, country, account_type, joins)
+                VALUES (?, ?, ?, ?, ?, ?, 1)
+                ON DUPLICATE KEY UPDATE name = VALUES(name), last_join = VALUES(last_join),
+                  country = COALESCE(VALUES(country), country), account_type = VALUES(account_type), joins = joins + 1
                 """
             )
         ) {
             ps.setString(1, data.uuid().toString());
             ps.setString(2, data.name());
-            ps.setLong(3, data.firstJoin() > 0 ? data.firstJoin() : System.currentTimeMillis());
-            ps.setLong(4, data.lastJoin() > 0 ? data.lastJoin() : System.currentTimeMillis());
+            ps.setLong(3, data.lastJoin());
+            ps.setLong(4, data.lastJoin());
+            ps.setString(5, data.country());
+            ps.setString(6, data.accountType());
+            ps.executeUpdate();
+        }
+
+        try (
+            PreparedStatement ps = connection.prepareStatement(
+                """
+                UPDATE ip_players SET join_number =
+                  (SELECT next FROM (SELECT COALESCE(MAX(join_number), 0) + 1 AS next FROM ip_players) numbers)
+                WHERE uuid = ? AND join_number IS NULL
+                """
+            )
+        ) {
+            ps.setString(1, data.uuid().toString());
             ps.executeUpdate();
         }
     }

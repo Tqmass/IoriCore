@@ -1,6 +1,5 @@
 package us.iorilabs.proxy.commands;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import us.iorilabs.proxy.config.CommandWhitelistConfig;
@@ -29,49 +28,30 @@ public final class TabCompleteFilterService {
         this.whitelist = whitelist;
     }
 
-    public boolean enabled() {
-        return true;
+    public boolean visible(CommandSource source, String label) {
+        if (source.hasPermission(whitelist.bypassPermission())) return true;
+        if (!blocker.isSuggested(source, label)) return false;
+        return !whitelist.hideWithoutPermission() || mayUse(source, CommandBlockerService.normalizeRoot(label));
     }
 
     public List<String> filter(CommandSource source, String partial, List<String> suggestions) {
-        if (!enabled() || suggestions == null || suggestions.isEmpty()) {
-            return suggestions == null ? List.of() : suggestions;
-        }
+        if (suggestions == null || suggestions.isEmpty()) return List.of();
 
-        if (source.hasPermission(whitelist.bypassPermission())) return suggestions;
+        String typed = partial == null ? "" : partial;
+        if (!typed.startsWith("/")) return suggestions;
+        if (typed.indexOf(' ') >= 0) return blocker.isBlocked(source, typed) ? List.of() : suggestions;
 
-        List<String> out = new ArrayList<>(suggestions.size());
-
-        for (String suggestion : suggestions) {
-            if (suggestion == null || suggestion.isBlank()) continue;
-
-            String root = rootOf(suggestion, partial);
-            if (!blocker.isAllowed(source::hasPermission, root)) continue;
-            if (whitelist.hideWithoutPermission() && !maySuggest(source, root)) continue;
-
-            out.add(suggestion);
-        }
-
-        return out;
+        return suggestions
+            .stream()
+            .filter(suggestion -> suggestion != null && visible(source, suggestion))
+            .toList();
     }
 
-    private boolean maySuggest(CommandSource source, String root) {
+    private boolean mayUse(CommandSource source, String root) {
         Optional<ProxyCommand> command = registry.find(root);
         if (command.isPresent()) return source.hasPermission(command.get().permission());
 
         String primary = commands.resolvePrimary(root);
         return primary == null || source.hasPermission(commands.permission(primary));
-    }
-
-    private static String rootOf(String suggestion, String partial) {
-        String trimmed = suggestion.trim();
-        int space = trimmed.indexOf(' ');
-        if (space > 0) return CommandBlockerService.normalizeRoot(trimmed.substring(0, space));
-
-        if (partial != null && partial.contains(" ")) {
-            return CommandBlockerService.normalizeRoot(partial.substring(0, partial.indexOf(' ')));
-        }
-
-        return CommandBlockerService.normalizeRoot(trimmed);
     }
 }

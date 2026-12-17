@@ -20,6 +20,7 @@ public final class NetworkEventKeys {
     public static final String DISCORD_ID = "discord_id";
     public static final String IP = "ip";
     public static final String COUNTRY = "country";
+    public static final String TARGET_IP = "target_ip";
     public static final String PLAYER = "player";
     public static final String PERSIST = "persist";
     public static final String SILENT = "silent";

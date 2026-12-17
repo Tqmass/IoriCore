@@ -76,6 +76,7 @@ COMMANDS:
   # ~ /alts <jugador>: ver sus multicuentas por IP
   ALTS:
     ALIASES:
+      - dupeip
       - alt
       - accounts
 

@@ -2,7 +2,7 @@
 # *       IoriCore | ChatGames        *
 # *************************************
 # ~ Minijuegos en el chat: el plugin lanza un reto y el primero que escribe la respuesta gana.
-# ~ Se activa con MODULES.CHAT-GAMES en settings.yml. Aplica cambios con /ioricore reload.
+# ~ Se apaga con MODULES.CHAT-GAMES en settings.yml. Los textos están en messages/ (CHAT-GAMES). Aplica cambios con /ioricore reload.
 
 # ────────────────────────────
 # RONDAS
@@ -12,7 +12,7 @@ INTERVAL-SECONDS: 300
 # ~ Segundos para responder antes de que la ronda caduque (mínimo 10).
 TIMEOUT-SECONDS: 45
 # ~ Jugadores conectados necesarios para que empiece una ronda (mínimo 1).
-MIN-PLAYERS: 1
+MIN-PLAYERS: 2
 # ~ Segundos que un ganador debe esperar para poder volver a ganar. 0 = sin espera.
 WINNER-COOLDOWN-SECONDS: 60
 
@@ -92,48 +92,48 @@ WORDS:
 #   ·   Los números van entre comillas: "2011"
 QUESTIONS:
   # — MINECRAFT —————————————————————
-  - QUESTION: "&e¿Quién creó Minecraft?"
+  - QUESTION: "¿Quién creó Minecraft?"
     ANSWERS:
       - Notch
       - Markus Persson
-  - QUESTION: "&e¿En qué año salió la versión oficial 1.0 de Minecraft?"
+  - QUESTION: "¿En qué año salió la versión oficial 1.0 de Minecraft?"
     ANSWERS:
       - "2011"
-  - QUESTION: "&e¿En qué lenguaje de programación está escrito Minecraft Java Edition?"
+  - QUESTION: "¿En qué lenguaje de programación está escrito Minecraft Java Edition?"
     ANSWERS:
       - Java
-  - QUESTION: "&e¿Qué mob explota al acercarse a un jugador?"
+  - QUESTION: "¿Qué mob explota al acercarse a un jugador?"
     ANSWERS:
       - Creeper
-  - QUESTION: "&e¿Cómo se llama la dimensión de fuego de Minecraft?"
+  - QUESTION: "¿Cómo se llama la dimensión de fuego de Minecraft?"
     ANSWERS:
       - Nether
-  - QUESTION: "&e¿Cómo se llama el jefe final que vive en The End?"
+  - QUESTION: "¿Cómo se llama el jefe final que vive en The End?"
     ANSWERS:
       - Ender Dragon
       - Dragón del End
       - Dragon del End
       - Enderdragon
-  - QUESTION: "&e¿Qué mineral se necesita para fabricar una pala, pico y espada de diamante?"
+  - QUESTION: "¿Con qué mineral se hace el mejor pico sin ir al Nether?"
     ANSWERS:
       - Diamante
       - Diamantes
-  - QUESTION: "&e¿Cuántos bloques de obsidiana mínimo hacen falta para un portal al Nether sin esquinas?"
+  - QUESTION: "¿Cuánta obsidiana pide como mínimo un portal al Nether?"
     ANSWERS:
       - "10"
       - diez
-  - QUESTION: "&e¿Qué mob suelta perlas de ender?"
+  - QUESTION: "¿Qué mob suelta perlas de ender?"
     ANSWERS:
       - Enderman
-  - QUESTION: "&e¿Qué herramienta se usa para picar piedra más rápido?"
+  - QUESTION: "¿Qué herramienta se usa para picar piedra más rápido?"
     ANSWERS:
       - Pico
       - Pickaxe
 
   # — CULTURA / NETWORK —————————————
-  - QUESTION: "&e¿Cuál es la capital de España?"
+  - QUESTION: "¿Cuál es la capital de España?"
     ANSWERS:
       - Madrid
-  - QUESTION: "&eRoyalCTW — ¡escribe el nombre de la network!"
+  - QUESTION: "RoyalCTW — ¡escribe el nombre de la network!"
     ANSWERS:
       - RoyalCTW

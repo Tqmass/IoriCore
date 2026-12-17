@@ -67,6 +67,7 @@ RANKS:
       COLOR: GREEN
     PERMISSIONS:
       - ioricore.chat.color
+      - ioricore.joineffects.vip
 
   # — STAFF ————————————————————————
   mod:
@@ -79,9 +80,48 @@ RANKS:
       PREFIX: "&2[Mod] "
       COLOR: DARK_GREEN
     PERMISSIONS:
+      # ~ Proxy: staff chat, avisos, reportes y ayudas
+      - ioriproxy.staff
       - ioriproxy.staff.mod
+      - ioriproxy.stafflist
+      - ioriproxy.staffchat.send
+      - ioriproxy.staffchat.receive
+      - ioriproxy.alerts
+      - ioriproxy.report.receive
+      - ioriproxy.report.resolve
+      - ioriproxy.request.receive
+      - ioriproxy.request.reply
+      - ioriproxy.request.move
+      - ioriproxy.find
+      - ioriproxy.goto
+      - ioriproxy.seen
+      - ioriproxy.alts
+      - ioriproxy.ping.other
+      - ioriproxy.profile.other
+      - ioriproxy.playtime.others
+      - ioricore.staff
+      - ioricore.joineffects.staff
+      # ~ Modo staff (/staff) y staff chat (/sc)
       - ioricore.staffmode
+      - ioricore.staffmode.freeze
+      - ioricore.staffmode.vanish
+      - ioricore.staffmode.inspect
+      - ioricore.staffmode.randomtp
+      - ioricore.staffmode.players
+      - ioricore.staffmode.thru
+      - ioricore.staffmode.teleport
+      - ioricore.staffchat.send
+      - ioricore.staffchat.receive
+      - ioricore.vanish.see
+      - ioricore.chatfilter.alerts
+      # ~ Sanciones
+      - ioricore.punish.menu
+      - ioricore.punish.history
+      - ioricore.punish.warn
+      - ioricore.punish.unwarn
+      - ioricore.punish.kick
       - ioricore.punish.mute
+      - ioricore.punish.unmute
       - ioricore.punish.ban
 
   admin:
@@ -96,9 +136,48 @@ RANKS:
       BOLD: true
     PERMISSIONS:
       - ioriproxy.staff.admin
-      - ioricore.punish.kick
+      - ioriproxy.adminchat.send
+      - ioriproxy.adminchat.receive
+      - ioriproxy.send
+      - ioriproxy.send.other
+      - ioriproxy.servers
+      - ioriproxy.announce
+      - ioriproxy.alert
+      - ioriproxy.seen.ipaddress
+      - ioriproxy.analytics
+      - ioriproxy.maintenance
+      - ioriproxy.blacklist
+      - ioriproxy.server.health
+      - ioriproxy.stream
+      - ioriproxy.youtube
+      - ioriproxy.commandwhitelist.notify
+      - ioricore.punish.banip
+      # ~ Herramientas del servidor
+      - ioricore.essentials.setspawn
+      - ioricore.essentials.setwarp
+      - ioricore.essentials.delwarp
+      - ioricore.essentials.createkit
+      - ioricore.essentials.deletekit
+      - ioricore.essentials.gamemode
+      - ioricore.essentials.fly
+      - ioricore.essentials.god
+      - ioricore.essentials.heal
+      - ioricore.essentials.feed
+      - ioricore.essentials.tp
+      - ioricore.essentials.tphere
+      - ioricore.essentials.invsee
+      - ioricore.essentials.clear
+      - ioricore.essentials.broadcast
+      - ioricore.essentials.time
+      - ioricore.essentials.weather
+      - ioricore.chatgames.admin
+      - ioricore.joineffects
+      - ioricore.whitelist
+      - ioricore.punish.unban
+      - ioricore.join.brand
       - ioricore.ranks
       - ioricore.ranks.grant
+      - ioricore.ranks.demote
 
   owner:
     WEIGHT: 4000
@@ -113,3 +192,5 @@ RANKS:
     PERMISSIONS:
       - ioricore.ranks.*
       - ioricore.admin
+      # ~ Todo lo del proxy
+      - ioriproxy.*

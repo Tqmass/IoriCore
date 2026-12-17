@@ -12,9 +12,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.MessageEmbed;
 import net.dv8tion.jda.api.entities.User;
+import net.dv8tion.jda.api.entities.channel.Channel;
 import net.dv8tion.jda.api.events.interaction.command.CommandAutoCompleteInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
@@ -29,6 +31,7 @@ import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.config.DiscordConfig;
 import us.iorilabs.proxy.discord.DiscordBotService;
 import us.iorilabs.proxy.discord.DiscordPunishmentHandler;
+import us.iorilabs.proxy.discord.community.TicketService;
 import us.iorilabs.proxy.discord.enums.DiscordAccess;
 import us.iorilabs.proxy.discord.enums.DiscordCommandKey;
 import us.iorilabs.proxy.discord.enums.DiscordPunishmentType;
@@ -53,6 +56,7 @@ public final class DiscordCommandRouter {
     private static final String ACTION = "#action";
     private static final Set<DiscordCommandKey> SLASH_ONLY = EnumSet.of(
         DiscordCommandKey.LINK,
+        DiscordCommandKey.TICKET,
         DiscordCommandKey.TICKET_PANEL,
         DiscordCommandKey.GIVEAWAY
     );
@@ -80,7 +84,7 @@ public final class DiscordCommandRouter {
                 case LINK -> data.addOption(OptionType.STRING, "code", "Minecraft: /sync", true);
                 case PROFILE -> data.addOption(OptionType.STRING, "player", "Minecraft", false, true);
                 case STATUS -> data.addOption(OptionType.STRING, "server", "Server", true, true);
-                case FIND, HISTORY, UNBAN, UNMUTE -> data.addOption(
+                case FIND, HISTORY, UNBAN, UNMUTE, UNWARN -> data.addOption(
                     OptionType.STRING,
                     "player",
                     "Minecraft",
@@ -104,6 +108,7 @@ public final class DiscordCommandRouter {
                     new SubcommandData("end", rule.description()).addOption(OptionType.STRING, "id", "ID", true),
                     new SubcommandData("reroll", rule.description()).addOption(OptionType.STRING, "id", "ID", true)
                 );
+                case TICKET -> data.addSubcommands(TicketService.subcommands(proxy.configs().community()));
                 case ANNOUNCE -> data.addOption(OptionType.STRING, "message", "Message", true);
                 case EXECUTE -> {
                     data.addOption(OptionType.STRING, "server", "Server", true, true);
@@ -122,9 +127,14 @@ public final class DiscordCommandRouter {
         DiscordCommandKey key = DiscordCommandKey.fromId(event.getName());
         if (config == null || !config.slashCommands() || key == null) return;
 
-        Optional<String> denied = denied(config, key, event.getMember(), event.getChannelId());
+        Optional<String> denied = denied(config, key, event.getMember(), event.getChannel());
         if (denied.isPresent()) {
             event.reply(denied.get()).setEphemeral(true).queue();
+            return;
+        }
+
+        if (key == DiscordCommandKey.TICKET) {
+            bot.tickets().onSlash(event);
             return;
         }
 
@@ -152,7 +162,7 @@ public final class DiscordCommandRouter {
         DiscordCommandKey key = DiscordCommandKey.fromId(parts[0]);
         if (key == null || SLASH_ONLY.contains(key) || !available(key)) return;
 
-        Optional<String> denied = denied(config, key, event.getMember(), event.getChannel().getId());
+        Optional<String> denied = denied(config, key, event.getMember(), event.getChannel());
         if (denied.isPresent()) {
             event.getChannel().sendMessage(denied.get()).queue();
             return;
@@ -210,9 +220,10 @@ public final class DiscordCommandRouter {
             case TICKET_PANEL -> new Reply(bot.tickets().publishPanel(args.get(CHANNEL)), null);
             case GIVEAWAY -> new Reply(giveaway(user, args), null);
             case BAN, TEMPBAN, MUTE, TEMPMUTE, WARN, KICK -> punish(key, user, member, args);
-            case UNBAN, UNMUTE -> revoke(key, user, args.get("player"));
+            case UNBAN, UNMUTE, UNWARN -> revoke(key, user, args.get("player"));
             case ANNOUNCE -> announce(user, args.get("message"));
             case EXECUTE -> execute(user, args.get("server"), args.get("command"));
+            case TICKET -> text("COMMAND-DISABLED", Map.of());
         };
     }
 
@@ -380,7 +391,7 @@ public final class DiscordCommandRouter {
         Optional<ProfileLookup.Known> target = resolve(player);
         if (target.isEmpty()) return text("PLAYER-NOT-FOUND", Map.of("player", safe(player)));
 
-        int revoked = bot.punishments().revoke(target.get(), key == DiscordCommandKey.UNBAN, user.getName());
+        int revoked = bot.punishments().revoke(target.get(), revokedType(key), user.getName());
         if (revoked < 0) return text("PUNISH-UNAVAILABLE", Map.of());
         if (revoked == 0) return text("REVOKE-NONE", Map.of("player", target.get().name()));
 
@@ -388,6 +399,14 @@ public final class DiscordCommandRouter {
         if (proxy.muteCheck() != null) proxy.muteCheck().invalidate(target.get().uuid());
         audit(user, "/" + key.id() + " " + target.get().name());
         return text("REVOKE-OK", Map.of("player", target.get().name(), "actor", user.getName()));
+    }
+
+    private static String revokedType(DiscordCommandKey key) {
+        return switch (key) {
+            case UNBAN -> "BAN";
+            case UNMUTE -> "MUTE";
+            default -> "WARN";
+        };
     }
 
     private Reply announce(User user, String message) {
@@ -487,16 +506,20 @@ public final class DiscordCommandRouter {
         return clean.isEmpty() ? NONE : clean;
     }
 
-    private Optional<String> denied(DiscordConfig config, DiscordCommandKey key, Member member, String channelId) {
+    private Optional<String> denied(DiscordConfig config, DiscordCommandKey key, Member member, Channel channel) {
         DiscordAccess access = config.command(key).access();
         if (access == DiscordAccess.DISABLED) return Optional.of(config.reply("COMMAND-DISABLED", Map.of()));
         if (!DiscordAccessPolicy.allows(config, member, access)) {
             return Optional.of(config.reply("NO-ACCESS", Map.of()));
         }
 
-        String required = config.commandsChannelId();
-        if (access != DiscordAccess.EVERYONE && !required.isBlank() && !required.equals(channelId)) {
-            return Optional.of(config.reply("WRONG-CHANNEL", Map.of("channel", "<#" + required + ">")));
+        List<String> allowed = config.allowedChannels(key);
+        if (access != DiscordAccess.EVERYONE && !DiscordAccessPolicy.inChannel(channel, allowed)) {
+            String channels = allowed
+                .stream()
+                .map(id -> "<#" + id + ">")
+                .collect(Collectors.joining(", "));
+            return Optional.of(config.reply("WRONG-CHANNEL", Map.of("channel", channels)));
         }
         return Optional.empty();
     }
@@ -504,9 +527,9 @@ public final class DiscordCommandRouter {
     private boolean available(DiscordCommandKey key) {
         return switch (key) {
             case LINK, UNLINK -> proxy.discordLinks() != null;
-            case TICKET_PANEL -> bot.tickets() != null && proxy.configs().community().tickets().enabled();
+            case TICKET, TICKET_PANEL -> bot.tickets() != null && proxy.configs().community().tickets().enabled();
             case GIVEAWAY -> bot.giveaways() != null && proxy.configs().community().giveaways().enabled();
-            case BAN, TEMPBAN, UNBAN, MUTE, TEMPMUTE, UNMUTE, WARN, KICK, HISTORY -> proxy
+            case BAN, TEMPBAN, UNBAN, MUTE, TEMPMUTE, UNMUTE, WARN, UNWARN, KICK, HISTORY -> proxy
                 .configs()
                 .settings()
                 .moduleEnabled("punishments");
@@ -532,7 +555,7 @@ public final class DiscordCommandRouter {
 
     private static Map<String, String> prefixArgs(DiscordCommandKey key, String[] parts) {
         List<String> names = switch (key) {
-            case PROFILE, FIND, HISTORY, UNBAN, UNMUTE -> List.of("player");
+            case PROFILE, FIND, HISTORY, UNBAN, UNMUTE, UNWARN -> List.of("player");
             case STATUS -> List.of("server");
             case BAN, MUTE, WARN, KICK -> List.of("player", "reason");
             case TEMPBAN, TEMPMUTE -> List.of("player", "duration", "reason");

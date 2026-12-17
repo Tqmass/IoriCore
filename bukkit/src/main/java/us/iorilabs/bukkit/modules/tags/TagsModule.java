@@ -22,7 +22,7 @@ public final class TagsModule implements CoreModule {
 
     public TagsModule(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        this.enabledFlag = plugin.settings().getBoolean("MODULES.TAGS", false);
+        this.enabledFlag = plugin.settings().getBoolean("MODULES.TAGS", true);
     }
 
     @Override
