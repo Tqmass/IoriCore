@@ -27,6 +27,7 @@ import us.iorilabs.bukkit.commands.BukkitCommandSource;
 import us.iorilabs.bukkit.storage.StoragePaths;
 import us.iorilabs.bukkit.util.ColorUtil;
 import us.iorilabs.proxy.commands.CommandSource;
+import us.iorilabs.proxy.utilities.TextCenter;
 
 @Accessors(fluent = true)
 public final class CoreLanguage {
@@ -165,7 +166,7 @@ public final class CoreLanguage {
         if (value == null) value = bundle.modern.get(normalized);
         if (value == null) value = bundle(language).modern.get(normalized);
         if (value == null) value = normalized;
-        return ColorUtil.translate(substitute(value, placeholders, prefixOf(bag, normalized)), protocol);
+        return render(substitute(value, placeholders, prefixOf(bag, normalized)), protocol);
     }
 
     public String plain(String key) {
@@ -246,7 +247,7 @@ public final class CoreLanguage {
         String prefix = prefixOf(bag, normalized);
         List<String> out = new ArrayList<>(raw.size());
         for (String line : raw) {
-            out.add(ColorUtil.translate(substitute(line, placeholders, prefix), protocol));
+            out.add(render(substitute(line, placeholders, prefix), protocol));
         }
         return out;
     }
@@ -282,6 +283,10 @@ public final class CoreLanguage {
 
     public FileConfiguration formatsForProtocol(int protocol, int legacyMax) {
         return protocol <= legacyMax ? legacyFormats : formats;
+    }
+
+    private static String render(String text, int protocol) {
+        return ColorUtil.translate(TextCenter.apply(text), protocol);
     }
 
     private Bundle bundle(String lang) {

@@ -81,6 +81,13 @@ public final class SchemaCatalog {
                 "punishments: who removed it and when",
                 column("ic_punishments", "revoked_by", "VARCHAR(32)"),
                 column("ic_punishments", "revoked_at", "BIGINT")
+            ),
+            Migration.of(
+                SHARED,
+                6,
+                "punishments: ip bans",
+                column("ic_punishments", "target_ip", "VARCHAR(45)"),
+                index("ic_punishments", "idx_ic_punishments_ip", "target_ip, status")
             )
         );
     }
@@ -378,6 +385,23 @@ public final class SchemaCatalog {
                     )
                     """
                 )
+            ),
+            Migration.of(
+                PROXY,
+                8,
+                "players: country, account type, join counters",
+                column("ip_players", "country", "VARCHAR(2)"),
+                column("ip_players", "account_type", "VARCHAR(16)"),
+                column("ip_players", "joins", "INT NOT NULL DEFAULT 0"),
+                column("ip_players", "join_number", "INT")
+            ),
+            Migration.of(
+                PROXY,
+                9,
+                "discord tickets: rating and log message",
+                column("ip_tickets", "rating", "INT"),
+                column("ip_tickets", "rating_comment", "VARCHAR(500)"),
+                column("ip_tickets", "log_message_id", "VARCHAR(32)")
             )
         );
     }

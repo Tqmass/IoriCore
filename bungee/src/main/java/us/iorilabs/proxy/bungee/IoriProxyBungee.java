@@ -8,6 +8,7 @@ import us.iorilabs.proxy.bungee.impl.listener.BungeeCommandBlockerListener;
 import us.iorilabs.proxy.bungee.impl.listener.BungeeDonationChatListener;
 import us.iorilabs.proxy.bungee.impl.listener.BungeePluginMessageListener;
 import us.iorilabs.proxy.bungee.impl.listener.BungeePresenceListener;
+import us.iorilabs.proxy.bungee.impl.listener.BungeeRankListener;
 import us.iorilabs.proxy.bungee.impl.listener.BungeeStaffChatListener;
 import us.iorilabs.proxy.bungee.impl.listener.BungeeStaffRegListener;
 import us.iorilabs.proxy.bungee.impl.listener.BungeeTabCompleteListener;
@@ -29,6 +30,11 @@ public final class IoriProxyBungee extends Plugin {
         getProxy()
             .getPluginManager()
             .registerListener(this, new BungeePresenceListener(this, core, getProxy(), platform.audiences()));
+        if (core.ranks() != null) {
+            getProxy()
+                .getPluginManager()
+                .registerListener(this, new BungeeRankListener(this, getProxy(), core.ranks()));
+        }
         getProxy().getPluginManager().registerListener(this, new BungeeCommandBlockerListener(core, platform));
         if (core.staffReg() != null) {
             getProxy()

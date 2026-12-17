@@ -9,6 +9,7 @@ import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.ServerPing;
 import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.config.ServerInfo;
+import net.md_5.bungee.api.connection.PendingConnection;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.event.LoginEvent;
 import net.md_5.bungee.api.event.PlayerDisconnectEvent;
@@ -66,7 +67,7 @@ public final class BungeePresenceListener implements Listener {
         event.registerIntent(plugin);
         proxy.getScheduler().runAsync(plugin, () -> {
             try {
-                banCheck.denyJoinMessage(uuid).ifPresent(deny -> {
+                banCheck.denyJoinMessage(uuid, address(event.getConnection())).ifPresent(deny -> {
                     event.setCancelled(true);
                     event.setCancelReason(TextComponent.fromLegacyText(ColorUtil.toLegacySection(deny)));
                 });
@@ -74,6 +75,12 @@ public final class BungeePresenceListener implements Listener {
                 event.completeIntent(plugin);
             }
         });
+    }
+
+    private static String address(PendingConnection connection) {
+        return connection.getAddress() != null && connection.getAddress().getAddress() != null
+            ? connection.getAddress().getAddress().getHostAddress()
+            : "";
     }
 
     @EventHandler
@@ -156,8 +163,8 @@ public final class BungeePresenceListener implements Listener {
                     ? player.getAddress().getAddress().getHostAddress()
                     : "";
 
-            if (core.playerData() != null) {
-                core.playerData().onJoin(player.getUniqueId(), player.getName(), ip);
+            if (core.arrivals() != null) {
+                core.arrivals().join(wrapped, ip);
             }
 
             if (core.alts() != null) {

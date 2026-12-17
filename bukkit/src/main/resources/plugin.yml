@@ -32,6 +32,9 @@ commands:
   ungrant:
     description: Remove a rank grant from a player.
     permission: ioricore.ranks.ungrant
+  demote:
+    description: Lower the rank of a player by one step.
+    permission: ioricore.ranks.demote
   grants:
     description: List rank grants for a player.
     permission: ioricore.ranks.grants
@@ -39,6 +42,14 @@ commands:
     description: Ban a player.
     aliases: [tempban]
     permission: ioricore.punish.ban
+  joineffects:
+    description: Preview a join sequence or effect.
+    aliases: [joineffect]
+    permission: ioricore.joineffects
+  banip:
+    description: Ban the IP of a player.
+    aliases: [ipban, tempbanip]
+    permission: ioricore.punish.banip
   mute:
     description: Mute a player.
     aliases: [tempmute]
@@ -51,7 +62,7 @@ commands:
     permission: ioricore.punish.kick
   unban:
     description: Revoke an active ban.
-    aliases: [pardon]
+    aliases: [pardon, unbanip]
     permission: ioricore.punish.unban
   unmute:
     description: Revoke an active mute.
@@ -67,15 +78,11 @@ commands:
     description: Open punish menu for a player.
     permission: ioricore.punish.menu
   staff:
-    description: Staff chat, mode, and login (register/login/oauth).
+    description: Toggle staff mode; menu, freeze and login subcommands.
     permission: ioricore.staff
   staffreg:
     description: Legacy alias for Discord staff link (/staff oauth).
     permission: ioricore.staffreg
-  staffmode:
-    description: Toggle staff mode (IoriCore — not EssentialsX).
-    aliases: [sm, mod]
-    permission: ioricore.staffmode
   staffchat:
     description: Toggle staff chat.
     aliases: [sc]
@@ -331,9 +338,13 @@ permissions:
       ioricore.ranks.permissions: true
       ioricore.ranks.grant: true
       ioricore.ranks.ungrant: true
+      ioricore.ranks.demote: true
       ioricore.ranks.grants: true
       ioricore.ranks.edit.flags: true
       ioricore.punish.ban: true
+      ioricore.punish.banip: true
+      ioricore.joineffects: true
+      ioricore.chatfilter.alerts: true
       ioricore.punish.mute: true
       ioricore.punish.warn: true
       ioricore.punish.kick: true
@@ -471,7 +482,7 @@ permissions:
       ioricore.essentials.tphere: true
       ioricore.essentials.realname: true
   ioricore.staffmode:
-    description: Toggle /staffmode (IoriCore — distinct from EssentialsX).
+    description: Toggle staff mode with /staff.
     default: op
     children:
       ioricore.staffmode.freeze: true
@@ -532,6 +543,9 @@ permissions:
   ioricore.ranks.ungrant:
     description: Remove rank grants.
     default: op
+  ioricore.ranks.demote:
+    description: Use /demote.
+    default: op
   ioricore.ranks.grants:
     description: View grant history.
     default: op
@@ -549,6 +563,24 @@ permissions:
     default: op
   ioricore.punish.ban:
     description: Use /ban and /tempban.
+    default: op
+  ioricore.joineffects:
+    description: Preview join effects with /joineffects.
+    default: op
+  ioricore.joineffects.vip:
+    description: Get the VIP join sequences.
+    default: false
+  ioricore.joineffects.staff:
+    description: Get the staff join sequence.
+    default: false
+  ioricore.chatfilter.bypass:
+    description: Skip the chat filter.
+    default: false
+  ioricore.chatfilter.alerts:
+    description: See the messages caught by the chat filter.
+    default: op
+  ioricore.punish.banip:
+    description: Use /banip and /tempbanip.
     default: op
   ioricore.punish.mute:
     description: Use /mute and /tempmute.
@@ -817,6 +849,9 @@ permissions:
   ioricore.essentials.disposal:
     description: Use /disposal.
     default: true
+  ioricore.commandfilter.bypass:
+    description: Use and tab-complete blocked commands.
+    default: op
   ioricore.essentials.kit:
     description: Use /kit.
     default: true

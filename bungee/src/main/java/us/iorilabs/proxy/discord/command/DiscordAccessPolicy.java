@@ -1,9 +1,13 @@
 package us.iorilabs.proxy.discord.command;
 
 import java.util.List;
+import java.util.List;
 import lombok.experimental.UtilityClass;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.entities.Member;
+import net.dv8tion.jda.api.entities.channel.Channel;
+import net.dv8tion.jda.api.entities.channel.attribute.ICategorizableChannel;
+import net.dv8tion.jda.api.entities.channel.concrete.ThreadChannel;
 import us.iorilabs.proxy.config.DiscordConfig;
 import us.iorilabs.proxy.discord.enums.DiscordAccess;
 
@@ -39,5 +43,14 @@ public class DiscordAccessPolicy {
             .getRoles()
             .stream()
             .anyMatch(role -> ids.contains(role.getId()));
+    }
+
+    public static boolean inChannel(Channel channel, List<String> allowed) {
+        if (allowed.isEmpty()) return true;
+        if (allowed.contains(channel.getId())) return true;
+        if (channel instanceof ThreadChannel thread) return inChannel(thread.getParentChannel(), allowed);
+        return (
+            channel instanceof ICategorizableChannel categorized && allowed.contains(categorized.getParentCategoryId())
+        );
     }
 }

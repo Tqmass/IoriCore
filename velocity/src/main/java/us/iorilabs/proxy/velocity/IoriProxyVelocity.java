@@ -17,9 +17,11 @@ import us.iorilabs.proxy.velocity.impl.listener.VelocityCommandBlockerListener;
 import us.iorilabs.proxy.velocity.impl.listener.VelocityDonationChatListener;
 import us.iorilabs.proxy.velocity.impl.listener.VelocityPluginMessageListener;
 import us.iorilabs.proxy.velocity.impl.listener.VelocityPresenceListener;
+import us.iorilabs.proxy.velocity.impl.listener.VelocityRankListener;
 import us.iorilabs.proxy.velocity.impl.listener.VelocityStaffChatListener;
 import us.iorilabs.proxy.velocity.impl.listener.VelocityStaffRegListener;
 import us.iorilabs.proxy.velocity.impl.listener.VelocityTabCompleteListener;
+import us.iorilabs.proxy.velocity.impl.listener.VelocityTabPacketFilter;
 
 @Plugin(
     id = "iorivelo",
@@ -56,12 +58,14 @@ public final class IoriProxyVelocity {
         core = new IoriProxy(platform);
         core.enable();
         server.getEventManager().register(this, new VelocityPresenceListener(core, server));
+        if (core.ranks() != null) server.getEventManager().register(this, new VelocityRankListener(core.ranks()));
         server.getEventManager().register(this, new VelocityCommandBlockerListener(core));
         if (core.staffReg() != null) {
             server.getEventManager().register(this, new VelocityStaffRegListener(core, server));
         }
         server.getEventManager().register(this, new VelocityStaffChatListener(core));
         server.getEventManager().register(this, new VelocityTabCompleteListener(core));
+        server.getEventManager().register(this, new VelocityTabPacketFilter(core));
         server.getEventManager().register(this, new VelocityDonationChatListener(core));
 
         pluginMessaging = new VelocityPluginMessageListener(core, server);

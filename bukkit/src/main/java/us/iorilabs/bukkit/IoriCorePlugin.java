@@ -48,14 +48,17 @@ import us.iorilabs.bukkit.messaging.PluginMessagingModule;
 import us.iorilabs.bukkit.modules.ModuleRegistry;
 import us.iorilabs.bukkit.modules.accountbrand.AccountBrandModule;
 import us.iorilabs.bukkit.modules.actionbar.ActionBarRotatorModule;
+import us.iorilabs.bukkit.modules.chatfilter.ChatFilterModule;
 import us.iorilabs.bukkit.modules.chatformat.ChatFormatModule;
 import us.iorilabs.bukkit.modules.chatgames.ChatGamesModule;
 import us.iorilabs.bukkit.modules.chatlogs.ChatLogsModule;
 import us.iorilabs.bukkit.modules.coinshop.CoinshopModule;
+import us.iorilabs.bukkit.modules.commandfilter.CommandFilterModule;
 import us.iorilabs.bukkit.modules.core.CoreFeaturesModule;
 import us.iorilabs.bukkit.modules.customjoins.CustomJoinsModule;
 import us.iorilabs.bukkit.modules.economy.EconomyModule;
 import us.iorilabs.bukkit.modules.gender.GenderModule;
+import us.iorilabs.bukkit.modules.joineffects.JoinEffectsModule;
 import us.iorilabs.bukkit.modules.nametag.NametagModule;
 import us.iorilabs.bukkit.modules.scoreboard.ScoreboardModule;
 import us.iorilabs.bukkit.modules.settings.PlayerSettingsModule;
@@ -64,6 +67,7 @@ import us.iorilabs.bukkit.modules.staffmode.StaffModeModule;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeRedisBridge;
 import us.iorilabs.bukkit.modules.tab.TabModule;
 import us.iorilabs.bukkit.modules.tags.TagsModule;
+import us.iorilabs.bukkit.profile.ArrivalService;
 import us.iorilabs.bukkit.profile.PlayerStatsService;
 import us.iorilabs.bukkit.protocol.ClientProtocolService;
 import us.iorilabs.bukkit.punishment.PunishmentsModule;
@@ -95,6 +99,7 @@ public final class IoriCorePlugin extends JavaPlugin {
     private PunishmentRedisBridge punishmentSync;
     private StaffModeRedisBridge staffModeSync;
     private ClientProtocolService clientProtocols;
+    private ArrivalService arrivals;
     private ModuleRegistry modules;
     private CoreLanguage language;
     private GeyserHook geyserHook = new NoopGeyserHook();
@@ -155,6 +160,8 @@ public final class IoriCorePlugin extends JavaPlugin {
         staffModeSync.register();
         clientProtocols = new ClientProtocolService(this);
         clientProtocols.start(redis);
+        arrivals = new ArrivalService(this);
+        arrivals.start();
         language.protocolResolver(clientProtocols::protocol);
         us.iorilabs.bukkit.util.ProtocolProbe.resolver(clientProtocols::protocol);
         redis.start();
@@ -218,6 +225,8 @@ public final class IoriCorePlugin extends JavaPlugin {
         modules.register(new StaffModeModule(this));
         modules.register(new ChatLogsModule(this, settings));
         modules.register(new ChatFormatModule(this));
+        modules.register(new ChatFilterModule(this));
+        modules.register(new CommandFilterModule(this));
         modules.register(new CoreFeaturesModule(this));
         modules.register(new RanksModule(this));
         modules.register(new NametagModule(this));
@@ -228,6 +237,7 @@ public final class IoriCorePlugin extends JavaPlugin {
         modules.register(new ScoreboardModule(this));
         modules.register(new TabModule(this));
         modules.register(new CustomJoinsModule(this));
+        modules.register(new JoinEffectsModule(this));
         modules.register(new AccountBrandModule(this));
         modules.register(new ActionBarRotatorModule(this));
         modules.register(new DiscordModule(this));
@@ -258,6 +268,10 @@ public final class IoriCorePlugin extends JavaPlugin {
         if (stats != null) stats.stop();
         MenuApi.disable();
         if (modules != null) modules.disableAll();
+        if (arrivals != null) {
+            arrivals.stop();
+            arrivals = null;
+        }
         if (clientProtocols != null) {
             us.iorilabs.bukkit.util.ProtocolProbe.resolver(null);
             clientProtocols.stop();

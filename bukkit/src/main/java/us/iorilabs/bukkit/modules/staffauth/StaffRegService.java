@@ -334,7 +334,7 @@ public final class StaffRegService {
     }
 
     private boolean discordReady(DiscordModule discord) {
-        if (discord == null || !plugin.settings().getBoolean("MODULES.DISCORD", false)) return false;
+        if (discord == null || !plugin.settings().getBoolean("MODULES.DISCORD", true)) return false;
         DiscordLinkService links = discord.links();
         DiscordBotService bot = discord.bot();
         return links != null && links.available() && bot != null && bot.ready();

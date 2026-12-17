@@ -34,7 +34,8 @@ public final class DiscordConfig {
     private final boolean slashCommands;
     private final boolean prefixCommands;
     private final String prefix;
-    private final String commandsChannelId;
+    private final List<String> staffChannels;
+    private final List<String> punishmentCommandChannels;
     private final List<String> staffRoleIds;
     private final List<String> adminRoleIds;
     private final List<String> executeAllowed;
@@ -63,7 +64,8 @@ public final class DiscordConfig {
         this.slashCommands = commandsYaml.getBoolean("SLASH", true);
         this.prefixCommands = commandsYaml.getBoolean("PREFIX-ENABLED", false);
         this.prefix = commandsYaml.getString("PREFIX", "!").trim();
-        this.commandsChannelId = commandsYaml.getString("CHANNEL-ID", "").trim();
+        this.staffChannels = ids(commandsYaml.section("CHANNELS").getStringList("STAFF"));
+        this.punishmentCommandChannels = ids(commandsYaml.section("CHANNELS").getStringList("PUNISHMENTS"));
         this.staffRoleIds = ids(yaml.section("ROLES").getStringList("STAFF"));
         this.adminRoleIds = ids(yaml.section("ROLES").getStringList("ADMIN"));
         this.executeAllowed = commandsYaml
@@ -122,6 +124,10 @@ public final class DiscordConfig {
 
     public String channel(String name) {
         return name == null ? "" : channels.getOrDefault(key(name), "");
+    }
+
+    public List<String> allowedChannels(DiscordCommandKey name) {
+        return name.punishment() && !punishmentCommandChannels.isEmpty() ? punishmentCommandChannels : staffChannels;
     }
 
     public CommandRule command(DiscordCommandKey name) {

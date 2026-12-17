@@ -6,6 +6,7 @@ plugins {
 dependencies {
     compileOnly("com.velocitypowered:velocity-api:3.4.0-SNAPSHOT")
     annotationProcessor("com.velocitypowered:velocity-api:3.4.0-SNAPSHOT")
+    compileOnly("io.netty:netty-transport:4.1.115.Final")
     implementation(project(":common"))
     implementation(project(":api"))
 

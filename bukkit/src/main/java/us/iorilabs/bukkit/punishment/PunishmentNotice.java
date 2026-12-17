@@ -1,5 +1,6 @@
 package us.iorilabs.bukkit.punishment;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,12 +20,20 @@ public final class PunishmentNotice {
     public static void deliver(CoreLanguage language, Punishment punishment) {
         Player target = punishment.targetId() == null ? null : Bukkit.getPlayer(punishment.targetId());
         if (target != null) notifyTarget(language, punishment, target);
+        if (punishment.targetIp() != null) kickAddress(language, punishment);
         if (punishment.silent()) return;
 
         for (Player online : Bukkit.getOnlinePlayers()) {
             if (online.hasPermission("ioricore.staff") || online.hasPermission("ioricore.admin")) {
                 lines(language, online, "PUNISHMENTS.BROADCAST", punishment).forEach(online::sendMessage);
             }
+        }
+    }
+
+    private static void kickAddress(CoreLanguage language, Punishment punishment) {
+        for (Player online : new ArrayList<>(Bukkit.getOnlinePlayers())) {
+            if (!punishment.targetIp().equals(IpAddresses.of(online))) continue;
+            online.kickPlayer(screen(language, online, "PUNISHMENTS.BAN.SCREEN", punishment));
         }
     }
 
@@ -73,7 +82,7 @@ public final class PunishmentNotice {
         values.put("player", punishment.targetName() == null ? "?" : punishment.targetName());
         values.put("actor", actor == null || actor.isEmpty() ? "Console" : actor);
         values.put("reason", punishment.reason() == null ? "" : punishment.reason());
-        values.put("type", type(language, viewer, punishment.type()));
+        values.put("type", type(language, viewer, punishment));
         values.put("id", String.valueOf(Math.max(0L, punishment.id())));
         values.put(
             "expires",
@@ -82,6 +91,11 @@ public final class PunishmentNotice {
                 : expires(language, viewer, punishment.expiresAt())
         );
         return values;
+    }
+
+    public static String type(CoreLanguage language, CommandSender viewer, Punishment punishment) {
+        if (punishment.targetIp() == null) return type(language, viewer, punishment.type());
+        return language.raw(viewer, "PUNISHMENTS.TYPES.IP-" + punishment.type().name());
     }
 
     public static String type(CoreLanguage language, CommandSender viewer, PunishmentType type) {

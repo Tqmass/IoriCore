@@ -59,26 +59,30 @@ public final class DiscordCommunityConfig {
         private final String logChannelId;
         private final boolean transcriptToUser;
         private final int deleteAfterSeconds;
+        private final boolean rating;
+        private final String openMessage;
         private final DiscordConfig.EmbedTemplate panel;
         private final DiscordConfig.EmbedTemplate opened;
         private final DiscordConfig.EmbedTemplate closed;
         private final Map<String, Category> categories = new LinkedHashMap<>();
 
         Tickets(YamlConfig section) {
-            this.enabled = section.getBoolean("ENABLED", false);
+            this.enabled = section.getBoolean("ENABLED", true);
             this.maxOpen = Math.max(1, section.getInt("MAX-OPEN-PER-USER", 1));
             this.cooldownSeconds = Math.max(0, section.getInt("COOLDOWN-SECONDS", 120));
             this.requireLinked = section.getBoolean("REQUIRE-LINKED", false);
             this.logChannelId = section.getString("LOG-CHANNEL-ID", "").trim();
             this.transcriptToUser = section.getBoolean("TRANSCRIPT-TO-USER", true);
             this.deleteAfterSeconds = Math.max(3, section.getInt("DELETE-AFTER-SECONDS", 10));
+            this.rating = section.getBoolean("RATING", true);
+            this.openMessage = section.getString("OPEN-MESSAGE", "%mention% %staff%").trim();
             this.panel = embed(section, "PANEL");
             this.opened = embed(section, "OPENED");
             this.closed = embed(section, "CLOSED");
             for (String name : section.getSection("CATEGORIES").keySet()) {
                 if (categories.size() >= MAX_CATEGORIES) break;
                 String id = key(name);
-                categories.put(id, new Category(section.section("CATEGORIES").section(name), id));
+                categories.put(id, new Category(section.section("CATEGORIES").section(name), id, openMessage, opened));
             }
         }
     }
@@ -95,8 +99,10 @@ public final class DiscordCommunityConfig {
         private final List<String> staffRoleIds;
         private final String channelName;
         private final String question;
+        private final String openMessage;
+        private final DiscordConfig.EmbedTemplate opened;
 
-        Category(YamlConfig section, String id) {
+        Category(YamlConfig section, String id, String openMessage, DiscordConfig.EmbedTemplate opened) {
             this.id = id;
             this.name = section.getString("NAME", id).trim();
             this.emoji = section.getString("EMOJI", "").trim();
@@ -105,6 +111,10 @@ public final class DiscordCommunityConfig {
             this.staffRoleIds = ids(section, "STAFF-ROLE-IDS");
             this.channelName = section.getString("CHANNEL-NAME", "ticket-%number%").trim();
             this.question = section.getString("QUESTION", "").trim();
+            this.openMessage = section.getString("OPEN-MESSAGE", openMessage).trim();
+            this.opened = section.getSection("OPENED").isEmpty()
+                ? opened
+                : new DiscordConfig.EmbedTemplate(section.section("OPENED"));
         }
     }
 
@@ -119,7 +129,7 @@ public final class DiscordCommunityConfig {
         private final DiscordConfig.EmbedTemplate ended;
 
         Giveaways(YamlConfig section) {
-            this.enabled = section.getBoolean("ENABLED", false);
+            this.enabled = section.getBoolean("ENABLED", true);
             this.requireLinked = section.getBoolean("REQUIRE-LINKED", true);
             this.requiredRoleIds = ids(section, "REQUIRED-ROLE-IDS");
             this.active = embed(section, "ACTIVE");

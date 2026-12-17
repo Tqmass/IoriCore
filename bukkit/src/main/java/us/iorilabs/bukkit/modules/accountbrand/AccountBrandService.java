@@ -18,6 +18,9 @@ public final class AccountBrandService {
     public AccountKind resolveKind(Player player) {
         if (player == null) return AccountKind.UNKNOWN;
 
+        AccountKind reported = AccountKind.of(plugin.arrivals().get(player.getUniqueId()));
+        if (reported == AccountKind.BEDROCK || reported == AccountKind.PREMIUM) return reported;
+
         if (geyserHook) {
             GeyserHook geyser = plugin.geyserHook();
             if (geyser != null && geyser.available() && geyser.isBedrock(player.getUniqueId())) {
@@ -36,6 +39,6 @@ public final class AccountBrandService {
 
         if (Bukkit.getOnlineMode()) return AccountKind.PREMIUM;
 
-        return AccountKind.UNKNOWN;
+        return reported;
     }
 }

@@ -11,7 +11,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import us.iorilabs.proxy.IoriProxy;
-import us.iorilabs.proxy.commands.CommandBlockerService;
 import us.iorilabs.proxy.velocity.command.VelocityCommandSource;
 
 public final class VelocityTabCompleteListener {
@@ -31,11 +30,7 @@ public final class VelocityTabCompleteListener {
         List<String> remove = new ArrayList<>();
 
         for (CommandNode<?> child : root.getChildren()) {
-            String name = child.getName();
-            String rootName = CommandBlockerService.normalizeRoot(name);
-            if (core.commandBlocker().isBlocked(source, rootName)) {
-                remove.add(name);
-            }
+            if (!core.tabCompleteFilter().visible(source, child.getName())) remove.add(child.getName());
         }
 
         for (String name : remove) {
@@ -48,20 +43,9 @@ public final class VelocityTabCompleteListener {
         if (!enabled()) return;
 
         VelocityCommandSource source = new VelocityCommandSource(event.getPlayer());
-        String partial = event.getPartialMessage();
-        if (partial == null) partial = "";
-
-        String root = CommandBlockerService.normalizeRoot(partial);
-        if (root.isBlank()) return;
-
-        if (core.commandBlocker().isBlocked(source, root)) {
-            event.getSuggestions().clear();
-            return;
-        }
-
         List<String> filtered = core
             .tabCompleteFilter()
-            .filter(source, partial, new ArrayList<>(event.getSuggestions()));
+            .filter(source, event.getPartialMessage(), new ArrayList<>(event.getSuggestions()));
         event.getSuggestions().clear();
         event.getSuggestions().addAll(filtered);
     }

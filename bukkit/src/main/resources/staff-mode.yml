@@ -1,7 +1,7 @@
 # *************************************
 # *       IoriCore | Staff mode       *
 # *************************************
-# ~ Qué pasa al entrar en /staffmode, qué hace /staff y cómo funciona el freeze.
+# ~ Qué pasa al entrar en staff mode (/staff) y cómo funciona el freeze.
 # ~ Se activa con MODULES.STAFF-MODE en settings.yml. Aplica cambios con /ioricore reload.
 
 # ────────────────────────────
@@ -36,11 +36,9 @@ REDIS-SYNC: true
 # ────────────────────────────
 # STAFF-COMMAND
 # ────────────────────────────
-# ~ Qué hace /staff cuando se escribe sin argumentos.
+# ~ /staff activa y desactiva el staff mode. El chat de staff se activa con /sc.
 STAFF-COMMAND:
-  # ~ STAFFCHAT = activa/desactiva el chat de staff · MENU = abre el menú de MENU-ID.
-  DEFAULT: STAFFCHAT
-  # ~ Id del menú (carpeta menus/) que se abre como panel de staff.
+  # ~ Id del menú (carpeta menus/) que se abre con /staff menu.
   MENU-ID: staff-players
 
 # ────────────────────────────

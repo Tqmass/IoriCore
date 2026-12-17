@@ -1,5 +1,7 @@
 package us.iorilabs.bukkit.modules.accountbrand.enums;
 
+import us.iorilabs.api.messaging.PlayerProfilePayload;
+
 public enum AccountKind {
     BEDROCK("ACCOUNT-BRAND.ACCOUNT-BEDROCK"),
     PREMIUM("ACCOUNT-BRAND.ACCOUNT-PREMIUM"),
@@ -10,6 +12,14 @@ public enum AccountKind {
 
     AccountKind(String messageKey) {
         this.messageKey = messageKey;
+    }
+
+    public static AccountKind of(PlayerProfilePayload profile) {
+        if (profile == null) return UNKNOWN;
+        for (AccountKind kind : values()) {
+            if (kind.name().equals(profile.account())) return kind;
+        }
+        return UNKNOWN;
     }
 
     public String messageKey() {

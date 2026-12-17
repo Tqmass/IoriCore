@@ -8,6 +8,7 @@ import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.commands.BukkitCommandBridge;
 import us.iorilabs.bukkit.modules.CoreModule;
+import us.iorilabs.bukkit.ranks.command.DemoteCommand;
 import us.iorilabs.bukkit.ranks.command.GrantCommand;
 import us.iorilabs.bukkit.ranks.command.GrantsCommand;
 import us.iorilabs.bukkit.ranks.command.UngrantCommand;
@@ -56,6 +57,7 @@ public final class RanksModule implements CoreModule {
 
         BukkitCommandBridge.register(plugin, new RanksCommand(plugin, plugin.language(), ranks));
         BukkitCommandBridge.register(plugin, new GrantCommand(plugin.language(), ranks));
+        BukkitCommandBridge.register(plugin, new DemoteCommand(plugin, ranks));
         BukkitCommandBridge.register(plugin, new UngrantCommand(plugin.language(), ranks));
         BukkitCommandBridge.register(plugin, new GrantsCommand(plugin.language(), ranks));
     }

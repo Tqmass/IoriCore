@@ -74,6 +74,9 @@ MODULES:
   PLUGIN-MESSAGING: true
   # ~ Login de staff: /staffauth y /staffreg. Se configura en discord.yml (AUTH). Requiere MYSQL
   STAFF-AUTH: true
+  # ~ Los rangos dados con /grant también dan sus permisos en el proxy (/sc, /seen, /alts...). Requiere MYSQL
+  # ~ Si usas LuckPerms en el proxy, lo que diga LuckPerms manda.
+  RANKS: true
   # ~ Comprueba baneos y silencios en la base de datos (requiere MYSQL)
   PUNISHMENTS: true
 
@@ -134,17 +137,27 @@ FRIENDS:
 # ────────────────────────────
 # COMMAND-WHITELIST
 # ────────────────────────────
-# ~ Qué comandos puede usar y autocompletar cada grupo de jugadores.
-# ~ Quien tenga COMMANDWHITELIST-BYPASS (permissions.yml) se salta todo el filtro.
+# ~ Qué comandos puede usar y ver con TAB cada grupo de jugadores.
+# ~ Quien tenga COMMANDWHITELIST-BYPASS (permissions.yml) se salta todo el filtro. Un permiso "*" lo incluye.
 COMMAND-WHITELIST:
   # ~ WHITELIST = solo se permite lo que listan los grupos
   # ~ BLACKLIST = se permite todo menos GLOBAL-BLOCKED (salvo que un grupo lo liste)
   MODE: WHITELIST
   # ~ Solo para WHITELIST. PROXY = filtra los comandos de IoriProxy; los demás pasan | ALL = filtra todos
   SCOPE: PROXY
+
+  # — TAB ————————————————————————————
+  # ~ true = con "/" + TAB solo salen los comandos de los GROUPS del jugador. Los demás siguen
+  # ~ funcionando si los escribe. false = salen todos los que no estén bloqueados.
+  TAB-LISTED-ONLY: true
   # ~ true = no sugerir con TAB los comandos para los que no hay permiso
   HIDE-WITHOUT-PERMISSION: true
-  # ~ Comandos bloqueados. En WHITELIST se bloquean incluso a los grupos con "*".
+
+  # — BLOQUEADOS —————————————————————
+  # ~ Ni se ejecutan, ni salen con TAB, ni sugieren nada al escribir "/comando " + TAB.
+  # ~ true = bloquea también la forma larga (/bukkit:plugins, /minecraft:help...)
+  BLOCK-NAMESPACED: true
+  # ~ En WHITELIST se bloquean incluso a los grupos con "*".
   GLOBAL-BLOCKED:
     - plugins
     - pl
@@ -153,10 +166,17 @@ COMMAND-WHITELIST:
     - about
     - "?"
     - icanhasbukkit
+    - viaversion
+    - viaver
+    - velocity
+    - bungee
+
+  # — GROUPS —————————————————————————
   # ~ PERMISSION = quién pertenece al grupo (sin PERMISSION = todos). COMMANDS = sin barra; "*" = todos.
   GROUPS:
     DEFAULT:
       COMMANDS:
+        # ~ Del proxy
         - hub
         - lobby
         - friend
@@ -169,6 +189,48 @@ COMMAND-WHITELIST:
         - profile
         - sync
         - unsync
+        # ~ De los servidores
+        - help
+        - ayuda
+        - spawn
+        - warp
+        - warps
+        - home
+        - homes
+        - sethome
+        - delhome
+        - kit
+        - kits
+        - tpa
+        - tpahere
+        - tpaccept
+        - tpdeny
+        - tpcancel
+        - msg
+        - reply
+        - r
+        - ignore
+        - balance
+        - pay
+        - coinshop
+        - tienda
+        - tag
+        - tags
+        - gender
+        - settings
+        - scoreboard
+        # ~ De CTW
+        - ctw
+        - stats
+        - top
+        - join
+        - leave
+        - team
+        # ~ De los plugins de login
+        - login
+        - register
+        - changepassword
+        - premium
     STAFF:
       PERMISSION: ioriproxy.staff
       COMMANDS:
@@ -202,6 +264,18 @@ ANNOUNCEMENTS:
 ANALYTICS:
   # ~ true = guardar un resumen diario en la base de datos
   PERSIST-DAILY-SQL: true
+
+# ────────────────────────────
+# GEO
+# ────────────────────────────
+# ~ País de cada jugador: sale en /seen y en el aviso de entrada que ve el staff.
+# ~ Se descarga una lista pública de países y se consulta aquí: la IP del jugador nunca sale del proxy.
+GEO:
+  ENABLED: true
+  # ~ Cada cuántos días se vuelve a descargar la lista
+  UPDATE-DAYS: 30
+  # ~ Lista de rangos IPv4 (CSV: inicio,fin,país)
+  URL: "https://cdn.jsdelivr.net/npm/@ip-location-db/geo-whois-asn-country/geo-whois-asn-country-ipv4-num.csv"
 
 # ────────────────────────────
 # PUNISHMENTS

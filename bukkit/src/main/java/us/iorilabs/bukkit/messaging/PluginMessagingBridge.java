@@ -4,6 +4,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.messaging.Messenger;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 import us.iorilabs.api.messaging.ClientProtocolPayload;
+import us.iorilabs.api.messaging.PlayerProfilePayload;
 import us.iorilabs.api.messaging.PluginChannels;
 import us.iorilabs.api.messaging.PluginMessageType;
 import us.iorilabs.api.modules.ModuleId;
@@ -12,7 +13,7 @@ import us.iorilabs.bukkit.modules.staffauth.StaffAuthEnforceModule;
 
 public final class PluginMessagingBridge implements PluginMessageListener {
 
-    private static final int MAX_LENGTH = 64;
+    private static final int MAX_LENGTH = PlayerProfilePayload.MAX_LENGTH;
 
     private final IoriCorePlugin plugin;
     private boolean registered;
@@ -63,6 +64,10 @@ public final class PluginMessagingBridge implements PluginMessageListener {
                 if (protocol > 0 && plugin.clientProtocols() != null) {
                     plugin.clientProtocols().acceptFromConnection(player, protocol);
                 }
+            }
+            case PLAYER_PROFILE -> {
+                PlayerProfilePayload profile = PlayerProfilePayload.decode(message);
+                if (profile != null && plugin.arrivals() != null) plugin.arrivals().accept(player, profile);
             }
             default -> {
             }

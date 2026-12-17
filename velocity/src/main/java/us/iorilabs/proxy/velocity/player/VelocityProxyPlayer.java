@@ -2,13 +2,17 @@ package us.iorilabs.proxy.velocity.player;
 
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.ProxyServer;
+import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
+import us.iorilabs.api.messaging.PluginChannels;
 import us.iorilabs.proxy.player.ProxyPlayer;
 import us.iorilabs.proxy.staffreg.StaffGate;
 import us.iorilabs.proxy.utilities.ColorUtil;
 
 public final class VelocityProxyPlayer implements ProxyPlayer {
+
+    private static final MinecraftChannelIdentifier CHANNEL = MinecraftChannelIdentifier.from(PluginChannels.MAIN);
 
     private final ProxyServer proxy;
     private final Player player;
@@ -59,6 +63,16 @@ public final class VelocityProxyPlayer implements ProxyPlayer {
     @Override
     public int protocolVersion() {
         return player.getProtocolVersion().getProtocol();
+    }
+
+    @Override
+    public boolean premium() {
+        return player.isOnlineMode();
+    }
+
+    @Override
+    public void sendToServer(byte[] message) {
+        player.getCurrentServer().ifPresent(connection -> connection.sendPluginMessage(CHANNEL, message));
     }
 
     @Override

@@ -15,6 +15,8 @@ public final class ChatGameRound {
     private final ChatGameType type;
     private final String question;
     private final List<String> answers;
+    private final String primaryAnswer;
+    private final long startedAt = System.currentTimeMillis();
 
     public ChatGameRound(ChatGameType type, String question, List<String> answers) {
         this.type = type == null ? ChatGameType.TRIVIA : type;
@@ -27,6 +29,7 @@ public final class ChatGameRound {
             }
         }
         this.answers = Collections.unmodifiableList(normalized);
+        this.primaryAnswer = normalized.isEmpty() ? "" : answers.get(0).trim();
     }
 
     public boolean matches(String input) {
@@ -34,7 +37,7 @@ public final class ChatGameRound {
         return answers.contains(input.trim().toLowerCase(Locale.ROOT));
     }
 
-    public String primaryAnswer() {
-        return answers.isEmpty() ? "" : answers.get(0);
+    public String elapsedSeconds() {
+        return String.format(Locale.ROOT, "%.1f", (System.currentTimeMillis() - startedAt) / 1000.0D);
     }
 }

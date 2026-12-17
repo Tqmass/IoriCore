@@ -20,7 +20,7 @@ public final class UnbanCommand extends CommandParent {
     private final PunishmentService punishments;
 
     public UnbanCommand(CoreLanguage language, PunishmentService punishments) {
-        super("unban", Arrays.asList("pardon"), "ioricore.punish.unban");
+        super("unban", Arrays.asList("pardon", "unbanip"), "ioricore.punish.unban");
         this.language = language;
         this.punishments = punishments;
     }

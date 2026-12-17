@@ -10,7 +10,7 @@
 # ────────────────────────────
 # ~ Permite al staff vincular su Discord desde el login de staff (necesita también BRIDGE.ENABLED).
 # ~ /sync y /unsync dependen de MODULES.DISCORD (settings.yml), no de esta opción.
-ENABLED: false
+ENABLED: true
 
 # ────────────────────────────
 # BRIDGE

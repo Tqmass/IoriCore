@@ -10,6 +10,10 @@ public final class ColorUtil {
 
     private static final char SECTION = ChatColor.COLOR_CHAR;
     private static final Pattern HEX = Pattern.compile("&#([0-9A-Fa-f]{6})|<#([0-9A-Fa-f]{6})>");
+    private static final Pattern GRADIENT = Pattern.compile(
+        "<gradient:#([0-9A-Fa-f]{6}):#([0-9A-Fa-f]{6})>(.*?)</gradient>",
+        Pattern.CASE_INSENSITIVE
+    );
     private static final boolean SERVER_HEX = detectServerHex();
 
     private static final int[][] LEGACY_RGB = {
@@ -57,7 +61,7 @@ public final class ColorUtil {
 
     public static String hex(String input, boolean hex) {
         if (input == null || input.indexOf('#') < 0) return input == null ? "" : input;
-        Matcher matcher = HEX.matcher(input);
+        Matcher matcher = HEX.matcher(gradient(input, hex));
         StringBuffer out = new StringBuffer(input.length() + 16);
         while (matcher.find()) {
             String rgb = matcher.group(1) != null ? matcher.group(1) : matcher.group(2);
@@ -65,6 +69,52 @@ public final class ColorUtil {
         }
         matcher.appendTail(out);
         return out.toString();
+    }
+
+    private static String gradient(String input, boolean hex) {
+        if (input.indexOf("<gradient:") < 0) return input;
+        Matcher matcher = GRADIENT.matcher(input);
+        StringBuffer out = new StringBuffer(input.length() * 4);
+        while (matcher.find()) {
+            String text = matcher.group(3);
+            String painted = hex
+                ? paint(text, Integer.parseInt(matcher.group(1), 16), Integer.parseInt(matcher.group(2), 16))
+                : "&#" + matcher.group(1) + text;
+            matcher.appendReplacement(out, Matcher.quoteReplacement(painted));
+        }
+        matcher.appendTail(out);
+        return out.toString();
+    }
+
+    private static String paint(String text, int from, int to) {
+        String formats = "";
+        StringBuilder plain = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char current = text.charAt(i);
+            if ((current == '&' || current == SECTION) && i + 1 < text.length()) {
+                formats += "&" + text.charAt(++i);
+                continue;
+            }
+            plain.append(current);
+        }
+
+        StringBuilder out = new StringBuilder(plain.length() * 10);
+        int steps = Math.max(1, plain.length() - 1);
+        for (int i = 0; i < plain.length(); i++) {
+            int red = mix(from >> 16, to >> 16, i, steps);
+            int green = mix(from >> 8, to >> 8, i, steps);
+            int blue = mix(from, to, i, steps);
+            out.append(String.format("&#%02x%02x%02x", red, green, blue))
+                .append(formats)
+                .append(plain.charAt(i));
+        }
+        return out.toString();
+    }
+
+    private static int mix(int from, int to, int step, int steps) {
+        int start = from & 0xFF;
+        int end = to & 0xFF;
+        return start + ((end - start) * step) / steps;
     }
 
     public static String nearestLegacy(String rgb) {

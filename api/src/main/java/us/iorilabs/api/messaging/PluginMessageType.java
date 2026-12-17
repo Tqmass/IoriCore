@@ -4,7 +4,8 @@ public enum PluginMessageType {
     HANDSHAKE_PING,
     HANDSHAKE_PONG,
     STAFF_AUTH_SESSION,
-    CLIENT_PROTOCOL;
+    CLIENT_PROTOCOL,
+    PLAYER_PROFILE;
 
     public byte id() {
         return (byte) ordinal();

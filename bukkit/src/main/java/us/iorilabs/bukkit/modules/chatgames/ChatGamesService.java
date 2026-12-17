@@ -196,6 +196,7 @@ public final class ChatGamesService {
         winPlaceholders.put("player", player.getName());
         winPlaceholders.put("answer", round.primaryAnswer());
         winPlaceholders.put("question", round.question());
+        winPlaceholders.put("time", round.elapsedSeconds());
         winPlaceholders.put("type", round.type().id());
         if (showMoneyReward) winPlaceholders.put("money", formatMoney(rewardMoney));
         broadcast(winKey, winPlaceholders);
@@ -267,20 +268,18 @@ public final class ChatGamesService {
 
     private void broadcastStart(ChatGameRound round) {
         String typed = "CHAT-GAMES.START-" + round.type().messageKey();
-        Map<String, String> placeholders = Map.of(
-            "question",
-            round.question(),
-            "type",
-            round.type().id(),
-            "answer",
-            round.primaryAnswer()
-        );
+        Map<String, String> placeholders = new HashMap<>();
+        placeholders.put("question", round.question());
+        placeholders.put("type", round.type().id());
+        placeholders.put("seconds", String.valueOf(timeoutSeconds));
         for (Player online : Bukkit.getOnlinePlayers()) {
+            placeholders.put("reward", prize(language.raw(online, "CHAT-GAMES.NO-PRIZE")));
             List<String> lines = language.list(online, typed, placeholders);
             if (lines.isEmpty()) lines = language.list(online, "CHAT-GAMES.START", placeholders);
             for (String line : lines) online.sendMessage(line);
             if (plugin.sounds() != null) plugin.sounds().play(online, "NOTIFICATION");
         }
+        placeholders.put("reward", prize(language.raw("CHAT-GAMES.NO-PRIZE")));
         List<String> console = language.list(typed, placeholders);
         if (console.isEmpty()) console = language.list("CHAT-GAMES.START", placeholders);
         for (String line : console) Bukkit.getConsoleSender().sendMessage(line);
@@ -311,6 +310,12 @@ public final class ChatGamesService {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), parsed);
         }
         return showMoneyReward;
+    }
+
+    private String prize(String none) {
+        EconomyModule module = plugin.modules().get(ModuleId.ECONOMY);
+        boolean paid = rewardMoney > 0.0D && module != null && module.enabled();
+        return paid ? formatMoney(rewardMoney) : none;
     }
 
     private String formatMoney(double amount) {

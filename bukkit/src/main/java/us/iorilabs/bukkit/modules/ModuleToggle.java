@@ -14,13 +14,6 @@ public final class ModuleToggle {
             if (settings.contains("MODULES.CORE")) return settings.getBoolean("MODULES.CORE");
             return settings.getBoolean("MODULES.ESSENTIALS", true);
         }
-        return settings.getBoolean("MODULES." + canonical.modulesConfigKey(), defaultEnabled(canonical));
-    }
-
-    private static boolean defaultEnabled(ModuleId id) {
-        return switch (id) {
-            case ECONOMY, CHAT_GAMES, TAGS, COINSHOP, DISCORD, GENDER -> false;
-            default -> true;
-        };
+        return settings.getBoolean("MODULES." + canonical.modulesConfigKey(), true);
     }
 }

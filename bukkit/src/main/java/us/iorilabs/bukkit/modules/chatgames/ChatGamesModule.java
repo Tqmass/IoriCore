@@ -21,7 +21,7 @@ public final class ChatGamesModule implements CoreModule {
 
     public ChatGamesModule(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        this.enabledFlag = plugin.settings().getBoolean("MODULES.CHAT-GAMES", false);
+        this.enabledFlag = plugin.settings().getBoolean("MODULES.CHAT-GAMES", true);
     }
 
     @Override

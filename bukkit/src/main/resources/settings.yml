@@ -34,32 +34,38 @@ MODULES:
 
   # ~ Rangos y moderación
   #   · STAFF-AUTH: bloquea al staff hasta que confirme su identidad (sección STAFF-AUTH)
-  #   · ACCOUNT-BRAND: avisa al staff del tipo de cuenta al entrar (sección ACCOUNT-BRAND)
+  #   · ACCOUNT-BRAND: tipo de cuenta y primera entrada (sección ACCOUNT-BRAND)
+  #   · CHAT-FILTER → chat-filter.yml: insultos, enlaces, mayúsculas y spam
+  #   · COMMAND-FILTER: bloquea comandos y los esconde del TAB (sección COMMAND-FILTER)
   RANKS: true
   PUNISHMENTS: true
   STAFF-MODE: true
   STAFF-AUTH: true
   ACCOUNT-BRAND: true
   CHAT-LOGS: true
+  CHAT-FILTER: true
+  COMMAND-FILTER: true
 
   # ~ Chat y pantalla
   #   · SCOREBOARD → scoreboard.yml · TAB → tab.yml · CHAT-FORMAT → chat-formats.yml
+  #   · JOIN-EFFECTS → join-effects.yml: títulos, partículas y fuegos artificiales al entrar
   CHAT-FORMAT: true
   NAMETAG: true
   SCOREBOARD: true
   TAB: true
   ACTION-BAR: true
   CUSTOM-JOINS: true
+  JOIN-EFFECTS: true
 
   # ~ Extras
   #   · COINSHOP: tienda /coinshop, vende los tags con PRICE (necesita ECONOMY y TAGS)
   #   · DISCORD → discord.yml
-  ECONOMY: false
-  COINSHOP: false
-  TAGS: false
+  ECONOMY: true
+  COINSHOP: true
+  TAGS: true
   GENDER: true
-  CHAT-GAMES: false
-  DISCORD: false
+  CHAT-GAMES: true
+  DISCORD: true
 
   # ~ Integraciones con otros plugins. Si el plugin no está instalado, se ignoran solas.
   VAULT-HOOK: true
@@ -166,8 +172,14 @@ STAFF-AUTH:
 # ────────────────────────────
 # ACCOUNT-BRAND
 # ────────────────────────────
-# ~ Al entrar un jugador, avisa al staff de si su cuenta es premium, no premium o Bedrock.
+# ~ Mensaje al entrar a la red con el tipo de cuenta: premium, no premium o Bedrock.
+# ~ Solo sale al entrar a la red, no al cambiar de servidor. Los textos están en messages/{lang}.yml.
+# ~ Bedrock se detecta con Geyser o Floodgate, instalados en el proxy o en este servidor.
 ACCOUNT-BRAND:
+  # ~ Quién lo ve: ALL (todos) | STAFF (solo el staff). El país y las entradas solo los ve el staff.
+  AUDIENCE: ALL
+  # ~ true = anunciar a todos cuando alguien entra por primera vez, con su número de jugador
+  FIRST-JOIN: true
   # ~ De dónde se saca el tipo de cuenta: Geyser (Bedrock) y nLogin (premium / no premium).
   HOOKS:
     GEYSER: true
@@ -196,6 +208,26 @@ CHAT-LOGS:
     - "staff login"
     - "staff register"
     - "staffreg create"
+
+# ────────────────────────────
+# COMMAND-FILTER
+# ────────────────────────────
+# ~ Comandos que los jugadores no pueden usar ni ver con TAB en este servidor.
+# ~ El filtro por grupos está en el proxy (settings.yml → COMMAND-WHITELIST). Este es la segunda barrera.
+# ~ Se lo salta quien tenga COMMAND-FILTER.BYPASS (permissions.yml).
+COMMAND-FILTER:
+  # ~ true = bloquea también la forma larga (/bukkit:plugins, /minecraft:help...)
+  BLOCK-NAMESPACED: true
+  BLOCKED:
+    - plugins
+    - pl
+    - version
+    - ver
+    - about
+    - "?"
+    - icanhasbukkit
+    - viaversion
+    - viaver
 
 # ────────────────────────────
 # CUSTOM-JOINS

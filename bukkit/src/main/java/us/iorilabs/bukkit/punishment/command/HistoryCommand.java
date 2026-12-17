@@ -82,7 +82,7 @@ public final class HistoryCommand extends CommandParent {
                 "id",
                 String.valueOf(entry.id()),
                 "type",
-                PunishmentNotice.type(language, null, entry.type()),
+                PunishmentNotice.type(language, null, entry),
                 "reason",
                 entry.reason() == null ? "" : entry.reason(),
                 "actor",

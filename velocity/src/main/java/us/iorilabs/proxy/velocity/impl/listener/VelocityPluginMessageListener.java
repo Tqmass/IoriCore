@@ -12,6 +12,7 @@ import us.iorilabs.api.messaging.PluginChannels;
 import us.iorilabs.api.messaging.PluginMessageType;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.redis.RedisEvent;
+import us.iorilabs.proxy.velocity.player.VelocityProxyPlayer;
 
 public final class VelocityPluginMessageListener {
 
@@ -68,6 +69,7 @@ public final class VelocityPluginMessageListener {
             connection.sendPluginMessage(CHANNEL, new byte[] { PluginMessageType.HANDSHAKE_PING.id() });
             pushClientProtocol(player, connection);
             pushStaffAuthSession(player, connection);
+            if (core.arrivals() != null) core.arrivals().push(new VelocityProxyPlayer(proxy, player));
         });
     }
 

@@ -17,6 +17,8 @@ public final class ColorUtil {
 
     private static final Pattern HEX_AMP = Pattern.compile("(?i)&#([0-9a-f]{6})");
     private static final Pattern HEX_ANGLE = Pattern.compile("(?i)<#([0-9a-f]{6})>");
+    private static final Pattern INTERACTIVE = Pattern.compile("(?i)<(click|hover|insert):");
+    private static final String PLAIN = "<!bold><!italic><!underlined><!strikethrough><!obfuscated>";
     private static final Pattern LEGACY_CODE = Pattern.compile("(?i)&([0-9a-fk-or])");
 
     private ColorUtil() {}
@@ -84,11 +86,16 @@ public final class ColorUtil {
         hexAngle.appendTail(hexAngleOut);
         value = hexAngleOut.toString();
 
+        // ~ <reset> también cerraría un <click> o un <hover> abierto; en ese caso solo se quitan los estilos.
+        String reset = INTERACTIVE.matcher(value).find() ? PLAIN : "<reset>";
         Matcher legacy = LEGACY_CODE.matcher(value);
         StringBuffer legacyOut = new StringBuffer();
 
         while (legacy.find()) {
-            legacy.appendReplacement(legacyOut, Matcher.quoteReplacement(legacyToMini(legacy.group(1))));
+            legacy.appendReplacement(
+                legacyOut,
+                Matcher.quoteReplacement(legacyToMini(legacy.group(1)).replace("<reset>", reset))
+            );
         }
 
         legacy.appendTail(legacyOut);

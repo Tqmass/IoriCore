@@ -16,6 +16,7 @@ GENERAL:
   MENU-PREV: "&b&l« Anterior"
   MENU-NEXT: "&b&lSiguiente »"
   MENU-PAGE: "&7Página &f{page}&7/&f{pages}"
+  COMMAND-BLOCKED: "<prefix>&cEse comando no existe o no puedes usarlo."
 
 # — WHITELIST ————————————————————
 WHITELIST:
@@ -108,7 +109,7 @@ RANKS:
   GRANT-USAGE: "<prefix>&eUso: &f/grant <jugador> <rango> [duración|perm] [motivo]"
   UNGRANT-USAGE: "<prefix>&eUso: &f/ungrant <jugador> <rango> [motivo]"
   GRANTS-USAGE: "<prefix>&eUso: &f/grants <jugador>"
-  GRANTS-UNAVAILABLE: "<prefix>&cLos grants requieren SQL (RANKS.STORAGE=SQL)."
+  GRANTS-UNAVAILABLE: "<prefix>&cPara dar rangos hace falta MySQL: pon &fTYPE: MYSQL &cen &fdatabase.yml&c."
   GRANT-OK: "<prefix>&aOtorgado &f<rank> &aa &f<player> &7(&f<duration>&7) &8· &f<reason>"
   GRANT-FAILED: "<prefix>&cNo se pudo otorgar &f<rank> &ca &f<player>&c."
   GRANT-HIERARCHY: "<prefix>&cSolo puedes gestionar rangos inferiores al tuyo (&f<rank>&c)."
@@ -312,6 +313,11 @@ RANKS:
   STATE-ACTIVE: "activo"
   STATE-EXPIRED: "caducado"
   STATE-REMOVED: "retirado"
+  DEMOTE-USAGE: "<prefix>&eUso: &f/demote <jugador> [motivo] &7(baja un rango)"
+  DEMOTE-OK: "<prefix>&f<player> &cbaja de &f<from> &ca &f<to> &8· &f<reason>"
+  DEMOTE-NONE: "<prefix>&f<player> &cya tiene el rango más bajo."
+  DEMOTE-NOTIFY: "<prefix>&cTu rango ahora es &f<rank>&c. &7Motivo: &f<reason>"
+  REASON-DEMOTED: "Bajada de rango"
 
 # — PUNISH (menu) ———————————————
 # ~ /punish menús · punishments.yml (catálogo)
@@ -350,6 +356,8 @@ PUNISHMENTS:
     WARN: "Advertencia"
     KICK: "Expulsión"
     BLACKLIST: "Blacklist"
+    IP-BAN: "Ban de IP"
+    IP-TEMPBAN: "Ban de IP temporal"
   BROADCAST:
     - ""
     - "&c&l⚠ ALERTA DE SANCIÓN"
@@ -427,8 +435,7 @@ PUNISHMENTS:
   UNBAN:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/unban <jugador|id> &7- &eRevocar ban activo."
-      - "&8• &f/pardon <jugador|id> &7- &eAlias de unban."
+      - "&8• &f/unban <jugador|id|ip> &7- &eRetirar un ban, también el de IP."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aDesbaneado &f<player>&a · &8#<id>"
   UNMUTE:
@@ -517,15 +524,32 @@ PUNISHMENTS:
     CLOSE-NAME: "&c&lCerrar"
     CLOSE-LORE:
       - "&7Cierra este menú."
+  BANIP:
+    USAGE:
+      - "&7&m------------------------------------------&r"
+      - "&8• &f/banip <jugador|ip> [duración] [-s] [razón] &7- &eBanear una IP y todas sus cuentas."
+      - "&8• &f/tempbanip <jugador|ip> <duración> [-s] [razón] &7- &eBan de IP temporal."
+      - "&7&m------------------------------------------&r"
+    SUCCESS: "<prefix>&cIP baneada: &f<player>&c · &8#<id> &8(&f<expires>&8)"
+    UNKNOWN-IP: "<prefix>&cNo conozco la IP de &f<player>&c. Tiene que haber entrado alguna vez."
+    LOCAL-IP: "<prefix>&cEsa IP es la de la propia máquina: echaría a todos. Activa el reenvío de IP del proxy."
+    ALREADY: "<prefix>&cLa IP de &f<player> &cya está baneada."
 
 # — ACCOUNT-BRAND (staff only) ———
 ACCOUNT-BRAND:
-  # ~ Visible solo staff · {player} {account}
-  STAFF-BRAND: "&8[&bS&8] &f{player} &8» &8[&eCuenta&8] {account}"
+  # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
+  # ~ {player} {account} {device} {country} {joins} {join_number}
+  STAFF-BRAND: "&8[&a+&8] &f{player} &8» {account} &8· &f{country} &8· &7entrada nº {joins}"
   ACCOUNT-BEDROCK: "&bBedrock"
   ACCOUNT-PREMIUM: "&aPremium"
-  ACCOUNT-CRACKED: "&cCracked"
+  ACCOUNT-CRACKED: "&eNo premium"
   ACCOUNT-UNKNOWN: "&7Desconocido"
+  JOIN: "&8[&a+&8] &f{player} &7ha entrado &8» {account}"
+  FIRST-JOIN:
+    - ""
+    - "&b&l★ &f{player} &7se une por primera vez &8» {account}"
+    - "&8   &7Es nuestro jugador &bnúmero {join_number}&7. ¡Dale la bienvenida!"
+    - ""
 
 # — STAFF-AUTH ——————————————————
 STAFF-AUTH:
@@ -589,19 +613,18 @@ STAFFCHAT:
   FORMAT-PLAIN: "&b[SC] &f{player} &7({server}) &8» &f{message}"
   TOGGLE-ON: "<prefix>&aStaff chat activado &7· tus mensajes van al staff."
   TOGGLE-OFF: "<prefix>&cStaff chat desactivado &7· vuelves al chat público."
-  TOGGLE-HINT: "<prefix>&7Usa &f/staffchat &7(o &f/staffmode chat&7) para alternar staff chat."
+  TOGGLE-HINT: "<prefix>&7Usa &f/sc &7para activar o desactivar el chat de staff."
 
 # — STAFF-COMMAND —————————————————
 STAFF-COMMAND:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/staff &7- &eAlternar staff chat &7(por defecto)."
-    - "&8• &f/staff register <contraseña> &7- &eRegistrar contraseña staff."
-    - "&8• &f/staff login <contraseña> &7- &eIniciar sesión staff."
-    - "&8• &f/staff oauth &7- &eFlujo de vínculo Discord."
-    - "&8• &f/staff logout &7- &eCerrar sesión staff."
-    - "&8• &f/staff chat &7· &fmenu &7· &fmode &7· &ffreeze &7- &eHerramientas staff."
-    - "&8• &f/staff help &7- &eEsta ayuda."
+    - "&b&lStaff"
+    - "&8• &f/staff &7- &eActivar o desactivar el staff mode."
+    - "&8• &f/staff menu &7- &eJugadores conectados."
+    - "&8• &f/staff freeze <jugador> &7- &eCongelar o descongelar."
+    - "&8• &f/sc [mensaje] &7- &eChat de staff."
+    - "&8• &f/staff login | register | password | logout &7- &eTu cuenta de staff."
     - "&7&m------------------------------------------&r"
 
 # — GENDER ——————————————————————
@@ -661,13 +684,6 @@ CHAT-LOGS:
 # — STAFF-MODE ——————————————————
 # ~ Distinto de EssentialsX: perms ioricore.staffmode.*
 STAFF-MODE:
-  USAGE:
-    - "&7&m------------------------------------------&r"
-    - "&8• &f/staffmode &7- &eAlternar modo staff."
-    - "&8• &f/staffmode freeze <jugador> &7- &eCongelar / descongelar."
-    - "&8• &f/staffmode chat &7- &eAlternar staff chat (&f/staffchat&7)."
-    - "&8• &f/staffmode help &7- &eMostrar esta ayuda."
-    - "&7&m------------------------------------------&r"
   ENABLED: "<prefix>&aModo staff &factivado&a."
   DISABLED: "<prefix>&cModo staff &fdesactivado&c."
   PLAYER-NOT-FOUND: "<prefix>&cJugador &f<player> &cno encontrado."
@@ -1492,50 +1508,79 @@ CHAT-GAMES:
     - "&7Cada cierto tiempo sale una pregunta. El primero que la acierta gana."
     - "&7&m------------------------------------------&r"
   START:
-    - "&7&m------------------------------------------&r"
-    - "&b&lJuegos de chat &8» &f¡La primera respuesta correcta gana!"
-    - "&e<question>"
-    - "&7&m------------------------------------------&r"
+    - ""
+    - "<center><gradient:#43CEA2:#6DD5FA>&l✦ JUEGO DE CHAT ✦</gradient></center>"
+    - "<center>&7El primero en acertar gana</center>"
+    - ""
+    - "<center>&f&l<question></center>"
+    - ""
+    - "<center>&8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward></center>"
+    - ""
   START-TRIVIA:
-    - "&7&m------------------------------------------&r"
-    - "&b&lJuegos de chat &8» &eTrivia"
-    - "&e<question>"
-    - "&7&m------------------------------------------&r"
+    - ""
+    - "<center><gradient:#43CEA2:#6DD5FA>&l✦ TRIVIA ✦</gradient></center>"
+    - "<center>&7¿Quién sabe la respuesta?</center>"
+    - ""
+    - "<center>&f&l<question></center>"
+    - ""
+    - "<center>&8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward></center>"
+    - ""
   START-REACTION:
-    - "&7&m------------------------------------------&r"
-    - "&b&lJuegos de chat &8» &eReacción · escribe exactamente:"
-    - "&f<question>"
-    - "&7&m------------------------------------------&r"
+    - ""
+    - "<center><gradient:#FF512F:#F9D423>&l✦ REACCIÓN ✦</gradient></center>"
+    - "<center>&7Escribe esta palabra antes que nadie</center>"
+    - ""
+    - "<center>&f&l<question></center>"
+    - ""
+    - "<center>&8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward></center>"
+    - ""
   START-UNSCRAMBLE:
-    - "&7&m------------------------------------------&r"
-    - "&b&lJuegos de chat &8» &eLetras · ordena las letras:"
-    - "&f<question>"
-    - "&7&m------------------------------------------&r"
+    - ""
+    - "<center><gradient:#DA22FF:#FF8FD8>&l✦ LETRAS MEZCLADAS ✦</gradient></center>"
+    - "<center>&7Ordena las letras y forma la palabra</center>"
+    - ""
+    - "<center>&f&l<question></center>"
+    - ""
+    - "<center>&8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward></center>"
+    - ""
   START-MATH:
-    - "&7&m------------------------------------------&r"
-    - "&b&lJuegos de chat &8» &eMates · ¿cuánto es?"
-    - "&f<question>"
-    - "&7&m------------------------------------------&r"
+    - ""
+    - "<center><gradient:#00C6FF:#5EFCE8>&l✦ CÁLCULO RÁPIDO ✦</gradient></center>"
+    - "<center>&7¿Cuánto es?</center>"
+    - ""
+    - "<center>&f&l<question></center>"
+    - ""
+    - "<center>&8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward></center>"
+    - ""
   START-ALGEBRA:
-    - "&7&m------------------------------------------&r"
-    - "&b&lJuegos de chat &8» &eÁlgebra · resuelve &fx&e:"
-    - "&f<question>"
-    - "&7&m------------------------------------------&r"
+    - ""
+    - "<center><gradient:#F7971E:#FFD200>&l✦ ÁLGEBRA ✦</gradient></center>"
+    - "<center>&7¿Cuánto vale &ex&7?</center>"
+    - ""
+    - "<center>&f&l<question></center>"
+    - ""
+    - "<center>&8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward></center>"
+    - ""
   WIN:
-    - "&7&m------------------------------------------&r"
-    - "&a&lGanador &8» &f<player> &7respondió &a<answer>&7!"
-    - "&7Recompensa: &a<money> &7coins"
-    - "&7&m------------------------------------------&r"
+    - ""
+    - "<center><gradient:#A8FF78:#38F9D7>&l✦ ¡TENEMOS GANADOR! ✦</gradient></center>"
+    - ""
+    - "<center>&a&l<player> &7ha acertado en &e<time>s</center>"
+    - "<center>&7Respuesta: &f<answer> &8• &7Premio: &6+<money></center>"
+    - ""
   WIN-NO-REWARD:
-    - "&7&m------------------------------------------&r"
-    - "&a&lGanador &8» &f<player> &7respondió &a<answer>&7!"
-    - "&7&m------------------------------------------&r"
+    - ""
+    - "<center><gradient:#A8FF78:#38F9D7>&l✦ ¡TENEMOS GANADOR! ✦</gradient></center>"
+    - ""
+    - "<center>&a&l<player> &7ha acertado en &e<time>s</center>"
+    - "<center>&7Respuesta: &f<answer></center>"
+    - ""
   TIMEOUT:
-    - "&7&m------------------------------------------&r"
-    - "&cNadie respondió a tiempo."
-    - "&7La respuesta era: &f<answer>"
-    - "&7&m------------------------------------------&r"
-  COOLDOWN: "<prefix>&cCooldown de ganador · espera &f<seconds>s&c."
+    - ""
+    - "<center><gradient:#FF5F6D:#FF9A9E>&l✦ ¡SE ACABÓ EL TIEMPO! ✦</gradient></center>"
+    - "<center>&7La respuesta era: &f<answer></center>"
+    - ""
+  COOLDOWN: "<prefix>&cAcabas de ganar. Podrás volver a jugar en &f<seconds>s&c."
   START-FORCED: "<prefix>&aPregunta lanzada."
   START-FAILED: "<prefix>&cNo se pudo iniciar (ronda activa, sin jugadores o pool vacío)."
   UNKNOWN-TYPE: "<prefix>&cTipo desconocido &f<type>&c."
@@ -1547,6 +1592,7 @@ CHAT-GAMES:
     - "&8• &f/chatgames skip &7- &eTerminar la pregunta actual."
     - "&8• &7Tipos: &ftrivia, reaction, unscramble, math, algebra"
     - "&7&m------------------------------------------&r"
+  NO-PRIZE: "la gloria"
 
 # — BOSSBAR-TIPS ————————————————
 BOSSBAR-TIPS:
@@ -1599,3 +1645,15 @@ KITS:
     CLOSE-NAME: "&c&lCerrar"
     CLOSE-LORE:
       - "&7Cierra este menú."
+
+JOIN-EFFECTS:
+  USAGE: "<prefix>&eUso: &f/joineffects <secuencia|efecto> &7(dentro del juego)"
+  UNKNOWN: "<prefix>&cNo existe la secuencia o efecto &f<name>&c."
+CHAT-FILTER:
+  WARN-WORDS: "<prefix>&cCuida tu lenguaje. &7Si sigues así serás silenciado."
+  WARN-LINKS: "<prefix>&cNo se permiten enlaces ni publicidad."
+  WARN-CAPS: "<prefix>&eNo hace falta gritar: escribe sin tantas mayúsculas."
+  WARN-FLOOD: "<prefix>&eNo repitas tantas letras."
+  WARN-REPEAT: "<prefix>&eYa has escrito eso hace un momento."
+  WARN-SPEED: "<prefix>&eEscribes demasiado rápido."
+  STAFF-ALERT: "&8[&cFiltro&8] &f<player>&7: <message>"

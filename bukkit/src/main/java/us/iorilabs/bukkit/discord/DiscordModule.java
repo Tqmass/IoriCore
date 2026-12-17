@@ -30,7 +30,7 @@ public final class DiscordModule implements CoreModule {
 
     public DiscordModule(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        this.enabledFlag = plugin.settings().getBoolean("MODULES.DISCORD", false);
+        this.enabledFlag = plugin.settings().getBoolean("MODULES.DISCORD", true);
     }
 
     @Override

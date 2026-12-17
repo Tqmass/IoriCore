@@ -24,7 +24,7 @@ public final class AltsCommand implements ProxyCommand {
 
     @Override
     public List<String> aliases() {
-        return List.of("alt", "multicuenta", "accounts");
+        return List.of("dupeip", "alt", "accounts");
     }
 
     @Override

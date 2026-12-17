@@ -1,8 +1,7 @@
 package us.iorilabs.proxy.discord.community;
 
-import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
-import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
@@ -11,28 +10,30 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
-import lombok.RequiredArgsConstructor;
+import java.util.stream.Collectors;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
-import net.dv8tion.jda.api.entities.Message;
-import net.dv8tion.jda.api.entities.MessageEmbed;
+import net.dv8tion.jda.api.entities.PermissionOverride;
 import net.dv8tion.jda.api.entities.Role;
-import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.entities.channel.concrete.Category;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
+import net.dv8tion.jda.api.entities.channel.unions.MessageChannelUnion;
 import net.dv8tion.jda.api.entities.emoji.Emoji;
 import net.dv8tion.jda.api.events.interaction.ModalInteractionEvent;
+import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.component.ButtonInteractionEvent;
 import net.dv8tion.jda.api.events.interaction.component.StringSelectInteractionEvent;
 import net.dv8tion.jda.api.interactions.InteractionHook;
+import net.dv8tion.jda.api.interactions.commands.OptionMapping;
+import net.dv8tion.jda.api.interactions.commands.OptionType;
+import net.dv8tion.jda.api.interactions.commands.build.SubcommandData;
 import net.dv8tion.jda.api.interactions.components.ActionRow;
 import net.dv8tion.jda.api.interactions.components.buttons.Button;
 import net.dv8tion.jda.api.interactions.components.selections.StringSelectMenu;
 import net.dv8tion.jda.api.interactions.components.text.TextInput;
 import net.dv8tion.jda.api.interactions.components.text.TextInputStyle;
 import net.dv8tion.jda.api.interactions.modals.Modal;
-import net.dv8tion.jda.api.utils.FileUpload;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.config.DiscordCommunityConfig;
 import us.iorilabs.proxy.config.DiscordConfig;
@@ -41,17 +42,16 @@ import us.iorilabs.proxy.discord.DiscordEmbeds;
 import us.iorilabs.proxy.discord.command.DiscordAccessPolicy;
 import us.iorilabs.proxy.player.ProfileLookup;
 
-@RequiredArgsConstructor
 public final class TicketService {
 
     public static final String PREFIX = "ticket:";
 
     private static final String MODAL = PREFIX + "modal:";
-    private static final int TRANSCRIPT_MESSAGES = 1_000;
+    private static final String RATED = PREFIX + "rated:";
+    private static final int MAX_COMMENT = 400;
     private static final int MAX_LABEL = 45;
     private static final int MAX_TEXT = 100;
     private static final String NONE = "—";
-    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final EnumSet<Permission> ACCESS = EnumSet.of(
         Permission.VIEW_CHANNEL,
         Permission.MESSAGE_SEND,
@@ -63,8 +63,27 @@ public final class TicketService {
     private final IoriProxy proxy;
     private final DiscordBotService bot;
     private final CommunitySql sql;
+    private final TicketArchive archive;
     private final Set<String> opening = ConcurrentHashMap.newKeySet();
     private final Map<String, Long> lastOpened = new ConcurrentHashMap<>();
+
+    public TicketService(IoriProxy proxy, DiscordBotService bot, CommunitySql sql) {
+        this.proxy = proxy;
+        this.bot = bot;
+        this.sql = sql;
+        this.archive = new TicketArchive(proxy, sql);
+    }
+
+    public static List<SubcommandData> subcommands(DiscordCommunityConfig config) {
+        List<SubcommandData> out = new ArrayList<>();
+        for (String name : List.of("claim", "unclaim", "add", "remove", "close")) {
+            String description = config.message("COMMAND-" + name.toUpperCase(Locale.ROOT), Map.of());
+            SubcommandData data = new SubcommandData(name, cut(description, MAX_TEXT));
+            if ("add".equals(name) || "remove".equals(name)) data.addOption(OptionType.USER, "user", "Discord", true);
+            out.add(data);
+        }
+        return out;
+    }
 
     public String publishPanel(String channelId) {
         DiscordCommunityConfig.Tickets tickets = config().tickets();
@@ -114,6 +133,10 @@ public final class TicketService {
     }
 
     public void onModal(ModalInteractionEvent event) {
+        if (event.getModalId().startsWith(RATED)) {
+            onRated(event);
+            return;
+        }
         DiscordCommunityConfig.Category category = category(event.getModalId().substring(MODAL.length()));
         if (category == null) {
             event.reply(message("TICKETS-DISABLED")).setEphemeral(true).queue();
@@ -131,26 +154,129 @@ public final class TicketService {
             event.getHook().deleteOriginal().queue();
             return;
         }
+        if (action.startsWith("rate:")) {
+            askComment(event, action.substring("rate:".length()));
+            return;
+        }
+        if (action.startsWith("score:")) {
+            onScore(event, action.substring("score:".length()));
+            return;
+        }
         event.deferReply("close".equals(action)).queue();
-        async(event.getHook(), () -> {
-            Optional<CommunitySql.Ticket> found = sql.openTicket(event.getChannel().getId());
-            if (found.isEmpty()) return message("TICKET-NOT-FOUND");
+        async(event.getHook(), () -> handle(action, event.getHook(), event.getChannel(), event.getMember(), null));
+    }
 
-            CommunitySql.Ticket ticket = found.get();
-            boolean owner = event.getUser().getId().equals(ticket.ownerId());
-            if (!staff(event.getMember(), ticket.category()) && (!owner || "claim".equals(action))) {
-                return message("NO-ACCESS");
+    public void onSlash(SlashCommandInteractionEvent event) {
+        String action = String.valueOf(event.getSubcommandName());
+        Member target = event.getOption("user", OptionMapping::getAsMember);
+        event.deferReply("close".equals(action)).queue();
+        async(event.getHook(), () -> handle(action, event.getHook(), event.getChannel(), event.getMember(), target));
+    }
+
+    private String handle(
+        String action,
+        InteractionHook hook,
+        MessageChannelUnion channel,
+        Member member,
+        Member target
+    ) throws SQLException {
+        Optional<CommunitySql.Ticket> found = sql.openTicket(channel.getId());
+        if (found.isEmpty() || member == null) return message("TICKET-NOT-FOUND");
+
+        CommunitySql.Ticket ticket = found.get();
+        boolean owner = member.getId().equals(ticket.ownerId());
+        boolean closing = "close".equals(action) || "confirm".equals(action);
+        if (!staff(member, ticket.category()) && !(owner && closing)) return message("NO-ACCESS");
+
+        return switch (action) {
+            case "claim" -> claim(ticket, member.getId());
+            case "unclaim" -> unclaim(ticket, member);
+            case "add" -> addMember(channel.asTextChannel(), target);
+            case "remove" -> removeMember(channel.asTextChannel(), ticket, target);
+            case "close" -> {
+                if (owner && config().tickets().rating()) askRating(hook);
+                else confirmClose(hook);
+                yield null;
             }
-            return switch (action) {
-                case "claim" -> claim(ticket, event.getUser().getId());
-                case "close" -> {
-                    confirmClose(event.getHook());
-                    yield null;
-                }
-                case "confirm" -> close(event.getChannel().asTextChannel(), ticket, event.getUser().getId());
-                default -> message("TICKET-NOT-FOUND");
-            };
+            case "confirm" -> close(channel.asTextChannel(), ticket, member.getId());
+            default -> message("TICKET-NOT-FOUND");
+        };
+    }
+
+    private void askRating(InteractionHook hook) {
+        hook.sendMessage(message("TICKET-RATE"))
+            .addActionRow(TicketArchive.stars(PREFIX + "rate:"))
+            .addActionRow(
+                Button.danger(PREFIX + "confirm", message("BUTTON-SKIP-RATING")),
+                Button.secondary(PREFIX + "cancel", message("BUTTON-CANCEL"))
+            )
+            .queue();
+    }
+
+    private void askComment(ButtonInteractionEvent event, String stars) {
+        TextInput input = TextInput.create(
+            "comment",
+            cut(message("RATING-COMMENT"), MAX_LABEL),
+            TextInputStyle.PARAGRAPH
+        )
+            .setRequired(false)
+            .setMaxLength(MAX_COMMENT)
+            .build();
+        event
+            .replyModal(
+                Modal.create(RATED + stars, cut(message("RATING-TITLE"), MAX_LABEL))
+                    .addComponents(ActionRow.of(input))
+                    .build()
+            )
+            .queue();
+    }
+
+    private void onRated(ModalInteractionEvent event) {
+        int stars = Integer.parseInt(event.getModalId().substring(RATED.length()));
+        String comment = event.getValue("comment") == null ? "" : event.getValue("comment").getAsString().trim();
+        event.deferReply().queue();
+        async(event.getHook(), () -> {
+            Optional<CommunitySql.Ticket> ticket = sql.openTicket(event.getChannel().getId());
+            if (ticket.isEmpty()) return message("TICKET-NOT-FOUND");
+            if (!event.getUser().getId().equals(ticket.get().ownerId())) return message("NO-ACCESS");
+
+            sql.rateTicket(ticket.get().id(), ticket.get().ownerId(), stars, comment);
+            return close(event.getChannel().asTextChannel(), ticket.get(), event.getUser().getId());
         });
+    }
+
+    private void onScore(ButtonInteractionEvent event, String value) {
+        String[] parts = value.split("-");
+        long id = Long.parseLong(parts[0]);
+        int stars = Integer.parseInt(parts[1]);
+        event.deferEdit().queue();
+        async(event.getHook(), () -> {
+            if (sql.rateTicket(id, event.getUser().getId(), stars, null)) archive.refresh(event.getJDA(), id);
+            event.getHook().editOriginal(message("TICKET-RATED")).setComponents().queue();
+            return null;
+        });
+    }
+
+    private String unclaim(CommunitySql.Ticket ticket, Member member) throws SQLException {
+        boolean claimer = member.getId().equals(ticket.claimedBy());
+        if (!claimer && !DiscordAccessPolicy.admin(bot.config(), member)) return message("TICKET-NOT-YOURS");
+        return sql.releaseTicket(ticket.id()) ? message("TICKET-UNCLAIMED") : message("TICKET-NOT-YOURS");
+    }
+
+    private String addMember(TextChannel channel, Member target) {
+        if (target == null) return message("MEMBER-NOT-FOUND");
+        channel.upsertPermissionOverride(target).grant(ACCESS).complete();
+        return config().message("MEMBER-ADDED", Map.of("user", target.getAsMention()));
+    }
+
+    private String removeMember(TextChannel channel, CommunitySql.Ticket ticket, Member target) {
+        if (target == null) return message("MEMBER-NOT-FOUND");
+        boolean keeps = target.getId().equals(ticket.ownerId()) || target.equals(channel.getGuild().getSelfMember());
+        PermissionOverride override = channel.getPermissionOverride(target);
+        if (keeps || override == null) return message("MEMBER-NOT-REMOVABLE");
+
+        override.delete().complete();
+        return config().message("MEMBER-REMOVED", Map.of("user", target.getAsMention()));
     }
 
     private void confirmClose(InteractionHook hook) {
@@ -261,11 +387,20 @@ public final class TicketService {
             "answer",
             answer.isBlank() ? NONE : answer
         );
-        StringBuilder mentions = new StringBuilder(member.getAsMention());
-        for (Role role : staffRoles(channel.getGuild(), category)) mentions.append(' ').append(role.getAsMention());
+        String staff = staffRoles(channel.getGuild(), category)
+            .stream()
+            .map(Role::getAsMention)
+            .collect(Collectors.joining(" "));
+        String text = category
+            .openMessage()
+            .replace("%mention%", member.getAsMention())
+            .replace("%staff%", staff)
+            .replace("%category%", category.name())
+            .replace("%number%", String.valueOf(id))
+            .trim();
         channel
-            .sendMessage(mentions)
-            .addEmbeds(DiscordEmbeds.fromTemplate(config().tickets().opened(), placeholders))
+            .sendMessage(text)
+            .addEmbeds(DiscordEmbeds.fromTemplate(category.opened(), placeholders))
             .addActionRow(
                 Button.primary(PREFIX + "claim", message("BUTTON-CLAIM")),
                 Button.danger(PREFIX + "close", message("BUTTON-CLOSE"))
@@ -282,8 +417,7 @@ public final class TicketService {
         if (!sql.closeTicket(ticket.id(), closedBy)) return message("TICKET-NOT-FOUND");
 
         int seconds = config().tickets().deleteAfterSeconds();
-        boolean saved = saveTranscript(channel, ticket, closedBy);
-        if (!saved) return message("TICKET-TRANSCRIPT-FAILED");
+        if (!archive.save(channel, sql.ticket(ticket.id()).orElse(ticket))) return message("TICKET-TRANSCRIPT-FAILED");
 
         channel
             .delete()
@@ -291,72 +425,6 @@ public final class TicketService {
                 proxy.logger().warn("Ticket channel delete failed: " + err.getMessage())
             );
         return config().message("TICKET-CLOSED", Map.of("seconds", String.valueOf(seconds)));
-    }
-
-    private boolean saveTranscript(TextChannel channel, CommunitySql.Ticket ticket, String closedBy) {
-        DiscordCommunityConfig.Tickets tickets = config().tickets();
-        if (tickets.logChannelId().isBlank() && !tickets.transcriptToUser()) return true;
-
-        DiscordCommunityConfig.Category category = tickets.categories().get(ticket.category());
-        MessageEmbed embed = DiscordEmbeds.fromTemplate(
-            tickets.closed(),
-            Map.of(
-                "number",
-                String.valueOf(ticket.id()),
-                "owner",
-                "<@" + ticket.ownerId() + ">",
-                "category",
-                category == null ? ticket.category() : category.name(),
-                "staff",
-                ticket.claimedBy() == null ? NONE : "<@" + ticket.claimedBy() + ">",
-                "closed_by",
-                "<@" + closedBy + ">"
-            )
-        );
-        String file = "ticket-" + ticket.id() + ".txt";
-        byte[] transcript;
-        try {
-            transcript = transcript(channel).getBytes(StandardCharsets.UTF_8);
-            if (!tickets.logChannelId().isBlank()) {
-                TextChannel log = channel.getGuild().getTextChannelById(tickets.logChannelId());
-                if (log == null) throw new IllegalStateException("LOG-CHANNEL-ID not found");
-                log.sendMessageEmbeds(embed).addFiles(FileUpload.fromData(transcript, file)).complete();
-            }
-        } catch (RuntimeException ex) {
-            proxy.logger().warn("Ticket transcript failed, channel kept: " + ex.getMessage());
-            return false;
-        }
-        if (tickets.transcriptToUser()) {
-            channel
-                .getJDA()
-                .retrieveUserById(ticket.ownerId())
-                .flatMap(User::openPrivateChannel)
-                .flatMap(dm -> dm.sendMessageEmbeds(embed).addFiles(FileUpload.fromData(transcript, file)))
-                .queue(null, ignored -> {});
-        }
-        return true;
-    }
-
-    private static String transcript(TextChannel channel) {
-        List<Message> messages = channel.getIterableHistory().takeAsync(TRANSCRIPT_MESSAGES).join();
-        StringBuilder out = new StringBuilder();
-        for (int i = messages.size() - 1; i >= 0; i--) {
-            Message message = messages.get(i);
-            out.append('[')
-                .append(message.getTimeCreated().format(TIME))
-                .append(" UTC] ")
-                .append(message.getAuthor().getName())
-                .append(": ")
-                .append(message.getContentDisplay());
-            for (Message.Attachment attachment : message.getAttachments()) {
-                out.append(" [").append(attachment.getFileName()).append(' ').append(attachment.getUrl()).append(']');
-            }
-            for (MessageEmbed embed : message.getEmbeds()) {
-                if (embed.getDescription() != null) out.append("\n    ").append(embed.getDescription().trim());
-            }
-            out.append('\n');
-        }
-        return out.toString();
     }
 
     private boolean staff(Member member, String categoryId) {

@@ -365,34 +365,48 @@ STREAM:
 # ~ Legacy 1.8–1.12: messages/legacy/{lang}.yml (same structure).
 ANNOUNCEMENTS:
   DEFAULT:
-    - |
-      <center>&c&lHelp &8• &f(Support)</center>
-      <center>&fNeed help or have a question?</center>
-      <center>&fUse &c/request &fand staff will assist you.</center>
-      <center>&8&o(If nobody is online, ask on Discord)</center>
-      <center>&9https://discord.gg/royalctw</center>
-    - |
-      <center>&b&lDiscord &8• &f(Community)</center>
-      <center>&fJoin our &bDiscord &ffor news,</center>
-      <center>&fupdates and events.</center>
-      <center>&9https://discord.gg/royalctw</center>
-    - |
-      <center>&6&lStore &8• &f(VIP)</center>
-      <center>&fSupport the network and unlock</center>
-      <center>&franks, cosmetics and more.</center>
-      <center>&6https://store.royalctw.net</center>
+    - |2
+
+      <center><gradient:#FF5F6D:#FFC371>&l✦ HELP ✦</gradient></center>
+
+      <center>&fGot a question or a problem?</center>
+      <center>&7Type &e/request &7and staff will help you.</center>
+
+      <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&b&nnobody online? ask us on Discord</hover></click> &8«</center>
+    - |2
+
+      <center><gradient:#5865F2:#00D2FF>&l✦ DISCORD ✦</gradient></center>
+
+      <center>&fJoin our community!</center>
+      <center>&7News, events, giveaways and support.</center>
+
+      <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&b&ndiscord.gg/royalctw</hover></click> &8«</center>
+    - |2
+
+      <center><gradient:#F7971E:#FFD200>&l✦ STORE ✦</gradient></center>
+
+      <center>&fSupport the network and get</center>
+      <center>&7ranks, cosmetics and much more.</center>
+
+      <center>&8» <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click> &8«</center>
   LOBBY:
-    - |
-      <center>&b&lLobby &8• &f(Hub)</center>
-      <center>&fPick a mode from the menu</center>
-      <center>&for use &b/server &fto join.</center>
-      <center>&9https://discord.gg/royalctw</center>
+    - |2
+
+      <center><gradient:#43E97B:#38F9D7>&l✦ WELCOME! ✦</gradient></center>
+
+      <center>&fPick a game mode from the menu</center>
+      <center>&7or use &b/server &7to start playing.</center>
+
+      <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&b&ndiscord.gg/royalctw</hover></click> &8«</center>
   CTW:
-    - |
-      <center>&6&lCapture The Wool</center>
-      <center>&fUse &c/request &fif you need staff help.</center>
-      <center>&fSupport the network in the store.</center>
-      <center>&6https://store.royalctw.net</center>
+    - |2
+
+      <center><gradient:#FA709A:#FEE140>&l✦ CAPTURE THE WOOL ✦</gradient></center>
+
+      <center>&fPlay as a team and steal the enemy wool.</center>
+      <center>&7Seen a cheater? Use &c/report&7.</center>
+
+      <center>&8» <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click> &8«</center>
 
 # — REPORT ——————————————————————
 REPORT:
@@ -680,6 +694,12 @@ SEEN:
   SERVER-ENTRY: "&8• &f<server>&7: &f<time>"
   FOOTER:
     - "&7&m------------------------------------------&r"
+  LINE-COUNTRY: "&8• &bCountry&7: &f<country> &8(<code>)"
+  LINE-ACCOUNT: "&8• &bAccount&7: &f<account>"
+  LINE-JOINS: "&8• &bJoins&7: &f<joins> &8(player no. <number>)"
+  ACCOUNT-PREMIUM: "Premium"
+  ACCOUNT-CRACKED: "Non-premium"
+  ACCOUNT-BEDROCK: "Bedrock"
 
 # — PROFILE —————————————————————
 PROFILE:

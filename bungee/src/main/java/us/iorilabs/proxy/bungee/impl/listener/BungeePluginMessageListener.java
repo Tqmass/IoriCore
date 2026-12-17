@@ -6,6 +6,7 @@ import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.connection.Server;
 import net.md_5.bungee.api.event.PluginMessageEvent;
 import net.md_5.bungee.api.event.ServerConnectedEvent;
+import net.md_5.bungee.api.event.ServerSwitchEvent;
 import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 import us.iorilabs.api.messaging.ClientProtocolPayload;
@@ -69,6 +70,12 @@ public final class BungeePluginMessageListener implements Listener {
         event.getServer().sendData(PluginChannels.MAIN, new byte[] { PluginMessageType.HANDSHAKE_PING.id() });
         pushClientProtocol(event.getPlayer(), event.getServer());
         pushStaffAuthSession(event.getPlayer(), event.getServer());
+    }
+
+    @EventHandler
+    public void onServerSwitch(ServerSwitchEvent event) {
+        if (!registered || core.arrivals() == null) return;
+        core.arrivals().push(new BungeeProxyPlayer(proxy, event.getPlayer(), audiences));
     }
 
     private void pushClientProtocol(ProxiedPlayer player, Server server) {

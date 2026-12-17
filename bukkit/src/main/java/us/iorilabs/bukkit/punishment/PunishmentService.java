@@ -103,6 +103,20 @@ public final class PunishmentService {
         }
     }
 
+    public Optional<Punishment> activeIpBan(String ip) {
+        if (!IpAddresses.bannable(ip)) return Optional.empty();
+        try {
+            return sqlMode ? sql.loadActiveIpBan(ip) : yaml.loadActiveIpBan(ip);
+        } catch (Exception ex) {
+            logger.warning("Active IP ban load failed: " + ex.getMessage());
+            return Optional.empty();
+        }
+    }
+
+    public Optional<String> lastIp(UUID playerId) {
+        return sqlMode ? sql.lastIp(playerId) : Optional.empty();
+    }
+
     public boolean isMuted(UUID targetId) {
         return activeMute(targetId).isPresent();
     }
@@ -154,7 +168,21 @@ public final class PunishmentService {
         long expiresAt,
         boolean silent
     ) {
-        return punish(type, targetId, targetName, actorId, actorName, reason, expiresAt, silent, true, null);
+        return punish(type, targetId, targetName, null, actorId, actorName, reason, expiresAt, silent, true, null);
+    }
+
+    public Punishment punishIp(
+        UUID targetId,
+        String targetName,
+        String targetIp,
+        UUID actorId,
+        String actorName,
+        String reason,
+        long expiresAt,
+        boolean silent
+    ) {
+        PunishmentType type = expiresAt > 0L ? PunishmentType.TEMPBAN : PunishmentType.BAN;
+        return punish(type, targetId, targetName, targetIp, actorId, actorName, reason, expiresAt, silent, true, null);
     }
 
     public Punishment punishFromNetwork(
@@ -166,13 +194,14 @@ public final class PunishmentService {
         long expiresAt,
         String networkId
     ) {
-        return punish(type, targetId, targetName, null, actorName, reason, expiresAt, false, false, networkId);
+        return punish(type, targetId, targetName, null, null, actorName, reason, expiresAt, false, false, networkId);
     }
 
     private Punishment punish(
         PunishmentType type,
         UUID targetId,
         String targetName,
+        String targetIp,
         UUID actorId,
         String actorName,
         String reason,
@@ -188,6 +217,7 @@ public final class PunishmentService {
             .status(PunishmentStatus.ACTIVE)
             .targetId(targetId)
             .targetName(targetName)
+            .targetIp(targetIp)
             .actorId(actorId)
             .actorName(actorName == null || actorName.trim().isEmpty() ? "Console" : actorName.trim())
             .reason(sanitizeReason(reason))
@@ -233,6 +263,8 @@ public final class PunishmentService {
             if (!isRevokable(punishment)) return Optional.empty();
             return loaded;
         }
+
+        if (primary == PunishmentType.BAN && IpAddresses.valid(token)) return activeIpBan(token);
 
         UUID asUuid = parseUuid(token);
         UUID targetId;

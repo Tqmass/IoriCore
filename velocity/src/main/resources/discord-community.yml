@@ -2,7 +2,7 @@
 # *   IoriProxy | Discord Community   *
 # *************************************
 # ~ Tickets de soporte y sorteos en Discord. Usa el bot de discord.yml.
-# ~ Necesita base de datos (database.yml) y que el bot tenga el permiso "Gestionar canales".
+# ~ Necesita base de datos (database.yml) y que el bot tenga los permisos "Gestionar canales" y "Gestionar roles".
 # ~ Quién puede usar /ticket-panel y /giveaway se elige en discord.yml (COMMANDS.LIST).
 # ~ Para copiar un ID: activa el modo desarrollador de Discord → clic derecho → Copiar ID.
 
@@ -10,21 +10,31 @@
 # TICKETS
 # ────────────────────────────
 # ~ Escribe /ticket-panel en el canal donde quieras publicar el menú.
+# ~ Dentro de un ticket: /ticket claim (atender), unclaim (soltar), add y remove (gente) y close (cerrar).
 TICKETS:
   # ~ true = activar los tickets
-  ENABLED: false
+  ENABLED: true
   # ~ Tickets abiertos a la vez por persona
   MAX-OPEN-PER-USER: 1
   # ~ Segundos de espera para abrir otro
   COOLDOWN-SECONDS: 120
   # ~ true = solo quien haya vinculado su cuenta de Minecraft
   REQUIRE-LINKED: false
-  # ~ Canal donde se guarda la conversación al cerrar. Vacío = no se guarda.
+  # ~ Canal donde se guarda al cerrar la conversación completa, en un archivo HTML con las fotos dentro.
+  # ~ Vacío = no se guarda.
   LOG-CHANNEL-ID: ""
   # ~ true = enviar también la conversación por privado a quien abrió el ticket
   TRANSCRIPT-TO-USER: true
+  # ~ true = pedir de 1 a 5 estrellas y un comentario a quien abrió el ticket.
+  # ~ Si lo cierra el staff, se le pregunta por privado.
+  RATING: true
   # ~ Segundos hasta borrar el canal después de cerrarlo (mínimo 3)
   DELETE-AFTER-SECONDS: 10
+
+  # ~ Texto encima del embed al abrir: aquí se avisa al staff.
+  #   · %mention% = quien lo abre · %staff% = roles que lo atienden · %category% · %number%
+  #   · También puedes escribir @here o un rol concreto: <@&ID-DEL-ROL>
+  OPEN-MESSAGE: "👋 %mention% · 🛡️ %staff%"
 
   # — CATEGORIES ——————————————————
   # ~ Opciones del menú (máximo 25). Añade las que quieras, con el nombre que quieras.
@@ -32,6 +42,7 @@ TICKETS:
   #   · STAFF-ROLE-IDS: roles que lo atienden. Vacío = ROLES.STAFF de discord.yml.
   #   · CHANNEL-NAME: nombre del canal. Admite %number% y %user%.
   #   · QUESTION: pregunta antes de abrirlo (máximo 45 caracteres). Vacío = no pregunta.
+  #   · OPEN-MESSAGE y OPENED (opcionales): texto y embed propios de esa categoría. Ejemplo en STORE.
   CATEGORIES:
     GENERAL:
       NAME: "Soporte"
@@ -57,6 +68,18 @@ TICKETS:
       STAFF-ROLE-IDS: []
       CHANNEL-NAME: "tienda-%number%"
       QUESTION: "Número de compra y qué ha pasado"
+      OPEN-MESSAGE: "🛒 %mention% · 🛡️ %staff%"
+      OPENED:
+        COLOR: "#F1C40F"
+        TITLE: "🛒 Ticket #%number% · %category%"
+        DESCRIPTION: |
+          Hola %mention%, revisaremos tu compra lo antes posible.
+
+          👤 **Minecraft:** %player%
+          📝 **Compra:** %answer%
+
+          Adjunta aquí el recibo si lo tienes. No compartas datos de tu tarjeta.
+        FOOTER: "RoyalCTW"
 
   # — EMBEDS ——————————————————————
   # ~ Mismos campos que los EMBEDS de discord.yml.
@@ -79,7 +102,7 @@ TICKETS:
         👤 **Minecraft:** %player%
         📝 **Mensaje:** %answer%
       FOOTER: "RoyalCTW"
-    # ~ %number% %owner% %category% %staff% %closed_by%
+    # ~ %number% %owner% %category% %staff% %closed_by% %rating% %comment%
     CLOSED:
       COLOR: "#95A5A6"
       TITLE: "Ticket #%number% cerrado"
@@ -88,6 +111,8 @@ TICKETS:
         👤 **Abierto por:** %owner%
         🛡️ **Atendido por:** %staff%
         🔒 **Cerrado por:** %closed_by%
+        ⭐ **Valoración:** %rating%
+        💬 **Comentario:** %comment%
       FOOTER: "RoyalCTW"
 
 # ────────────────────────────
@@ -97,7 +122,7 @@ TICKETS:
 # ~ Si el proxy se reinicia, los sorteos siguen donde estaban.
 GIVEAWAYS:
   # ~ true = activar los sorteos
-  ENABLED: false
+  ENABLED: true
   # ~ true = solo participa quien haya vinculado su cuenta de Minecraft (evita cuentas falsas)
   REQUIRE-LINKED: true
   # ~ Hace falta tener alguno de estos roles. Vacío = cualquiera.
@@ -143,6 +168,7 @@ MESSAGES:
   BUTTON-CLOSE: "Cerrar"
   BUTTON-CONFIRM: "Sí, cerrar"
   BUTTON-CANCEL: "Cancelar"
+  BUTTON-SKIP-RATING: "Cerrar sin valorar"
   BUTTON-JOIN: "🎉 Participar"
 
   # — TICKETS —————————————————————
@@ -159,6 +185,35 @@ MESSAGES:
   TICKET-CLOSE-CONFIRM: "¿Cerrar el ticket? El canal se borrará."
   TICKET-CLOSED: "🔒 Ticket cerrado. El canal se borra en %seconds% segundos."
   TICKET-TRANSCRIPT-FAILED: "⚠️ Ticket cerrado, pero no se ha podido guardar la conversación. No borro el canal."
+
+  TICKET-UNCLAIMED: "🛡️ Este ticket vuelve a estar libre."
+  TICKET-NOT-YOURS: "❌ No eres quien atiende este ticket."
+  MEMBER-ADDED: "➕ %user% ahora puede ver este ticket."
+  MEMBER-REMOVED: "➖ %user% ya no puede ver este ticket."
+  MEMBER-NOT-FOUND: "❌ Esa persona no está en el servidor."
+  MEMBER-NOT-REMOVABLE: "❌ No se puede quitar a esa persona de este ticket."
+
+  # — VALORACIÓN ——————————————————
+  TICKET-RATE: "⭐ ¿Qué te ha parecido la atención?"
+  TICKET-RATED: "💙 ¡Gracias por tu valoración!"
+  RATING-TITLE: "Valora la atención"
+  RATING-COMMENT: "¿Quieres contarnos algo más? (opcional)"
+  RATING-NONE: "Sin valorar"
+
+  # — ARCHIVO DE LA CONVERSACIÓN ——
+  TRANSCRIPT-CATEGORY: "Tipo"
+  TRANSCRIPT-OWNER: "Abierto por"
+  TRANSCRIPT-STAFF: "Atendido por"
+  TRANSCRIPT-CLOSED-BY: "Cerrado por"
+  TRANSCRIPT-RATING: "Valoración"
+  TRANSCRIPT-COMMENT: "Comentario"
+
+  # — DESCRIPCIÓN DE /ticket ——————
+  COMMAND-CLAIM: "Atender este ticket"
+  COMMAND-UNCLAIM: "Dejar de atender este ticket"
+  COMMAND-ADD: "Añadir a alguien a este ticket"
+  COMMAND-REMOVE: "Quitar a alguien de este ticket"
+  COMMAND-CLOSE: "Cerrar este ticket"
 
   # — SORTEOS —————————————————————
   GIVEAWAYS-DISABLED: "❌ Los sorteos están desactivados."
