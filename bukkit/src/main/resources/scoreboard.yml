@@ -25,7 +25,7 @@ DEFAULT-SCOREBOARD-STYLE: LOBBY
 #   · Jugador: {player} {ping} {world}
 #   · Servidor: {server} {online} {max} {brand} {mode} {promo}
 #   · Rango: {rank} {rank_prefix} {rank_suffix} {rank_color}
-#   · Economía: {balance} {coins} (iguales; necesitan MODULES.ECONOMY)
+#   · Economía: {balance} (con el nombre de la moneda) {coins} (solo el número); necesitan MODULES.ECONOMY
 #   · Hora: <time> <time:HH:mm> <time:dd/MM/yyyy>
 #   · Animación: <animation:ID> (ID de ANIMATIONS, más abajo)
 #   · Estadísticas: {kills} {deaths} (de este servidor) {playtime} {friends} {first_join} {last_join}
@@ -38,32 +38,32 @@ STYLES:
       LINES:
         - "  &7⌚ <time:dd/MM/yyyy>"
         - ""
-        - " &f¡Hola &c@{player}&f!"
+        - " &f¡Hola &b@{player}&f!"
         - ""
-        - " &c❘ &fRango: &c<rank>"
+        - " &b❘ &fRango: &b<rank>"
         - "<animation:PLAYER_CURRENCY>"
         - ""
-        - " &c● &fAmigos: &c{friends}"
-        - " &c● &fConectados: &c{online}"
-        - " &c● &fPing: &c{ping}ms"
+        - " &b● &fAmigos: &b{friends}"
+        - " &b● &fConectados: &b{online}"
+        - " &b● &fPing: &b{ping}ms"
         - ""
-        - " &7&oplay.royalctw.club"
+        - " &7&oplay.royalctw.net"
 
     LEGACY:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
         - "    &7⌚ <time:dd/MM/yyyy>"
         - ""
-        - " &f¡Hola &c@{player}&f!"
+        - " &f¡Hola &b@{player}&f!"
         - ""
-        - " &c❘ &fRango: {rank_color}{rank}"
+        - " &b❘ &fRango: {rank_color}{rank}"
         - "<animation:PLAYER_CURRENCY>"
         - ""
-        - " &c● &fAmigos: &c{friends}"
-        - " &c● &fConectados: &c{online}"
-        - " &c● &fPing: &c{ping}ms"
+        - " &b● &fAmigos: &b{friends}"
+        - " &b● &fConectados: &b{online}"
+        - " &b● &fPing: &b{ping}ms"
         - ""
-        - " &7&oplay.royalctw.club"
+        - " &7&oplay.royalctw.net"
 
 # ────────────────────────────
 # ANIMATIONS
@@ -73,25 +73,27 @@ STYLES:
 #   · FRAMES: textos que se muestran en orden y en bucle; admiten placeholders
 ANIMATIONS:
   SERVER_NAME:
-    INTERVAL: 6
+    INTERVAL: 3
     FRAMES:
-      - "&c&lROYAL NETWORK"
-      - "&c&lR"
-      - "&c&lRO"
-      - "&c&lROY"
-      - "&c&lROYA"
-      - "&c&lROYAL"
-      - "&c&lROYAL "
-      - "&c&lROYAL N"
-      - "&c&lROYAL NE"
-      - "&c&lROYAL NET"
-      - "&c&lROYAL NETW"
-      - "&c&lROYAL NETWO"
-      - "&c&lROYAL NETWOR"
-      - "&c&lROYAL NETWORK"
+      - "&b&lROYAL NETWORK"
+      - "&b&lROYAL NETWORK"
+      - "&b&lROYAL NETWORK"
+      - "&b&lROYAL NETWORK"
+      - "&f&lR&b&lOYAL NETWORK"
+      - "&b&lR&f&lO&b&lYAL NETWORK"
+      - "&b&lRO&f&lY&b&lAL NETWORK"
+      - "&b&lROY&f&lA&b&lL NETWORK"
+      - "&b&lROYA&f&lL&b&l NETWORK"
+      - "&b&lROYAL &f&lN&b&lETWORK"
+      - "&b&lROYAL N&f&lE&b&lTWORK"
+      - "&b&lROYAL NE&f&lT&b&lWORK"
+      - "&b&lROYAL NET&f&lW&b&lORK"
+      - "&b&lROYAL NETW&f&lO&b&lRK"
+      - "&b&lROYAL NETWO&f&lR&b&lK"
+      - "&b&lROYAL NETWOR&f&lK"
 
   PLAYER_CURRENCY:
     INTERVAL: 40
     FRAMES:
-      - " &c❘ &fRoyales: &c{balance} &6⛃"
-      - " &c❘ &fJugado: &a{playtime} &2⌚"
+      - " &b❘ &fRoyales: &b{coins}"
+      - " &b❘ &fJugado: &b{playtime}"

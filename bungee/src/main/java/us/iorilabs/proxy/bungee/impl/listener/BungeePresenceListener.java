@@ -14,6 +14,7 @@ import net.md_5.bungee.api.event.LoginEvent;
 import net.md_5.bungee.api.event.PlayerDisconnectEvent;
 import net.md_5.bungee.api.event.PostLoginEvent;
 import net.md_5.bungee.api.event.ProxyPingEvent;
+import net.md_5.bungee.api.event.ServerConnectEvent;
 import net.md_5.bungee.api.event.ServerConnectedEvent;
 import net.md_5.bungee.api.event.ServerKickEvent;
 import net.md_5.bungee.api.plugin.Listener;
@@ -25,6 +26,7 @@ import us.iorilabs.proxy.bungee.player.BungeeProxyPlayer;
 import us.iorilabs.proxy.maintenance.MaintenanceState;
 import us.iorilabs.proxy.punishment.BanCheckService;
 import us.iorilabs.proxy.utilities.ColorUtil;
+import us.iorilabs.proxy.utilities.TextNames;
 
 public final class BungeePresenceListener implements Listener {
 
@@ -95,34 +97,49 @@ public final class BungeePresenceListener implements Listener {
     }
 
     @EventHandler
+    public void onPreConnect(ServerConnectEvent event) {
+        if (event.isCancelled() || event.getTarget() == null || core.maintenance() == null) return;
+
+        String server = event.getTarget().getName();
+        if (!core.maintenance().isServerBlocked(server)) return;
+
+        ProxiedPlayer player = event.getPlayer();
+        BungeeProxyPlayer wrapped = new BungeeProxyPlayer(proxy, player, audiences);
+        if (core.maintenance().canBypass(wrapped)) return;
+        if (core.staffAlerts() != null) core.staffAlerts().maintenanceAttempt(player.getName(), server);
+
+        if (player.getServer() != null) {
+            event.setCancelled(true);
+            wrapped.sendMessage(
+                core.language().raw("maintenance.server_closed", Map.of("server", TextNames.displayServer(server)))
+            );
+            return;
+        }
+
+        Optional<ServerInfo> open = core
+            .router()
+            .pickFallback(server)
+            .filter(name -> !core.maintenance().isServerBlocked(name))
+            .map(proxy::getServerInfo);
+        if (open.isPresent()) {
+            event.setTarget(open.get());
+            return;
+        }
+
+        event.setCancelled(true);
+        String message = core
+            .maintenance()
+            .blockingState(server)
+            .map(state -> core.maintenance().kickMessage(state, player.getPendingConnection().getVersion()))
+            .orElse(core.language().raw("maintenance.server_closed", Map.of("server", server)));
+        player.disconnect(TextComponent.fromLegacyText(ColorUtil.toLegacySection(message)));
+    }
+
+    @EventHandler
     public void onConnected(ServerConnectedEvent event) {
         ProxiedPlayer player = event.getPlayer();
         String server = event.getServer().getInfo().getName();
         BungeeProxyPlayer wrapped = new BungeeProxyPlayer(proxy, player, audiences);
-
-        if (
-            core.maintenance() != null &&
-            core.maintenance().isServerBlocked(server) &&
-            !core.maintenance().canBypass(wrapped)
-        ) {
-            if (core.staffAlerts() != null) {
-                core.staffAlerts().maintenanceAttempt(player.getName(), server);
-            }
-
-            Optional<String> fallback = core.router().pickFallback(server);
-            if (fallback.isPresent() && proxy.getServerInfo(fallback.get()) != null) {
-                player.connect(proxy.getServerInfo(fallback.get()));
-            } else {
-                Optional<MaintenanceState> state = core.maintenance().blockingState(server);
-                String message = state
-                    .map(core.maintenance()::kickMessage)
-                    .orElse(core.language().raw("maintenance.kick", Map.of("reason", "Maintenance", "scope", server)));
-                player.disconnect(TextComponent.fromLegacyText(ColorUtil.toLegacySection(message)));
-            }
-
-            return;
-        }
-
         if (core.presence().findByUuid(player.getUniqueId()).isEmpty()) {
             core.presence().localJoin(player.getUniqueId(), player.getName(), server);
 
@@ -156,7 +173,7 @@ public final class BungeePresenceListener implements Listener {
             }
 
             if (core.staffAlerts() != null) {
-                core.staffAlerts().join(player.getName(), server);
+                core.staffAlerts().join(wrapped, server);
             }
 
             if (core.discordBot() != null) {
@@ -204,7 +221,7 @@ public final class BungeePresenceListener implements Listener {
             event.getPlayer().getServer() == null ? "?" : event.getPlayer().getServer().getInfo().getName();
 
         if (core.staffAlerts() != null) {
-            core.staffAlerts().quit(event.getPlayer().getName(), quitServer);
+            core.staffAlerts().quit(new BungeeProxyPlayer(proxy, event.getPlayer(), audiences), quitServer);
         }
 
         core.presence().localQuit(event.getPlayer().getUniqueId());
@@ -213,6 +230,7 @@ public final class BungeePresenceListener implements Listener {
     @EventHandler
     public void onKick(ServerKickEvent event) {
         if (!core.configs().lobby().onServerKick()) return;
+        if (event.getState() == ServerKickEvent.State.CONNECTING && event.getPlayer().getServer() != null) return;
 
         String reasonPlain = net.md_5.bungee.api.chat.TextComponent.toLegacyText(event.getKickReasonComponent());
         if (core.configs().lobby().isIgnoredKickReason(reasonPlain)) return;

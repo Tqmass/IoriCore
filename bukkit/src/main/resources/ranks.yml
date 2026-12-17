@@ -2,7 +2,7 @@
 # *         IoriCore | Ranks          *
 # *************************************
 # ~ Lista de rangos: orden, aspecto, herencia y permisos.
-# ~ Con RANKS.STORAGE: SQL (settings.yml) este archivo solo es la semilla: se copia a la
+# ~ Si los rangos se guardan en MySQL (RANKS.STORAGE en settings.yml) este archivo solo es la semilla: se copia a la
 # ~ base de datos cuando la tabla de rangos está vacía. Después manda la base de datos.
 
 # ────────────────────────────

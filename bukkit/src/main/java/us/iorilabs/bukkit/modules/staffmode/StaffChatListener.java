@@ -12,7 +12,7 @@ public final class StaffChatListener implements Listener {
 
     private final StaffChatService staffChat;
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         if (staffChat.intercept(event.getPlayer(), event.getMessage())) {
             event.setCancelled(true);

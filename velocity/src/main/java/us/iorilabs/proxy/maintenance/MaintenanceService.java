@@ -409,7 +409,7 @@ public final class MaintenanceService {
         String scope = displayScope(state);
         boolean global = state.scopeType() == MaintenanceType.GLOBAL;
         // <where> empty for global so messages avoid "en global"
-        String where = global ? "" : " en &f" + scope;
+        String where = global ? "" : language.raw("maintenance.where", Map.of("scope", scope));
         if (remainingMillis >= 0) {
             return Map.of("scope", scope, "where", where, "time", DurationParser.format(remainingMillis));
         }
@@ -660,7 +660,7 @@ public final class MaintenanceService {
         return scope.name().toLowerCase(Locale.ROOT) + ":" + id.toLowerCase(Locale.ROOT);
     }
 
-    private static String displayScope(MaintenanceState state) {
+    public static String displayScope(MaintenanceState state) {
         return state.scopeType() == MaintenanceType.GLOBAL ? "global" : state.scopeId();
     }
 

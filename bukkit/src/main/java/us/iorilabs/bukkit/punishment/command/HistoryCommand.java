@@ -12,6 +12,7 @@ import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.punishment.Punishment;
 import us.iorilabs.bukkit.punishment.PunishmentActions;
+import us.iorilabs.bukkit.punishment.PunishmentNotice;
 import us.iorilabs.bukkit.punishment.PunishmentService;
 import us.iorilabs.bukkit.punishment.enums.PunishmentStatus;
 import us.iorilabs.proxy.commands.CommandParent;
@@ -81,7 +82,7 @@ public final class HistoryCommand extends CommandParent {
                 "id",
                 String.valueOf(entry.id()),
                 "type",
-                entry.type().name().toLowerCase(Locale.ROOT),
+                PunishmentNotice.type(language, null, entry.type()),
                 "reason",
                 entry.reason() == null ? "" : entry.reason(),
                 "actor",
@@ -105,7 +106,7 @@ public final class HistoryCommand extends CommandParent {
         return language.raw(
             source,
             "PUNISHMENTS.HISTORY.ACTIVE",
-            Map.of("expires", PunishmentActions.expiresLabel(language, entry.expiresAt()))
+            Map.of("expires", PunishmentNotice.expires(language, null, entry.expiresAt()))
         );
     }
 

@@ -89,7 +89,8 @@ public final class CoinshopMenuInternals {
                     if (offer.type() == CoinshopOfferType.TAG) {
                         player.sendMessage(plugin.language().rawFor(player, "COINSHOP.TAG-HINT", placeholders));
                     }
-                    player.closeInventory();
+                    plugin.sounds().play(player, "SUCCESS");
+                    service.back(player);
                     return;
                 case ALREADY_OWNED:
                     player.sendMessage(plugin.language().rawFor(player, "COINSHOP.ALREADY-OWNED", placeholders));

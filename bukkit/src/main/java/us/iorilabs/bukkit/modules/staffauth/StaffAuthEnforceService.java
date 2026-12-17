@@ -149,6 +149,10 @@ public final class StaffAuthEnforceService {
         return uuid != null && restricted.contains(uuid);
     }
 
+    public void remind(Player player) {
+        plugin.language().list(player, "STAFF-AUTH.RESTRICTED").forEach(player::sendMessage);
+    }
+
     public void clearAll() {
         for (Integer taskId : pendingTasks.values()) {
             if (taskId != null) Bukkit.getScheduler().cancelTask(taskId);

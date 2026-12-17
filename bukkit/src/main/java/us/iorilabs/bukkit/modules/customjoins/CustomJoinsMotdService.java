@@ -14,6 +14,7 @@ import org.bukkit.inventory.meta.SkullMeta;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.modules.core.vanish.VanishVisibility;
+import us.iorilabs.bukkit.util.BoardPlaceholders;
 import us.iorilabs.bukkit.util.LegacyMaterials;
 import us.iorilabs.bukkit.util.PictureLoginFace;
 import us.iorilabs.proxy.utilities.ProtocolVersions;
@@ -117,7 +118,9 @@ public final class CustomJoinsMotdService {
         placeholders.put("player", player.getName());
         placeholders.put("online", String.valueOf(VanishVisibility.visibleOnlineCount(plugin, player)));
         placeholders.put("server", plugin.settings().getString("SETTINGS.SERVER-NAME", "lobby"));
-        placeholders.put("brand", "RoyalCTW");
+        Map<String, String> board = BoardPlaceholders.of(plugin, player);
+        placeholders.put("brand", board.get("brand"));
+        placeholders.put("mode", board.get("mode"));
         boolean bedrock = plugin.geyserHook() != null && plugin.geyserHook().isBedrock(player.getUniqueId());
         placeholders.put("bedrock", language.bool(player, bedrock));
         return placeholders;

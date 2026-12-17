@@ -112,50 +112,10 @@ public final class PunishmentActions {
             silent
         );
 
-        String expiresLabel = expiresLabel(language, expiresAt);
-        Map<String, String> placeholders = Map.of(
-            "player",
-            targetName,
-            "actor",
-            actorName,
-            "reason",
-            punishment.reason(),
-            "expires",
-            expiresLabel,
-            "type",
-            resolved.name().toLowerCase(Locale.ROOT),
-            "id",
-            String.valueOf(Math.max(0L, punishment.id()))
+        source.sendMessage(
+            language.raw(successKey(resolved, kickOnly), PunishmentNotice.placeholders(language, null, punishment))
         );
-
-        if (resolved == PunishmentType.BAN || resolved == PunishmentType.TEMPBAN || kickOnly) {
-            Player online = target.getPlayer();
-            if (online != null) {
-                String screenKey = kickOnly ? "PUNISHMENTS.KICK.SCREEN" : "PUNISHMENTS.BAN.SCREEN";
-                online.kickPlayer(joinLines(language.list(screenKey, placeholders)));
-            }
-        }
-
-        if (resolved == PunishmentType.MUTE || resolved == PunishmentType.TEMPMUTE) {
-            Player online = target.getPlayer();
-            if (online != null) sendLines(online, language.list("PUNISHMENTS.MUTE.NOTIFY", placeholders));
-        }
-
-        if (resolved == PunishmentType.WARN) {
-            Player online = target.getPlayer();
-            if (online != null) sendLines(online, language.list("PUNISHMENTS.WARN.NOTIFY", placeholders));
-        }
-
-        source.sendMessage(language.raw(successKey(resolved, kickOnly), placeholders));
-
-        if (!silent) {
-            List<String> broadcast = language.list("PUNISHMENTS.BROADCAST", placeholders);
-            for (Player player : Bukkit.getOnlinePlayers()) {
-                if (player.hasPermission("ioricore.staff") || player.hasPermission("ioricore.admin")) {
-                    sendLines(player, broadcast);
-                }
-            }
-        }
+        PunishmentNotice.deliver(language, punishment);
     }
 
     private static boolean ensureNoActive(
@@ -184,22 +144,15 @@ public final class PunishmentActions {
                     "player",
                     targetName == null ? "?" : targetName,
                     "type",
-                    existing.type().name().toLowerCase(Locale.ROOT),
+                    PunishmentNotice.type(language, null, existing.type()),
                     "id",
                     String.valueOf(Math.max(0L, existing.id())),
                     "expires",
-                    expiresLabel(language, existing.expiresAt())
+                    PunishmentNotice.expires(language, null, existing.expiresAt())
                 )
             )
         );
         return false;
-    }
-
-    private static void sendLines(Player player, List<String> lines) {
-        if (player == null || lines == null || lines.isEmpty()) return;
-        for (String line : lines) {
-            player.sendMessage(line);
-        }
     }
 
     private static String successKey(PunishmentType type, boolean kickOnly) {
@@ -218,29 +171,6 @@ public final class PunishmentActions {
             default:
                 return "PUNISHMENTS.BAN.SUCCESS";
         }
-    }
-
-    public static String expiresLabel(CoreLanguage language, long expiresAt) {
-        if (expiresAt <= 0L) return language.raw("PUNISHMENTS.EXPIRES-NEVER");
-        long remaining = Math.max(0L, expiresAt - System.currentTimeMillis());
-        long seconds = remaining / 1000L;
-        if (seconds < 60L) return seconds + "s";
-        long minutes = seconds / 60L;
-        if (minutes < 60L) return minutes + "m";
-        long hours = minutes / 60L;
-        if (hours < 48L) return hours + "h";
-        long days = hours / 24L;
-        return days + "d";
-    }
-
-    private static String joinLines(List<String> lines) {
-        if (lines == null || lines.isEmpty()) return "";
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < lines.size(); i++) {
-            if (i > 0) builder.append('\n');
-            builder.append(lines.get(i));
-        }
-        return builder.toString();
     }
 
     private static String join(String[] args, int from) {
@@ -285,7 +215,7 @@ public final class PunishmentActions {
                 source.sendMessage(
                     language.raw(
                         "PUNISHMENTS.NOT-ACTIVE",
-                        Map.of("player", token, "type", primary.name().toLowerCase(Locale.ROOT))
+                        Map.of("player", token, "type", PunishmentNotice.type(language, null, primary))
                     )
                 );
             }
@@ -301,7 +231,7 @@ public final class PunishmentActions {
                         "player",
                         active.targetName() == null || active.targetName().isEmpty() ? token : active.targetName(),
                         "type",
-                        primary.name().toLowerCase(Locale.ROOT)
+                        PunishmentNotice.type(language, null, primary)
                     )
                 )
             );
@@ -317,14 +247,11 @@ public final class PunishmentActions {
             "id",
             String.valueOf(active.id()),
             "type",
-            active.type().name().toLowerCase(Locale.ROOT)
+            PunishmentNotice.type(language, null, active.type())
         );
         source.sendMessage(language.raw(successKey, placeholders));
 
-        if (primary == PunishmentType.MUTE) {
-            Player online = Bukkit.getPlayer(active.targetId());
-            if (online != null) sendLines(online, language.list("PUNISHMENTS.UNMUTE.NOTIFY", placeholders));
-        }
+        if (primary == PunishmentType.MUTE) PunishmentNotice.unmuted(language, active);
     }
 
     private static void sendUsage(CommandSource source, CoreLanguage language, String usageKey) {

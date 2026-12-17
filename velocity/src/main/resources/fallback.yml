@@ -20,21 +20,17 @@ MULTILOBBY:
   ENABLED: false
   # ~ least_players = el lobby con menos jugadores | random = uno al azar
   BALANCING: least_players
-  # ~ Lobbies disponibles. Vacío = FALLBACK.GROUPS.DEFAULT.
-  LOBBIES:
-    - lobby
-    - lobby-1
-    - lobby-2
+  # ~ Lobbies disponibles, por ejemplo: [lobby-1, lobby-2]. Vacío = FALLBACK.GROUPS.DEFAULT.
+  LOBBIES: []
 
 # ────────────────────────────
 # FALLBACK
 # ────────────────────────────
 # ~ Servidores de respaldo. Se elige el que esté encendido y tenga menos jugadores.
 FALLBACK:
-  # ~ Solo se usa el grupo DEFAULT.
+  # ~ Vacío (o con nombres que no existen) = la lista "try" de velocity.toml.
   GROUPS:
-    DEFAULT:
-      - lobby
+    DEFAULT: []
 
 # ────────────────────────────
 # KICK
@@ -48,9 +44,11 @@ CLEAR-CHAT: true
 # ~ Si el motivo contiene alguna de estas palabras, el jugador sale de la red y no va al lobby.
 IGNORED-REASONS:
   - ban
-  - banned
   - kick
-  - kicked
   - blacklist
-  - blacklisted
   - maintenance
+  - access denied
+  - acceso denegado
+  - expulsión
+  - expulsado
+  - mantenimiento

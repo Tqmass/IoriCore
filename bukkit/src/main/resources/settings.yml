@@ -33,12 +33,12 @@ MODULES:
   PLUGIN-MESSAGING: true
 
   # ~ Rangos y moderación
-  #   · STAFF-AUTH: login extra para el staff (sección STAFF-AUTH)
+  #   · STAFF-AUTH: bloquea al staff hasta que confirme su identidad (sección STAFF-AUTH)
   #   · ACCOUNT-BRAND: avisa al staff del tipo de cuenta al entrar (sección ACCOUNT-BRAND)
   RANKS: true
   PUNISHMENTS: true
   STAFF-MODE: true
-  STAFF-AUTH: false
+  STAFF-AUTH: true
   ACCOUNT-BRAND: true
   CHAT-LOGS: true
 
@@ -119,8 +119,9 @@ WORLD:
 # ECONOMY
 # ────────────────────────────
 ECONOMY:
-  # ~ YAML = archivos locales · SQL = MySQL (requiere TYPE: MYSQL en database.yml)
-  STORAGE: YAML
+  # ~ AUTO = MySQL si database.yml la usa (mismo saldo en toda la network); si no, archivos locales
+  # ~ YAML = siempre archivos locales, saldo distinto en cada servidor
+  STORAGE: AUTO
   # ~ Saldo con el que empieza un jugador nuevo.
   STARTING-BALANCE: 0
 
@@ -128,8 +129,9 @@ ECONOMY:
 # RANKS
 # ────────────────────────────
 RANKS:
-  # ~ YAML = archivos locales · SQL = MySQL (requiere TYPE: MYSQL en database.yml)
-  STORAGE: YAML
+  # ~ AUTO = MySQL si database.yml la usa (mismos rangos en toda la network); si no, ranks.yml
+  # ~ YAML = siempre ranks.yml de este servidor
+  STORAGE: AUTO
   # ~ Convivencia con LuckPerms:
   #   · OFF: IoriCore aplica sus propios permisos y prefijos
   #   · READ: los permisos y el prefijo los pone LuckPerms; IoriCore solo los lee
@@ -199,6 +201,8 @@ CHAT-LOGS:
 # CUSTOM-JOINS
 # ────────────────────────────
 CUSTOM-JOINS:
+  # ~ true = ocultar los avisos de Minecraft "X joined the game" y "X left the game"
+  HIDE-VANILLA: true
   # ~ Ticks de espera tras entrar antes de enviar el mensaje de bienvenida (20 ticks = 1s).
   DELAY-TICKS: 20
   # ~ true = la bienvenida muestra la cara del jugador (solo clientes 1.13+).
@@ -210,6 +214,7 @@ CUSTOM-JOINS:
   GIVE-HEAD: false
   # ~ Mensajes de entrada/salida especiales. Se usa el primer grupo cuyo PERMISSION tenga el jugador
   # ~ (PERMISSION vacío = todos) y sustituye al mensaje normal. El nombre del grupo es libre.
+  # ~ Ser OP no cuenta: el permiso tiene que estar dado al jugador o a su rango.
   # ~ Placeholders: <prefix> {player} {server} {online} {max} {rank} {rank_prefix}
   # ~ SOUND: nombre de sounds.yml o sonido de Minecraft; lo oyen todos. "" = sin sonido.
   VIP-MESSAGES:
@@ -217,7 +222,7 @@ CUSTOM-JOINS:
       PERMISSION: ioricore.rank.donor
       JOIN:
         ENABLED: true
-        MESSAGE: "<prefix>&6&l+ &e{player} &7joined &8· &6Donor"
+        MESSAGE: "<prefix>&6&l+ &e{player} &7ha entrado &8· &6Donor"
         SOUND: ORB_PICKUP
       LEAVE:
         ENABLED: false
@@ -235,7 +240,7 @@ ACTION-BAR:
   MESSAGES:
     - "&9discord.gg/royalctw"
     - "&7Store &8» &bstore.royalctw.net"
-    - "&7Welcome &f{player}&7 · &a{online}&7/&a{max}"
+    - "&7Hola &f{player}&7 · &a{online}&7/&a{max} &7conectados"
 
 # ────────────────────────────
 # GENDER
@@ -254,11 +259,9 @@ GENDER:
 BRANDING:
   BRAND: "RoyalCTW"
   PROMO: ""
-  # ~ {mode} según SETTINGS.SERVER-NAME en mayúsculas (lobby-1 → LOBBY-1).
-  # ~ Si el servidor no está en la lista se usa DEFAULT.
+  # ~ {mode}: nombre bonito de este servidor según SETTINGS.SERVER-NAME. Si no está en la lista
+  # ~ se saca solo del nombre (lobby-1 → Lobby, ctw-2 → CTW). Añade aquí los que quieras distintos.
   MODES:
-    DEFAULT: "Lobby"
-    LOBBY: "Lobby"
     LOBBY-1: "Lobby"
 
 # ────────────────────────────

@@ -43,7 +43,7 @@ public final class ChatGamesCommand extends CommandParent {
 
         String sub = args[0].toLowerCase(Locale.ROOT);
         if (sub.equals("start")) {
-            if (!source.hasPermission("ioricore.chatgames.admin") && !source.hasPermission("ioricore.admin")) {
+            if (!admin(source)) {
                 source.sendMessage(language.raw(source, "GENERAL.NO-PERMISSION"));
                 return;
             }
@@ -60,7 +60,7 @@ public final class ChatGamesCommand extends CommandParent {
             return;
         }
         if (sub.equals("skip") || sub.equals("end")) {
-            if (!source.hasPermission("ioricore.chatgames.admin") && !source.hasPermission("ioricore.admin")) {
+            if (!admin(source)) {
                 source.sendMessage(language.raw(source, "GENERAL.NO-PERMISSION"));
                 return;
             }
@@ -71,8 +71,13 @@ public final class ChatGamesCommand extends CommandParent {
         sendUsage(source);
     }
 
+    private static boolean admin(CommandSource source) {
+        return source.hasPermission("ioricore.chatgames.admin") || source.hasPermission("ioricore.admin");
+    }
+
     @Override
     public List<String> suggest(CommandSource source, String alias, String[] args) {
+        if (!admin(source)) return Collections.emptyList();
         if (args.length == 1) {
             return Arrays.asList("start", "skip", "help");
         }
@@ -89,7 +94,7 @@ public final class ChatGamesCommand extends CommandParent {
 
     @Override
     protected void sendUsage(CommandSource source) {
-        List<String> lines = language.list(source, "CHAT-GAMES.USAGE");
+        List<String> lines = language.list(source, admin(source) ? "CHAT-GAMES.USAGE-ADMIN" : "CHAT-GAMES.USAGE");
         for (String line : lines) {
             source.sendMessage(line);
         }

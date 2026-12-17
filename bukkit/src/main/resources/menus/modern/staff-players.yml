@@ -26,7 +26,7 @@
 # ~ Placeholders: {player} {health} {food} {world} {gamemode} · en los botones de página: {page} {pages} {total}
 
 ID: staff-players
-TITLE: "&8Online Players"
+TITLE-KEY: STAFF-MODE.MENU.PLAYERS-TITLE
 ROWS: 6
 TYPE: CHEST
 BORDER: true
@@ -50,15 +50,8 @@ DYNAMIC:
     DATA: 3
     SKULL:
       OWNER: "{player}"
-    NAME: "&e{player}"
-    LORE:
-      - "&7Health: &f{health}"
-      - "&7Food: &f{food}"
-      - "&7World: &f{world}"
-      - "&7Gamemode: &f{gamemode}"
-      - ""
-      - "&aLeft-click &7to teleport"
-      - "&eRight-click &7to inspect"
+    NAME-KEY: STAFF-MODE.MENU.PLAYER-NAME
+    LORE-KEY: STAFF-MODE.MENU.PLAYER-LORE
     ACTIONS:
       LEFT:
         - "[internal] staff.teleport {player}"
@@ -73,17 +66,18 @@ PAGINATION:
 ITEMS:
   PREV:
     MATERIAL: ARROW
-    NAME: "&ePrevious"
+    NAME-KEY: GENERAL.MENU-PREV
   NEXT:
     MATERIAL: ARROW
-    NAME: "&eNext"
+    NAME-KEY: GENERAL.MENU-NEXT
   INFO:
     MATERIAL: PAPER
-    NAME: "&7Page &f{page}&7/&f{pages}"
+    NAME-KEY: GENERAL.MENU-PAGE
   CLOSE:
     SLOT: 53
     MATERIAL: BARRIER
     MATERIAL-FALLBACK: REDSTONE_BLOCK
-    NAME: "&cClose"
+    NAME-KEY: STAFF-MODE.MENU.CLOSE-NAME
+    LORE-KEY: STAFF-MODE.MENU.CLOSE-LORE
     ACTIONS:
       ANY: ["[close]"]

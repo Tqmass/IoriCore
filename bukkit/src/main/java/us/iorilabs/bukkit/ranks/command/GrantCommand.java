@@ -71,7 +71,7 @@ public final class GrantCommand extends CommandParent {
             reasonFrom = 3;
         }
         String reason = join(args, reasonFrom);
-        if (reason.isEmpty()) reason = "Granted";
+        if (reason.isEmpty()) reason = language.raw(source, "RANKS.REASON-GRANTED");
 
         if (!ranks.grants().loaded(playerId)) ranks.grants().load(playerId);
         Grant grant = ranks.grant(playerId, rank, duration, source.name(), reason);
@@ -88,7 +88,7 @@ public final class GrantCommand extends CommandParent {
                 "rank",
                 rank.key(),
                 "duration",
-                duration <= 0L ? "permanent" : args[2],
+                duration <= 0L ? language.raw(source, "RANKS.PERMANENT") : args[2],
                 "reason",
                 reason
             )

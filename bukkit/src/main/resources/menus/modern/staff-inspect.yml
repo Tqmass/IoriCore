@@ -25,7 +25,7 @@
 # ~ Placeholders: {target} {health} {food} {gamemode} {world} {frozen} {vanished}
 
 ID: staff-inspect
-TITLE: "&8Inspect &7{target}"
+TITLE-KEY: STAFF-MODE.MENU.INSPECT-TITLE
 ROWS: 4
 TYPE: CHEST
 BORDER: true
@@ -55,74 +55,63 @@ ITEMS:
     DATA: 3
     SKULL:
       OWNER: "{target}"
-    NAME: "&e{target}"
-    LORE:
-      - "&7Health: &f{health}"
-      - "&7Food: &f{food}"
-      - "&7Gamemode: &f{gamemode}"
-      - "&7World: &f{world}"
-      - "&7Frozen: &f{frozen}"
-      - "&7Vanished: &f{vanished}"
+    NAME-KEY: STAFF-MODE.MENU.INFO-NAME
+    LORE-KEY: STAFF-MODE.MENU.INFO-LORE
   FREEZE:
     SLOT: 10
     MATERIAL: PACKED_ICE
     MATERIAL-FALLBACK: ICE
-    NAME: "&bFreeze"
-    LORE:
-      - "&7Toggle freeze on &f{target}"
+    NAME-KEY: STAFF-MODE.MENU.FREEZE-NAME
+    LORE-KEY: STAFF-MODE.MENU.FREEZE-LORE
     ACTIONS:
       ANY: ["[internal] staff.freeze"]
   TELEPORT:
     SLOT: 11
     MATERIAL: ENDER_PEARL
-    NAME: "&aTeleport"
-    LORE:
-      - "&7Teleport to &f{target}"
+    NAME-KEY: STAFF-MODE.MENU.TELEPORT-NAME
+    LORE-KEY: STAFF-MODE.MENU.TELEPORT-LORE
     ACTIONS:
       ANY: ["[internal] staff.teleport"]
   INVSEE:
     SLOT: 12
     MATERIAL: CHEST
-    NAME: "&eInventory"
-    LORE:
-      - "&7Open a read-only inventory copy"
+    NAME-KEY: STAFF-MODE.MENU.INVSEE-NAME
+    LORE-KEY: STAFF-MODE.MENU.INVSEE-LORE
     ACTIONS:
       ANY: ["[internal] staff.invsee-readonly"]
   BAN:
     SLOT: 14
     MATERIAL: REDSTONE_BLOCK
-    NAME: "&cBan"
-    LORE:
-      - "&7Punish tip for &f{target}"
+    NAME-KEY: STAFF-MODE.MENU.BAN-NAME
+    LORE-KEY: STAFF-MODE.MENU.BAN-LORE
     ACTIONS:
       ANY: ["[internal] staff.punish ban"]
   MUTE:
     SLOT: 15
     MATERIAL: BOOK
-    NAME: "&6Mute"
-    LORE:
-      - "&7Punish tip for &f{target}"
+    NAME-KEY: STAFF-MODE.MENU.MUTE-NAME
+    LORE-KEY: STAFF-MODE.MENU.MUTE-LORE
     ACTIONS:
       ANY: ["[internal] staff.punish mute"]
   WARN:
     SLOT: 16
     MATERIAL: PAPER
-    NAME: "&eWarn"
-    LORE:
-      - "&7Punish tip for &f{target}"
+    NAME-KEY: STAFF-MODE.MENU.WARN-NAME
+    LORE-KEY: STAFF-MODE.MENU.WARN-LORE
     ACTIONS:
       ANY: ["[internal] staff.punish warn"]
   BACK:
-    SLOT: 31
+    SLOT: 30
     MATERIAL: ARROW
-    NAME-KEY: SETTINGS.MENU.BACK-NAME
-    LORE-KEY: SETTINGS.MENU.BACK-LORE
+    NAME-KEY: STAFF-MODE.MENU.BACK-NAME
+    LORE-KEY: STAFF-MODE.MENU.BACK-LORE
     ACTIONS:
       ANY: ["[back]"]
   CLOSE:
-    SLOT: 30
+    SLOT: 32
     MATERIAL: BARRIER
     MATERIAL-FALLBACK: REDSTONE_BLOCK
-    NAME: "&cClose"
+    NAME-KEY: STAFF-MODE.MENU.CLOSE-NAME
+    LORE-KEY: STAFF-MODE.MENU.CLOSE-LORE
     ACTIONS:
       ANY: ["[close]"]

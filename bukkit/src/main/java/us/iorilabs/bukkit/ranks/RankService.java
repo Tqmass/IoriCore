@@ -34,6 +34,7 @@ import us.iorilabs.bukkit.ranks.grant.Grant;
 import us.iorilabs.bukkit.ranks.grant.GrantService;
 import us.iorilabs.bukkit.ranks.grant.GrantSql;
 import us.iorilabs.bukkit.redis.CoreRedisService;
+import us.iorilabs.bukkit.storage.StorageMode;
 
 public final class RankService {
 
@@ -70,8 +71,7 @@ public final class RankService {
         this.storage = storage;
         this.sql = new RankSql(storage, logger);
         this.yaml = new RankYaml(plugin, logger);
-        String mode = settings == null ? "YAML" : settings.getString("RANKS.STORAGE", "YAML");
-        this.sqlMode = mode != null && mode.trim().equalsIgnoreCase("SQL");
+        this.sqlMode = StorageMode.sql(settings, "RANKS.STORAGE", storage);
         this.serverName = settings == null ? "lobby-1" : settings.getString("SETTINGS.SERVER-NAME", "lobby-1");
         this.luckPermsMode = LuckPermsMode.from(
             settings == null ? "OFF" : settings.getString("RANKS.LUCKPERMS-MODE", "OFF")
@@ -533,17 +533,14 @@ public final class RankService {
 
     private List<Rank> loadFromSql() {
         if (storage == null || !storage.isConnected()) {
-            logger.warning("RANKS.STORAGE=SQL but storage offline · falling back to ranks.yml");
+            logger.warning("Ranks use MySQL but it is offline · falling back to ranks.yml");
             return yaml.load();
         }
         List<Rank> loaded = sql.loadAll(serverName);
         if (loaded == null || loaded.isEmpty()) {
             logger.warning("ic_ranks empty · seeding from ranks.yml");
             List<Rank> seed = yaml.load();
-            for (Rank rank : seed) {
-                Rank copy = rank;
-                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> sql.upsert(copy, serverName));
-            }
+            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> sql.seed(seed, serverName));
             return seed;
         }
         return loaded;

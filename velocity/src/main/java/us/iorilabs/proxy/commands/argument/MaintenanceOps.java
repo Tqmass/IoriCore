@@ -29,20 +29,20 @@ public final class MaintenanceOps {
             return;
         }
 
+        long now = System.currentTimeMillis();
         for (MaintenanceState state : active) {
+            String until =
+                state.endAt() > now
+                    ? proxy
+                          .language()
+                          .raw("maintenance.status_until", Map.of("time", DurationParser.format(state.endAt() - now)))
+                    : proxy.language().raw("maintenance.status_open_end");
             source.sendMessage(
                 proxy
                     .language()
                     .raw(
                         "maintenance.status_entry",
-                        Map.of(
-                            "servidor",
-                            state.scopeType() + ":" + state.scopeId(),
-                            "scope",
-                            state.scopeType() + ":" + state.scopeId(),
-                            "reason",
-                            state.reason()
-                        )
+                        Map.of("scope", MaintenanceService.displayScope(state), "until", until)
                     )
             );
         }
@@ -61,7 +61,7 @@ public final class MaintenanceOps {
         service().enable(scope, id, null, source.name(), times.durationMillis, times.countdownMillis);
 
         boolean global = scope == MaintenanceType.GLOBAL;
-        String where = global ? "" : " en &f" + id;
+        String where = global ? "" : proxy.language().raw("maintenance.where", Map.of("scope", id));
         Map<String, String> ph = Map.of("scope", id, "servidor", id, "where", where);
 
         if (times.countdownMillis > 0) {
@@ -100,17 +100,39 @@ public final class MaintenanceOps {
             return;
         }
 
+        if (token.equals("countdown") || token.equals("-c")) {
+            enable(source, MaintenanceType.GLOBAL, "global", args);
+            return;
+        }
+
         if (service().modes().containsKey(token)) {
-            enable(source, MaintenanceType.MODE, token, copyFrom(args, 1));
+            toggle(source, MaintenanceType.MODE, token, copyFrom(args, 1));
             return;
         }
 
         if (proxy.platform().server(args[0]).isPresent()) {
-            enable(source, MaintenanceType.SERVER, args[0], copyFrom(args, 1));
+            toggle(source, MaintenanceType.SERVER, args[0], copyFrom(args, 1));
             return;
         }
 
         sendHelp(source);
+    }
+
+    private void toggle(CommandSource source, MaintenanceType scope, String id, String[] args) {
+        String action = args.length == 0 ? "on" : args[0].toLowerCase(Locale.ROOT);
+        if (action.equals("off")) {
+            service().disable(scope, id, source.name());
+            source.sendMessage(
+                proxy
+                    .language()
+                    .raw(
+                        "maintenance.disabled",
+                        Map.of("where", proxy.language().raw("maintenance.where", Map.of("scope", id)))
+                    )
+            );
+            return;
+        }
+        enable(source, scope, id, args.length > 0 && action.equals("on") ? copyFrom(args, 1) : args);
     }
 
     public void handleWhitelist(CommandSource source, String[] args) {

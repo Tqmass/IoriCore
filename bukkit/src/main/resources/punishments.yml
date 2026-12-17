@@ -16,7 +16,7 @@
 #   · LORE              → opcional, lista de líneas de descripción del ítem.
 #   · REASON            → texto del motivo que se guarda en la sanción.
 #   · DURATION          → valor que sustituye a {duration}: 30s, 10m, 6h, 7d, 2w. Vacío si el comando no lo usa.
-#   · EXECUTOR          → CONSOLE = lo ejecuta la consola · PLAYER = lo ejecuta el staff.
+#   · EXECUTOR          → PLAYER = lo ejecuta el staff (sale su nombre en la sanción) · CONSOLE = sale "Console".
 #   · COMMAND           → comando que se lanza al elegir el motivo. Obligatorio.
 # ~ Placeholders de COMMAND: {player} {target} {reason} {duration}
 # ~ Permiso para usar una categoría, según su nombre:
@@ -37,17 +37,17 @@ WARN:
     MATERIAL: PAPER
     MATERIAL-FALLBACK: PAPER
     NAME: "&eSpam"
-    REASON: "Spamming in chat"
+    REASON: "Spam en el chat"
     DURATION: ""
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "warn {player} {reason}"
   - ID: warn-advertising
     MATERIAL: MAP
     MATERIAL-FALLBACK: PAPER
-    NAME: "&eAdvertising"
-    REASON: "Unauthorized advertising"
+    NAME: "&ePublicidad"
+    REASON: "Publicidad no permitida"
     DURATION: ""
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "warn {player} {reason}"
 
 # ────────────────────────────
@@ -57,10 +57,10 @@ MUTE:
   - ID: mute-toxic
     MATERIAL: BOOK
     MATERIAL-FALLBACK: BOOK
-    NAME: "&6Permanent mute · Toxicity"
-    REASON: "Toxic behaviour"
+    NAME: "&6Toxicidad"
+    REASON: "Comportamiento tóxico"
     DURATION: ""
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "mute {player} {reason}"
 
 # ────────────────────────────
@@ -70,18 +70,18 @@ TEMPMUTE:
   - ID: tempmute-spam
     MATERIAL: WRITABLE_BOOK
     MATERIAL-FALLBACK: BOOK_AND_QUILL
-    NAME: "&6Temp mute · Spam"
-    REASON: "Chat spam"
+    NAME: "&6Spam"
+    REASON: "Spam en el chat"
     DURATION: "1h"
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "tempmute {player} {duration} {reason}"
   - ID: tempmute-toxic
     MATERIAL: BOOK
     MATERIAL-FALLBACK: BOOK
-    NAME: "&6Temp mute · Toxicity"
-    REASON: "Toxic behaviour"
+    NAME: "&6Toxicidad"
+    REASON: "Comportamiento tóxico"
     DURATION: "6h"
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "tempmute {player} {duration} {reason}"
 
 # ────────────────────────────
@@ -91,10 +91,10 @@ BAN:
   - ID: ban-evasion
     MATERIAL: BARRIER
     MATERIAL-FALLBACK: BARRIER
-    NAME: "&cPermanent ban · Evasion"
-    REASON: "Ban evasion"
+    NAME: "&cEvasión de ban"
+    REASON: "Evasión de ban"
     DURATION: ""
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "ban {player} {reason}"
 
 # ────────────────────────────
@@ -104,18 +104,18 @@ TEMPBAN:
   - ID: tempban-hacking
     MATERIAL: REDSTONE_BLOCK
     MATERIAL-FALLBACK: REDSTONE_BLOCK
-    NAME: "&cTemp ban · Hacking"
-    REASON: "Unfair advantage / hacking"
+    NAME: "&cHacks"
+    REASON: "Uso de hacks"
     DURATION: "30d"
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "tempban {player} {duration} {reason}"
   - ID: tempban-grief
     MATERIAL: TNT
     MATERIAL-FALLBACK: TNT
-    NAME: "&cTemp ban · Griefing"
+    NAME: "&cGriefing"
     REASON: "Griefing"
     DURATION: "7d"
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "tempban {player} {duration} {reason}"
 
 # ────────────────────────────
@@ -125,8 +125,8 @@ KICK:
   - ID: kick-spam
     MATERIAL: IRON_BOOTS
     MATERIAL-FALLBACK: IRON_BOOTS
-    NAME: "&7Kick · Spam"
-    REASON: "Spam (kick)"
+    NAME: "&fSpam"
+    REASON: "Spam"
     DURATION: ""
-    EXECUTOR: CONSOLE
+    EXECUTOR: PLAYER
     COMMAND: "kick {player} {reason}"

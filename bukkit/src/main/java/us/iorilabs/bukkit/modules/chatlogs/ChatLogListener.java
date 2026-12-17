@@ -14,7 +14,7 @@ public final class ChatLogListener implements Listener {
         this.service = service;
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         service.logChat(event.getPlayer(), event.getMessage());
     }

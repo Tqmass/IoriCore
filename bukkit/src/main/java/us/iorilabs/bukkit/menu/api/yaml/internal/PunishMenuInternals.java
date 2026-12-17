@@ -34,7 +34,12 @@ public final class PunishMenuInternals {
                 row.put("material-fallback", reason.materialFallback());
                 row.put("name", reason.name());
                 row.put("reason", reason.reason());
-                row.put("duration", reason.duration() == null ? "" : reason.duration());
+                row.put(
+                    "duration",
+                    reason.duration() == null || reason.duration().isEmpty()
+                        ? plugin.language().rawFor(player, "PUNISHMENTS.MENU.NO-DURATION")
+                        : reason.duration()
+                );
                 int loreIndex = 1;
                 for (String line : reason.lore()) {
                     row.put("lore" + loreIndex, line);
@@ -54,7 +59,11 @@ public final class PunishMenuInternals {
 
         menus.internals().register("punish.category", (player, argument, ctx, service) -> {
             Map<String, String> next = new HashMap<>(ctx == null ? Map.of() : ctx);
-            if (argument != null && !argument.isBlank()) next.put("category", argument.trim().toUpperCase(Locale.ROOT));
+            if (argument != null && !argument.isBlank()) {
+                String category = argument.trim().toUpperCase(Locale.ROOT);
+                next.put("category", category);
+                next.put("category-name", plugin.language().rawFor(player, "PUNISHMENTS.TYPES." + category));
+            }
             service.open(player, menuReasons(plugin), next);
         });
 

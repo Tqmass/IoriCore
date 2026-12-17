@@ -18,7 +18,7 @@ public final class ChatGamesListener implements Listener {
         this.service = service;
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         if (!service.active().get()) return;
         ChatGameRound round = service.current();

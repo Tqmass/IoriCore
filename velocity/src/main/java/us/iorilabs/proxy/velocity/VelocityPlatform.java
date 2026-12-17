@@ -11,6 +11,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -37,6 +38,8 @@ import us.iorilabs.proxy.velocity.player.VelocityProxyPlayer;
 
 @Accessors(fluent = true)
 public final class VelocityPlatform implements ProxyPlatform {
+
+    private final Set<String> downServers = ConcurrentHashMap.newKeySet();
 
     @Getter
     private final IoriProxyVelocity plugin;
@@ -194,6 +197,20 @@ public final class VelocityPlatform implements ProxyPlatform {
     }
 
     @Override
+    public void markServer(String name, boolean online) {
+        if (online) {
+            downServers.remove(name);
+        } else {
+            downServers.add(name);
+        }
+    }
+
+    @Override
+    public List<String> defaultServers() {
+        return server.getConfiguration().getAttemptConnectionOrder();
+    }
+
+    @Override
     public Optional<BackendServer> server(String name) {
         return server.getServer(name).map(this::toBackend);
     }
@@ -285,6 +302,7 @@ public final class VelocityPlatform implements ProxyPlatform {
     }
 
     private BackendServer toBackend(RegisteredServer registered) {
-        return new BackendServer(registered.getServerInfo().getName(), true, registered.getPlayersConnected().size());
+        String name = registered.getServerInfo().getName();
+        return new BackendServer(name, !downServers.contains(name), registered.getPlayersConnected().size());
     }
 }

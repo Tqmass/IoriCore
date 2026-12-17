@@ -42,7 +42,7 @@ ACCENT-FILLER:
   DATA: 3
   NAME: " "
   GLOW: false
-  SLOTS: [0, 8, 26]
+  SLOTS: [0, 8, 18, 26]
 
 ITEMS:
   EN:

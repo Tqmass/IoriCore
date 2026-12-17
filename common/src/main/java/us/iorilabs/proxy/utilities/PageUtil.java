@@ -97,7 +97,7 @@ public final class PageUtil {
     }
 
     public static Component actionButton(String label, NamedTextColor color, ClickEvent click, String hover) {
-        Component button = Component.text(label, color).clickEvent(click);
+        Component button = Component.text("", color).append(ColorUtil.parse(label)).clickEvent(click);
         if (hover != null && !hover.isBlank()) {
             button = button.hoverEvent(HoverEvent.showText(Component.text(hover, NamedTextColor.GRAY)));
         }

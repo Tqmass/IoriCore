@@ -10,6 +10,7 @@ import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.menu.api.yaml.YamlMenuService;
 import us.iorilabs.bukkit.modules.coinshop.CoinshopModule;
 import us.iorilabs.bukkit.modules.coinshop.CoinshopService;
+import us.iorilabs.bukkit.modules.coinshop.enums.CoinshopOfferType;
 import us.iorilabs.bukkit.modules.tags.Tag;
 import us.iorilabs.bukkit.modules.tags.TagService;
 import us.iorilabs.bukkit.modules.tags.TagsModule;
@@ -61,8 +62,7 @@ public final class TagsMenuInternals {
         if (tagService == null || player == null) return List.of();
         Tag equipped = tagService.equipped(player.getUniqueId());
         List<Map<String, String>> out = new ArrayList<>();
-        for (Tag tag : ownedOnly ? tagService.all() : tagService.visibleFor(player)) {
-            if (!tagService.canUse(player, tag)) continue;
+        for (Tag tag : tagService.all()) {
             if (ownedOnly && !ownsTag(plugin, player.getUniqueId(), tag.id())) continue;
             out.add(placeholders(plugin, player, tag, equipped));
         }
@@ -81,10 +81,9 @@ public final class TagsMenuInternals {
         placeholders.put("display", tag.display());
         placeholders.put("preview", tag.fragment());
         placeholders.put("glow", active ? "true" : "false");
-        placeholders.put(
-            "status",
-            plugin.language().rawFor(player, active ? "TAGS.MENU.STATUS-EQUIPPED" : "TAGS.MENU.STATUS-CLICK")
-        );
+        String status = active ? "EQUIPPED" : "CLICK";
+        if (!tags(plugin).canUse(player, tag)) status = sold(plugin, tag.id()) ? "SHOP" : "LOCKED";
+        placeholders.put("status", plugin.language().rawFor(player, "TAGS.MENU.STATUS-" + status));
         return placeholders;
     }
 
@@ -95,10 +94,25 @@ public final class TagsMenuInternals {
     }
 
     private static boolean ownsTag(IoriCorePlugin plugin, UUID uuid, String tagId) {
-        if (plugin.modules() == null || uuid == null || tagId == null) return false;
-        CoinshopModule module = plugin.modules().get(ModuleId.COINSHOP);
-        if (module == null || !module.enabled()) return false;
-        CoinshopService shop = module.service();
+        if (uuid == null || tagId == null) return false;
+        CoinshopService shop = shop(plugin);
         return shop != null && shop.ownsTag(uuid, tagId);
+    }
+
+    private static boolean sold(IoriCorePlugin plugin, String tagId) {
+        CoinshopService shop = shop(plugin);
+        return (
+            shop != null &&
+            shop
+                .offers(CoinshopOfferType.TAG)
+                .stream()
+                .anyMatch(offer -> offer.target().equals(tagId))
+        );
+    }
+
+    private static CoinshopService shop(IoriCorePlugin plugin) {
+        if (plugin.modules() == null) return null;
+        CoinshopModule module = plugin.modules().get(ModuleId.COINSHOP);
+        return module == null || !module.enabled() ? null : module.service();
     }
 }

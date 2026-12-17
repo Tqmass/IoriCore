@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -36,6 +37,8 @@ import us.iorilabs.proxy.utilities.ColorUtil;
 
 @Accessors(fluent = true)
 public final class BungeePlatform implements ProxyPlatform {
+
+    private final Set<String> downServers = ConcurrentHashMap.newKeySet();
 
     @Getter
     private final IoriProxyBungee plugin;
@@ -192,10 +195,30 @@ public final class BungeePlatform implements ProxyPlatform {
         Collection<BackendServer> backends = new ArrayList<>();
 
         for (ServerInfo info : plugin.getProxy().getServers().values()) {
-            backends.add(new BackendServer(info.getName(), true, info.getPlayers().size()));
+            backends.add(toBackend(info));
         }
 
         return backends;
+    }
+
+    @Override
+    public void markServer(String name, boolean online) {
+        if (online) {
+            downServers.remove(name);
+        } else {
+            downServers.add(name);
+        }
+    }
+
+    @Override
+    public List<String> defaultServers() {
+        List<String> names = new ArrayList<>();
+        plugin
+            .getProxy()
+            .getConfig()
+            .getListeners()
+            .forEach(listener -> names.addAll(listener.getServerPriority()));
+        return names;
     }
 
     @Override
@@ -203,7 +226,11 @@ public final class BungeePlatform implements ProxyPlatform {
         ServerInfo info = plugin.getProxy().getServerInfo(name);
         if (info == null) return Optional.empty();
 
-        return Optional.of(new BackendServer(info.getName(), true, info.getPlayers().size()));
+        return Optional.of(toBackend(info));
+    }
+
+    private BackendServer toBackend(ServerInfo info) {
+        return new BackendServer(info.getName(), !downServers.contains(info.getName()), info.getPlayers().size());
     }
 
     @Override

@@ -428,6 +428,12 @@ COMMANDS:
     ENABLED: true
     ALIASES: []
 
+  # — /help ————————————————————————————
+  # ~ Ayuda para los jugadores, sustituye a la de Minecraft. Se escribe en messages/ (ESSENTIALS.HELP).
+  HELP:
+    ENABLED: true
+    ALIASES: [ayuda]
+
   # — /skull ———————————————————————————
   SKULL:
     ENABLED: true

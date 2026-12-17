@@ -45,7 +45,7 @@ ACCENT-FILLER:
   DATA: 0
   NAME: " "
   GLOW: false
-  SLOTS: [4, 22, 40, 49]
+  SLOTS: [0, 8, 45, 53]
 
 DYNAMIC:
   SOURCE: ranks.all
@@ -66,10 +66,10 @@ PAGINATION:
 ITEMS:
   PREV:
     MATERIAL: ARROW
-    NAME: "&ePrevious"
+    NAME-KEY: GENERAL.MENU-PREV
   NEXT:
     MATERIAL: ARROW
-    NAME: "&eNext"
+    NAME-KEY: GENERAL.MENU-NEXT
   INFO:
     MATERIAL: PAPER
-    NAME: "&7Page &f{page}&7/&f{pages}"
+    NAME-KEY: GENERAL.MENU-PAGE

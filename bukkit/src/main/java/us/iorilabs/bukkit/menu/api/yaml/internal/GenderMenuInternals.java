@@ -16,7 +16,13 @@ public final class GenderMenuInternals {
         menus.internals().registerEnricher("gender", (player, menuId, ctx) -> {
             GenderService service = service(plugin);
             if (service == null || player == null) return;
-            ctx.put("current", service.display(player));
+            String current = service.display(player);
+            ctx.put(
+                "current",
+                current == null || current.trim().isEmpty()
+                    ? plugin.language().rawFor(player, "GENDER.MENU.NONE")
+                    : current
+            );
         });
 
         menus.internals().register("gender.set", (player, argument, ctx, service) -> {

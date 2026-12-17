@@ -28,6 +28,7 @@ import us.iorilabs.bukkit.modules.core.command.GodCommand;
 import us.iorilabs.bukkit.modules.core.command.HatCommand;
 import us.iorilabs.bukkit.modules.core.command.HealAllCommand;
 import us.iorilabs.bukkit.modules.core.command.HealCommand;
+import us.iorilabs.bukkit.modules.core.command.HelpCommand;
 import us.iorilabs.bukkit.modules.core.command.HomeCommand;
 import us.iorilabs.bukkit.modules.core.command.HomesCommand;
 import us.iorilabs.bukkit.modules.core.command.IgnoreCommand;
@@ -182,6 +183,7 @@ public final class CoreFeaturesModule implements CoreModule {
         BukkitCommandBridge.register(plugin, new DisposalCommand(plugin));
         BukkitCommandBridge.register(plugin, new WorkbenchCommand(plugin));
         BukkitCommandBridge.register(plugin, new HatCommand(plugin));
+        BukkitCommandBridge.register(plugin, new HelpCommand(plugin));
         BukkitCommandBridge.register(plugin, new NearCommand(plugin));
         BukkitCommandBridge.register(plugin, new PingCommand(plugin));
         BukkitCommandBridge.register(plugin, new MeCommand(plugin));

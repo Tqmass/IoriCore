@@ -252,6 +252,10 @@ commands:
     description: Open a crafting table.
     aliases: [craft, wb, craftingtable]
     permission: ioricore.essentials.workbench
+  help:
+    description: Player help.
+    aliases: [ayuda]
+    permission: ioricore.help
   hat:
     description: Wear held item as helmet.
     permission: ioricore.essentials.hat
@@ -656,6 +660,9 @@ permissions:
     default: op
   ioricore.economy.balance:
     description: View your balance.
+    default: true
+  ioricore.help:
+    description: See the player help (/help).
     default: true
   ioricore.economy.balance.others:
     description: View other players balance.

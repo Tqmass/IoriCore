@@ -20,12 +20,14 @@ public final class StaffAlertService {
         this.receivePermission = commands.permission("alerts");
     }
 
-    public void join(String player, String server) {
-        alert("alerts.join", Map.of("player", player, "server", TextNames.displayServer(server)));
+    public void join(ProxyPlayer player, String server) {
+        if (!player.hasPermission(receivePermission)) return;
+        alert("alerts.join", Map.of("player", player.name(), "server", TextNames.displayServer(server)));
     }
 
-    public void quit(String player, String server) {
-        alert("alerts.quit", Map.of("player", player, "server", TextNames.displayServer(server)));
+    public void quit(ProxyPlayer player, String server) {
+        if (!player.hasPermission(receivePermission)) return;
+        alert("alerts.quit", Map.of("player", player.name(), "server", TextNames.displayServer(server)));
     }
 
     public void switchServer(String player, String from, String to) {

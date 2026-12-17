@@ -95,6 +95,30 @@ public final class RankSql {
         }
     }
 
+    public void seed(List<Rank> ranks, String serverName) {
+        if (!available()) return;
+
+        try (Connection connection = storage.connection()) {
+            try (
+                PreparedStatement lock = connection.prepareStatement("SELECT GET_LOCK('ioricore_rank_seed', 30)");
+                ResultSet rs = lock.executeQuery()
+            ) {
+                if (!rs.next() || rs.getInt(1) != 1) return;
+            }
+            try {
+                if (loadAll(serverName).isEmpty()) ranks.forEach(rank -> upsert(rank, serverName));
+            } finally {
+                try (
+                    PreparedStatement release = connection.prepareStatement("SELECT RELEASE_LOCK('ioricore_rank_seed')")
+                ) {
+                    release.executeQuery();
+                }
+            }
+        } catch (SQLException ex) {
+            logger.log(Level.WARNING, "Rank seed failed", ex);
+        }
+    }
+
     public void delete(UUID id) {
         if (!available() || id == null) return;
 

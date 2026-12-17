@@ -3,6 +3,7 @@ package us.iorilabs.bukkit.modules.chatformat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -30,9 +31,12 @@ import us.iorilabs.bukkit.modules.tags.TagsModule;
 import us.iorilabs.bukkit.ranks.RankDisplay;
 import us.iorilabs.bukkit.ranks.RankService;
 import us.iorilabs.bukkit.ranks.RanksModule;
+import us.iorilabs.bukkit.util.BoardPlaceholders;
 import us.iorilabs.bukkit.util.ProtocolProbe;
 
 public final class ChatFormatService {
+
+    private static final String CORE_PLACEHOLDER = "%ioricore_";
 
     private static final String[] DEFAULT_PART_ORDER = { "tag", "rank", "player", "separator", "message" };
 
@@ -240,6 +244,7 @@ public final class ChatFormatService {
             .replace("{PLAYER}", sender.getName())
             .replace("{MESSAGE}", ChatText.SLOT)
             .replace("{TAG}", safeTag)
+            .replace(" {GENDER}", safeGender.isEmpty() ? "" : " " + safeGender)
             .replace("{GENDER}", safeGender)
             .replace("{gender}", safeGender)
             .replace("%tag%", safeTag)
@@ -253,7 +258,17 @@ public final class ChatFormatService {
             .replace("%rank_display%", rankDisplay(sender))
             .replace("%player_name%", sender.getName())
             .replace("%player_ping%", String.valueOf(safePing(sender)));
-        return applyPapi(sender, out);
+        return applyPapi(sender, applyCore(sender, out));
+    }
+
+    private String applyCore(Player sender, String text) {
+        if (!text.contains(CORE_PLACEHOLDER)) return text;
+
+        String out = text;
+        for (Map.Entry<String, String> entry : BoardPlaceholders.of(plugin, sender).entrySet()) {
+            out = out.replace(CORE_PLACEHOLDER + entry.getKey() + "%", entry.getValue());
+        }
+        return out;
     }
 
     private String applyTagPart(String text, String tag) {

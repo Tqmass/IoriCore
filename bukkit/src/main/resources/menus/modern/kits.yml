@@ -23,7 +23,7 @@
 # ~ Placeholders: {kit} {permission} {cooldown} {ready} {allowed}
 
 ID: kits
-TITLE: "&8Kits"
+TITLE-KEY: KITS.MENU.TITLE
 ROWS: 4
 TYPE: CHEST
 BORDER: true
@@ -43,13 +43,8 @@ DYNAMIC:
   SLOTS: ["10-16", "19-25"]
   TEMPLATE:
     MATERIAL: CHEST
-    NAME: "&e{kit}"
-    LORE:
-      - "&7Permission: &f{permission}"
-      - "&7Cooldown: &f{cooldown}"
-      - "&7Ready: &f{ready}"
-      - ""
-      - "&eClick to claim"
+    NAME-KEY: KITS.MENU.ITEM-NAME
+    LORE-KEY: KITS.MENU.ITEM-LORE
     ACTIONS:
       ANY: ["[internal] kits.give {kit}"]
 
@@ -58,6 +53,7 @@ ITEMS:
     SLOT: 31
     MATERIAL: BARRIER
     MATERIAL-FALLBACK: REDSTONE_BLOCK
-    NAME: "&cClose"
+    NAME-KEY: KITS.MENU.CLOSE-NAME
+    LORE-KEY: KITS.MENU.CLOSE-LORE
     ACTIONS:
       ANY: ["[close]"]

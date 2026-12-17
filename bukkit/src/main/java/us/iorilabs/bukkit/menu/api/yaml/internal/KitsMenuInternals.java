@@ -98,6 +98,11 @@ public final class KitsMenuInternals {
             player.hasPermission("ioricore.kit.*") ||
             player.hasPermission("ioricore.admin");
         placeholders.put("allowed", allowed ? "true" : "false");
+        String status = !allowed ? "LOCKED" : remaining <= 0L ? "READY" : "WAIT";
+        placeholders.put(
+            "status",
+            plugin.language().rawFor(player, "KITS.MENU.STATUS-" + status, Map.of("cooldown", formatSeconds(remaining)))
+        );
         return placeholders;
     }
 

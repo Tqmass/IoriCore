@@ -109,10 +109,12 @@ public final class YamlItemFactory {
         String sep = "&8&m" + repeatSep(sepW) + "&r";
         List<String> filtered = new ArrayList<>(lore.size());
         for (String line : lore) {
-            if (line == null || line.trim().isEmpty()) continue;
+            if (line == null) continue;
+            if (line.trim().isEmpty() && (filtered.isEmpty() || filtered.get(filtered.size() - 1).isEmpty())) continue;
             String resolved = line.contains("{sep}") ? line.replace("{sep}", sep) : line;
-            filtered.add(resolved);
+            filtered.add(resolved.trim().isEmpty() ? "" : resolved);
         }
+        while (!filtered.isEmpty() && filtered.get(filtered.size() - 1).isEmpty()) filtered.remove(filtered.size() - 1);
         return filtered;
     }
 

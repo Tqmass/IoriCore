@@ -23,8 +23,8 @@
 # ~ Placeholders: {target}
 
 ID: punish
-TITLE: "&8Punish &7{target}"
-ROWS: 4
+TITLE-KEY: PUNISHMENTS.MENU.TITLE
+ROWS: 3
 TYPE: CHEST
 BORDER: true
 
@@ -42,79 +42,56 @@ ACCENT-FILLER:
   DATA: 0
   NAME: " "
   GLOW: false
-  SLOTS: [0, 8, 27, 35]
+  SLOTS: [0, 8, 18, 26]
 
 ITEMS:
   WARN:
-    SLOT: 11
+    SLOT: 10
     MATERIAL: PAPER
-    NAME: "&eWarn"
-    LORE:
-      - ""
-      - "&7&m-----&r"
-      - "&8• &7Reason templates for &f{target}"
-      - "&8• &eClick to open"
+    NAME-KEY: PUNISHMENTS.MENU.WARN-NAME
+    LORE-KEY: PUNISHMENTS.MENU.WARN-LORE
     ACTIONS:
       ANY: ["[internal] punish.category warn"]
   MUTE:
-    SLOT: 12
+    SLOT: 14
     MATERIAL: BOOK
-    NAME: "&6Mute"
-    LORE:
-      - ""
-      - "&7&m-----&r"
-      - "&8• &7Permanent mute templates"
-      - "&8• &eClick to open"
+    NAME-KEY: PUNISHMENTS.MENU.MUTE-NAME
+    LORE-KEY: PUNISHMENTS.MENU.MUTE-LORE
     ACTIONS:
       ANY: ["[internal] punish.category mute"]
   TEMPMUTE:
     SLOT: 13
     MATERIAL: WRITABLE_BOOK
-    NAME: "&bTemp mute"
-    LORE:
-      - ""
-      - "&7&m-----&r"
-      - "&8• &7Timed mute templates"
-      - "&8• &eClick to open"
+    NAME-KEY: PUNISHMENTS.MENU.TEMPMUTE-NAME
+    LORE-KEY: PUNISHMENTS.MENU.TEMPMUTE-LORE
     ACTIONS:
       ANY: ["[internal] punish.category tempmute"]
   BAN:
-    SLOT: 20
+    SLOT: 16
     MATERIAL: REDSTONE_BLOCK
-    NAME: "&cBan"
-    LORE:
-      - ""
-      - "&7&m-----&r"
-      - "&8• &7Permanent ban templates"
-      - "&8• &eClick to open"
+    NAME-KEY: PUNISHMENTS.MENU.BAN-NAME
+    LORE-KEY: PUNISHMENTS.MENU.BAN-LORE
     ACTIONS:
       ANY: ["[internal] punish.category ban"]
   TEMPBAN:
-    SLOT: 21
+    SLOT: 15
     MATERIAL: TNT
-    NAME: "&cTemp ban"
-    LORE:
-      - ""
-      - "&7&m-----&r"
-      - "&8• &7Timed ban templates"
-      - "&8• &eClick to open"
+    NAME-KEY: PUNISHMENTS.MENU.TEMPBAN-NAME
+    LORE-KEY: PUNISHMENTS.MENU.TEMPBAN-LORE
     ACTIONS:
       ANY: ["[internal] punish.category tempban"]
   KICK:
-    SLOT: 22
+    SLOT: 11
     MATERIAL: IRON_BOOTS
-    NAME: "&7Kick"
-    LORE:
-      - ""
-      - "&7&m-----&r"
-      - "&8• &7Kick templates"
-      - "&8• &eClick to open"
+    NAME-KEY: PUNISHMENTS.MENU.KICK-NAME
+    LORE-KEY: PUNISHMENTS.MENU.KICK-LORE
     ACTIONS:
       ANY: ["[internal] punish.category kick"]
   CLOSE:
-    SLOT: 31
+    SLOT: 22
     MATERIAL: BARRIER
     MATERIAL-FALLBACK: REDSTONE_BLOCK
-    NAME: "&cClose"
+    NAME-KEY: PUNISHMENTS.MENU.CLOSE-NAME
+    LORE-KEY: PUNISHMENTS.MENU.CLOSE-LORE
     ACTIONS:
       ANY: ["[close]"]

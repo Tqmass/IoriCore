@@ -7,46 +7,15 @@
 
 # — GENERAL ———————————————————————
 GENERAL:
-  HELP:
-    PAGES:
-      "1":
-        - ""
-        - "&8• &f/ioriproxy reload &7- &eRecargar configs."
-        - "&8• &f/ioriproxy info &7- &eInfo del proxy."
-        - ""
-        - "&8• &f/send &7/ &f/goto &7/ &f/servers &7/ &f/find"
-        - "&8• &f/hub &7/ &f/maintenance &7/ &f/staff"
-      "2":
-        - "&8• &f/staffchat &7/ &f/adminchat &7(/sc /ac)"
-        - "&8• &f/report &7/ &f/reports &7/ &f/request &7(/helpop)"
-        - "&8• &f/blacklist &7/ &f/friend &7/ &f/playtime"
-        - "&8• &f/ping &7/ &f/seen &7/ &f/alts &7/ &f/transfer"
-      "3":
-        - "&8• &f/stream &7/ &f/video &7/ &f/donation &7/ &f/ggwave"
-        - "&8• &f/announce &7/ &f/alert &7/ &f/analytics &7/ &f/redistest"
 
 # — TRANSFER ——————————————————————
 TRANSFER:
-  GOTO-SUCCESS: "<prefix>&aYendo a &f<player> &7(&f<server>&7)."
 
 # — MAINTENANCE ———————————————————
 MAINTENANCE:
   COUNTDOWN:
     TITLE-MAIN: "&c&lMantenimiento"
     TITLE-SUB: "&7Comienza en &f<time>"
-
-# — STAFFCHAT —————————————————————
-STAFFCHAT:
-  FORMAT: "&8[&bSC&8] &f<player> &8» &7<message>"
-  TOGGLE-ON: "<prefix>&aStaffChat activado. &7Tus mensajes van al staff."
-  TOGGLE-OFF: "<prefix>&cStaffChat desactivado. &7Tus mensajes son públicos."
-  USAGE: "&8• &f/staffchat <mensaje> &7- &eCanal staff. &8(/sc)"
-
-# — ADMINCHAT —————————————————————
-ADMINCHAT:
-  FORMAT: "&8[&cAC&8] &f<player> &8» &7<message>"
-  TOGGLE-ON: "<prefix>&aAdminChat activado."
-  USAGE: "&8• &f/adminchat <mensaje> &7- &eCanal admin. &8(/ac)"
 
 # — STREAM ————————————————————————
 STREAM:
@@ -66,58 +35,18 @@ STREAM:
 
 # — REPORT ————————————————————————
 REPORT:
-  LIST-ENTRY: "&7 * &f#<id> &c<target> &7por &b<reporter>"
-  LIST-FOOTER: "&7&m------------------------------------------&r"
 
 # — HELPOP ————————————————————————
 HELPOP:
-  USAGE: "&8• &f/request <mensaje> &7- &ePedir ayuda. &8(/helpop)"
 
 # — PLAYTIME ——————————————————————
 PLAYTIME:
-  RESULT:
-    - "&7&m------------------------------------------&r"
-    - "&b&lPlaytime"
-    - "&7 * &bJugador&7: &f<player>"
-    - "&7 * &bTotal&7: &f<total>"
-    - "&7 * &bServidor &f<server>&7: &f<server_time>"
-    - "&7&m------------------------------------------&r"
 
 # — ANALYTICS —————————————————————
 ANALYTICS:
-  SUMMARY:
-    - "&7&m------------------------------------------&r"
-    - "&b&lAnalytics"
-    - "&7× &bProxy&7: &f<proxy>"
-    - "&7× &bJoins&7: &f<joins>"
-    - "&7× &bPeak&7: &f<peak>"
-    - "&7× &bOnline&7: &f<online>"
-    - "&7&m------------------------------------------&r"
 
 # — PING ——————————————————————————
 PING:
-  RESULT: "<prefix>&7 * &b<player>&7: &f<ping>ms &8(<proxy>)"
-  REMOTE: "<prefix>&7 * &b<player> &7en &f<proxy> &8@ &f<server>"
-
-# — FRIENDS ———————————————————————
-FRIENDS:
-  HELP:
-    - "&7&m------------------------------------------&r"
-    - "&8• &f/friend add <jugador> &7- &eEnviar solicitud."
-    - "&8• &f/friend accept <jugador> &7- &eAceptar solicitud."
-    - "&8• &f/friend deny <jugador> &7- &eDenegar solicitud."
-    - "&8• &f/friend remove <jugador> &7- &eEliminar amigo."
-    - "&8• &f/friend list &7- &eMostrar lista de amigos."
-    - "&8• &f/friend msg <jugador> <msg> &7- &eMensaje privado."
-    - "&8• &f/friend broadcast <msg> &7- &eMensaje a amigos."
-    - "&7&m------------------------------------------&r"
-  LIST-ENTRY-ONLINE: "&7 * &b<player> &7@ &f<server>"
-  LIST-ENTRY-OFFLINE: "&7 * &7<player> &8(desconectado)"
-  NOTIFY-JOIN: "&8[&dF&8] &5<player> &djoined &f<server>&d."
-  NOTIFY-QUIT: "&8[&dF&8] &5<player> &dleft the network."
-  NOTIFY-SWITCH: "&8[&dF&8] &5<player> &djoined &f<server> &dfrom &f<from>&d."
-  BROADCAST-FORMAT-OUT: "&8[&dF&8] &fBroadcast &8» &7<message>"
-  BROADCAST-FORMAT-IN: "&8[&dF&8] &f<player> &8» &7<message>"
 
 # — DONATIONS —————————————————————
 DONATIONS:

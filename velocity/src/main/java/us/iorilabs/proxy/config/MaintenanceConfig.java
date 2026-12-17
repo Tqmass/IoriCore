@@ -22,7 +22,7 @@ public final class MaintenanceConfig {
     }
 
     public String defaultReason() {
-        return yaml.getString("default_reason", "Maintenance in progress");
+        return yaml.getString("default_reason", "Mantenimiento programado");
     }
 
     public boolean kickNonWhitelisted() {

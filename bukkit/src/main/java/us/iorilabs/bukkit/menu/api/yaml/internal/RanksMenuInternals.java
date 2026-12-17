@@ -485,7 +485,7 @@ public final class RanksMenuInternals {
         placeholders.put("id", String.valueOf(rank.id()));
         placeholders.put("name", nullToEmpty(rank.name()));
         placeholders.put("display", nullToEmpty(rank.displayName()));
-        placeholders.put("prefix", nullToEmpty(rank.prefix()));
+        placeholders.put("rank-prefix", nullToEmpty(rank.prefix()));
         placeholders.put("suffix", nullToEmpty(rank.suffix()));
         placeholders.put("player", sampleName);
         placeholders.put("priority", String.valueOf(rank.priority()));
