@@ -104,6 +104,7 @@ COMMANDS:
   # ── COSMETIC ──────────────────────────
   TAG: ioricore.tags
   HAT: ioricore.essentials.hat
+  HELP: ioricore.help
   SKULL: ioricore.essentials.skull
 
   # ── DISCORD ──────────────────────────

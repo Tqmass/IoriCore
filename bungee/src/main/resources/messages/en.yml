@@ -20,60 +20,53 @@ GENERAL:
   HELP-BAR: "&7&m------------------------------------------&r"
   HELP-TITLE: "&b&lProxy &8» &7Commands"
   PAGE-LABEL: "&7Page &f<page>&7/&f<pages>"
-  HELP-PAGE-LABEL: "&8[◀] &7Page &f<page>&7/&f<pages> &8[▶]"
+  HELP-PAGE-LABEL: "&7Page &f<page>&7/&f<pages>"
   HELP-PREV-HOVER: "Previous page"
   HELP-NEXT-HOVER: "Next page"
   HELP:
     PAGES:
       1:
-        - "&8• &f/ioriproxy reload &7- &eReload configs."
-        - "&8• &f/ioriproxy info &7- &eProxy info."
+        - "&b&lMoving around"
+        - "&8• &f/hub &7- &eBack to the lobby."
+        - "&8• &f/servers &7- &eList the servers."
+        - "&8• &f/find <player> &7- &eWhich server they are on."
+        - "&8• &f/goto <player> &7- &eGo to their server."
+        - "&8• &f/send <player> <server> &7- &eSend someone."
+        - "&8• &f/glist &7- &ePlayers per server."
         - ""
-        - "&8• &fRouting"
-        - "&8    · &f/send"
-        - "&8    · &f/goto"
-        - "&8    · &f/servers &7(/server)"
-        - "&8    · &f/find &7(/whereis)"
-        - "&8    · &f/glist &7(/gcount)"
-        - ""
-        - "&8• &fNetwork"
-        - "&8    · &f/hub &7(/lobby)"
-        - "&8    · &f/maintenance"
+        - "&b&lAdministration"
+        - "&8• &f/maintenance &7- &eMaintenance."
+        - "&8• &f/ioriproxy reload &7- &eReload the configuration."
+        - "&8• &f/ioriproxy info &7- &ePlugin version."
       2:
-        - "&8• &fStaff chat"
-        - "&8    · &f/staffchat &7(/sc) &8- &etoggle"
-        - "&8    · &f/adminchat &7(/ac) &8- &etoggle"
-        - ""
-        - "&8• &fModeration"
-        - "&8    · &f/report"
-        - "&8    · &f/reports"
-        - "&8    · &f/request"
-        - "&8    · &f/blacklist"
-        - ""
-        - "&8• &fPlayer"
-        - "&8    · &f/friend &7(/f)"
-        - "&8    · &f/playtime"
-        - "&8    · &f/ping"
-        - "&8    · &f/seen"
-        - "&8    · &f/alts"
-        - "&8    · &f/transfer"
+        - "&b&lStaff"
+        - "&8• &f/staffchat [message] &7- &eStaff chat. &8(/sc)"
+        - "&8• &f/adminchat [message] &7- &eAdmin chat. &8(/ac)"
+        - "&8• &f/stafflist &7- &eStaff online."
+        - "&8• &f/reports &7- &eSee open reports."
+        - "&8• &f/seen <player> &7- &ePlayer file."
+        - "&8• &f/alts <player> &7- &eTheir other accounts."
+        - "&8• &f/blacklist <player> &7- &eBar them from the network."
+        - "&8• &f/transfer <from> <to> &7- &eMove data to another account."
       3:
-        - "&8• &fContent"
-        - "&8    · &f/stream"
-        - "&8    · &f/video"
-        - "&8    · &f/donation"
-        - "&8    · &f/ggwave"
-        - "&8    · &f/announce"
-        - "&8    · &f/alert"
+        - "&b&lPlayers"
+        - "&8• &f/friend &7- &eFriends."
+        - "&8• &f/report <player> <reason> &7- &eReport."
+        - "&8• &f/request <message> &7- &eAsk staff for help."
+        - "&8• &f/playtime &7- &eTime played."
+        - "&8• &f/ping &7- &ePing."
         - ""
-        - "&8    · &f/analytics"
-        - "&8    · &f/analytics versions"
-        - "&8    · &f/redistest"
+        - "&b&lNotices"
+        - "&8• &f/alert <message> &7- &eNotice to the whole network."
+        - "&8• &f/announce &7- &eOn-screen title."
+        - "&8• &f/stream <url> &7- &eAnnounce a live or video."
+        - "&8• &f/donation &7- &eAnnounce a purchase."
+        - "&8• &f/analytics &7- &eStatistics."
 
 # — ALERTS ——————————————————————
 ALERTS:
-  JOIN: "&b[S] &4<player> &bjoined &f<server>&b."
-  QUIT: "&b[S] &4<player> &bleft &f<server>&b."
+  JOIN: "&8[&bStaff&8] &f<player> &7joined &b<server>&7."
+  QUIT: "&8[&bStaff&8] &f<player> &7left the network."
   SWITCH: "&b[S] &4<player> &bjoined &f<server> &bfrom &f<from>&b."
   SEND: "&b[S] &4<player> &bsent to &f<server> &7(&e<by>&7)."
   MAINTENANCE-ON: "&b[S] &cMaintenance &benabled &7(&e<scope>&7) &8by &e<by>&8."
@@ -104,21 +97,22 @@ TRANSFER:
   GOTO-SUCCESS: "<prefix>&aGoing to &f<player> &7(&f<server>&7)."
   FIND-RESULT:
     - "&7&m------------------------------------------&r"
-    - "&7 * &bPlayer&7: &f<player>"
-    - "&7 * &bServer&7: &f<server>"
-    - "&7 * &bProxy&7: &f<proxy>"
+    - "&8• &bPlayer&7: &f<player>"
+    - "&8• &bServer&7: &f<server>"
+    - "&8• &bProxy&7: &f<proxy>"
     - "&7&m------------------------------------------&r"
   TARGET-SERVER-UNAVAILABLE: "<prefix>&c<player> is on &f<server>&c, unavailable here."
   SERVERS-HEADER:
     - "&7&m------------------------------------------&r"
     - "&bServers &f(<count>)"
-  SERVERS-ENTRY: "&7» &f<server> &8- <status> &f(<players>)"
+  SERVERS-ENTRY: "&8• &f<server> &8- <status> &f(<players>)"
   SERVERS-STATUS-ONLINE: "&aOnline"
   SERVERS-STATUS-OFFLINE: "&cOffline"
   SERVERS-FOOTER: "&7&m------------------------------------------&r"
 
 # — LOBBY ———————————————————————
 LOBBY:
+  ALREADY: "<prefix>&7You are already in the lobby."
   SENDING: "<prefix>&7Sending you to the lobby..."
   NO-LOBBY: "<prefix>&cNo lobbies available."
   FALLBACK-KICK: "<prefix>&eMoved you to &f<server>&e."
@@ -132,20 +126,18 @@ LOBBY:
 # — MAINTENANCE —————————————————
 MAINTENANCE:
   NONE: "<prefix>&aNo active maintenances."
-  STATUS-ENTRY: "&7 * &b<scope>&7: &f<reason>"
+  STATUS-ENTRY: "&8• &f<scope> &8- &7<until>"
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/maintenance on [duration] &7- &eEnable."
-    - "&8• &f/maintenance on countdown <time> [duration]"
-    - "&8• &f/maintenance off &7- &eDisable global."
-    - "&8• &f/maintenance list &7- &eView active. &8(/status)"
-    - "&8• &f/maintenance help &7- &eThis help."
-    - "&8• &f/maintenance <server> [duration]"
-    - "&8• &f/maintenance <server> countdown <time> [duration]"
-    - "&8• &f/maintenance whitelist add <player>"
-    - "&8• &f/maintenance whitelist remove <player>"
-    - "&8• &f/maintenance whitelist list"
-    - "&8• &f/maintenance reload &7- &eReload."
+    - "&b&lMaintenance"
+    - "&8• &f/maintenance on [duration] &7- &eClose the whole network."
+    - "&8• &f/maintenance off &7- &eOpen it."
+    - "&8• &f/maintenance <server> [duration|off] &7- &eClose or open a single server."
+    - "&8• &f/maintenance [server] countdown <time> &7- &eClose after a countdown."
+    - "&8• &f/maintenance list &7- &eSee what is closed."
+    - "&8• &f/maintenance whitelist add|remove <player> &7- &eWho may join."
+    - "&8• &f/maintenance whitelist list &7- &eSee who may join."
+    - "&8• &7Duration: &f30m&7, &f2h&7, &f1d"
     - "&7&m------------------------------------------&r"
   ENABLED: "<prefix>&aMaintenance enabled<where>&a."
   COUNTDOWN-SCHEDULED: "<prefix>&eCountdown &f<time> &e→ then maintenance<where>&e."
@@ -163,12 +155,12 @@ MAINTENANCE:
   WHITELIST-HEADER:
     - "&7&m------------------------------------------&r"
     - "&bMaintenance whitelist"
-  WHITELIST-ENTRY: "&7 * &f<entry>"
+  WHITELIST-ENTRY: "&8• &f<entry>"
   WHITELIST-FOOTER: "&7&m------------------------------------------&r"
   KICK:
     - "&7&m------------------------------------------&r"
     - "&c&lMaintenance"
-    - "&7 * &bReason&7: &f<reason>"
+    - "&8• &bReason&7: &f<reason>"
     - "&7&m------------------------------------------&r"
   COUNTDOWN:
     TITLE-MAIN: "<gradient:#FF5555:#FFAA00><bold>Maintenance</bold></gradient>"
@@ -176,6 +168,11 @@ MAINTENANCE:
     CHAT: "<prefix>&eMaintenance<where> &ein &f<time>&e."
     STARTED: "<prefix>&cMaintenance is active<where>&c."
     ENDED: "<prefix>&aMaintenance ended<where>&a."
+  STATUS-UNTIL: "opens in &f<time>"
+  STATUS-OPEN-END: "no opening time"
+  DISABLED: "<prefix>&aMaintenance disabled<where>&a."
+  SERVER-CLOSED: "<prefix>&f<server> &cis under maintenance. &7Try again later."
+  WHERE: " on &f<scope>"
 
 # — BLACKLIST ———————————————————
 BLACKLIST:
@@ -307,8 +304,8 @@ STAFF:
   LIST-HEADER:
     - "&7&m------------------------------------------&r"
     - "&bStaff &7(<count>)"
-  LIST-ENTRY: "&7 * &b<player> &7@ &f<server>"
-  LIST-ENTRY-RANK: "&7 * &f<rank>&r &b<player> &7@ &f<server>"
+  LIST-ENTRY: "&8• &b<player> &7@ &f<server>"
+  LIST-ENTRY-RANK: "&8• &f<rank>&r &b<player> &7@ &f<server>"
   LIST-FOOTER: "&7&m------------------------------------------&r"
 
 # — STAFFCHAT ———————————————————
@@ -341,24 +338,24 @@ STREAM:
     - ""
     - "&7&m------------------------------------------&r"
     - "&6New video published!"
-    - "&8» &7Creator&8: &f<player>"
-    - "&8» <stream_click>"
+    - "&8• &7Creator&8: &f<player>"
+    - "&8• <stream_click>"
     - "&7&m------------------------------------------&r"
     - ""
   BROADCAST-LIVE:
     - ""
     - "&7&m------------------------------------------&r"
     - "&dNow live!"
-    - "&8» &7Streamer&8: &f<player>"
-    - "&8» <stream_click>"
+    - "&8• &7Streamer&8: &f<player>"
+    - "&8• <stream_click>"
     - "&7&m------------------------------------------&r"
     - ""
   BROADCAST:
     - ""
     - "&7&m------------------------------------------&r"
     - "&dNow live!"
-    - "&8» &7Streamer&8: &f<player>"
-    - "&8» <stream_click>"
+    - "&8• &7Streamer&8: &f<player>"
+    - "&8• <stream_click>"
     - "&7&m------------------------------------------&r"
     - ""
   CLICK-HOVER: "&7Click to open"
@@ -373,29 +370,29 @@ ANNOUNCEMENTS:
       <center>&fNeed help or have a question?</center>
       <center>&fUse &c/request &fand staff will assist you.</center>
       <center>&8&o(If nobody is online, ask on Discord)</center>
-      <center>&9https://discord.gg/ioriproxy</center>
+      <center>&9https://discord.gg/royalctw</center>
     - |
       <center>&b&lDiscord &8• &f(Community)</center>
       <center>&fJoin our &bDiscord &ffor news,</center>
       <center>&fupdates and events.</center>
-      <center>&9https://discord.gg/ioriproxy</center>
+      <center>&9https://discord.gg/royalctw</center>
     - |
       <center>&6&lStore &8• &f(VIP)</center>
       <center>&fSupport the network and unlock</center>
       <center>&franks, cosmetics and more.</center>
-      <center>&6https://tienda.ioriproxy.net</center>
+      <center>&6https://store.royalctw.net</center>
   LOBBY:
     - |
       <center>&b&lLobby &8• &f(Hub)</center>
       <center>&fPick a mode from the menu</center>
       <center>&for use &b/server &fto join.</center>
-      <center>&9https://discord.gg/ioriproxy</center>
+      <center>&9https://discord.gg/royalctw</center>
   CTW:
     - |
       <center>&6&lCapture The Wool</center>
       <center>&fUse &c/request &fif you need staff help.</center>
       <center>&fSupport the network in the store.</center>
-      <center>&6https://tienda.ioriproxy.net</center>
+      <center>&6https://store.royalctw.net</center>
 
 # — REPORT ——————————————————————
 REPORT:
@@ -407,16 +404,16 @@ REPORT:
   NOTIFY:
     - "&7&m------------------------------------------&r"
     - "&c&lReport &7#<id>"
-    - "&7 * &bReporter&7: &f<reporter>"
-    - "&7 * &bTarget&7: &f<target>"
-    - "&7 * &bReason&7: &f<reason>"
-    - "&7 * &bServer&7: &f<server>"
+    - "&8• &bReporter&7: &f<reporter>"
+    - "&8• &bTarget&7: &f<target>"
+    - "&8• &bReason&7: &f<reason>"
+    - "&8• &bServer&7: &f<server>"
     - "&7&m------------------------------------------&r"
   RESOLVED: "<prefix>&aReport &f#<id> &aresolved by &b<staff> &8(&7<target>&8)"
   LIST-HEADER:
     - "&7&m------------------------------------------&r"
     - "&bReports &7(<count>)"
-  LIST-ENTRY: "&7 * &f#<id> &c<target> &7by &b<reporter>"
+  LIST-ENTRY: "&8• &f#<id> &c<target> &7by &b<reporter>"
   LIST-FOOTER: "&7&m------------------------------------------&r"
   REASONS-HEADER: "&bReport reasons"
   REPORTS-USAGE:
@@ -456,11 +453,11 @@ PLAYTIME:
   RESULT-HEADER:
     - "&7&m------------------------------------------&r"
     - "&b&lPlaytime"
-    - "&7× &bPlayer&7: &f<player>"
-    - "&7× &bTotal&7: &f<total>"
+    - "&8• &bPlayer&7: &f<player>"
+    - "&8• &bTotal&7: &f<total>"
   SERVERS-LABEL: "&bServers"
-  SERVER-ENTRY: "&8  × &f<server>&7: &f<time>"
-  SERVERS-EMPTY: "&8  × &7No per-server data."
+  SERVER-ENTRY: "&8• &f<server>&7: &f<time>"
+  SERVERS-EMPTY: "&8• &7No per-server data."
   RESULT-FOOTER:
     - "&7&m------------------------------------------&r"
 
@@ -469,22 +466,22 @@ ANALYTICS:
   SUMMARY:
     - "&7&m------------------------------------------&r"
     - "&b&lAnalytics"
-    - "&7× &bProxy&7: &f<proxy>"
-    - "&7× &bJoins&7: &f<joins>"
-    - "&7× &bPeak&7: &f<peak>"
-    - "&7× &bOnline&7: &f<online>"
-    - "&7× &bRAM&7: <ram_color><ram_used>MB&7/&f<ram_max>MB &8(<ram_pct>%)"
+    - "&8• &bProxy&7: &f<proxy>"
+    - "&8• &bJoins&7: &f<joins>"
+    - "&8• &bPeak&7: &f<peak>"
+    - "&8• &bOnline&7: &f<online>"
+    - "&8• &bRAM&7: <ram_color><ram_used>MB&7/&f<ram_max>MB &8(<ram_pct>%)"
   SERVERS-LABEL: "&bServers"
-  SERVER-ENTRY: "&8  · &f<server> &8- <status> &7(&f<online>&7)"
+  SERVER-ENTRY: "&8• &f<server> &8- <status> &7(&f<online>&7)"
   FOOTER:
     - "&7&m------------------------------------------&r"
-  VERSIONS-HINT: "&8· &7/analytics versions &8- &eclient brands"
+  VERSIONS-HINT: "&8• &7/analytics versions &8- &eclient brands"
   VERSIONS-HEADER:
     - "&7&m------------------------------------------&r"
     - "&bClients &7(<count>) &8· &7page &f<page>&7/&f<pages>"
-  VERSIONS-ENTRY: "&8  · &f<player> &7@ &f<server> &8- &b<brand>"
+  VERSIONS-ENTRY: "&8• &f<player> &7@ &f<server> &8- &b<brand>"
   VERSIONS-BREAKDOWN: "&bSummary by brand"
-  VERSIONS-BUCKET: "&8  · &f<brand>&7: &f<count>"
+  VERSIONS-BUCKET: "&8• &f<brand>&7: &f<count>"
 
 # — PING ————————————————————————
 PING:
@@ -521,8 +518,8 @@ FRIENDS:
   REQUESTS-HEADER:
     - "&7&m------------------------------------------&r"
     - "&bRequests &7(<count>)"
-  REQUESTS-ENTRY: "&7× &f<player>"
-  REQUESTS-EMPTY: "&7× &7No pending requests."
+  REQUESTS-ENTRY: "&8• &f<player>"
+  REQUESTS-EMPTY: "&8• &7No pending requests."
   REQUESTS-FOOTER:
     - "&7&m------------------------------------------&r"
   ACCEPTED: "<prefix>&aYou are now friends with &f<player>&a."
@@ -536,8 +533,8 @@ FRIENDS:
   LIST-HEADER:
     - "&7&m------------------------------------------&r"
     - "&bFriends &7(<count>)"
-  LIST-ENTRY-ONLINE: "&7 × &b<player> &7@ &f<server>"
-  LIST-ENTRY-OFFLINE: "&7 × &7<player> &8(offline)"
+  LIST-ENTRY-ONLINE: "&8• &b<player> &7@ &f<server>"
+  LIST-ENTRY-OFFLINE: "&8• &7<player> &8(offline)"
   LIST-MSG-BUTTON: "&a✎"
   LIST-REMOVE-BUTTON: "&c✖"
   LIST-MSG-HOVER: "Send message"
@@ -592,13 +589,13 @@ DONATIONS:
     - '<yellow>Type <white>"GG"</white> in chat to celebrate</yellow>'
   BROADCAST:
     - "&7&m------------------------------------------&r"
-    - "&b&lIoriLabs &7• &aNew Purchase"
-    - "&7 * &aMode&7: &f<mode>"
-    - "&7 * &aBuyer&7: &f<player>"
-    - "&7 * &aPackage&7: &f<package>"
-    - "&7 * &aPrice&7: &f<price>"
-    - "&7 * &aGoal&7: &f<collected>$ &8| &f<meta>$"
-    - "&7 * &bStore&7: &f<store>"
+    - "&b&lRoyalCTW &7• &aNew Purchase"
+    - "&8• &aMode&7: &f<mode>"
+    - "&8• &aBuyer&7: &f<player>"
+    - "&8• &aPackage&7: &f<package>"
+    - "&8• &aPrice&7: &f<price>"
+    - "&8• &aGoal&7: &f<collected>$ &8| &f<meta>$"
+    - "&8• &bStore&7: &f<store>"
     - "&7Type &aGG &7in chat to celebrate."
     - "&7&m------------------------------------------&r"
 
@@ -608,8 +605,8 @@ ALTS:
   HEADER:
     - "&7&m------------------------------------------&r"
     - "&bAlts &8• &f<player> &7(<count>)"
-  ENTRY: "&8  · <status> &f<player>"
-  EMPTY: "&8  · &7No linked accounts found."
+  ENTRY: "&8• <status> &f<player>"
+  EMPTY: "&8• &7No linked accounts found."
   STATUS-ONLINE: "&a[Online]"
   STATUS-OFFLINE: "&8[Offline]"
   STATUS-BANNED: "&c[Banned]"
@@ -656,7 +653,7 @@ GLIST:
   HEADER:
     - "&7&m------------------------------------------&r"
     - "&bOnline players &7(<total>)"
-  ENTRY: "&8  · &f<server>&7: &f<count>"
+  ENTRY: "&8• &f<server>&7: &f<count>"
   FOOTER:
     - "&7&m------------------------------------------&r"
 
@@ -666,21 +663,21 @@ SEEN:
   HEADER:
     - "&7&m------------------------------------------&r"
     - "&b&lSeen &8• &f<player>"
-  LINE-UUID: "&7· &bUUID&7: &f<uuid>"
-  LINE-IP: "&7· &bIP address&7: &f<ip>"
-  LINE-NAME: "&7· &bName&7: &f<player>"
-  LINE-STATUS: "&7· &bStatus&7: &f<status>"
+  LINE-UUID: "&8• &bUUID&7: &f<uuid>"
+  LINE-IP: "&8• &bIP address&7: &f<ip>"
+  LINE-NAME: "&8• &bName&7: &f<player>"
+  LINE-STATUS: "&8• &bStatus&7: &f<status>"
   STATUS-ONLINE: "&aOnline"
   STATUS-OFFLINE: "&cOffline"
   STATUS-BLACKLISTED: "&4Blacklisted"
   STATUS-BANNED: "&4Banned"
-  LINE-SERVER-ONLINE: "&7· &bServer&7: &f<server>"
-  LINE-SERVER-OFFLINE: "&7· &bLast server&7: &f<server>"
-  LINE-FIRST: "&7· &bFirst join&7: &f<when>"
-  LINE-LAST: "&7· &bLast join&7: &f<when>"
-  LINE-PLAYTIME-LABEL: "&7· &bPlaytime&7:"
-  PLAYTIME-NETWORK: "&8  · &fNetwork &7(All)&7: &f<time>"
-  SERVER-ENTRY: "&8  · &f<server>&7: &f<time>"
+  LINE-SERVER-ONLINE: "&8• &bServer&7: &f<server>"
+  LINE-SERVER-OFFLINE: "&8• &bLast server&7: &f<server>"
+  LINE-FIRST: "&8• &bFirst join&7: &f<when>"
+  LINE-LAST: "&8• &bLast join&7: &f<when>"
+  LINE-PLAYTIME-LABEL: "&8• &bPlaytime&7:"
+  PLAYTIME-NETWORK: "&8• &fNetwork &7(All)&7: &f<time>"
+  SERVER-ENTRY: "&8• &f<server>&7: &f<time>"
   FOOTER:
     - "&7&m------------------------------------------&r"
 
@@ -690,14 +687,14 @@ PROFILE:
   LINES:
     - "&7&m------------------------------------------&r"
     - "&b&lProfile &8• &f<player>"
-    - "&7· &bUUID&7: &f<uuid>"
-    - "&7· &bRank&7: &f<rank>"
-    - "&7· &bStatus&7: &f<status>"
-    - "&7· &bFirst join&7: &f<first>"
-    - "&7· &bLast join&7: &f<last>"
-    - "&7· &bPlaytime&7: &f<playtime>"
-    - "&7· &bFriends&7: &f<friends>"
-    - "&7· &bDiscord&7: &f<discord>"
+    - "&8• &bUUID&7: &f<uuid>"
+    - "&8• &bRank&7: &f<rank>"
+    - "&8• &bStatus&7: &f<status>"
+    - "&8• &bFirst join&7: &f<first>"
+    - "&8• &bLast join&7: &f<last>"
+    - "&8• &bPlaytime&7: &f<playtime>"
+    - "&8• &bFriends&7: &f<friends>"
+    - "&8• &bDiscord&7: &f<discord>"
     - "&7&m------------------------------------------&r"
   STATUS-ONLINE: "&aOnline &7(&f<server>&7)"
   STATUS-OFFLINE: "&cOffline"

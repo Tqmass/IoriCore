@@ -58,7 +58,7 @@ public final class UngrantCommand extends CommandParent {
             return;
         }
         String reason = join(args, 2);
-        if (reason.isEmpty()) reason = "Removed";
+        if (reason.isEmpty()) reason = language.raw(source, "RANKS.REASON-REMOVED");
 
         if (!ranks.grants().loaded(playerId)) ranks.grants().load(playerId);
         int removed = ranks.ungrant(playerId, rank, source.name(), reason);

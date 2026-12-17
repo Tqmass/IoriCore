@@ -44,7 +44,7 @@ ACCENT-FILLER:
   DATA: 3
   NAME: " "
   GLOW: false
-  SLOTS: [4]
+  SLOTS: [0, 8, 45, 53]
 
 DYNAMIC:
   SOURCE: coinshop.offers

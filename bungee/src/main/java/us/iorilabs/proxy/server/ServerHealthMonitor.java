@@ -25,7 +25,7 @@ public final class ServerHealthMonitor {
     private final Map<String, Boolean> onlineByServer = new ConcurrentHashMap<>();
 
     public void start() {
-        platform.runTimer(this::tick, 15_000L, 15_000L, "ioriproxy-server-health");
+        platform.runTimer(this::tick, 1_000L, 5_000L, "ioriproxy-server-health");
     }
 
     private void tick() {
@@ -36,6 +36,7 @@ public final class ServerHealthMonitor {
     }
 
     private void mark(String server, boolean online) {
+        platform.markServer(server, online);
         Boolean previous = onlineByServer.put(server, online);
         if (previous == null) return;
 

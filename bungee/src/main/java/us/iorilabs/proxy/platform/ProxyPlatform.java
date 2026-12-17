@@ -3,6 +3,7 @@ package us.iorilabs.proxy.platform;
 import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.Executor;
@@ -50,6 +51,10 @@ public interface ProxyPlatform {
     Collection<BackendServer> registeredServers();
 
     Optional<BackendServer> server(String name);
+
+    List<String> defaultServers();
+
+    void markServer(String name, boolean online);
 
     boolean connectPlayer(UUID uuid, String serverName);
 

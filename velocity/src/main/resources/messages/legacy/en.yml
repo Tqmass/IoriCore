@@ -7,30 +7,12 @@
 
 # — GENERAL ———————————————————————
 GENERAL:
-  HELP:
-    - "&8• &f/ioriproxy reload &7- &eReload configs."
-    - "&8• &f/ioriproxy info &7- &eProxy info."
-    - "&8• &f/send &7/ &f/goto &7/ &f/servers &7/ &f/find"
-    - "&8• &f/hub &7/ &f/maintenance &7/ &f/staff"
-    - "&8• &f/staffchat &7/ &f/adminchat &7(/sc /ac)"
-    - "&8• &f/stream &7/ &f/video &7/ &f/report &7/ &f/reports"
-    - "&8• &f/request &7(/helpop) &7/ &f/friend &7/ &f/playtime"
-    - "&8• &f/ping &7/ &f/analytics &7/ &f/blacklist &7/ &f/donation"
-    - "&8• &f/ggwave &7/ &f/redistest"
 
 # — MAINTENANCE ———————————————————
 MAINTENANCE:
   COUNTDOWN:
     TITLE-MAIN: "&c&lMaintenance"
     TITLE-SUB: "&7Starts in &f<time>"
-
-# — STAFFCHAT —————————————————————
-STAFFCHAT:
-  FORMAT: "&8[&bSC&8] &f<player> &8» &7<message>"
-
-# — ADMINCHAT —————————————————————
-ADMINCHAT:
-  FORMAT: "&8[&cAC&8] &f<player> &8» &7<message>"
 
 # — STREAM ————————————————————————
 STREAM:
@@ -50,21 +32,6 @@ STREAM:
 
 # — ANALYTICS —————————————————————
 ANALYTICS:
-  SUMMARY:
-    - "&7&m------------------------------------------&r"
-    - "&b&lAnalytics"
-    - "&7× &bProxy&7: &f<proxy>"
-    - "&7× &bJoins&7: &f<joins>"
-    - "&7× &bPeak&7: &f<peak>"
-    - "&7× &bOnline&7: &f<online>"
-    - "&7&m------------------------------------------&r"
-
-# — FRIENDS ———————————————————————
-FRIENDS:
-  LIST-ENTRY-ONLINE: "&7 * &b<player> &7@ &f<server>"
-  LIST-ENTRY-OFFLINE: "&7 * &7<player> &8(offline)"
-  BROADCAST-FORMAT-OUT: "&8[&dF&8] &fBroadcast &8» &7<message>"
-  BROADCAST-FORMAT-IN: "&8[&dF&8] &f<player> &8» &7<message>"
 
 # — DONATIONS —————————————————————
 DONATIONS:

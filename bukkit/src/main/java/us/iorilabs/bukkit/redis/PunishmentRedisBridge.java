@@ -1,6 +1,7 @@
 package us.iorilabs.bukkit.redis;
 
 import com.google.gson.JsonObject;
+import java.util.Locale;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.bukkit.Bukkit;
@@ -10,6 +11,7 @@ import us.iorilabs.api.redis.NetworkEventType;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.modules.CoreModule;
 import us.iorilabs.bukkit.punishment.Punishment;
+import us.iorilabs.bukkit.punishment.PunishmentNotice;
 import us.iorilabs.bukkit.punishment.PunishmentService;
 import us.iorilabs.bukkit.punishment.PunishmentsModule;
 
@@ -26,15 +28,28 @@ public final class PunishmentRedisBridge {
 
     public void applied(Punishment punishment) {
         if (punishment == null || punishment.targetId() == null) return;
+        redis.publish(NetworkEventType.PUNISHMENT_APPLIED, describe(punishment, punishment.actorName()));
+    }
 
+    public void revoked(Punishment punishment) {
+        if (punishment == null || punishment.targetId() == null) return;
+
+        JsonObject data = describe(punishment, punishment.revokedBy());
+        data.addProperty(NetworkEventKeys.UUID, punishment.targetId().toString());
+        redis.publish(NetworkEventType.PUNISHMENT_INVALIDATE, data);
+    }
+
+    private static JsonObject describe(Punishment punishment, String actor) {
         JsonObject data = new JsonObject();
         data.addProperty(NetworkEventKeys.TYPE, punishment.type().name());
         data.addProperty(NetworkEventKeys.TARGET_UUID, punishment.targetId().toString());
         data.addProperty(NetworkEventKeys.TARGET_NAME, punishment.targetName() == null ? "" : punishment.targetName());
-        data.addProperty(NetworkEventKeys.ACTOR, punishment.actorName() == null ? "" : punishment.actorName());
+        data.addProperty(NetworkEventKeys.ACTOR, actor == null ? "" : actor);
         data.addProperty(NetworkEventKeys.REASON, punishment.reason() == null ? "" : punishment.reason());
         data.addProperty(NetworkEventKeys.EXPIRES_AT, punishment.expiresAt());
-        redis.publish(NetworkEventType.PUNISHMENT_APPLIED, data);
+        data.addProperty(NetworkEventKeys.SILENT, punishment.silent());
+        data.addProperty(NetworkEventKeys.ID, punishment.id());
+        return data;
     }
 
     public void invalidated(UUID targetId, PunishmentType type) {
@@ -54,45 +69,64 @@ public final class PunishmentRedisBridge {
         PunishmentService service = service();
         if (service == null) return;
 
-        if (
-            event.data() != null &&
-            event.data().has(NetworkEventKeys.PERSIST) &&
-            event.data().get(NetworkEventKeys.PERSIST).getAsBoolean()
-        ) {
-            persistFromProxy(service, event);
+        Punishment punishment = read(event, target);
+        if (punishment != null && event.data().has(NetworkEventKeys.PERSIST)) {
+            if (event.data().get(NetworkEventKeys.PERSIST).getAsBoolean()) {
+                service.punishFromNetwork(
+                    punishment.type(),
+                    target,
+                    punishment.targetName(),
+                    punishment.actorName(),
+                    punishment.reason(),
+                    punishment.expiresAt(),
+                    event.eventId()
+                );
+            }
         }
 
         service.invalidateBanCache(target);
         service.invalidateMuteCache(target);
         UUID refresh = target;
         Bukkit.getScheduler().runTask(plugin, () -> {
+            if (punishment != null) announce(event, punishment);
             if (Bukkit.getPlayer(refresh) == null) return;
             Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> service.refreshMute(refresh));
         });
     }
 
-    private void persistFromProxy(PunishmentService service, CoreRedisEvent event) {
-        JsonObject data = event.data();
-        if (data == null || !data.has(NetworkEventKeys.TYPE)) return;
-
-        PunishmentType type;
-        try {
-            type = PunishmentType.valueOf(data.get(NetworkEventKeys.TYPE).getAsString().trim().toUpperCase());
-        } catch (Exception ex) {
-            return;
+    private void announce(CoreRedisEvent event, Punishment punishment) {
+        if (event.networkType() == NetworkEventType.PUNISHMENT_APPLIED) {
+            PunishmentNotice.deliver(plugin.language(), punishment);
+        } else if (punishment.type() == PunishmentType.MUTE || punishment.type() == PunishmentType.TEMPMUTE) {
+            PunishmentNotice.unmuted(plugin.language(), punishment);
         }
+    }
 
-        UUID target = event.uuid(NetworkEventKeys.TARGET_UUID);
-        if (target == null) return;
+    private static Punishment read(CoreRedisEvent event, UUID target) {
+        JsonObject data = event.data();
+        if (data == null || !data.has(NetworkEventKeys.TYPE)) return null;
 
-        String targetName = data.has(NetworkEventKeys.TARGET_NAME)
-            ? data.get(NetworkEventKeys.TARGET_NAME).getAsString()
-            : "";
-        String actor = data.has(NetworkEventKeys.ACTOR) ? data.get(NetworkEventKeys.ACTOR).getAsString() : "Discord";
-        String reason = data.has(NetworkEventKeys.REASON) ? data.get(NetworkEventKeys.REASON).getAsString() : "";
-        long expiresAt = data.has(NetworkEventKeys.EXPIRES_AT) ? data.get(NetworkEventKeys.EXPIRES_AT).getAsLong() : 0L;
+        try {
+            Punishment punishment = new Punishment();
+            punishment
+                .type(PunishmentType.valueOf(text(data, NetworkEventKeys.TYPE).trim().toUpperCase(Locale.ROOT)))
+                .targetId(target)
+                .targetName(text(data, NetworkEventKeys.TARGET_NAME))
+                .actorName(text(data, NetworkEventKeys.ACTOR))
+                .reason(text(data, NetworkEventKeys.REASON))
+                .expiresAt(
+                    data.has(NetworkEventKeys.EXPIRES_AT) ? data.get(NetworkEventKeys.EXPIRES_AT).getAsLong() : 0L
+                )
+                .silent(data.has(NetworkEventKeys.SILENT) && data.get(NetworkEventKeys.SILENT).getAsBoolean());
+            punishment.id(data.has(NetworkEventKeys.ID) ? data.get(NetworkEventKeys.ID).getAsLong() : 0L);
+            return punishment;
+        } catch (RuntimeException ex) {
+            return null;
+        }
+    }
 
-        service.punishFromNetwork(type, target, targetName, actor, reason, expiresAt, event.eventId());
+    private static String text(JsonObject data, String key) {
+        return data.has(key) && !data.get(key).isJsonNull() ? data.get(key).getAsString() : "";
     }
 
     private PunishmentService service() {

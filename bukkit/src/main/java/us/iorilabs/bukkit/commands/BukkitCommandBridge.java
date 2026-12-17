@@ -4,7 +4,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -126,9 +125,8 @@ public final class BukkitCommandBridge extends Command {
     }
 
     private static void release(JavaPlugin plugin, Map<String, Command> known, String name) {
-        Iterator<Map.Entry<String, Command>> it = known.entrySet().iterator();
-        while (it.hasNext()) {
-            Command value = it.next().getValue();
+        for (Map.Entry<String, Command> entry : new ArrayList<>(known.entrySet())) {
+            Command value = entry.getValue();
             boolean ours =
                 (value instanceof BukkitCommandBridge &&
                     ((BukkitCommandBridge) value).plugin == plugin &&
@@ -136,7 +134,7 @@ public final class BukkitCommandBridge extends Command {
                 (value instanceof PluginCommand &&
                     ((PluginCommand) value).getPlugin() == plugin &&
                     value.getName().equalsIgnoreCase(name));
-            if (ours) it.remove();
+            if (ours) known.remove(entry.getKey());
         }
     }
 

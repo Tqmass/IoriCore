@@ -56,9 +56,9 @@ public final class ServerRouter {
     }
 
     public Optional<String> pickLobby(UUID excludeIfAlreadyOn) {
-        List<String> candidates = lobbyConfig.multilobbyEnabled()
-            ? lobbyConfig.lobbies()
-            : lobbyConfig.fallbackServers();
+        List<String> candidates = known(
+            lobbyConfig.multilobbyEnabled() ? lobbyConfig.lobbies() : lobbyConfig.fallbackServers()
+        );
         List<BackendServer> online = new ArrayList<>();
 
         for (String name : candidates) {
@@ -89,7 +89,7 @@ public final class ServerRouter {
     public Optional<String> pickFallback(String excludeServer) {
         List<BackendServer> online = new ArrayList<>();
 
-        for (String name : lobbyConfig.fallbackServers()) {
+        for (String name : known(lobbyConfig.fallbackServers())) {
             if (excludeServer != null && name.equalsIgnoreCase(excludeServer)) continue;
 
             platform.server(name).filter(BackendServer::online).ifPresent(online::add);
@@ -97,6 +97,14 @@ public final class ServerRouter {
 
         online.sort(Comparator.comparingInt(BackendServer::players));
         return online.stream().findFirst().map(BackendServer::name);
+    }
+
+    private List<String> known(List<String> configured) {
+        List<String> found = configured
+            .stream()
+            .filter(name -> platform.server(name).isPresent())
+            .toList();
+        return found.isEmpty() ? platform.defaultServers() : found;
     }
 
     public List<BackendServer> listServers() {

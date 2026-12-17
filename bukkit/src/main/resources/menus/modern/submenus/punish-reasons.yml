@@ -25,13 +25,13 @@
 ID: punish-reasons
 PARENT: punish
 THEME: default
-TITLE: "&8Punish &7{target} &8· &f{category}"
+TITLE-KEY: PUNISHMENTS.MENU.REASONS-TITLE
 ROWS: 6
 TYPE: CHEST
 BORDER: true
 
 SOUND:
-  CLICK: MENU-CLICK
+  CLICK: UI-CLICK
 
 DYNAMIC:
   SOURCE: punish.reasons
@@ -40,9 +40,7 @@ DYNAMIC:
     MATERIAL: "{material}"
     MATERIAL-FALLBACK: "{material-fallback}"
     NAME: "{name}"
-    LORE:
-      - "&7Reason: &f{reason}"
-      - "&7Duration: &f{duration}"
+    LORE-KEY: PUNISHMENTS.MENU.REASON-LORE
     ACTIONS:
       ANY: ["[internal] punish.apply {id}"]
 
@@ -50,6 +48,7 @@ ITEMS:
   BACK:
     SLOT: 49
     MATERIAL: ARROW
-    NAME: "&7Back"
+    NAME-KEY: PUNISHMENTS.MENU.BACK-NAME
+    LORE-KEY: PUNISHMENTS.MENU.BACK-LORE
     ACTIONS:
       ANY: ["[back]"]

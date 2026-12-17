@@ -46,6 +46,16 @@ public final class HubCommand implements ProxyCommand {
             return;
         }
 
+        boolean already = proxy
+            .platform()
+            .findPlayerByUuid(source.uuidOrNull())
+            .filter(player -> lobby.get().equalsIgnoreCase(player.currentServer()))
+            .isPresent();
+        if (already) {
+            source.sendMessage(proxy.language().raw("lobby.already"));
+            return;
+        }
+
         source.sendMessage(proxy.language().raw("lobby.sending"));
 
         if (!proxy.router().send(source.uuidOrNull(), lobby.get())) {

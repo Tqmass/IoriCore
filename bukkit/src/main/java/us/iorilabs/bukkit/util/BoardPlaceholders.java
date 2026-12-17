@@ -36,12 +36,7 @@ public final class BoardPlaceholders {
         map.put("brand", plugin == null ? "RoyalCTW" : plugin.settings().getString("BRANDING.BRAND", "RoyalCTW"));
         map.put("promo", plugin == null ? "" : plugin.settings().getString("BRANDING.PROMO", ""));
         String modeKey = "BRANDING.MODES." + server.toUpperCase(Locale.ROOT).replace('.', '-');
-        map.put(
-            "mode",
-            plugin == null
-                ? "Lobby"
-                : plugin.settings().getString(modeKey, plugin.settings().getString("BRANDING.MODES.DEFAULT", "Lobby"))
-        );
+        map.put("mode", plugin == null ? "Lobby" : plugin.settings().getString(modeKey, modeFromName(server)));
         map.put("ping", String.valueOf(safePing(player)));
         map.put("world", player.getWorld() == null ? "?" : player.getWorld().getName());
         map.put("time", new SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new Date()));
@@ -77,7 +72,7 @@ public final class BoardPlaceholders {
         map.put("first_connection", date(stats.firstJoin()));
 
         EconomySnapshot economy = economySnapshot(plugin, player);
-        map.put("coins", economy.formatted);
+        map.put("coins", economy.amount);
         map.put("balance", economy.formatted);
         map.put("balance_raw", economy.raw);
         map.put("gems", economy.gems);
@@ -105,7 +100,14 @@ public final class BoardPlaceholders {
         EconomyService economy = ((EconomyModule) module).service();
         if (economy == null) return EconomySnapshot.empty();
         double amount = economy.balance(player.getUniqueId());
-        return new EconomySnapshot(economy.format(amount), formatRaw(amount), "0", "0");
+        return new EconomySnapshot(economy.format(amount), economy.number(amount), formatRaw(amount), "0", "0");
+    }
+
+    public static String modeFromName(String server) {
+        String name = server.replaceAll("[-_.]?\\d+$", "").replace('-', ' ').replace('_', ' ').trim();
+        if (name.isEmpty()) return server;
+        if (name.length() <= 3) return name.toUpperCase(Locale.ROOT);
+        return name.substring(0, 1).toUpperCase(Locale.ROOT) + name.substring(1);
     }
 
     private static String formatRaw(double amount) {
@@ -152,19 +154,21 @@ public final class BoardPlaceholders {
     private static final class EconomySnapshot {
 
         private final String formatted;
+        private final String amount;
         private final String raw;
         private final String gems;
         private final String credits;
 
-        private EconomySnapshot(String formatted, String raw, String gems, String credits) {
+        private EconomySnapshot(String formatted, String amount, String raw, String gems, String credits) {
             this.formatted = formatted;
+            this.amount = amount;
             this.raw = raw;
             this.gems = gems;
             this.credits = credits;
         }
 
         private static EconomySnapshot empty() {
-            return new EconomySnapshot("0", "0", "0", "0");
+            return new EconomySnapshot("0", "0", "0", "0", "0");
         }
     }
 }

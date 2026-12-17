@@ -2,8 +2,8 @@
 
 **Estado**
 
-- ✅ Hecha y comprobada con pruebas automáticas o arrancando Velocity (sin jugadores reales)
-- 🟡 Hecha y compilada, falta probarla en un servidor
+- ✅ Comprobada en una network de pruebas (Velocity, dos servidores 1.8.8 y un Paper 1.21.5, con clientes de prueba 1.8, 1.12 y 1.21) o con pruebas automáticas
+- 🟡 Hecha y compilada, falta probarla
 - ❌ No está hecha
 
 **Necesita:** `M` = MySQL · `R` = Redis (solo con varios proxys o para avisos al instante entre servidores)
@@ -17,7 +17,7 @@
 3. Pon `TYPE: MYSQL` y los mismos datos de conexión en los dos `database.yml`. Reinicia.
 4. Ten 2 servidores detrás del proxy (por ejemplo `lobby-1` y `ctw-1`) y 2 cuentas: **A** (admin) y **B** (jugador sin permisos).
 5. Da permisos a A con LuckPerms, en el proxy y en los servidores: `ioriproxy.*` e `ioricore.*`.
-6. En los servidores activa en `settings.yml` lo que quieras probar. Vienen apagados: `STAFF-AUTH`, `ECONOMY`, `COINSHOP`, `TAGS`, `CHAT-GAMES`, `DISCORD`.
+6. En los servidores activa en `settings.yml` lo que quieras probar. Vienen apagados: `ECONOMY`, `COINSHOP`, `TAGS`, `CHAT-GAMES`, `DISCORD`.
 
 Orden recomendado: 1 → 2 → 3 → 4. Si falla la base (1), lo demás también fallará.
 
@@ -28,29 +28,29 @@ Orden recomendado: 1 → 2 → 3 → 4. Si falla la base (1), lo demás también
 | Función | Qué hace | Necesita | Estado | Cómo probarla |
 |---|---|---|---|---|
 | Arranque y recarga | Carga configs e idioma ES/EN | – | ✅ Velocity · 🟡 Bungee | `ioriproxy reload` en consola: sin errores |
-| Servidores | `/send` `/goto` `/find` `/servers` `/glist` | – | 🟡 | A: `/send B ctw-1`, `/find B`, `/goto B` |
-| Lobby y respaldo | `/hub`; si un servidor cae o te expulsa, vas al lobby | – | 🟡 | B en `ctw-1`: apaga ese servidor. Debe acabar en el lobby |
-| Aviso de servidor caído | Avisa al staff cuando un servidor cae o vuelve | – | 🟡 | Igual que la anterior, mirando el chat de A |
-| Mantenimiento | Global o por servidor, con cuenta atrás y whitelist | – | 🟡 | `/maintenance on`, entra con B (no entra), `/maintenance whitelist add B` (entra) |
+| Servidores | `/send` `/goto` `/find` `/servers` `/glist` | – | ✅ Velocity · 🟡 Bungee | A: `/send B ctw-1`, `/find B`, `/goto B` |
+| Lobby y respaldo | `/hub`; si un servidor cae o te expulsa, vas al lobby | – | ✅ Velocity · 🟡 Bungee | B en `ctw-1`: apaga ese servidor. Debe acabar en el lobby |
+| Aviso de servidor caído | Avisa al staff cuando un servidor cae o vuelve | – | ✅ vuelve · 🟡 caída (mirar el chat) | Igual que la anterior, mirando el chat de A |
+| Mantenimiento | Global o por servidor, con cuenta atrás y whitelist | – | ✅ Velocity · 🟡 Bungee | `/maintenance on`, `/maintenance ctw-1 5m`, `/maintenance ctw-1 off`, `/maintenance countdown 30s` |
 | MOTD | Texto de la lista de servidores | – | 🟡 | Refresca la lista normal y con mantenimiento |
 | Anuncios por modalidad | Mensajes automáticos según el servidor, distintos para 1.8–1.12 y 1.13+ | – | 🟡 | Baja `ANNOUNCEMENTS.INTERVAL-SECONDS` a 10 y compara lobby y ctw |
-| `/announce` `/alert` | Título en pantalla y alerta a toda la network | – | 🟡 | `/alert hola`, `/announce all Hola \| Subtítulo` |
-| Amigos | Solicitudes, lista, mensajes y avisos de entrada | M | 🟡 | A: `/friend add B` · B: `/friend accept A` · B sale y entra |
-| Tiempo jugado | `/playtime` por network | M | 🟡 | Juega 2 minutos, `/playtime`, reinicia y repite |
-| Perfil | `/profile` con tiempo, amigos y Discord | M | 🟡 | `/profile` y `/profile B` |
-| `/seen` | Estado, servidor, IP y primera/última conexión | M | 🟡 | `/seen B`. La IP solo sale con `ioriproxy.seen.ipaddress` |
+| `/announce` `/alert` | Título en pantalla y alerta a toda la network | – | ✅ Velocity · 🟡 Bungee | `/alert hola`, `/announce all Hola \| Subtítulo` |
+| Amigos | Solicitudes, lista, mensajes y avisos de entrada | M | ✅ Velocity · 🟡 Bungee | A: `/friend add B` · B: `/friend accept A` · B sale y entra |
+| Tiempo jugado | `/playtime` por network | M | ✅ Velocity · 🟡 Bungee | Juega 2 minutos, `/playtime`, reinicia y repite |
+| Perfil | `/profile` con tiempo, amigos y Discord | M | ✅ Velocity · 🟡 Bungee | `/profile` y `/profile B` |
+| `/seen` | Estado, servidor, IP y primera/última conexión | M | ✅ Velocity · 🟡 Bungee | `/seen B`. La IP solo sale con `ioriproxy.seen.ipaddress` |
 | Multicuentas | `/alts` por IP | M | 🟡 | Entra con las dos cuentas desde tu casa y usa `/alts B` |
 | Pasar datos de cuenta | `/transfer` mueve amigos, tiempo, whitelist e IPs | M | 🟡 | `/transfer B OtraCuenta` y mira `/playtime OtraCuenta` |
-| Staff chat | `/sc`, entre servidores | R con varios proxys | 🟡 | A en lobby y otro staff en ctw: `/sc hola` |
-| Admin chat | `/ac`; si un jugador lo usa, llega como petición | R con varios proxys | 🟡 | `/ac hola` con A y con B |
-| Lista de staff | `/stafflist`, staff de este proxy | – | ✅ vacía · 🟡 con gente | `/stafflist` con A dentro |
-| Reportes | `/report`, `/reports list`, `/reports resolve` | M | 🟡 | B: `/report A hacks` · A: `/reports list` |
-| Ayuda | `/request` y `/request reply` | – | 🟡 | B: `/request ayuda` · A: `/request reply <id> voy` |
-| Directos y vídeos | `/stream`, `/youtube` | – | 🟡 | `/stream https://twitch.tv/algo` |
-| Blacklist | Fuera de la network para siempre | M | 🟡 | `/blacklist B prueba`: sale y no vuelve. `/unblacklist B` |
+| Staff chat | `/sc`, entre servidores | R con varios proxys | ✅ Velocity · 🟡 Bungee | A en lobby y otro staff en ctw: `/sc hola` |
+| Admin chat | `/ac`; si un jugador lo usa, llega como petición | R con varios proxys | ✅ staff · 🟡 petición de jugador | `/ac hola` con A y con B |
+| Lista de staff | `/stafflist`, staff de este proxy | – | ✅ Velocity · 🟡 Bungee | `/stafflist` con A dentro |
+| Reportes | `/report`, `/reports list`, `/reports resolve` | M | ✅ crear y listar · 🟡 resolver | B: `/report A hacks` · A: `/reports list` |
+| Ayuda | `/request` y `/request reply` | – | ✅ pedir · 🟡 responder | B: `/request ayuda` · A: `/request reply <id> voy` |
+| Directos y vídeos | `/stream`, `/youtube` | – | ✅ directo · 🟡 vídeo | `/stream https://twitch.tv/algo` |
+| Blacklist | Fuera de la network para siempre | M | ✅ Velocity · 🟡 Bungee | `/blacklist B prueba`: sale y no vuelve. `/unblacklist B` |
 | Baneos en el proxy | El baneado no entra a ningún servidor | M | ✅ | `/ban B 5m prueba` en un servidor y entra con B |
 | Filtro de comandos | Oculta y bloquea comandos a quien no toca | – | ✅ | B: `/plugins` bloqueado, `/link` y `/ping` permitidos |
-| Estadísticas | `/analytics` diario | M | ✅ guardado · 🟡 comando | `/analytics` |
+| Estadísticas | `/analytics` diario | M | ✅ Velocity · 🟡 Bungee | `/analytics` |
 | Donaciones | Anuncio, meta mensual y oleada de GG | M para la meta | ✅ | `/donation announce B SkyBlock 9.99 VIP`, luego `/donation goal` |
 | Tebex | Anuncia solo las compras | M | ✅ lectura · 🟡 tienda real | Pon `SECRET`, activa `TEBEX` y haz una compra de prueba |
 | Webhooks | Copia avisos a Discord sin bot | – | 🟡 | Pon la URL en `webhooks/reports.yml` y usa `/report` |
@@ -61,7 +61,7 @@ Orden recomendado: 1 → 2 → 3 → 4. Si falla la base (1), lo demás también
 |---|---|---|---|---|
 | Registrar staff | Crea la cuenta y **expulsa al jugador** para que entre y se identifique | M para guardarla | ✅ | Con B dentro, en la consola del proxy: `staffreg create B ClaveTemporal1`. Debe salir con un aviso |
 | Primer login | Pide la temporal y obliga a cambiarla | M | ✅ | B entra: `/staffauth password ClaveTemporal1 MiClaveNueva99` |
-| Bloqueo | Sin identificarse no puede usar comandos, permisos ni cambiar de servidor | – | ✅ proxy · 🟡 servidor | Antes de identificarte prueba `/send`, moverte y hablar. Para que tampoco se mueva, activa `MODULES.STAFF-AUTH` en los servidores |
+| Bloqueo | Sin identificarse no puede usar comandos, permisos ni cambiar de servidor | – | ✅ | Antes de identificarte prueba `/send`, moverte y hablar. `MODULES.STAFF-AUTH` ya viene activado |
 | IP recordada | Desde la misma IP no vuelve a pedirla en 14 días | M | ✅ | Sal y entra. `/staffauth logout` para olvidarla |
 | Botón de Discord | Aprobar con "Sí, soy yo" o bloquear con "No fui yo" | M + bot | ✅ lógica · 🟡 Discord | Vincula la cuenta, `/staffauth logout`, vuelve a entrar y pulsa el botón |
 | Comandos peligrosos | Pide confirmar antes de `/lp`, `/op`, `/stop`… | – | ✅ | Entra con IP recordada y usa `/lp info` |
@@ -72,22 +72,23 @@ Orden recomendado: 1 → 2 → 3 → 4. Si falla la base (1), lo demás también
 
 | Función | Qué hace | Necesita | Estado | Cómo probarla |
 |---|---|---|---|---|
-| Sanciones | `/ban` `/tempban` `/mute` `/tempmute` `/warn` `/kick` y retirarlas | M para compartirlas | ✅ guardado · 🟡 comandos | `/mute B 1m prueba` y que B hable; `/unmute B` |
-| Menú e historial | `/punish B` y `/history B` | – | ✅ datos · 🟡 menú | Sanciona, retira y mira `/history B`: sale quién la quitó |
-| Rangos | `/ranks`, `/rank create`, `/grant B vip 1d` | – | 🟡 | Da un rango y mira chat, tab y nametag |
-| Formato de chat | Rango, tag, género, hover y MiniMessage | – | 🟡 | Habla con un cliente 1.8 y otro 1.21 |
-| Scoreboard, tab y nametag | Diseño para 1.8–1.12 y otro para 1.13+ | – | 🟡 | Entra con las dos versiones. `/sb` lo quita y lo pone |
-| Barra de acción | Mensajes que rotan | – | 🟡 | Espera 8 segundos |
-| Entradas y MOTD | Bienvenida con tu cara y mensaje VIP | – | 🟡 | Entra con y sin `ioricore.rank.donor` |
-| Modo staff | `/staffmode`, vanish, congelar, `/invsee` | – | 🟡 | `/sm`, usa cada ítem y sal: debes recuperar tu inventario |
+| Sanciones | `/ban` `/tempban` `/mute` `/tempmute` `/warn` `/kick` y retirarlas | M para compartirlas | ✅ | `/mute B 1m prueba` y que B hable; `/unmute B`. Funciona aunque B esté en otro servidor |
+| Menú e historial | `/punish B` y `/history B` | – | ✅ | Sanciona, retira y mira `/history B`: sale quién la quitó |
+| Rangos | `/ranks`, `/rank create`, `/grant B vip 1d` | – | ✅ dar, quitar y chat · 🟡 editar por menú | Da un rango y mira chat, tab y nametag |
+| Formato de chat | Rango, tag, género, hover y MiniMessage | – | ✅ 1.8, 1.12 y 1.21 · 🟡 hover | Habla con un cliente 1.8 y otro 1.21 |
+| Scoreboard, tab y nametag | Diseño para 1.8–1.12 y otro para 1.13+ | – | ✅ 1.8 · 🟡 verlo en pantalla en 1.21 | Entra con las dos versiones. `/sb` lo quita y lo pone |
+| Barra de acción | Mensajes que rotan | – | ✅ | Espera 8 segundos |
+| Entradas y MOTD | Bienvenida con tu cara y mensaje VIP | – | ✅ bienvenida · 🟡 mensaje VIP | Entra con y sin `ioricore.rank.donor` |
+| Modo staff | `/staffmode`, vanish, congelar, `/invsee` | – | ✅ entrar, vanish e invsee · 🟡 cada ítem | `/sm`, usa cada ítem y sal: debes recuperar tu inventario |
 | Chat logs | Guarda chat y comandos, ocultando contraseñas | – | 🟡 | Haz `/login 1234` y busca el archivo: no debe salir "1234" |
-| Básicos | spawn, homes, warps, kits, tpa, back, msg, ignore, nick, fly… | – | 🟡 | `/sethome casa`, `/home casa`, `/tpa B`, `/msg B hola`, `/r` |
+| Básicos | spawn, homes, warps, kits, tpa, back, msg, ignore, nick, fly… | – | ✅ los más usados · 🟡 el resto | `/sethome casa`, `/home casa`, `/tpa B`, `/msg B hola`, `/r` |
+| Ayuda para jugadores | `/help` propio, sin lista de plugins. Se edita en `messages/` (`ESSENTIALS.HELP`) | – | ✅ | `/help` con B |
 | Protecciones de mundo | Sin lluvia, mobs, explosiones, hambre… | – | 🟡 | Activa una en `WORLD` y `/ioricore reload` |
-| Ajustes del jugador | `/settings`: idioma, sonidos, mensajes, scoreboard | – | 🟡 | Apaga los sonidos y abre menús |
-| Género | `/gender`, símbolo en el chat | – | 🟡 | Elige uno y habla |
-| Economía | `/balance` `/pay` `/eco`, con Vault o propia | – | 🟡 | `ECONOMY: true`, `/eco give B 100`, `/pay` |
-| Tags y tienda | `/tag` y `/coinshop` | Economía | 🟡 | Actívalos, compra un tag y mira el chat |
-| Juegos de chat | Cálculo, palabras… con premio | Economía para dar dinero | 🟡 | `CHAT-GAMES: true`, `/chatgames start` |
+| Ajustes del jugador | `/settings`: idioma, sonidos, mensajes, scoreboard | – | ✅ menú · 🟡 cada opción | Apaga los sonidos y abre menús |
+| Género | `/gender`, símbolo en el chat | – | ✅ | Elige uno y habla |
+| Economía | `/balance` `/pay` `/eco`, con Vault o propia | – | ✅ propia, compartida entre servidores · 🟡 Vault | `ECONOMY: true`, `/eco give B 100`, `/pay` |
+| Tags y tienda | `/tag` y `/coinshop` | Economía | ✅ | Actívalos, compra un tag y mira el chat |
+| Juegos de chat | Cálculo, palabras… con premio | Economía para dar dinero | ✅ lanzar · 🟡 acertar y premio | `CHAT-GAMES: true`, `/chatgames start` |
 | PlaceholderAPI | `%ioricore_balance%`, `%ioricore_rank%`, `%ioricore_playtime%`… | PlaceholderAPI | 🟡 | `/papi parse me %ioricore_rank%` |
 | API para plugins | `IoriCoreProvider.get()` | – | 🟡 | Desde otro plugin tuyo |
 

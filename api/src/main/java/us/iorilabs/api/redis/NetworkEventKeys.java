@@ -22,6 +22,8 @@ public final class NetworkEventKeys {
     public static final String COUNTRY = "country";
     public static final String PLAYER = "player";
     public static final String PERSIST = "persist";
+    public static final String SILENT = "silent";
+    public static final String ID = "id";
     public static final String SOURCE = "source";
     public static final String COMMAND = "command";
     public static final String SOURCE_PROXY = "proxy";

@@ -14,18 +14,20 @@ public final class CustomJoinsListener implements Listener {
     private final IoriCorePlugin plugin;
     private final CustomJoinsService service;
     private final int motdDelayTicks;
+    private final boolean hideVanilla;
 
     public CustomJoinsListener(IoriCorePlugin plugin, CustomJoinsService service) {
         this.plugin = plugin;
         this.service = service;
         this.motdDelayTicks = Math.max(1, plugin.settings().getInt("CUSTOM-JOINS.DELAY-TICKS", 20));
+        this.hideVanilla = plugin.settings().getBoolean("CUSTOM-JOINS.HIDE-VANILLA", true);
     }
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onJoin(PlayerJoinEvent event) {
         CustomJoinsEntry entry = service.matchJoin(event.getPlayer());
+        if (hideVanilla || entry != null) event.setJoinMessage(null);
         if (entry != null) {
-            event.setJoinMessage(null);
             Bukkit.getScheduler().runTask(plugin, () -> service.broadcastJoin(event.getPlayer(), entry));
         }
     }
@@ -39,8 +41,8 @@ public final class CustomJoinsListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onQuit(PlayerQuitEvent event) {
         CustomJoinsEntry entry = service.matchLeave(event.getPlayer());
+        if (hideVanilla || entry != null) event.setQuitMessage(null);
         if (entry != null) {
-            event.setQuitMessage(null);
             service.broadcastLeave(event.getPlayer(), entry);
         }
     }

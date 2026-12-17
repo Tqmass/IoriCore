@@ -48,9 +48,19 @@ public final class CustomJoinsService {
         for (CustomJoinsEntry entry : entries) {
             if (join && !entry.joinEnabled()) continue;
             if (!join && !entry.leaveEnabled()) continue;
-            if (entry.permission().isEmpty() || player.hasPermission(entry.permission())) return entry;
+            if (entry.permission().isEmpty()) return entry;
+            if (granted(player, entry.permission())) return entry;
         }
         return null;
+    }
+
+    private static boolean granted(Player player, String permission) {
+        if (!player.hasPermission(permission)) return false;
+        if (!player.isOp()) return true;
+        return player
+            .getEffectivePermissions()
+            .stream()
+            .anyMatch(info -> info.getAttachment() != null && info.getPermission().equalsIgnoreCase(permission));
     }
 
     private void broadcast(Player player, String template, String soundKey) {

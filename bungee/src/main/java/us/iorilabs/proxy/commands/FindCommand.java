@@ -8,6 +8,7 @@ import java.util.Optional;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.player.PlayerPresence;
 import us.iorilabs.proxy.player.ProxyPlayer;
+import us.iorilabs.proxy.utilities.TextNames;
 
 public final class FindCommand implements ProxyCommand {
 
@@ -52,7 +53,14 @@ public final class FindCommand implements ProxyCommand {
                 .language()
                 .raw(
                     "transfer.find_result",
-                    Map.of("player", presence.name(), "server", server, "proxy", presence.proxyId())
+                    Map.of(
+                        "player",
+                        presence.name(),
+                        "server",
+                        TextNames.displayServer(server),
+                        "proxy",
+                        presence.proxyId()
+                    )
                 )
         );
     }

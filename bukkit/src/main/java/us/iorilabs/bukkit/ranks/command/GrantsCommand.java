@@ -71,10 +71,12 @@ public final class GrantsCommand extends CommandParent {
             Rank rank = ranks.byId(grant.rankId()).orElse(null);
             String rankName = rank == null ? grant.rankId().toString() : rank.key();
             String state;
-            if (grant.removed()) state = "removed";
-            else if (grant.expired(now)) state = "expired";
-            else state = "active";
-            String expires = grant.permanent() ? "permanent" : DATE.format(new Date(grant.expiresAt()));
+            if (grant.removed()) state = language.raw(source, "RANKS.STATE-REMOVED");
+            else if (grant.expired(now)) state = language.raw(source, "RANKS.STATE-EXPIRED");
+            else state = language.raw(source, "RANKS.STATE-ACTIVE");
+            String expires = grant.permanent()
+                ? language.raw(source, "RANKS.PERMANENT")
+                : DATE.format(new Date(grant.expiresAt()));
             source.sendMessage(
                 language.raw(
                     source,

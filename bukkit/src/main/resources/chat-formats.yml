@@ -31,7 +31,8 @@
 # ~ Si el jugador lleva un tag con descripción propia, esa descripción sustituye al HOVER de "tag".
 #
 #  Placeholder's ↓
-#   · {PLAYER} {MESSAGE} {TAG} {GENDER}
+#   · {PLAYER} {MESSAGE} {TAG} {GENDER} (símbolo elegido en /gender; si no hay, no deja hueco)
+#   · %ioricore_playtime% y los demás %ioricore_...% funcionan sin PlaceholderAPI
 #   · {RANK-COLOR} {NAME-COLOR} {MESSAGE-COLOR} {TAG-COLOR}
 #   · %rank_prefix% %rank_suffix% %rank_display%
 #   · %vault_prefix% %vault_suffix% %player_name% %player_ping%
@@ -56,7 +57,7 @@ EN:
             - "&7RoyalCTW staff"
           CLICK:
             TYPE: "OPEN_URL"
-            VALUE: "https://store.example.com/tags"
+            VALUE: "https://store.royalctw.net"
         rank:
           TEXT: "{RANK-COLOR}%vault_prefix%"
           HOVER:
@@ -64,7 +65,7 @@ EN:
             - "&7Playtime: &f%ioricore_playtime%"
           CLICK:
             TYPE: "OPEN_URL"
-            VALUE: "https://store.example.com"
+            VALUE: "https://store.royalctw.net"
         player:
           TEXT: "{NAME-COLOR}{PLAYER}"
           HOVER:
@@ -75,7 +76,7 @@ EN:
             TYPE: "SUGGEST_COMMAND"
             VALUE: "/msg {PLAYER} "
         separator:
-          TEXT: " &8» "
+          TEXT: " {GENDER} &8» "
         message:
           TEXT: "{MESSAGE-COLOR}{MESSAGE}"
     staff:
@@ -94,7 +95,7 @@ EN:
             - "&eStaff member"
           CLICK:
             TYPE: "OPEN_URL"
-            VALUE: "https://store.example.com"
+            VALUE: "https://store.royalctw.net"
         player:
           TEXT: "{NAME-COLOR}{PLAYER}"
           HOVER:
@@ -104,7 +105,7 @@ EN:
             TYPE: "SUGGEST_COMMAND"
             VALUE: "/msg {PLAYER} "
         separator:
-          TEXT: " &8» "
+          TEXT: " {GENDER} &8» "
         message:
           TEXT: "{MESSAGE-COLOR}{MESSAGE}"
     default:
@@ -120,7 +121,7 @@ EN:
             - "&eGet a rank in our store"
           CLICK:
             TYPE: "OPEN_URL"
-            VALUE: "https://store.example.com"
+            VALUE: "https://store.royalctw.net"
         player:
           TEXT: "{NAME-COLOR}{PLAYER}"
           HOVER:
@@ -130,7 +131,7 @@ EN:
             TYPE: "SUGGEST_COMMAND"
             VALUE: "/msg {PLAYER} "
         separator:
-          TEXT: " &8» "
+          TEXT: " {GENDER} &8» "
         message:
           TEXT: "{MESSAGE-COLOR}{MESSAGE}"
 
@@ -153,7 +154,7 @@ ES:
             - "&7Staff RoyalCTW"
           CLICK:
             TYPE: "OPEN_URL"
-            VALUE: "https://store.example.com/tags"
+            VALUE: "https://store.royalctw.net"
         rank:
           TEXT: "{RANK-COLOR}%vault_prefix%"
           HOVER:
@@ -161,7 +162,7 @@ ES:
             - "&7Playtime: &f%ioricore_playtime%"
           CLICK:
             TYPE: "OPEN_URL"
-            VALUE: "https://store.example.com"
+            VALUE: "https://store.royalctw.net"
         player:
           TEXT: "{NAME-COLOR}{PLAYER}"
           HOVER:
@@ -172,7 +173,7 @@ ES:
             TYPE: "SUGGEST_COMMAND"
             VALUE: "/msg {PLAYER} "
         separator:
-          TEXT: " &8» "
+          TEXT: " {GENDER} &8» "
         message:
           TEXT: "{MESSAGE-COLOR}{MESSAGE}"
     staff:
@@ -191,7 +192,7 @@ ES:
             - "&eMiembro del staff"
           CLICK:
             TYPE: "OPEN_URL"
-            VALUE: "https://store.example.com"
+            VALUE: "https://store.royalctw.net"
         player:
           TEXT: "{NAME-COLOR}{PLAYER}"
           HOVER:
@@ -201,7 +202,7 @@ ES:
             TYPE: "SUGGEST_COMMAND"
             VALUE: "/msg {PLAYER} "
         separator:
-          TEXT: " &8» "
+          TEXT: " {GENDER} &8» "
         message:
           TEXT: "{MESSAGE-COLOR}{MESSAGE}"
     default:
@@ -217,7 +218,7 @@ ES:
             - "&eConsigue un rango en la tienda"
           CLICK:
             TYPE: "OPEN_URL"
-            VALUE: "https://store.example.com"
+            VALUE: "https://store.royalctw.net"
         player:
           TEXT: "{NAME-COLOR}{PLAYER}"
           HOVER:
@@ -227,7 +228,7 @@ ES:
             TYPE: "SUGGEST_COMMAND"
             VALUE: "/msg {PLAYER} "
         separator:
-          TEXT: " &8» "
+          TEXT: " {GENDER} &8» "
         message:
           TEXT: "{MESSAGE-COLOR}{MESSAGE}"
 
@@ -257,7 +258,7 @@ LEGACY:
               - "&eOwner of the network"
             CLICK:
               TYPE: "OPEN_URL"
-              VALUE: "https://store.example.com"
+              VALUE: "https://store.royalctw.net"
           player:
             TEXT: "{NAME-COLOR}{PLAYER}"
             HOVER:
@@ -267,7 +268,7 @@ LEGACY:
               TYPE: "SUGGEST_COMMAND"
               VALUE: "/msg {PLAYER} "
           separator:
-            TEXT: " &8» "
+            TEXT: " {GENDER} &8» "
           message:
             TEXT: "{MESSAGE-COLOR}{MESSAGE}"
       staff:
@@ -292,7 +293,7 @@ LEGACY:
               TYPE: "SUGGEST_COMMAND"
               VALUE: "/msg {PLAYER} "
           separator:
-            TEXT: " &8» "
+            TEXT: " {GENDER} &8» "
           message:
             TEXT: "{MESSAGE-COLOR}{MESSAGE}"
       default:
@@ -308,7 +309,7 @@ LEGACY:
               - "&eGet a rank in the store"
             CLICK:
               TYPE: "OPEN_URL"
-              VALUE: "https://store.example.com"
+              VALUE: "https://store.royalctw.net"
           player:
             TEXT: "{NAME-COLOR}{PLAYER}"
             HOVER:
@@ -317,7 +318,7 @@ LEGACY:
               TYPE: "SUGGEST_COMMAND"
               VALUE: "/msg {PLAYER} "
           separator:
-            TEXT: " &8» "
+            TEXT: " {GENDER} &8» "
           message:
             TEXT: "{MESSAGE-COLOR}{MESSAGE}"
 
@@ -341,7 +342,7 @@ LEGACY:
               - "&eDueño de la network"
             CLICK:
               TYPE: "OPEN_URL"
-              VALUE: "https://store.example.com"
+              VALUE: "https://store.royalctw.net"
           player:
             TEXT: "{NAME-COLOR}{PLAYER}"
             HOVER:
@@ -351,7 +352,7 @@ LEGACY:
               TYPE: "SUGGEST_COMMAND"
               VALUE: "/msg {PLAYER} "
           separator:
-            TEXT: " &8» "
+            TEXT: " {GENDER} &8» "
           message:
             TEXT: "{MESSAGE-COLOR}{MESSAGE}"
       staff:
@@ -376,7 +377,7 @@ LEGACY:
               TYPE: "SUGGEST_COMMAND"
               VALUE: "/msg {PLAYER} "
           separator:
-            TEXT: " &8» "
+            TEXT: " {GENDER} &8» "
           message:
             TEXT: "{MESSAGE-COLOR}{MESSAGE}"
       default:
@@ -392,7 +393,7 @@ LEGACY:
               - "&eConsigue un rango en la tienda"
             CLICK:
               TYPE: "OPEN_URL"
-              VALUE: "https://store.example.com"
+              VALUE: "https://store.royalctw.net"
           player:
             TEXT: "{NAME-COLOR}{PLAYER}"
             HOVER:
@@ -401,6 +402,6 @@ LEGACY:
               TYPE: "SUGGEST_COMMAND"
               VALUE: "/msg {PLAYER} "
           separator:
-            TEXT: " &8» "
+            TEXT: " {GENDER} &8» "
           message:
             TEXT: "{MESSAGE-COLOR}{MESSAGE}"

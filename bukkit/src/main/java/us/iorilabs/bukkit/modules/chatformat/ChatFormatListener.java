@@ -16,7 +16,7 @@ public final class ChatFormatListener implements Listener {
         this.service = service;
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         if (event.isCancelled()) return;
 

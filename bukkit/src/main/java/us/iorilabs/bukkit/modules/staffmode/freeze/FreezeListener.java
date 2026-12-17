@@ -60,7 +60,7 @@ public final class FreezeListener implements Listener {
         freeze.sendIsolatedChat(sender, event.getMessage());
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onPublicChat(AsyncPlayerChatEvent event) {
         if (FreezeService.isStaff(event.getPlayer())) return;
         event.getRecipients().removeIf(recipient -> freeze.frozen(recipient.getUniqueId()));

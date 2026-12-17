@@ -44,30 +44,28 @@ ACCENT-FILLER:
   DATA: 0
   NAME: " "
   GLOW: false
-  SLOTS: [4, 31]
+  SLOTS: [0, 8, 27, 35]
 
 DYNAMIC:
   SOURCE: ranks.parents
   SLOTS: ["10-16", "19-25"]
   TEMPLATE:
     MATERIAL: PAPER
-    NAME: "&f{display}"
-    LORE:
-      - "&7Priority: &f{priority}"
-      - "&eClick to remove"
+    NAME-KEY: RANKS.MENU.PARENT-ITEM-NAME
+    LORE-KEY: RANKS.MENU.PARENT-ITEM-LORE
     ACTIONS:
       ANY: ["[internal] ranks.parent-remove {parent}"]
 
 ITEMS:
   ADD:
-    SLOT: 31
+    SLOT: 32
     MATERIAL: EMERALD
     NAME-KEY: RANKS.MENU.PARENT-ADD-NAME
     LORE-KEY: RANKS.MENU.PARENT-ADD-LORE
     ACTIONS:
       ANY: ["[internal] ranks.parent-add"]
   BACK:
-    SLOT: 35
+    SLOT: 30
     MATERIAL: ARROW
     NAME-KEY: RANKS.MENU.PARENT-BACK-NAME
     LORE-KEY: RANKS.MENU.PARENT-BACK-LORE

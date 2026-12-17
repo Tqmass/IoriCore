@@ -45,11 +45,11 @@ ACCENT-FILLER:
   DATA: 3
   NAME: " "
   GLOW: false
-  SLOTS: [0, 8, 26]
+  SLOTS: [0, 8, 18, 26]
 
 ITEMS:
   MALE:
-    SLOT: 11
+    SLOT: 10
     MATERIAL: INK_SACK
     DATA: 12
     NAME-KEY: GENDER.MENU.MALE-NAME
@@ -67,7 +67,7 @@ ITEMS:
       ANY:
         - "[internal] gender.set female"
   OTHER:
-    SLOT: 13
+    SLOT: 14
     MATERIAL: INK_SACK
     DATA: 8
     NAME-KEY: GENDER.MENU.OTHER-NAME
@@ -76,7 +76,7 @@ ITEMS:
       ANY:
         - "[internal] gender.set other"
   CLEAR:
-    SLOT: 15
+    SLOT: 16
     MATERIAL: BARRIER
     NAME-KEY: GENDER.MENU.CLEAR-NAME
     LORE-KEY: GENDER.MENU.CLEAR-LORE

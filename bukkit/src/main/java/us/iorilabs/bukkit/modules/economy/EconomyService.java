@@ -2,6 +2,8 @@ package us.iorilabs.bukkit.modules.economy;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -10,6 +12,7 @@ import lombok.Getter;
 import lombok.experimental.Accessors;
 import org.bukkit.Bukkit;
 import us.iorilabs.bukkit.IoriCorePlugin;
+import us.iorilabs.bukkit.storage.StorageMode;
 
 @Getter
 @Accessors(fluent = true)
@@ -29,8 +32,7 @@ public final class EconomyService {
         this.plugin = plugin;
         this.persist = plugin.settings().getBoolean("PERSISTENCE.ECONOMY", true);
         this.startingBalance = plugin.settings().getDouble("ECONOMY.STARTING-BALANCE", 0.0D);
-        String storageMode = plugin.settings().getString("ECONOMY.STORAGE", "YAML");
-        this.useSql = storageMode != null && storageMode.trim().equalsIgnoreCase("SQL");
+        this.useSql = StorageMode.sql(plugin.settings(), "ECONOMY.STORAGE", plugin.storage());
         this.vault = EconomyVaultBridge.tryHook(plugin.getLogger());
         this.yaml = new EconomyYamlStore(plugin.getDataFolder(), plugin.getLogger(), persist && !useSql);
         this.sql = new EconomySql(plugin.storage(), plugin.getLogger(), persist && useSql);
@@ -117,7 +119,26 @@ public final class EconomyService {
     }
 
     public String format(double amount) {
-        return format.format(amount) + " " + primaryName();
+        return number(amount) + " " + primaryName();
+    }
+
+    public String number(double amount) {
+        synchronized (format) {
+            return format.format(amount);
+        }
+    }
+
+    public void reload(UUID uuid) {
+        if (uuid == null || !useSql || usingVault()) return;
+        cache.put(uuid, sql.load(uuid, startingBalance));
+    }
+
+    public void refreshOnline() {
+        if (!useSql || usingVault()) return;
+        List<UUID> online = new ArrayList<>();
+        Bukkit.getOnlinePlayers().forEach(player -> online.add(player.getUniqueId()));
+        if (online.isEmpty()) return;
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> cache.putAll(sql.loadAll(online)));
     }
 
     public String primaryName() {

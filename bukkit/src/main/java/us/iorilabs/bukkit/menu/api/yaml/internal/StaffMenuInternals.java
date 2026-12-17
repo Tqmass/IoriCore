@@ -19,6 +19,8 @@ import us.iorilabs.bukkit.punishment.PunishmentsModule;
 
 public final class StaffMenuInternals {
 
+    private static final String GAMEMODES = "STAFF-MODE.MENU.GAMEMODES.";
+
     private StaffMenuInternals() {}
 
     public static void register(IoriCorePlugin plugin, YamlMenuService menus) {
@@ -38,7 +40,7 @@ public final class StaffMenuInternals {
                 row.put("uuid", online.getUniqueId().toString());
                 row.put("health", String.valueOf((int) Math.ceil(online.getHealth())));
                 row.put("food", String.valueOf(online.getFoodLevel()));
-                row.put("gamemode", online.getGameMode().name());
+                row.put("gamemode", plugin.language().rawFor(viewer, GAMEMODES + online.getGameMode().name()));
                 row.put("world", online.getWorld() == null ? "" : online.getWorld().getName());
                 entries.add(row);
             }
@@ -53,12 +55,12 @@ public final class StaffMenuInternals {
             ctx.put("uuid", target.getUniqueId().toString());
             ctx.put("health", String.valueOf((int) Math.ceil(target.getHealth())));
             ctx.put("food", String.valueOf(target.getFoodLevel()));
-            ctx.put("gamemode", target.getGameMode().name());
+            ctx.put("gamemode", plugin.language().rawFor(player, GAMEMODES + target.getGameMode().name()));
             ctx.put("world", target.getWorld() == null ? "" : target.getWorld().getName());
             StaffModeService staff = staff(plugin);
             if (staff != null) {
-                ctx.put("frozen", staff.frozen(target.getUniqueId()) ? "true" : "false");
-                ctx.put("vanished", staff.vanished(target.getUniqueId()) ? "true" : "false");
+                ctx.put("frozen", plugin.language().bool(player, staff.frozen(target.getUniqueId())));
+                ctx.put("vanished", plugin.language().bool(player, staff.vanished(target.getUniqueId())));
             }
         });
 

@@ -1,6 +1,7 @@
 package us.iorilabs.bukkit.punishment;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -9,6 +10,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import lombok.Getter;
 import lombok.experimental.Accessors;
@@ -25,6 +28,9 @@ import us.iorilabs.bukkit.punishment.enums.PunishmentStatus;
 @Getter
 @Accessors(fluent = true)
 public final class PunishmentService {
+
+    private static final Pattern DURATION_PART = Pattern.compile("(\\d{1,6})([smhdw])");
+    private static final long[] UNIT_MILLIS = { 1_000L, 60_000L, 3_600_000L, 86_400_000L, 604_800_000L };
 
     private static final int HISTORY_LIMIT = 200;
 
@@ -125,8 +131,10 @@ public final class PunishmentService {
         if (player == null) return false;
         Optional<Punishment> mute = activeMute(player.getUniqueId());
         if (mute.isEmpty()) return false;
-        String reason = sanitizeReason(mute.get().reason());
-        player.sendMessage(plugin.language().rawFor(player, "PUNISHMENTS.MUTE.BLOCKED", Map.of("reason", reason)));
+        Map<String, String> placeholders = new HashMap<>();
+        placeholders.put("reason", sanitizeReason(mute.get().reason()));
+        placeholders.put("expires", PunishmentNotice.expires(plugin.language(), player, mute.get().expiresAt()));
+        player.sendMessage(plugin.language().rawFor(player, "PUNISHMENTS.MUTE.BLOCKED", placeholders));
         return true;
     }
 
@@ -260,7 +268,9 @@ public final class PunishmentService {
 
         punishment.status(PunishmentStatus.REVOKED).revokedBy(revokedBy).revokedAt(System.currentTimeMillis());
         persistNow(punishment);
-        revoked(punishment.targetId(), punishment.type());
+        invalidateBanCache(punishment.targetId());
+        invalidateMuteCache(punishment.targetId());
+        if (plugin.punishmentSync() != null) plugin.punishmentSync().revoked(punishment);
         return true;
     }
 
@@ -287,39 +297,14 @@ public final class PunishmentService {
         String token = raw.trim().toLowerCase(Locale.ROOT);
         if (token.equals("perm") || token.equals("permanent") || token.equals("-1")) return 0L;
 
-        char unit = token.charAt(token.length() - 1);
-        String numberPart = token.substring(0, token.length() - 1);
-        if (numberPart.isEmpty()) return -1L;
-
-        long amount;
-        try {
-            amount = Long.parseLong(numberPart);
-        } catch (NumberFormatException ex) {
-            return -1L;
+        Matcher matcher = DURATION_PART.matcher(token);
+        long total = 0L;
+        int end = 0;
+        while (matcher.find() && matcher.start() == end) {
+            total += Long.parseLong(matcher.group(1)) * UNIT_MILLIS["smhdw".indexOf(matcher.group(2).charAt(0))];
+            end = matcher.end();
         }
-        if (amount <= 0L) return -1L;
-
-        long multiplier;
-        switch (unit) {
-            case 's':
-                multiplier = 1000L;
-                break;
-            case 'm':
-                multiplier = 60_000L;
-                break;
-            case 'h':
-                multiplier = 3_600_000L;
-                break;
-            case 'd':
-                multiplier = 86_400_000L;
-                break;
-            case 'w':
-                multiplier = 604_800_000L;
-                break;
-            default:
-                return -1L;
-        }
-        return amount * multiplier;
+        return end == token.length() && total > 0L ? total : -1L;
     }
 
     public static boolean looksLikeDuration(String raw) {
