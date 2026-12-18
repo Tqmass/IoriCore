@@ -15,6 +15,7 @@ public final class PlayerSettings {
     private String language;
     private boolean scoreboard = true;
     private String scoreboardStyle;
+    private String joinEffect;
 
     public PlayerSettings(UUID uuid) {
         this.uuid = uuid;

@@ -314,7 +314,7 @@ MENUS:
   THEMES:
     default:
       FILLER:
-        MATERIAL: GRAY_STAINED_GLASS_PANE
+        MATERIAL: BLACK_STAINED_GLASS_PANE
         DATA: 0
         NAME: " "
         GLOW: false

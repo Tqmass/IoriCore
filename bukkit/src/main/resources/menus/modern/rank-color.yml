@@ -1,0 +1,67 @@
+# *************************************
+# *      IoriCore | Rangos · color      *
+# *************************************
+# ~ Colores para el nombre del rango que se edita. Se abre desde rank-edit.
+# ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
+# ~ Aplica cambios con /ioricore reload.
+#
+# ~ Campos que usa este archivo:
+#   · ID / TYPE: internos, no los cambies
+#   · TITLE-KEY: título; es la ruta del texto en messages/
+#   · ROWS: filas, de 1 a 6
+#   · SOUND: nombres de sounds.yml (CLICK al pulsar)
+#   · BORDER: true = rodea el menú con el ítem FILLER
+#   · ACCENT-FILLER: ítem decorativo que se pone en sus SLOTS
+#   · DYNAMIC: lista que se rellena sola. SOURCE es interno; SLOTS son los huecos y TEMPLATE el aspecto de cada entrada
+#   · SLOT / SLOTS: huecos contados desde 0, de izquierda a derecha y de arriba abajo. "10-16" = del 10 al 16
+#   · MATERIAL: ítem de Minecraft
+#   · DATA: variante o color del ítem en servidores 1.8–1.12
+#   · GLOW: true = brillo de encantado
+#   · NAME / LORE: nombre y descripción del ítem, con colores &
+#   · NAME-KEY / LORE-KEY: igual, pero el texto está en messages/ en esa ruta
+#   · ACTIONS: qué pasa al pulsar, según el clic (ANY cualquier clic)
+#   · Acciones usadas: [internal] función del plugin, no la renombres · [back] vuelve al anterior · [close] cierra
+#   · Otras disponibles: [player] <comando> · [console] <comando> · [message] <texto> · [sound] <nombre>
+# ~ Placeholders: {color-key} {color-name} {color-code}
+
+ID: rank-color
+TITLE-KEY: RANKS.MENU.COLOR-TITLE
+ROWS: 5
+TYPE: CHEST
+BORDER: true
+
+SOUND:
+  CLICK: UI-CLICK
+
+FILLER:
+  MATERIAL: BLACK_STAINED_GLASS_PANE
+  DATA: 0
+  NAME: " "
+  GLOW: false
+
+ACCENT-FILLER:
+  MATERIAL: BLACK_STAINED_GLASS_PANE
+  DATA: 0
+  NAME: " "
+  GLOW: false
+  SLOTS: [0, 8, 36, 44]
+
+DYNAMIC:
+  SOURCE: ranks.colors
+  SLOTS: ["10-16", "19-25", 30, 32]
+  TEMPLATE:
+    MATERIAL: "{material}"
+    MATERIAL-FALLBACK: "{material-fallback}"
+    NAME-KEY: RANKS.MENU.COLOR-ITEM-NAME
+    LORE-KEY: RANKS.MENU.COLOR-ITEM-LORE
+    ACTIONS:
+      ANY: ["[internal] ranks.set-color {color-key}"]
+
+ITEMS:
+  BACK:
+    SLOT: 40
+    MATERIAL: ARROW
+    NAME-KEY: RANKS.MENU.COLOR-BACK-NAME
+    LORE-KEY: RANKS.MENU.COLOR-BACK-LORE
+    ACTIONS:
+      ANY: ["[back]"]

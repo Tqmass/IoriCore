@@ -17,5 +17,6 @@ public final class MenuYamlBootstrap {
         PunishMenuInternals.register(plugin, menus);
         TagsMenuInternals.register(plugin, menus);
         GenderMenuInternals.register(plugin, menus);
+        JoinEffectsMenuInternals.register(plugin, menus);
     }
 }

@@ -16,27 +16,29 @@ import us.iorilabs.bukkit.ranks.Rank;
 import us.iorilabs.bukkit.ranks.RankService;
 import us.iorilabs.bukkit.ranks.RanksModule;
 import us.iorilabs.bukkit.ranks.enums.RankEditResult;
+import us.iorilabs.bukkit.util.ItemToken;
 
 public final class RanksMenuInternals {
 
     private static final String FLAGS_PERMISSION = "ioricore.ranks.edit.flags";
-    private static final String[] COLOR_KEYS = {
-        "BLACK",
-        "DARK_BLUE",
-        "DARK_GREEN",
-        "DARK_AQUA",
-        "DARK_RED",
-        "DARK_PURPLE",
-        "GOLD",
-        "GRAY",
-        "DARK_GRAY",
-        "BLUE",
-        "GREEN",
-        "AQUA",
-        "RED",
-        "LIGHT_PURPLE",
-        "YELLOW",
-        "WHITE",
+    // ~ key · chat code · menu icon ("modern/legacy:data")
+    private static final String[][] COLORS = {
+        { "BLACK", "0", "BLACK_WOOL/WOOL:15" },
+        { "DARK_BLUE", "1", "BLUE_WOOL/WOOL:11" },
+        { "DARK_GREEN", "2", "GREEN_WOOL/WOOL:13" },
+        { "DARK_AQUA", "3", "CYAN_WOOL/WOOL:9" },
+        { "DARK_RED", "4", "RED_WOOL/WOOL:14" },
+        { "DARK_PURPLE", "5", "PURPLE_WOOL/WOOL:10" },
+        { "GOLD", "6", "ORANGE_WOOL/WOOL:1" },
+        { "GRAY", "7", "LIGHT_GRAY_WOOL/WOOL:8" },
+        { "DARK_GRAY", "8", "GRAY_WOOL/WOOL:7" },
+        { "BLUE", "9", "LAPIS_BLOCK" },
+        { "GREEN", "a", "LIME_WOOL/WOOL:5" },
+        { "AQUA", "b", "LIGHT_BLUE_WOOL/WOOL:3" },
+        { "RED", "c", "REDSTONE_BLOCK" },
+        { "LIGHT_PURPLE", "d", "MAGENTA_WOOL/WOOL:2" },
+        { "YELLOW", "e", "YELLOW_WOOL/WOOL:4" },
+        { "WHITE", "f", "WHITE_WOOL/WOOL:0" },
     };
 
     private RanksMenuInternals() {}
@@ -89,24 +91,35 @@ public final class RanksMenuInternals {
             service.open(player, "rank-parents", next);
         });
 
-        menus.internals().register("ranks.cycle-color", (player, argument, ctx, service) -> {
+        menus.dynamics().register("ranks.colors", (player, ctx) -> {
+            Rank rank = resolveRank(plugin, ctx);
+            if (rank == null) return List.of();
+            List<Map<String, String>> out = new ArrayList<>();
+            for (String[] color : COLORS) {
+                ItemToken icon = ItemToken.parse(color[2]);
+                if (icon == null) continue;
+                Map<String, String> row = new HashMap<>();
+                row.put("color-key", color[0]);
+                row.put("color-code", "&" + color[1]);
+                row.put("color-name", plugin.language().rawFor(player, "RANKS.MENU.COLORS." + color[0]));
+                row.put("material", icon.material().name());
+                row.put("material-fallback", icon.material().name());
+                row.put("item-data", String.valueOf(icon.data()));
+                row.put("glow", String.valueOf(color[0].equalsIgnoreCase(rank.colorKey())));
+                out.add(row);
+            }
+            return out;
+        });
+
+        menus.internals().register("ranks.open-colors", (player, argument, ctx, service) -> {
+            service.open(player, "rank-color", new HashMap<>(ctx));
+        });
+
+        menus.internals().register("ranks.set-color", (player, argument, ctx, service) -> {
             RankService ranks = ranks(plugin);
             Rank rank = resolveRank(plugin, ctx);
             if (ranks == null || rank == null) return;
-            if ("anvil".equalsIgnoreCase(argument)) {
-                openAnvil(plugin, service, player, rank, "RANKS.MENU.ANVIL-COLOR", rank.colorKey(), input -> {
-                    applyColor(plugin, ranks, player, rank, input, service);
-                });
-                return;
-            }
-            String current = rank.colorKey() == null ? "" : rank.colorKey().trim().toUpperCase(Locale.ROOT);
-            int next = (indexOfColor(current) + 1) % COLOR_KEYS.length;
-            rank.colorKey(COLOR_KEYS[next]);
-            ranks.save(rank);
-            player.sendMessage(
-                plugin.language().raw("RANKS.MENU.SET-COLOR", placeholders(plugin.language(), rank, player.getName()))
-            );
-            service.refresh(player);
+            applyColor(plugin, ranks, player, rank, argument, service);
         });
 
         menus
@@ -503,13 +516,6 @@ public final class RanksMenuInternals {
         placeholders.put("permissions", String.valueOf(rank.permissionCount()));
         placeholders.put("parents-count", String.valueOf(rank.parents().size()));
         return placeholders;
-    }
-
-    private static int indexOfColor(String current) {
-        for (int i = 0; i < COLOR_KEYS.length; i++) {
-            if (COLOR_KEYS[i].equalsIgnoreCase(current)) return i;
-        }
-        return -1;
     }
 
     private static String nullToEmpty(String value) {

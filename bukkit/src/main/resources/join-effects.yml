@@ -1,9 +1,9 @@
 # *************************************
 # *      IoriCore | Join Effects      *
 # *************************************
-# ~ Espectáculo al entrar un jugador: títulos, partículas, fuegos artificiales, barra y sonidos.
+# ~ Dos cosas: la bienvenida automática (SEQUENCES) y los efectos que cada jugador elige (EFFECTS).
 # ~ Se activa con MODULES.JOIN-EFFECTS en settings.yml. Aplica cambios con /ioricore reload.
-# ~ Prueba cualquiera sin reconectarte: /joineffects <secuencia o efecto>
+# ~ Los jugadores eligen su efecto con /joineffects o desde /settings. El staff prueba uno con /joineffects <nombre>.
 
 # ────────────────────────────
 # CÓMO SE ELIGE LA SECUENCIA
@@ -28,6 +28,8 @@
 #   · bossbar <segundos> <color> <texto>   (solo servidores 1.9 o superior)
 #       colores: PINK BLUE RED GREEN YELLOW PURPLE WHITE
 #   · firework <#color> <#color>...
+#   · items <cantidad> <ítem> <ítem>...   (salen del jugador, nadie los recoge y desaparecen solos)
+#       ítem: "NOMBRE_1.13/NOMBRE_1.8:data", por ejemplo RED_WOOL/WOOL:14. Vale un solo nombre si es igual en todas.
 #   · effect <efecto> <#color>...    (el color es opcional: aura_burst, hologram y neon)
 #       efectos: firework smoke hearts lightning enchant portal note storm dragon totem
 #                frost rainbow sakura chakra aura_burst hologram neon
@@ -48,78 +50,110 @@ SEQUENCES:
     DELAY: 20
     COOLDOWN: 0
     STEPS:
-      - "0 title <gradient:#38E8FF:#FFFFFF>&l¡BIENVENIDO!</gradient> | &7Eres nuestro jugador &bnº {join_number} | 10 70 20"
+      - "0 title &e&l¡BIENVENIDO! | &fEres nuestro jugador &enº {join_number} | 10 70 20"
       - "0 sound LEVEL-UP"
-      - "0 effect sakura"
-      - "0 bossbar 8 BLUE &f¡Hola, &b{player}&f! Explora {brand} con &b/server"
-      - "20 firework #38E8FF #FFFFFF"
-      - "40 firework #FF8FBF #FFB7D5"
+      - "0 bossbar 8 YELLOW &f¡Hola, &e{player}&f! Explora {brand} con &e/server"
+      - "20 firework #FFD54A #FFFFFF"
+      - "40 firework #FF5555 #FFAA00"
 
-  # — STAFF ——————————————————————————
-  STAFF:
-    ENABLED: true
-    PRIORITY: 80
-    FIRST-JOIN: false
-    PERMISSION: ioricore.joineffects.staff
-    WORLDS: []
-    DELAY: 20
-    COOLDOWN: 300
-    STEPS:
-      - "0 title <gradient:#FF2BD6:#2BFFF2>&lSTAFF</gradient> | &7Buen turno, &f{player} | 5 40 15"
-      - "0 effect neon"
-      - "0 sound NOTIFICATION"
+# ────────────────────────────
+# EFFECTS
+# ────────────────────────────
+# ~ Efectos que el jugador elige en el menú. Salen de él cada vez que entra.
+#   · NAME / DESCRIPTION: lo que se ve en el menú
+#   · ICON: ítem del menú, mismo formato que en "items"
+#   · PERMISSION: permiso para usarlo. "" = todos. ioricore.joineffect.* los da todos
+#   · STEPS: igual que en las secuencias
+# ~ Segundos que deben pasar para que el efecto de un mismo jugador vuelva a salir.
+EFFECTS-COOLDOWN: 30
 
-  # — VIP ————————————————————————————
-  # ~ Tres secuencias con la misma PRIORITY: en cada entrada sale una al azar.
-  VIP-AURA:
-    ENABLED: true
-    PRIORITY: 50
-    FIRST-JOIN: false
-    PERMISSION: ioricore.joineffects.vip
-    WORLDS: []
-    DELAY: 20
-    COOLDOWN: 300
+EFFECTS:
+  LANAS:
+    NAME: "&c&lLluvia de lanas"
+    DESCRIPTION: ["Saltan lanas de colores a tu alrededor."]
+    ICON: RED_WOOL/WOOL:14
+    PERMISSION: ioricore.joineffect.lanas
     STEPS:
-      - "0 title <gradient:#FFD54A:#FF8A00>&l{player}</gradient> | &7Gracias por apoyar a &6{brand} | 10 50 15"
-      - "0 effect aura_burst #FFD54A #FF8A00"
-      - "10 firework #FFD54A #FFFFFF"
-      - "10 soundall LEVEL-UP"
-
-  VIP-RAINBOW:
-    ENABLED: true
-    PRIORITY: 50
-    FIRST-JOIN: false
-    PERMISSION: ioricore.joineffects.vip
-    WORLDS: []
-    DELAY: 20
-    COOLDOWN: 300
+      - "0 items 24 RED_WOOL/WOOL:14 BLUE_WOOL/WOOL:11 YELLOW_WOOL/WOOL:4 LIME_WOOL/WOOL:5"
+      - "0 soundall LEVEL-UP"
+  TESORO:
+    NAME: "&b&lTesoro"
+    DESCRIPTION: ["Diamantes, esmeraldas y oro por los aires."]
+    ICON: DIAMOND
+    PERMISSION: ioricore.joineffect.tesoro
     STEPS:
-      - "0 title <gradient:#FF5555:#55AAFF>&l{player}</gradient> | &7¡Qué bueno verte de nuevo! | 10 50 15"
-      - "0 effect rainbow"
-      - "10 firework #FF5555 #55FF55 #5555FF"
-
-  VIP-STORM:
-    ENABLED: true
-    PRIORITY: 50
-    FIRST-JOIN: false
-    PERMISSION: ioricore.joineffects.vip
-    WORLDS: []
-    DELAY: 20
-    COOLDOWN: 300
+      - "0 items 20 DIAMOND EMERALD GOLD_INGOT"
+      - "0 soundall LEVEL-UP"
+  FUEGOS:
+    NAME: "&e&lFuegos artificiales"
+    DESCRIPTION: ["Tres cohetes al entrar."]
+    ICON: FIREWORK_ROCKET/FIREWORK
+    PERMISSION: ioricore.joineffect.fuegos
     STEPS:
-      - "0 title <gradient:#8EC5FF:#5B6CFF>&l{player}</gradient> | &7Llega la tormenta | 10 50 15"
+      - "0 firework #FFD54A #FFFFFF"
+      - "10 firework #FF5555 #FFAA00"
+      - "20 firework #55FFFF #5555FF"
+  CORAZONES:
+    NAME: "&d&lCorazones"
+    DESCRIPTION: ["Un anillo de corazones."]
+    ICON: RED_DYE/INK_SACK:1
+    PERMISSION: ioricore.joineffect.corazones
+    STEPS:
+      - "0 effect hearts"
+  NOTAS:
+    NAME: "&a&lNotas musicales"
+    DESCRIPTION: ["Notas de colores a tu alrededor."]
+    ICON: NOTE_BLOCK
+    PERMISSION: ioricore.joineffect.notas
+    STEPS:
+      - "0 effect note"
+      - "0 soundall NOTIFICATION"
+  TORMENTA:
+    NAME: "&9&lTormenta"
+    DESCRIPTION: ["Una nube con lluvia y un rayo."]
+    ICON: WATER_BUCKET
+    PERMISSION: ioricore.joineffect.tormenta
+    STEPS:
       - "0 effect storm"
-
-  # — TODOS ——————————————————————————
-  DEFAULT:
-    ENABLED: true
-    PRIORITY: 0
-    FIRST-JOIN: false
-    PERMISSION: ""
-    WORLDS: []
-    DELAY: 20
-    COOLDOWN: 300
+  ARCOIRIS:
+    NAME: "&6&lArcoíris"
+    DESCRIPTION: ["Un arcoíris sobre ti."]
+    ICON: BEACON
+    PERMISSION: ioricore.joineffect.arcoiris
     STEPS:
-      - "0 title <gradient:#38E8FF:#FFFFFF>&lHOLA DE NUEVO</gradient> | &7Estás en &f{mode} | 10 40 15"
-      - "0 effect enchant"
-      - "0 sound NOTIFICATION"
+      - "0 effect rainbow"
+  SAKURA:
+    NAME: "&d&lSakura"
+    DESCRIPTION: ["Pétalos rosas cayendo."]
+    ICON: PINK_WOOL/WOOL:6
+    PERMISSION: ioricore.joineffect.sakura
+    STEPS:
+      - "0 effect sakura"
+  DRAGON:
+    NAME: "&5&lAliento de dragón"
+    DESCRIPTION: ["Una espiral morada te rodea."]
+    ICON: DRAGON_EGG
+    PERMISSION: ioricore.joineffect.dragon
+    STEPS:
+      - "0 effect dragon"
+  HIELO:
+    NAME: "&b&lHielo"
+    DESCRIPTION: ["Nieve y escarcha a tu alrededor."]
+    ICON: ICE
+    PERMISSION: ioricore.joineffect.hielo
+    STEPS:
+      - "0 effect frost"
+  AURA:
+    NAME: "&6&lAura dorada"
+    DESCRIPTION: ["Una explosión de luz dorada."]
+    ICON: BLAZE_POWDER
+    PERMISSION: ioricore.joineffect.aura
+    STEPS:
+      - "0 effect aura_burst #FFD54A #FF8A00"
+  NEON:
+    NAME: "&d&lNeón"
+    DESCRIPTION: ["Luces de neón rosas y celestes."]
+    ICON: GLOWSTONE_DUST
+    PERMISSION: ioricore.joineffect.neon
+    STEPS:
+      - "0 effect neon"

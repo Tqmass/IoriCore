@@ -163,7 +163,7 @@ MAINTENANCE:
     - "&8• &bMotivo&7: &f<reason>"
     - "&7&m------------------------------------------&r"
   COUNTDOWN:
-    TITLE-MAIN: "<gradient:#FF5555:#FFAA00><bold>Mantenimiento</bold></gradient>"
+    TITLE-MAIN: "&e&l<bold>Mantenimiento</bold>"
     TITLE-SUB: "<gray>Empieza en </gray><aqua><bold><time></bold></aqua>"
     CHAT: "<prefix>&eMantenimiento<where> &een &f<time>&e."
     STARTED: "<prefix>&cEl mantenimiento está activo<where>&c."
@@ -366,48 +366,52 @@ STREAM:
 ANNOUNCEMENTS:
   DEFAULT:
     - |2
-
-      <center><gradient:#FF5F6D:#FFC371>&l✦ AYUDA ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lAYUDA</center>
 
       <center>&f¿Tienes una duda o un problema?</center>
       <center>&7Escribe &e/request &7y el staff te ayudará.</center>
 
       <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Abrir Discord'>&b&nsi no hay nadie, te leemos en Discord</hover></click> &8«</center>
+      <center>&7&m-----------------------------</center>
     - |2
-
-      <center><gradient:#5865F2:#00D2FF>&l✦ DISCORD ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lDISCORD</center>
 
       <center>&f¡Únete a nuestra comunidad!</center>
       <center>&7Noticias, eventos, sorteos y soporte.</center>
 
       <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Abrir Discord'>&b&ndiscord.gg/royalctw</hover></click> &8«</center>
+      <center>&7&m-----------------------------</center>
     - |2
-
-      <center><gradient:#F7971E:#FFD200>&l✦ TIENDA ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lTIENDA</center>
 
       <center>&fApoya a la network y consigue</center>
       <center>&7rangos, cosméticos y mucho más.</center>
 
       <center>&8» <click:open_url:'https://store.royalctw.net'><hover:show_text:'Abrir la tienda'>&6&nstore.royalctw.net</hover></click> &8«</center>
+      <center>&7&m-----------------------------</center>
   LOBBY:
     - |2
-
-      <center><gradient:#43E97B:#38F9D7>&l✦ ¡BIENVENIDO! ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&l¡BIENVENIDO!</center>
 
       <center>&fElige una modalidad en el menú</center>
-      <center>&7o usa &b/server &7para ir a jugar.</center>
+      <center>&7o usa &e/server &7para ir a jugar.</center>
 
       <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Abrir Discord'>&b&ndiscord.gg/royalctw</hover></click> &8«</center>
+      <center>&7&m-----------------------------</center>
   CTW:
     - |2
-
-      <center><gradient:#FA709A:#FEE140>&l✦ CAPTURE THE WOOL ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lCAPTURE THE WOOL</center>
 
       <center>&fJuega en equipo y roba la lana rival.</center>
       <center>&7¿Un tramposo? Usa &c/report &7y lo revisamos.</center>
 
       <center>&8» <click:open_url:'https://store.royalctw.net'><hover:show_text:'Abrir la tienda'>&6&nstore.royalctw.net</hover></click> &8«</center>
-
+      <center>&7&m-----------------------------</center>
 # — REPORT ——————————————————————
 REPORT:
   USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/report <jugador> <motivo...> &7» &bReportar a un jugador."
@@ -620,7 +624,7 @@ DONATIONS:
 ANNOUNCE:
   USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/announce [servidor|all] <título> | <subtítulo>"
   SENT: "<prefix>&aAnuncio enviado a &f<target> &7(&f<count> &7jugadores)."
-  TITLE-MODERN: "<gradient:#FFAA00:#FFD700><bold><text></bold></gradient>"
+  TITLE-MODERN: "&e&l<bold><text></bold>"
   SUBTITLE-MODERN: "<white><text></white>"
   TITLE-LEGACY: "&6&l<text>"
   SUBTITLE-LEGACY: "&f<text>"
@@ -636,7 +640,7 @@ ALERT:
   SENT: "<prefix>&aAlerta enviada a &f<count> &ajugadores."
   BROADCAST-MODERN:
     - "&7&m------------------------------------------&r"
-    - "<gradient:#00B0E5:#00E7F4><bold>ALERTA</bold></gradient>"
+    - "&e&l<bold>ALERTA</bold>"
     - "&f<message>"
     - "&7&m------------------------------------------&r"
   BROADCAST-LEGACY:

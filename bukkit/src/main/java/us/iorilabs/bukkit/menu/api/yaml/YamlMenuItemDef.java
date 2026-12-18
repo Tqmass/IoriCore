@@ -153,7 +153,7 @@ public final class YamlMenuItemDef {
         copy.slots(slots);
         copy.material(YamlPlaceholders.apply(material, null, values));
         copy.materialFallback(YamlPlaceholders.apply(materialFallback, null, values));
-        copy.data(data);
+        copy.data(entryData(values, data));
         copy.customModelData(customModelData);
         copy.amount(amount);
         copy.name(name);
@@ -213,5 +213,15 @@ public final class YamlMenuItemDef {
 
     public String materialKey() {
         return material == null ? "STONE" : material.trim().toUpperCase(Locale.ROOT);
+    }
+
+    private static short entryData(Map<String, String> values, short fallback) {
+        String raw = values == null ? null : values.get("item-data");
+        if (raw == null || raw.isEmpty()) return fallback;
+        try {
+            return Short.parseShort(raw);
+        } catch (NumberFormatException ex) {
+            return fallback;
+        }
     }
 }

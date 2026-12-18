@@ -218,6 +218,9 @@ COMMAND-WHITELIST:
         - tags
         - gender
         - welcome
+        - joineffects
+        - joineffect
+        - efectos
         - bienvenida
         - bienvenido
         - settings

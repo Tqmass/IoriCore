@@ -1,9 +1,9 @@
 # *************************************
 # *     IoriCore | Punish reasons     *
 # *************************************
-# ~ Catálogo de motivos que aparecen en el menú /punish.
+# ~ Todo lo de sancionar desde menús: ajustes de /punish y catálogo de motivos.
 # ~ Cada bloque de primer nivel (WARN, MUTE, BAN...) es una categoría con su lista de motivos.
-# ~ El historial de sanciones aplicadas NO está aquí: se guarda en data/punishments.yml.
+# ~ El historial de sanciones aplicadas NO está aquí: va a la base de datos o a data/server/punishments.yml.
 # ~ Aplica cambios con /ioricore reload.
 
 # ────────────────────────────
@@ -28,6 +28,34 @@
 
 # ~ Versión del formato del archivo. La gestiona el plugin (hace copia .bak al actualizar): no tocar.
 CONFIG-VERSION: 1
+
+# ────────────────────────────
+# MENUS
+# ────────────────────────────
+# ~ Ids de los menús (carpeta menus/) que usa /punish.
+MENUS:
+  # ~ Menú que se abre con /punish <jugador>.
+  MAIN: punish
+  # ~ Menú que lista los motivos de una categoría.
+  REASONS: punish-reasons
+
+# ────────────────────────────
+# STAFF-INSPECT
+# ────────────────────────────
+# ~ Comandos que se ejecutan al pulsar Ban / Mute / Warn en el panel de staff.
+# ~ Vacío = no se ejecuta nada; el staff solo recibe un mensaje de ayuda.
+# ~ Secciones válidas: BAN, MUTE, WARN. Cada una admite dos listas:
+#   · CONSOLE → comandos que ejecuta la consola
+#   · PLAYER  → comandos que ejecuta el propio staff
+# ~ Placeholders: {player} {target} {staff}
+# ~ Ejemplo:
+#   STAFF-INSPECT:
+#     BAN:
+#       CONSOLE: []
+#       PLAYER: ["punish {player}"]
+STAFF-INSPECT: {}
+
+# ────────────────────────────
 
 # ────────────────────────────
 # WARN

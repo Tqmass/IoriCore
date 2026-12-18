@@ -35,13 +35,13 @@ SOUND:
 
 FILLER:
   MATERIAL: STAINED_GLASS_PANE
-  DATA: 7
+  DATA: 15
   NAME: " "
   GLOW: false
 
 ACCENT-FILLER:
   MATERIAL: STAINED_GLASS_PANE
-  DATA: 3
+  DATA: 15
   NAME: " "
   GLOW: false
   SLOTS: [0, 8, 45, 53]
@@ -57,7 +57,17 @@ DYNAMIC:
     ACTIONS:
       ANY: ["[internal] coinshop.open-confirm {id}"]
 
+PAGINATION:
+  PREV: 48
+  NEXT: 50
+
 ITEMS:
+  PREV:
+    MATERIAL: ARROW
+    NAME-KEY: GENERAL.MENU-PREV
+  NEXT:
+    MATERIAL: ARROW
+    NAME-KEY: GENERAL.MENU-NEXT
   BACK:
     SLOT: 49
     MATERIAL: ARROW

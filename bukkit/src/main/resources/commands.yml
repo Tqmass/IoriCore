@@ -70,7 +70,7 @@ COMMANDS:
   # — /joineffects —————————————————————
   JOINEFFECTS:
     ENABLED: true
-    ALIASES: [joineffect]
+    ALIASES: [joineffect, efectos]
 
   # — /banip ———————————————————————————
   BANIP:
