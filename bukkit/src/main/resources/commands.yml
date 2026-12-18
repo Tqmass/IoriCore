@@ -62,6 +62,11 @@ COMMANDS:
     ENABLED: true
     ALIASES: [tempban]
 
+  # — /welcome ————————————————————————
+  WELCOME:
+    ENABLED: true
+    ALIASES: [bienvenida, bienvenido]
+
   # — /joineffects —————————————————————
   JOINEFFECTS:
     ENABLED: true

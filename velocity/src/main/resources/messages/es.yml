@@ -2,7 +2,7 @@
 # *   IoriProxy | Messages Modern ES  *
 # *   1.16+                  *
 # *************************************
-PREFIX: "&8(&bProxy&8) &8&l• &r"
+PREFIX: "&e[!]&r "
 
 # ── GENERAL ──
 GENERAL:
@@ -27,41 +27,41 @@ GENERAL:
     PAGES:
       1:
         - "&b&lPara moverse"
-        - "&8• &f/hub &7- &eVolver al lobby."
-        - "&8• &f/servers &7- &eVer los servidores."
-        - "&8• &f/find <jugador> &7- &eEn qué servidor está."
-        - "&8• &f/goto <jugador> &7- &eIr a su servidor."
-        - "&8• &f/send <jugador> <servidor> &7- &eEnviar a alguien."
-        - "&8• &f/glist &7- &eJugadores por servidor."
+        - "&f/hub &7» &bVolver al lobby."
+        - "&f/servers &7» &bVer los servidores."
+        - "&f/find <jugador> &7» &bEn qué servidor está."
+        - "&f/goto <jugador> &7» &bIr a su servidor."
+        - "&f/send <jugador> <servidor> &7» &bEnviar a alguien."
+        - "&f/glist &7» &bJugadores por servidor."
         - ""
         - "&b&lAdministración"
-        - "&8• &f/maintenance &7- &eMantenimiento."
-        - "&8• &f/ioriproxy reload &7- &eRecargar la configuración."
-        - "&8• &f/ioriproxy info &7- &eVersión del plugin."
+        - "&f/maintenance &7» &bMantenimiento."
+        - "&f/ioriproxy reload &7» &bRecargar la configuración."
+        - "&f/ioriproxy info &7» &bVersión del plugin."
       2:
         - "&b&lStaff"
-        - "&8• &f/staffchat [mensaje] &7- &eChat del staff. &8(/sc)"
-        - "&8• &f/adminchat [mensaje] &7- &eChat de administradores. &8(/ac)"
-        - "&8• &f/stafflist &7- &eStaff conectado."
-        - "&8• &f/reports &7- &eVer los reportes abiertos."
-        - "&8• &f/seen <jugador> &7- &eFicha del jugador."
-        - "&8• &f/alts <jugador> &7- &eSus otras cuentas."
-        - "&8• &f/blacklist <jugador> &7- &eVetarlo de la network."
-        - "&8• &f/transfer <origen> <destino> &7- &ePasar los datos a otra cuenta."
+        - "&f/staffchat [mensaje] &7» &bChat del staff. &8(/sc)"
+        - "&f/adminchat [mensaje] &7» &bChat de administradores. &8(/ac)"
+        - "&f/stafflist &7» &bStaff conectado."
+        - "&f/reports &7» &bVer los reportes abiertos."
+        - "&f/seen <jugador> &7» &bFicha del jugador."
+        - "&f/alts <jugador> &7» &bSus otras cuentas."
+        - "&f/blacklist <jugador> &7» &bVetarlo de la network."
+        - "&f/transfer <origen> <destino> &7» &bPasar los datos a otra cuenta."
       3:
         - "&b&lJugadores"
-        - "&8• &f/friend &7- &eAmigos."
-        - "&8• &f/report <jugador> <motivo> &7- &eReportar."
-        - "&8• &f/request <mensaje> &7- &ePedir ayuda al staff."
-        - "&8• &f/playtime &7- &eTiempo jugado."
-        - "&8• &f/ping &7- &ePing."
+        - "&f/friend &7» &bAmigos."
+        - "&f/report <jugador> <motivo> &7» &bReportar."
+        - "&f/request <mensaje> &7» &bPedir ayuda al staff."
+        - "&f/playtime &7» &bTiempo jugado."
+        - "&f/ping &7» &bPing."
         - ""
         - "&b&lAvisos"
-        - "&8• &f/alert <mensaje> &7- &eAviso a toda la network."
-        - "&8• &f/announce &7- &eTítulo en pantalla."
-        - "&8• &f/stream <url> &7- &eAnunciar un directo o vídeo."
-        - "&8• &f/donation &7- &eAnunciar una compra."
-        - "&8• &f/analytics &7- &eEstadísticas."
+        - "&f/alert <mensaje> &7» &bAviso a toda la network."
+        - "&f/announce &7» &bTítulo en pantalla."
+        - "&f/stream <url> &7» &bAnunciar un directo o vídeo."
+        - "&f/donation &7» &bAnunciar una compra."
+        - "&f/analytics &7» &bEstadísticas."
 
 # ── ALERTS ──
 ALERTS:
@@ -81,11 +81,11 @@ ALERTS:
 TRANSFER:
   SEND-USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/send <servidor> &7- &eIr a un servidor."
-    - "&8• &f/send <jugador> <servidor> &7- &eEnviar a un jugador."
+    - "&f/send <servidor> &7» &bIr a un servidor."
+    - "&f/send <jugador> <servidor> &7» &bEnviar a un jugador."
     - "&7&m------------------------------------------&r"
-  GOTO-USAGE: "&8• &f/goto <jugador> &7- &eIr al servidor del jugador."
-  FIND-USAGE: "&8• &f/find <jugador> &7- &eBuscar en qué servidor está."
+  GOTO-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/goto <jugador> &7» &bIr al servidor del jugador."
+  FIND-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/find <jugador> &7» &bBuscar en qué servidor está."
   SENT-SELF: "<prefix>&aConectando a &f<server>&a..."
   SENT-OTHER: "<prefix>&aHas enviado a &f<player> &aa &f<server>&a."
   SENT-BY:
@@ -130,19 +130,19 @@ MAINTENANCE:
   USAGE:
     - "&7&m------------------------------------------&r"
     - "&b&lMantenimiento"
-    - "&8• &f/maintenance on [duración] &7- &eCerrar toda la network."
-    - "&8• &f/maintenance off &7- &eAbrirla."
-    - "&8• &f/maintenance <servidor> [duración|off] &7- &eCerrar o abrir un solo servidor."
-    - "&8• &f/maintenance [servidor] countdown <tiempo> &7- &eCerrar con cuenta atrás."
-    - "&8• &f/maintenance list &7- &eVer qué está cerrado."
-    - "&8• &f/maintenance whitelist add|remove <jugador> &7- &eQuién puede entrar."
-    - "&8• &f/maintenance whitelist list &7- &eVer quién puede entrar."
+    - "&f/maintenance on [duración] &7» &bCerrar toda la network."
+    - "&f/maintenance off &7» &bAbrirla."
+    - "&f/maintenance <servidor> [duración|off] &7» &bCerrar o abrir un solo servidor."
+    - "&f/maintenance [servidor] countdown <tiempo> &7» &bCerrar con cuenta atrás."
+    - "&f/maintenance list &7» &bVer qué está cerrado."
+    - "&f/maintenance whitelist add|remove <jugador> &7» &bQuién puede entrar."
+    - "&f/maintenance whitelist list &7» &bVer quién puede entrar."
     - "&8• &7Duración: &f30m&7, &f2h&7, &f1d"
     - "&7&m------------------------------------------&r"
   ENABLED: "<prefix>&aMantenimiento activado<where>&a."
   COUNTDOWN-SCHEDULED: "<prefix>&eCuenta atrás de &f<time>&e. Después, mantenimiento<where>&e."
   INVALID-DURATION: "<prefix>&cDuración inválida. Usa 15s, 5m, 2h, 1d."
-  WHITELIST-USAGE: "&8• &f/maintenance whitelist add|remove|list [jugador]"
+  WHITELIST-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/maintenance whitelist add|remove|list [jugador]"
   WHITELIST-ADDED:
     - "&7&m------------------------------------------&r"
     - "&aWhitelist &7» &f+ <entry>"
@@ -176,8 +176,8 @@ MAINTENANCE:
 
 # — BLACKLIST ———————————————————
 BLACKLIST:
-  USAGE: "&8• &f/blacklist <jugador> [-s] [motivo]"
-  UN-USAGE: "&8• &f/unblacklist <jugador> [-s] [motivo]"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/blacklist <jugador> [-s] [motivo]"
+  UN-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/unblacklist <jugador> [-s] [motivo]"
   ADDED: "<prefix>&cBlacklist &7» &f<player> &8(&7<reason>&8)"
   REMOVED: "<prefix>&aUnblacklist &7» &f<player>"
   DENY:
@@ -220,10 +220,10 @@ MOTD:
 STAFF-AUTH:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/staffauth &7- &ePedir otro mensaje de Discord."
-    - "&8• &f/staffauth login <contraseña> &7- &eConfirmar con tu contraseña."
-    - "&8• &f/staffauth password <actual> <nueva> &7- &eCambiar tu contraseña."
-    - "&8• &f/staffauth logout &7- &eOlvidar las IP confirmadas."
+    - "&f/staffauth &7» &bPedir otro mensaje de Discord."
+    - "&f/staffauth login <contraseña> &7» &bConfirmar con tu contraseña."
+    - "&f/staffauth password <actual> <nueva> &7» &bCambiar tu contraseña."
+    - "&f/staffauth logout &7» &bOlvidar las IP confirmadas."
     - "&7&m------------------------------------------&r"
   VERIFIED: "<prefix>&aIdentidad confirmada. ¡Bienvenido!"
   ALREADY: "<prefix>&aYa has confirmado tu identidad."
@@ -273,11 +273,11 @@ STAFF-AUTH:
 STAFFREG:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/staffreg create <nick> <contraseña> &7- &eCrear una cuenta de staff."
-    - "&8• &f/staffreg reset <nick> <contraseña> &7- &ePoner una contraseña temporal."
-    - "&8• &f/staffreg lock <nick> &7- &eBloquear la cuenta."
-    - "&8• &f/staffreg unlock <nick> &7- &eDesbloquear la cuenta."
-    - "&8• &f/staffreg info <nick> &7- &eVer el estado de la cuenta."
+    - "&f/staffreg create <nick> <contraseña> &7» &bCrear una cuenta de staff."
+    - "&f/staffreg reset <nick> <contraseña> &7» &bPoner una contraseña temporal."
+    - "&f/staffreg lock <nick> &7» &bBloquear la cuenta."
+    - "&f/staffreg unlock <nick> &7» &bDesbloquear la cuenta."
+    - "&f/staffreg info <nick> &7» &bVer el estado de la cuenta."
     - "&7&m------------------------------------------&r"
   INFO:
     - "&7&m------------------------------------------&r"
@@ -315,7 +315,7 @@ STAFFCHAT:
   FORMAT-DISCORD: "&8[&dSC&8] &5DISCORD &e<player> &8» &f<message>"
   TOGGLE-ON: "<prefix>&aStaffChat activado. &7Escribe en el chat normal para enviar."
   TOGGLE-OFF: "<prefix>&cStaffChat desactivado."
-  USAGE: "&8• &f/sc &7- &eToggle. &8• &f/sc <msg> &7- &eEnviar."
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/sc &7» &bToggle. &f/sc <msg> &7» &bEnviar."
 
 # — ADMINCHAT ———————————————————
 ADMINCHAT:
@@ -323,13 +323,13 @@ ADMINCHAT:
   FORMAT-PLAIN: "&c[AC] &c<player> &7(<server>) &8» &f<message>"
   TOGGLE-ON: "<prefix>&aAdminChat activado. &7Escribe en el chat normal para enviar."
   TOGGLE-OFF: "<prefix>&cAdminChat desactivado."
-  USAGE: "&8• &f/ac &7- &eToggle. &8• &f/ac <msg> &7- &eEnviar / solicitar."
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/ac &7» &bToggle. &f/ac <msg> &7» &bEnviar / solicitar."
   REQUEST-ALERT: "&c[AC] &eSolicitud &8• &f<player> &7(<server>) &8» &f<message>"
   REQUEST-SENT: "<prefix>&aTu solicitud fue enviada al staff."
 
 # — STREAM ——————————————————————
 STREAM:
-  USAGE: "&8• &f/stream <url> &7- &eAnunciar un directo. &8(/video)"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/stream <url> &7» &bAnunciar un directo. &8(/video)"
   INVALID-URL: "<prefix>&cURL no permitida. Solo &fYouTube&c, &fTwitch &co &fKick&c."
   COOLDOWN: "<prefix>&cEspera &f<seconds>s &cantes de anunciar otro directo."
   CLICK-VIDEO: "&a[ Clic para ver el vídeo ]"
@@ -410,8 +410,8 @@ ANNOUNCEMENTS:
 
 # — REPORT ——————————————————————
 REPORT:
-  USAGE: "&8• &f/report <jugador> <motivo...> &7- &eReportar a un jugador."
-  TOGGLE-USAGE: "&8• &f/report toggle title &7- &eActivar/desactivar título de reportes."
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/report <jugador> <motivo...> &7» &bReportar a un jugador."
+  TOGGLE-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/report toggle title &7» &bActivar/desactivar título de reportes."
   COOLDOWN: "<prefix>&cEspera &f<seconds>s &cantes de reportar de nuevo."
   SENT: "<prefix>&aReporte enviado contra &f<target>&a."
   SELF: "<prefix>&cNo puedes reportarte a ti mismo."
@@ -434,10 +434,10 @@ REPORT:
   REASONS-HEADER: "&bMotivos de reporte"
   REPORTS-USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/reports list &7- &eVer pendientes."
-    - "&8• &f/reports resolve <id> &7- &eResolver."
+    - "&f/reports list &7» &bVer pendientes."
+    - "&f/reports resolve <id> &7» &bResolver."
     - "&7&m------------------------------------------&r"
-  RESOLVE-USAGE: "&8• &f/reports resolve <id>"
+  RESOLVE-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/reports resolve <id>"
   TITLE-MAIN: "&6&l&nNEW REPORT"
   TITLE-SUB: "&f<target> &7por &d<reason> &7en &d<server>"
   TITLE-MUTED: "<prefix>&7Títulos de reportes &cdesactivados&7."
@@ -445,14 +445,14 @@ REPORT:
 
 # — HELPOP ——————————————————————
 HELPOP:
-  USAGE: "&8• &f/request <mensaje> &7- &eSolicitar un staff en la network."
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/request <mensaje> &7» &bSolicitar un staff en la network."
   SENT: "<prefix>&aSolicitud &f#<id> &aenviada al staff."
   NOTIFY-TITLE: "&8(&cSoporte&8) &f#<id> &8• &b<player> &7@ &f<server>"
   NOTIFY: "&8(&cSoporte&8) &f<player> &8• &c<message> &a[RESPONDER] &b[IR]"
-  REPLY-USAGE: "&8• &f/request reply <id> <mensaje>"
+  REPLY-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/request reply <id> <mensaje>"
   REPLIED: "&8(&cSoporte&8) &f<staff> &8• &7<message>"
   REPLIED-STAFF: "<prefix>&aRespuesta enviada al ticket &f#<id>&a."
-  MOVE-USAGE: "&8• &f/request move <id>"
+  MOVE-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/request move <id>"
   MOVED: "<prefix>&aConectando al jugador del ticket &f#<id>&a..."
   COOLDOWN: "<prefix>&cEspera &f<seconds>s &cantes de otra solicitud."
   NOT-FOUND: "<prefix>&cTicket no encontrado: &f<id>"
@@ -464,7 +464,7 @@ HELPOP:
 
 # — PLAYTIME ————————————————————
 PLAYTIME:
-  USAGE: "&8• &f/playtime [jugador]"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/playtime [jugador]"
   RESULT-HEADER:
     - "&7&m------------------------------------------&r"
     - "&b&lTiempo jugado"
@@ -500,33 +500,33 @@ ANALYTICS:
 
 # — PING ————————————————————————
 PING:
-  USAGE: "&8• &f/ping [jugador]"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/ping [jugador]"
   RESULT: "<prefix>&7× &b<player>&7: &f<ping>ms"
   REMOTE: "<prefix>&7× &b<player> &7@ &f<server>"
 
 # — FRIENDS —————————————————————
 FRIENDS:
-  USAGE: "&8• &f/friend help"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/friend help"
   HELP:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/friend add <jugador> &7- &eEnviar solicitud."
-    - "&8• &f/friend accept <jugador> &7- &eAceptar solicitud."
-    - "&8• &f/friend deny <jugador> &7- &eDenegar solicitud."
-    - "&8• &f/friend request cancel <jugador> &7- &eCancelar solicitud enviada."
-    - "&8• &f/friend requests &7- &eVer solicitudes entrantes."
-    - "&8• &f/friend remove <jugador> &7- &eEliminar amigo."
-    - "&8• &f/friend list &7- &eMostrar lista de amigos."
-    - "&8• &f/friend msg <jugador> <msg> &7- &eMensaje privado."
-    - "&8• &f/friend broadcast <msg> &7- &eMensaje a amigos."
+    - "&f/friend add <jugador> &7» &bEnviar solicitud."
+    - "&f/friend accept <jugador> &7» &bAceptar solicitud."
+    - "&f/friend deny <jugador> &7» &bDenegar solicitud."
+    - "&f/friend request cancel <jugador> &7» &bCancelar solicitud enviada."
+    - "&f/friend requests &7» &bVer solicitudes entrantes."
+    - "&f/friend remove <jugador> &7» &bEliminar amigo."
+    - "&f/friend list &7» &bMostrar lista de amigos."
+    - "&f/friend msg <jugador> <msg> &7» &bMensaje privado."
+    - "&f/friend broadcast <msg> &7» &bMensaje a amigos."
     - "&7&m------------------------------------------&r"
-  USAGE-ADD: "&8• &f/friend add <jugador>"
-  USAGE-ACCEPT: "&8• &f/friend accept <jugador>"
-  USAGE-DENY: "&8• &f/friend deny <jugador>"
-  USAGE-REMOVE: "&8• &f/friend remove <jugador> [confirm]"
-  USAGE-REQUEST: "&8• &f/friend request cancel <jugador>"
-  USAGE-REQUEST-CANCEL: "&8• &f/friend request cancel <jugador>"
-  MSG-USAGE: "&8• &f/friend msg <jugador> <mensaje>"
-  BROADCAST-USAGE: "&8• &f/friend broadcast <mensaje>"
+  USAGE-ADD: "<prefix>&c¡Uso incorrecto!, usa: &6/friend add <jugador>"
+  USAGE-ACCEPT: "<prefix>&c¡Uso incorrecto!, usa: &6/friend accept <jugador>"
+  USAGE-DENY: "<prefix>&c¡Uso incorrecto!, usa: &6/friend deny <jugador>"
+  USAGE-REMOVE: "<prefix>&c¡Uso incorrecto!, usa: &6/friend remove <jugador> [confirm]"
+  USAGE-REQUEST: "<prefix>&c¡Uso incorrecto!, usa: &6/friend request cancel <jugador>"
+  USAGE-REQUEST-CANCEL: "<prefix>&c¡Uso incorrecto!, usa: &6/friend request cancel <jugador>"
+  MSG-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/friend msg <jugador> <mensaje>"
+  BROADCAST-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/friend broadcast <mensaje>"
   REQUEST-SENT: "<prefix>&aSolicitud enviada a &f<player>&a."
   REQUEST-CANCELLED: "<prefix>&7Cancelaste la solicitud a &f<player>&7."
   REQUEST-RECEIVED: "<prefix>&e<player> &7te envió una solicitud de amistad."
@@ -586,9 +586,9 @@ FRIENDS:
 DONATIONS:
   GGWAVE-STARTED: "<prefix>&aOla GG iniciada."
   USAGE:
-    - "&8• &f/donation announce <jugador> <modalidad> <precio> <paquete> &7- &eAnunciar una compra y sumarla a la meta."
-    - "&8• &f/donation test <jugador> <paquete> <precio> &7- &eVer cómo queda el anuncio."
-    - "&8• &f/donation goal &7- &eVer la meta."
+    - "&f/donation announce <jugador> <modalidad> <precio> <paquete> &7» &bAnunciar una compra y sumarla a la meta."
+    - "&f/donation test <jugador> <paquete> <precio> &7» &bVer cómo queda el anuncio."
+    - "&f/donation goal &7» &bVer la meta."
   ANNOUNCE-OK: "<prefix>&aCompra de &f<player>&a enviada."
   GOAL: "<prefix>&fMeta: &a<collected>$ &7/ &f<meta>$"
   TEST-OK: "<prefix>&aDonación de prueba para &f<player>&a."
@@ -618,7 +618,7 @@ DONATIONS:
 
 # — ANNOUNCE ————————————————————
 ANNOUNCE:
-  USAGE: "&8• &f/announce [servidor|all] <título> | <subtítulo>"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/announce [servidor|all] <título> | <subtítulo>"
   SENT: "<prefix>&aAnuncio enviado a &f<target> &7(&f<count> &7jugadores)."
   TITLE-MODERN: "<gradient:#FFAA00:#FFD700><bold><text></bold></gradient>"
   SUBTITLE-MODERN: "<white><text></white>"
@@ -632,7 +632,7 @@ ANNOUNCE:
 
 # — ALERT ———————————————————————
 ALERT:
-  USAGE: "&8• &f/alert <mensaje>"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/alert <mensaje>"
   SENT: "<prefix>&aAlerta enviada a &f<count> &ajugadores."
   BROADCAST-MODERN:
     - "&7&m------------------------------------------&r"
@@ -656,7 +656,7 @@ GLIST:
 
 # — SEEN ————————————————————————
 SEEN:
-  USAGE: "&8• &f/seen <jugador> &7- &eInfo del jugador. &8(/inspect /info)"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/seen <jugador> &7» &bInfo del jugador. &8(/inspect /info)"
   HEADER:
     - "&7&m------------------------------------------&r"
     - "&b&lFicha &8• &f<player>"
@@ -686,7 +686,7 @@ SEEN:
 
 # — ALTS ————————————————————————
 ALTS:
-  USAGE: "&8• &f/alts <jugador> &7- &eVer multicuentas vinculadas por IP."
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/alts <jugador> &7» &bVer multicuentas vinculadas por IP."
   HEADER:
     - "&7&m------------------------------------------&r"
     - "&bAlts &8• &f<player> &7(<count>)"
@@ -700,13 +700,13 @@ ALTS:
 
 # — ACCOUNT-TRANSFER ————————————
 ACCOUNT-TRANSFER:
-  USAGE: "&8• &f/transfer <origen> <destino> &7- &eMigrar amigos, playtime, whitelist e IPs."
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/transfer <origen> <destino> &7» &bMigrar amigos, playtime, whitelist e IPs."
   SELF: "<prefix>&cNo puedes transferir una cuenta a sí misma."
   SUCCESS: "<prefix>&aTransferido &f<from> &a→ &f<to>&a."
 
 # — PROFILE —————————————————————
 PROFILE:
-  USAGE: "&8• &f/profile [jugador] &7- &eVer perfil de red."
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/profile [jugador] &7» &bVer perfil de red."
   LINES:
     - "&7&m------------------------------------------&r"
     - "&b&lPerfil &8• &f<player>"

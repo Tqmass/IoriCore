@@ -217,6 +217,9 @@ COMMAND-WHITELIST:
         - tag
         - tags
         - gender
+        - welcome
+        - bienvenida
+        - bienvenido
         - settings
         - scoreboard
         # ~ De CTW

@@ -9,6 +9,7 @@ import org.bukkit.event.HandlerList;
 import us.iorilabs.api.messaging.PlayerProfilePayload;
 import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
+import us.iorilabs.bukkit.commands.BukkitCommandBridge;
 import us.iorilabs.bukkit.modules.CoreModule;
 
 @Getter
@@ -41,7 +42,12 @@ public final class AccountBrandModule implements CoreModule {
         boolean geyser = plugin.settings().getBoolean("ACCOUNT-BRAND.HOOKS.GEYSER", true);
         boolean nLogin = plugin.settings().getBoolean("ACCOUNT-BRAND.HOOKS.NLOGIN", true);
         service = new AccountBrandService(plugin, geyser, nLogin);
-        listener = new AccountBrandListener(plugin, service);
+        WelcomeService welcome = new WelcomeService(
+            plugin,
+            plugin.settings().getInt("ACCOUNT-BRAND.WELCOME-SECONDS", 120) * 1000L
+        );
+        listener = new AccountBrandListener(plugin, service, welcome);
+        BukkitCommandBridge.register(plugin, new WelcomeCommand(plugin, welcome));
         Bukkit.getPluginManager().registerEvents(listener, plugin);
         announcer = listener::announce;
         plugin.arrivals().subscribe(announcer);

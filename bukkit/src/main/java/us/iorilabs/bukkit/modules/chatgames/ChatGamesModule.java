@@ -36,7 +36,7 @@ public final class ChatGamesModule implements CoreModule {
 
     @Override
     public void enable() {
-        us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "data/chatgames.yml");
+        us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "chat-games.yml");
         service = new ChatGamesService(plugin);
         service.load();
         service.startScheduler();

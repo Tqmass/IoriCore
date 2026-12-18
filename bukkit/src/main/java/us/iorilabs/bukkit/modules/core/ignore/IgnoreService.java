@@ -30,7 +30,7 @@ public final class IgnoreService {
 
     public IgnoreService(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        this.file = StoragePaths.core(plugin, "ignore.yml");
+        this.file = StoragePaths.server(plugin, "ignore.yml");
         load();
     }
 

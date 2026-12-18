@@ -22,8 +22,6 @@ import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.modules.CoreModule;
-import us.iorilabs.bukkit.modules.chatlogs.ChatLogService;
-import us.iorilabs.bukkit.modules.chatlogs.ChatLogsModule;
 import us.iorilabs.bukkit.modules.gender.GenderModule;
 import us.iorilabs.bukkit.modules.gender.GenderService;
 import us.iorilabs.bukkit.modules.tags.Tag;
@@ -71,7 +69,6 @@ public final class ChatFormatService {
         }
 
         Bukkit.getConsoleSender().sendMessage(format(sender, playerText, Integer.MAX_VALUE));
-        logChat(sender, message);
     }
 
     public String format(Player sender, String playerText, int protocol) {
@@ -181,14 +178,6 @@ public final class ChatFormatService {
         } catch (IllegalArgumentException ignored) {
             return null;
         }
-    }
-
-    private void logChat(Player sender, String message) {
-        if (plugin.modules() == null) return;
-        CoreModule module = plugin.modules().get(ModuleId.CHAT_LOGS);
-        if (!(module instanceof ChatLogsModule) || !module.enabled()) return;
-        ChatLogService logs = ((ChatLogsModule) module).service();
-        if (logs != null) logs.logChat(sender, ChatColor.stripColor(message));
     }
 
     private ConfigurationSection pickFormat(ConfigurationSection root, Player sender) {

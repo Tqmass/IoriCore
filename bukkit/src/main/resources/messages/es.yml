@@ -1,9 +1,9 @@
 # *************************************
 # *     IoriCore | Messages ES        *
 # *************************************
-PREFIX: "&8[&bIoriCore&8]&r "
+PREFIX: "&e[!]&r "
 # PREFIX global arriba. Por módulo opcional:
-# PUNISHMENTS.PREFIX: "&8(&6&lSANCIONES&8) &8· &r"  # vacío = usa PREFIX global
+# PUNISHMENTS.PREFIX: "&c&lSANCIONES &8» &r"  # vacío = usa PREFIX global
 # STAFF-MODE.PREFIX / STAFF-AUTH.PREFIX — igual
 
 # — GENERAL —————————————————————
@@ -22,11 +22,11 @@ GENERAL:
 WHITELIST:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/whitelist &7- &eListar jugadores."
-    - "&8• &f/whitelist list &7- &eListar jugadores."
-    - "&8• &f/whitelist add <jugador> &7- &eAñadir."
-    - "&8• &f/whitelist remove <jugador> &7- &eQuitar."
-    - "&8• &f/whitelist on|off &7- &eActivar / desactivar."
+    - "&f/whitelist &7» &bListar jugadores."
+    - "&f/whitelist list &7» &bListar jugadores."
+    - "&f/whitelist add <jugador> &7» &bAñadir."
+    - "&f/whitelist remove <jugador> &7» &bQuitar."
+    - "&f/whitelist on|off &7» &bActivar / desactivar."
     - "&7&m------------------------------------------&r"
   STATUS: "<prefix>&7Whitelist &f<status> &8· &f<count> &7jugadores."
   LIST: "<prefix>&7Lista: &f<players>"
@@ -43,9 +43,9 @@ WHITELIST:
 CORE:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/ioricore reload &7- &eRecarga configs, mensajes y módulos."
-    - "&8• &f/ioricore version &7- &eMuestra la versión del plugin y servidor."
-    - "&8• &f/ioricore modules &7- &eLista los módulos y su estado."
+    - "&f/ioricore reload &7» &bRecarga configs, mensajes y módulos."
+    - "&f/ioricore version &7» &bMuestra la versión del plugin y servidor."
+    - "&f/ioricore modules &7» &bLista los módulos y su estado."
     - "&7&m------------------------------------------&r"
   RELOADING: "<prefix>&7Recargando IoriCore..."
   RELOADED: "<prefix>&aRecargado en &f<time>ms &7(&f<modules> &7módulos)."
@@ -65,17 +65,17 @@ CORE:
 RANKS:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/ranks &7- &eAbrir lista de rangos."
-    - "&8• &f/rank create <nombre> [peso] &7- &eCrear un rango."
-    - "&8• &f/rank delete <rango> &7- &eBorrar un rango."
-    - "&8• &f/rank info <rango> &7- &eVer detalles."
-    - "&8• &f/rank setprefix|setsuffix|setcolor|setweight|setdisplay <rango> <valor>"
-    - "&8• &f/rank addperm|delperm <rango> <perm> &7- &eEditar permisos."
-    - "&8• &f/rank addparent|delparent <rango> <padre> &7- &eEditar padres."
-    - "&8• &f/rank flag <rango> <flag> [true|false]"
-    - "&8• &f/grant <jugador> <rango> [duración|perm] [motivo]"
-    - "&8• &f/ungrant <jugador> <rango> [motivo]"
-    - "&8• &f/grants <jugador>"
+    - "&f/ranks &7» &bAbrir lista de rangos."
+    - "&f/rank create <nombre> [peso] &7» &bCrear un rango."
+    - "&f/rank delete <rango> &7» &bBorrar un rango."
+    - "&f/rank info <rango> &7» &bVer detalles."
+    - "&f/rank setprefix|setsuffix|setcolor|setweight|setdisplay <rango> <valor>"
+    - "&f/rank addperm|delperm <rango> <perm> &7» &bEditar permisos."
+    - "&f/rank addparent|delparent <rango> <padre> &7» &bEditar padres."
+    - "&f/rank flag <rango> <flag> [true|false]"
+    - "&f/grant <jugador> <rango> [duración|perm] [motivo]"
+    - "&f/ungrant <jugador> <rango> [motivo]"
+    - "&f/grants <jugador>"
     - "&7&m------------------------------------------&r"
   OK: "<prefix>&aListo."
   FAILED: "<prefix>&cOperación fallida."
@@ -91,24 +91,24 @@ RANKS:
   DEFAULT-PROTECTED: "<prefix>&cNo puedes borrar el rango por defecto."
   CREATED: "<prefix>&aRango &f<rank> &acreado &7(peso &f<weight>&7)."
   DELETED: "<prefix>&cRango &f<rank> &cborrado."
-  CREATE-USAGE: "<prefix>&eUso: &f/rank create <nombre> [peso]"
-  DELETE-USAGE: "<prefix>&eUso: &f/rank delete <rango>"
-  INFO-USAGE: "<prefix>&eUso: &f/rank info <rango>"
-  SET-USAGE: "<prefix>&eUso: &f/rank <campo> <rango> <valor>"
+  CREATE-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank create <nombre> [peso]"
+  DELETE-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank delete <rango>"
+  INFO-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank info <rango>"
+  SET-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank <campo> <rango> <valor>"
   SET-OK: "<prefix>&eActualizado &f<field> &ede &f<rank> &e→ &r<value>"
-  ADDPERM-USAGE: "<prefix>&eUso: &f/rank addperm <rango> <permiso>"
-  DELPERM-USAGE: "<prefix>&eUso: &f/rank delperm <rango> <permiso>"
+  ADDPERM-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank addperm <rango> <permiso>"
+  DELPERM-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank delperm <rango> <permiso>"
   PERM-ADDED: "<prefix>&aAñadido &f<permission> &aa &f<rank>&a."
   PERM-REMOVED: "<prefix>&cEliminado &f<permission> &cde &f<rank>&c."
-  ADDPARENT-USAGE: "<prefix>&eUso: &f/rank addparent <rango> <padre>"
-  DELPARENT-USAGE: "<prefix>&eUso: &f/rank delparent <rango> <padre>"
+  ADDPARENT-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank addparent <rango> <padre>"
+  DELPARENT-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank delparent <rango> <padre>"
   PARENT-ADDED: "<prefix>&aPadre &f<parent> &aañadido a &f<rank>&a."
   PARENT-REMOVED: "<prefix>&cPadre &f<parent> &celiminado de &f<rank>&c."
-  FLAG-USAGE: "<prefix>&eUso: &f/rank flag <rango> <flag> [true|false]"
+  FLAG-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/rank flag <rango> <flag> [true|false]"
   FLAG-SET: "<prefix>&eFlag &f<flag> &ede &f<rank> &e→ &f<value>"
-  GRANT-USAGE: "<prefix>&eUso: &f/grant <jugador> <rango> [duración|perm] [motivo]"
-  UNGRANT-USAGE: "<prefix>&eUso: &f/ungrant <jugador> <rango> [motivo]"
-  GRANTS-USAGE: "<prefix>&eUso: &f/grants <jugador>"
+  GRANT-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/grant <jugador> <rango> [duración|perm] [motivo]"
+  UNGRANT-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/ungrant <jugador> <rango> [motivo]"
+  GRANTS-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/grants <jugador>"
   GRANTS-UNAVAILABLE: "<prefix>&cPara dar rangos hace falta MySQL: pon &fTYPE: MYSQL &cen &fdatabase.yml&c."
   GRANT-OK: "<prefix>&aOtorgado &f<rank> &aa &f<player> &7(&f<duration>&7) &8· &f<reason>"
   GRANT-FAILED: "<prefix>&cNo se pudo otorgar &f<rank> &ca &f<player>&c."
@@ -313,7 +313,7 @@ RANKS:
   STATE-ACTIVE: "activo"
   STATE-EXPIRED: "caducado"
   STATE-REMOVED: "retirado"
-  DEMOTE-USAGE: "<prefix>&eUso: &f/demote <jugador> [motivo] &7(baja un rango)"
+  DEMOTE-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/demote <jugador> [motivo] &7(baja un rango)"
   DEMOTE-OK: "<prefix>&f<player> &cbaja de &f<from> &ca &f<to> &8· &f<reason>"
   DEMOTE-NONE: "<prefix>&f<player> &cya tiene el rango más bajo."
   DEMOTE-NOTIFY: "<prefix>&cTu rango ahora es &f<rank>&c. &7Motivo: &f<reason>"
@@ -326,13 +326,13 @@ PUNISH:
   APPLIED: "<prefix>&aAplicado &f<type> &aa &f<player>&a · &7<reason>"
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/punish <jugador> &7- &eAbrir menú de sanciones."
+    - "&f/punish <jugador> &7» &bAbrir menú de sanciones."
     - "&7&m------------------------------------------&r"
 
 # — PUNISHMENTS —————————————————
 # ~ Tema ROJO (negro/blanco/rojo) rewrite · RoyalCTW
 PUNISHMENTS:
-  PREFIX: "&8(&6&lSANCIONES&8) &8· &r"
+  PREFIX: "&c&lSANCIONES &8» &r"
   NO-REASON: "No se ha indicado un motivo."
   PLAYER-NOT-FOUND: "<prefix>&cJugador &f<player> &cno encontrado."
   PLAYER-OFFLINE: "<prefix>&cJugador &f<player> &cno está en este servidor."
@@ -344,7 +344,7 @@ PUNISHMENTS:
   PUNISH:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/punish <jugador> &7- &eAbrir menú de sanciones."
+      - "&f/punish <jugador> &7» &bAbrir menú de sanciones."
       - "&7&m------------------------------------------&r"
   EXPIRES-NEVER: "&cPermanente"
   # ~ Nombre de cada sanción en los mensajes (<type>)
@@ -372,8 +372,8 @@ PUNISHMENTS:
   BAN:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/ban <jugador> [duración] [-s] [razón] &7- &eBanear a un jugador."
-      - "&8• &f/tempban <jugador> <duración> [-s] [razón] &7- &eBan temporal."
+      - "&f/ban <jugador> [duración] [-s] [razón] &7» &bBanear a un jugador."
+      - "&f/tempban <jugador> <duración> [-s] [razón] &7» &bBan temporal."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&cBaneado &f<player>&c · &8#<id> &8(&f<expires>&8)"
     SCREEN:
@@ -390,8 +390,8 @@ PUNISHMENTS:
   MUTE:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/mute <jugador> [duración] [-s] [razón] &7- &eSilenciar a un jugador."
-      - "&8• &f/tempmute <jugador> <duración> [-s] [razón] &7- &eMute temporal."
+      - "&f/mute <jugador> [duración] [-s] [razón] &7» &bSilenciar a un jugador."
+      - "&f/tempmute <jugador> <duración> [-s] [razón] &7» &bMute temporal."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&cMuteado &f<player>&c · &8#<id> &8(&f<expires>&8)"
     NOTIFY:
@@ -407,7 +407,7 @@ PUNISHMENTS:
   WARN:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/warn <jugador> [-s] [razón] &7- &eAdvertir a un jugador."
+      - "&f/warn <jugador> [-s] [razón] &7» &bAdvertir a un jugador."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&cAdvertido &f<player>&c · &8#<id>"
     NOTIFY:
@@ -421,7 +421,7 @@ PUNISHMENTS:
   KICK:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/kick <jugador> [-s] [razón] &7- &eExpulsar a un jugador."
+      - "&f/kick <jugador> [-s] [razón] &7» &bExpulsar a un jugador."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&cExpulsado &f<player>&c · &8#<id>"
     SCREEN:
@@ -435,13 +435,13 @@ PUNISHMENTS:
   UNBAN:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/unban <jugador|id|ip> &7- &eRetirar un ban, también el de IP."
+      - "&f/unban <jugador|id|ip> &7» &bRetirar un ban, también el de IP."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aDesbaneado &f<player>&a · &8#<id>"
   UNMUTE:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/unmute <jugador|id> &7- &eRevocar mute activo."
+      - "&f/unmute <jugador|id> &7» &bRevocar mute activo."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aDesmuteado &f<player>&a · &8#<id>"
     NOTIFY:
@@ -455,7 +455,7 @@ PUNISHMENTS:
   HISTORY:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/history <jugador> [página] &7- &eVer las sanciones de un jugador."
+      - "&f/history <jugador> [página] &7» &bVer las sanciones de un jugador."
       - "&7&m------------------------------------------&r"
     DATE-FORMAT: "dd/MM/yyyy HH:mm"
     EMPTY: "<prefix>&aEl jugador &f<player> &ano tiene sanciones."
@@ -476,7 +476,7 @@ PUNISHMENTS:
   UNWARN:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/unwarn <jugador|id> &7- &eRevocar advertencia activa."
+      - "&f/unwarn <jugador|id> &7» &bRevocar advertencia activa."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aAdvertencia revocada &f<player>&a · &8#<id>"
   MENU:
@@ -527,8 +527,8 @@ PUNISHMENTS:
   BANIP:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/banip <jugador|ip> [duración] [-s] [razón] &7- &eBanear una IP y todas sus cuentas."
-      - "&8• &f/tempbanip <jugador|ip> <duración> [-s] [razón] &7- &eBan de IP temporal."
+      - "&f/banip <jugador|ip> [duración] [-s] [razón] &7» &bBanear una IP y todas sus cuentas."
+      - "&f/tempbanip <jugador|ip> <duración> [-s] [razón] &7» &bBan de IP temporal."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&cIP baneada: &f<player>&c · &8#<id> &8(&f<expires>&8)"
     UNKNOWN-IP: "<prefix>&cNo conozco la IP de &f<player>&c. Tiene que haber entrado alguna vez."
@@ -539,26 +539,43 @@ PUNISHMENTS:
 ACCOUNT-BRAND:
   # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
   # ~ {player} {account} {device} {country} {joins} {join_number}
-  STAFF-BRAND: "&8[&a+&8] &f{player} &8» {account} &8· &f{country} &8· &7entrada nº {joins}"
+  # ~ {welcome} = botón de bienvenida (WELCOME.BUTTON). Al pulsarlo, el jugador dice una frase al azar de WELCOME.MESSAGES.
+  STAFF-BRAND: "&a&l+ &f{player} &8┃ {account} &8┃ &f{country} &8┃ &7entrada &f#{joins}"
   ACCOUNT-BEDROCK: "&bBedrock"
   ACCOUNT-PREMIUM: "&aPremium"
   ACCOUNT-CRACKED: "&eNo premium"
   ACCOUNT-UNKNOWN: "&7Desconocido"
-  JOIN: "&8[&a+&8] &f{player} &7ha entrado &8» {account}"
+  JOIN: "&a&l+ &f{player} &7ha entrado &8(&r{account}&8)"
   FIRST-JOIN:
     - ""
-    - "&b&l★ &f{player} &7se une por primera vez &8» {account}"
-    - "&8   &7Es nuestro jugador &bnúmero {join_number}&7. ¡Dale la bienvenida!"
+    - "<center>&7&m-----------------------------</center>"
+    - "<center>&e&l✦ ¡NUEVO JUGADOR! ✦</center>"
+    - "<center>&b{player} &fentra por primera vez &8(&r{account}&8)</center>"
+    - "<center>&7Es nuestro jugador &e#{join_number}</center>"
     - ""
+    - "<center>{welcome}</center>"
+    - "<center>&7&m-----------------------------</center>"
+    - ""
+  WELCOME:
+    BUTTON: "&a&l[ ¡DALE LA BIENVENIDA! ]"
+    HOVER: "&7Clic para saludar a &b{player}"
+    MESSAGES:
+      - "¡Bienvenido al servidor, {player}!"
+      - "¡Bienvenid@ {player}! Pásalo genial."
+      - "¡Hola {player}, bienvenido a la network!"
+    USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/welcome <jugador>"
+    EXPIRED: "<prefix>&cYa no puedes dar la bienvenida a &e{player}&c."
+    ALREADY: "<prefix>&c¡Ya le diste la bienvenida a &e{player}&c!"
+    SELF: "<prefix>&c¡No puedes darte la bienvenida a ti mismo!"
 
 # — STAFF-AUTH ——————————————————
 STAFF-AUTH:
-  PASSWORD-USAGE: "<prefix>&7Uso: &f/staff password <actual> <nueva>"
+  PASSWORD-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/staff password <actual> <nueva>"
   PASSWORD-CHANGED: "<prefix>&aContraseña cambiada."
   MODULE-DISABLED: "<prefix>&cEl módulo de login staff está desactivado."
   NOT-STAFF: "<prefix>&cNo tienes marca de staff."
-  REGISTER-USAGE: "<prefix>&7Uso: &f/staff register <contraseña>"
-  LOGIN-USAGE: "<prefix>&7Uso: &f/staff login <contraseña>"
+  REGISTER-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/staff register <contraseña>"
+  LOGIN-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/staff login <contraseña>"
   REGISTERED: "<prefix>&aContraseña staff registrada. Usa &f/staff oauth &apara vincular Discord."
   ALREADY-REGISTERED: "<prefix>&cYa registraste una contraseña staff."
   NOT-REGISTERED: "<prefix>&cRegístrate con &f/staff register <contraseña>&c."
@@ -571,7 +588,7 @@ STAFF-AUTH:
   DISCORD-LINKED: "<prefix>&aDiscord ya vinculado para alertas staff."
   DISCORD-LINK-COMPLETE: "<prefix>&aDiscord vinculado para staff."
   DISCORD-LINK-FAILED: "<prefix>&cNo se pudo generar el código de vínculo."
-  DISCORD-LINK-USAGE: "<prefix>&7Uso: &f/staff oauth &7(Discord) o &f/staffreg"
+  DISCORD-LINK-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/staff oauth &7(Discord) o &f/staffreg"
   DISCORD-LINK-CODE:
     - "&7&m------------------------------------------&r"
     - "<prefix>&eCódigo de vínculo Discord: &f&l{CODE}"
@@ -591,13 +608,13 @@ STAFF-AUTH:
 STAFFREG:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/staffreg create <nick> <password> &7- &eAlta admin de staff."
-    - "&8• &f/staffreg link &7- &eVínculo Discord OTC."
-    - "&8• &f/staffreg status <nick> &7- &eEstado de cuenta."
+    - "&f/staffreg create <nick> <password> &7» &bAlta admin de staff."
+    - "&f/staffreg link &7» &bVínculo Discord OTC."
+    - "&f/staffreg status <nick> &7» &bEstado de cuenta."
     - "&7&m------------------------------------------&r"
-  CREATE-USAGE: "<prefix>&7Uso: &f/staffreg create <nick> <password>"
+  CREATE-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/staffreg create <nick> <password>"
   PROXY-ONLY: "<prefix>&cEl alta staff vive en el &fproxy&c. Usa &f/staffreg &cen IoriVelo."
-  STATUS-USAGE: "<prefix>&7Uso: &f/staffreg status <nick>"
+  STATUS-USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/staffreg status <nick>"
   CREATED: "<prefix>&aStaff &f{player} &acreado &8· &7uuid &f{uuid}"
   INVALID-NICK: "<prefix>&cNick inválido &7(3-16 alfanumérico)."
   PASSWORD-TOO-SHORT: "<prefix>&cContraseña temporal demasiado corta."
@@ -620,16 +637,16 @@ STAFF-COMMAND:
   USAGE:
     - "&7&m------------------------------------------&r"
     - "&b&lStaff"
-    - "&8• &f/staff &7- &eActivar o desactivar el staff mode."
-    - "&8• &f/staff menu &7- &eJugadores conectados."
-    - "&8• &f/staff freeze <jugador> &7- &eCongelar o descongelar."
-    - "&8• &f/sc [mensaje] &7- &eChat de staff."
-    - "&8• &f/staff login | register | password | logout &7- &eTu cuenta de staff."
+    - "&f/staff &7» &bActivar o desactivar el staff mode."
+    - "&f/staff menu &7» &bJugadores conectados."
+    - "&f/staff freeze <jugador> &7» &bCongelar o descongelar."
+    - "&f/sc [mensaje] &7» &bChat de staff."
+    - "&f/staff login | register | password | logout &7» &bTu cuenta de staff."
     - "&7&m------------------------------------------&r"
 
 # — GENDER ——————————————————————
 GENDER:
-  USAGE: "<prefix>&7Uso: &f/gender &7(menú) o &f/gender <m|f|o>"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/gender &7(menú) o &f/gender <m|f|o>"
   INVALID: "<prefix>&cGénero inválido. Usa &fm&f, &ff&f u &fo&c."
   FAILED: "<prefix>&cNo se pudo guardar tu género."
   SET: "<prefix>&aGénero establecido: &f<gender>&a."
@@ -712,23 +729,23 @@ STAFF-MODE:
   INVENTORY-RESTORED: "<prefix>&aSe restauró tu inventario de una sesión anterior de modo staff."
   PUNISH-TIP:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/ban <player> &7[duración] &f<motivo>"
-    - "&8• &f/mute <player> &7[duración] &f<motivo>"
-    - "&8• &f/warn <player> &f<motivo>"
+    - "&f/ban <player> &7[duración] &f<motivo>"
+    - "&f/mute <player> &7[duración] &f<motivo>"
+    - "&f/warn <player> &f<motivo>"
     - "&7&m------------------------------------------&r"
   PUNISH-BAN:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/ban <player> &7[duración] &f<motivo>"
-    - "&8• &f/tempban <player> &7<duración> &f<motivo>"
+    - "&f/ban <player> &7[duración] &f<motivo>"
+    - "&f/tempban <player> &7<duración> &f<motivo>"
     - "&7&m------------------------------------------&r"
   PUNISH-MUTE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/mute <player> &7[duración] &f<motivo>"
-    - "&8• &f/tempmute <player> &7<duración> &f<motivo>"
+    - "&f/mute <player> &7[duración] &f<motivo>"
+    - "&f/tempmute <player> &7<duración> &f<motivo>"
     - "&7&m------------------------------------------&r"
   PUNISH-WARN:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/warn <player> &f<motivo>"
+    - "&f/warn <player> &f<motivo>"
     - "&7&m------------------------------------------&r"
   STAFF-CHAT-TIP:
     - "&7&m------------------------------------------&r"
@@ -776,16 +793,17 @@ STAFF-MODE:
       LORE:
         - "&7Click derecho para salir"
   MENU:
-    PLAYERS-TITLE: "&8Jugadores conectados"
+    PLAYERS-TITLE: "&8Jugadores conectados &l❒"
     INSPECT-TITLE: "&8Inspeccionar &8» &3<target>"
-    PLAYER-NAME: "&b&l<player>"
+    PLAYER-NAME: "&b&l<player> &8[&a&l●&8]"
     PLAYER-LORE:
-      - "&8▪ &7Vida: &c<health>❤ &8· &7Comida: &6<food>"
-      - "&8▪ &7Mundo: &f<world>"
-      - "&8▪ &7Modo: &f<gamemode>"
-      - ""
-      - "&e» Clic izquierdo: ir con el jugador"
-      - "&e» Clic derecho: inspeccionar"
+      - "&7&m-----------------------"
+      - "&eVida&7: &f<health> &c❤ &8| &eComida&7: &f<food>"
+      - "&eMundo&7: &f<world>"
+      - "&eModo&7: &f<gamemode>"
+      - "&7&m-----------------------"
+      - "&aClic izquierdo &7» &fIr con el jugador"
+      - "&bClic derecho &7» &fInspeccionar"
     INFO-NAME: "&b&l<target>"
     INFO-LORE:
       - "&8▪ &7Vida: &c<health>❤ &8· &7Comida: &6<food>"
@@ -836,12 +854,18 @@ STAFF-MODE:
       CREATIVE: "Creativo"
       ADVENTURE: "Aventura"
       SPECTATOR: "Espectador"
+    PLAYERS-EMPTY-NAME: "&c&lNo hay nadie más"
+    PLAYERS-EMPTY-LORE:
+      - "&7&m-----------------------"
+      - "&fAhora mismo eres el único"
+      - "&fjugador en este servidor."
+      - "&7&m-----------------------"
 
 # — SETTINGS ————————————————————
 SETTINGS:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/settings &7- &eAbrir menú de ajustes."
+    - "&f/settings &7» &bAbrir menú de ajustes."
     - "&7&m------------------------------------------&r"
   TOGGLED-SOUNDS: "<prefix>&eSonidos → <value>"
   TOGGLED-LANG: "<prefix>&eIdioma → &f<lang>"
@@ -907,17 +931,29 @@ SETTINGS:
 JOIN-MOTD:
   LEGACY:
     - ""
-    - "&b&l<brand> &8• &f<mode>"
-    - "&7¡Hola, &f<player>&7! Jugadores aquí: &a<online>"
-    - "&7Cambia de modalidad con &f/server &7y vuelve con &f/hub&7."
-    - "&9discord.gg/royalctw"
+    - "<center>&7&m-----------------------------</center>"
+    - "<center>&b&l<brand> &7| &f<mode></center>"
+    - "<center>&f¡Hola, &b<player>&f! Hay &a<online> &fjugadores aquí.</center>"
+    - ""
+    - "<center>&6/server &7» &fCambiar de modalidad</center>"
+    - "<center>&6/hub &7» &fVolver al lobby</center>"
+    - ""
+    - "<center>&fTienda&7: &bstore.royalctw.net</center>"
+    - "<center>&fDiscord&7: &9discord.gg/royalctw</center>"
+    - "<center>&7&m-----------------------------</center>"
     - ""
   MODERN:
     - ""
-    - "&b&l<brand> &8• &f<mode>"
-    - "&7¡Hola, &f<player>&7! Jugadores aquí: &a<online>"
-    - "&7Cambia de modalidad con &f/server &7y vuelve con &f/hub&7."
-    - "&9discord.gg/royalctw"
+    - "<center>&7&m-----------------------------</center>"
+    - "<center>&b&l<brand> &7| &f<mode></center>"
+    - "<center>&f¡Hola, &b<player>&f! Hay &a<online> &fjugadores aquí.</center>"
+    - ""
+    - "<center>&6/server &7» &fCambiar de modalidad</center>"
+    - "<center>&6/hub &7» &fVolver al lobby</center>"
+    - ""
+    - "<center>&fTienda&7: &bstore.royalctw.net</center>"
+    - "<center>&fDiscord&7: &9discord.gg/royalctw</center>"
+    - "<center>&7&m-----------------------------</center>"
     - ""
   PICTURE:
     - "&b&l<brand>"
@@ -939,21 +975,21 @@ ESSENTIALS:
   HEAL:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/heal [jugador] &7- &eRestaurar vida y hambre."
+      - "&f/heal [jugador] &7» &bRestaurar vida y hambre."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aCuraste a &f<player>&a."
     TARGET: "<prefix>&aHas sido curado."
   FEED:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/feed [jugador] &7- &eLlenar hambre."
+      - "&f/feed [jugador] &7» &bLlenar hambre."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aAlimentaste a &f<player>&a."
     TARGET: "<prefix>&aHas sido alimentado."
   FLY:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/fly [jugador] &7- &eAlternar vuelo."
+      - "&f/fly [jugador] &7» &bAlternar vuelo."
       - "&7&m------------------------------------------&r"
     ENABLED: "<prefix>&aVuelo activado para &f<player>&a."
     DISABLED: "<prefix>&cVuelo desactivado para &f<player>&c."
@@ -962,7 +998,7 @@ ESSENTIALS:
   GOD:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/god [jugador] &7- &eAlternar modo dios."
+      - "&f/god [jugador] &7» &bAlternar modo dios."
       - "&7&m------------------------------------------&r"
     ENABLED: "<prefix>&aModo dios activado para &f<player>&a."
     DISABLED: "<prefix>&cModo dios desactivado para &f<player>&c."
@@ -971,8 +1007,8 @@ ESSENTIALS:
   GAMEMODE:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/gamemode <modo> [jugador] &7- &eCambiar gamemode."
-      - "&8• &f/gms|/gmc|/gma|/gmsp [jugador]"
+      - "&f/gamemode <modo> [jugador] &7» &bCambiar gamemode."
+      - "&f/gms|/gmc|/gma|/gmsp [jugador]"
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aGamemode de &f<player> &a→ &f<mode>&a."
     TARGET: "<prefix>&aTu gamemode ahora es &f<mode>&a."
@@ -980,20 +1016,20 @@ ESSENTIALS:
   SPEED:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/speed <0-10> [jugador] &7- &eCambiar velocidad."
+      - "&f/speed <0-10> [jugador] &7» &bCambiar velocidad."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aVelocidad de &f<player> &a→ &f<speed>&a."
     INVALID: "<prefix>&cVelocidad inválida &f<speed>&c. Usa 0-10."
   KILL:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/kill [jugador] &7- &eMatar a un jugador."
+      - "&f/kill [jugador] &7» &bMatar a un jugador."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aMataste a &f<player>&a."
   WEATHER:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/weather <sun|rain|thunder> &7- &eCambiar clima."
+      - "&f/weather <sun|rain|thunder> &7» &bCambiar clima."
       - "&7&m------------------------------------------&r"
     SUN: "<prefix>&aClima &fsoleado &aen &f<world>&a."
     RAIN: "<prefix>&aClima &flluvia &aen &f<world>&a."
@@ -1002,48 +1038,48 @@ ESSENTIALS:
   TIME:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/time <day|night|ticks> &7- &eCambiar hora."
+      - "&f/time <day|night|ticks> &7» &bCambiar hora."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aHora &f<time> &aen &f<world>&a."
     INVALID: "<prefix>&cHora inválida &f<time>&c."
   TOP:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/top &7- &eIr al bloque más alto."
+      - "&f/top &7» &bIr al bloque más alto."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aTeletransportado arriba."
   WORLD:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/world <nombre> &7- &eIr al spawn de un mundo."
+      - "&f/world <nombre> &7» &bIr al spawn de un mundo."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aTeletransportado al mundo &f<world>&a."
     NOT-FOUND: "<prefix>&cMundo &f<world> &cno encontrado."
   TP:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tp <jugador> &7- &eIr a un jugador."
-      - "&8• &f/tp <origen> <destino> &7- &eTeletransportar jugadores."
+      - "&f/tp <jugador> &7» &bIr a un jugador."
+      - "&f/tp <origen> <destino> &7» &bTeletransportar jugadores."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aTeletransportado a &f<player>&a."
     OTHERS: "<prefix>&aTeletransportaste a &f<from> &ahacia &f<to>&a."
   TPHERE:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tphere <jugador> &7- &eTraer a un jugador."
+      - "&f/tphere <jugador> &7» &bTraer a un jugador."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aTrajiste a &f<player>&a."
   BACK:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/back &7- &eVolver a la ubicación anterior."
+      - "&f/back &7» &bVolver a la ubicación anterior."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aHas vuelto."
     NONE: "<prefix>&cNo hay ubicación anterior."
   NICK:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/nick <nombre|off> &7- &ePoner o quitar nick."
+      - "&f/nick <nombre|off> &7» &bPoner o quitar nick."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aNick establecido a &f<nick>&a."
     RESET: "<prefix>&aNick restablecido."
@@ -1051,7 +1087,7 @@ ESSENTIALS:
   REPAIR:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/repair [all] &7- &eReparar ítem(s)."
+      - "&f/repair [all] &7» &bReparar ítem(s)."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aÍtem reparado."
     ALL: "<prefix>&aReparados &f<count> &aítems."
@@ -1059,26 +1095,26 @@ ESSENTIALS:
   ENDERCHEST:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/enderchest [jugador] &7- &eAbrir ender chest."
+      - "&f/enderchest [jugador] &7» &bAbrir ender chest."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aEnder chest de &f<player>&a."
   SPAWN:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/spawn [jugador] &7- &eIr al spawn."
+      - "&f/spawn [jugador] &7» &bIr al spawn."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aTeletransportaste a &f<player> &aal spawn."
     NOT-SET: "<prefix>&cEl spawn no está definido."
   SETSPAWN:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/setspawn &7- &eDefinir el spawn."
+      - "&f/setspawn &7» &bDefinir el spawn."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aSpawn definido."
   HOME:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/home [nombre] &7- &eIr a un home."
+      - "&f/home [nombre] &7» &bIr a un home."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aTeletransportado al home &f<home>&a."
     NOT-FOUND: "<prefix>&cHome &f<home> &cno encontrado."
@@ -1086,26 +1122,26 @@ ESSENTIALS:
   SETHOME:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/sethome [nombre] &7- &eCrear un home."
+      - "&f/sethome [nombre] &7» &bCrear un home."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aHome &f<home> &adefinido."
   DELHOME:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/delhome <nombre> &7- &eBorrar un home."
+      - "&f/delhome <nombre> &7» &bBorrar un home."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aHome &f<home> &aborrado."
   HOMES:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/homes &7- &eListar tus homes."
+      - "&f/homes &7» &bListar tus homes."
       - "&7&m------------------------------------------&r"
     LIST: "<prefix>&aHomes: &f<homes>"
     EMPTY: "<prefix>&cNo tienes homes."
   WARP:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/warp [nombre] &7- &eIr a un warp o listarlos."
+      - "&f/warp [nombre] &7» &bIr a un warp o listarlos."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aWarp a &f<warp>&a."
     LIST: "<prefix>&aWarps: &f<warps>"
@@ -1114,19 +1150,19 @@ ESSENTIALS:
   SETWARP:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/setwarp <nombre> &7- &eCrear un warp."
+      - "&f/setwarp <nombre> &7» &bCrear un warp."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aWarp &f<warp> &adefinido."
   DELWARP:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/delwarp <nombre> &7- &eBorrar un warp."
+      - "&f/delwarp <nombre> &7» &bBorrar un warp."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aWarp &f<warp> &aborrado."
   TPA:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tpa <jugador> &7- &ePedir teletransporte."
+      - "&f/tpa <jugador> &7» &bPedir teletransporte."
       - "&7&m------------------------------------------&r"
     SENT: "<prefix>&aPetición enviada a &f<player>&a."
     RECEIVED: "<prefix>&e<player> &7quiere teletransportarse a ti. &a/tpaccept &7o &c/tpdeny"
@@ -1136,42 +1172,42 @@ ESSENTIALS:
   TPAHERE:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tpahere <jugador> &7- &ePedir que venga a ti."
+      - "&f/tpahere <jugador> &7» &bPedir que venga a ti."
       - "&7&m------------------------------------------&r"
     SENT: "<prefix>&aPetición tpahere enviada a &f<player>&a."
     RECEIVED: "<prefix>&e<player> &7quiere que vayas a él. &a/tpaccept &7o &c/tpdeny"
   TPACCEPT:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tpaccept &7- &eAceptar petición de TP."
+      - "&f/tpaccept &7» &bAceptar petición de TP."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aAceptaste la petición de &f<player>&a."
     NOTIFY: "<prefix>&a<player> &aaceptó tu petición."
   TPDENY:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tpdeny &7- &eRechazar petición de TP."
+      - "&f/tpdeny &7» &bRechazar petición de TP."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&cPetición rechazada."
     NOTIFY: "<prefix>&c<player> &crechazó tu petición."
   MSG:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/msg <jugador> <mensaje> &7- &eMensaje privado."
+      - "&f/msg <jugador> <mensaje> &7» &bMensaje privado."
       - "&7&m------------------------------------------&r"
     TO: "&8[&bTú &7→ &f<player>&8] &f<message>"
     FROM: "&8[&f<player> &7→ &bTú&8] &f<message>"
   REPLY:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/reply <mensaje> &7- &eResponder al último mensaje."
+      - "&f/reply <mensaje> &7» &bResponder al último mensaje."
       - "&7&m------------------------------------------&r"
     NONE: "<prefix>&cNadie a quien responder."
     OFFLINE: "<prefix>&cEse jugador está offline."
   VANISH:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/vanish [jugador] &7- &eAlternar vanish."
+      - "&f/vanish [jugador] &7» &bAlternar vanish."
       - "&7&m------------------------------------------&r"
     ENABLED: "<prefix>&aVanish activado para &f<player>&a."
     DISABLED: "<prefix>&cVanish desactivado para &f<player>&c."
@@ -1180,41 +1216,41 @@ ESSENTIALS:
   INVSEE:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/invsee <jugador> &7- &eVer inventario."
+      - "&f/invsee <jugador> &7» &bVer inventario."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aViendo inventario de &f<player>&a."
     SELF: "<prefix>&cNo puedes usar invsee en ti mismo."
   CLEAR:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/clear [jugador] &7- &eVaciar inventario."
+      - "&f/clear [jugador] &7» &bVaciar inventario."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aInventario de &f<player> &avaciado."
     TARGET: "<prefix>&cTu inventario fue vaciado."
   BROADCAST:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/broadcast <mensaje> &7- &eAnunciar a todos."
+      - "&f/broadcast <mensaje> &7» &bAnunciar a todos."
       - "&7&m------------------------------------------&r"
     FORMAT: "&8[&c&lBC&8] &f<message>"
     TOO-LONG: "<prefix>&cEl mensaje es demasiado largo."
   HEALALL:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/healall &7- &eCurar a todos los online."
+      - "&f/healall &7» &bCurar a todos los online."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aCurados &f<count> &ajugadores."
   TPALL:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tpall &7- &eTeletransporta jugadores visibles hacia ti."
+      - "&f/tpall &7» &bTeletransporta jugadores visibles hacia ti."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aTeletransportados &f<count> &ajugadores hacia ti."
   GIVE:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/give <jugador> <item> [cantidad]"
-      - "&8• &f/i <item> [cantidad] &7- &eDarte un ítem."
+      - "&f/give <jugador> <item> [cantidad]"
+      - "&f/i <item> [cantidad] &7» &bDarte un ítem."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aDiste &f<amount>x <item> &aa &f<player>&a."
     INVALID: "<prefix>&cÍtem desconocido &f<item>&c."
@@ -1222,20 +1258,20 @@ ESSENTIALS:
   GETPOS:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/getpos [jugador] &7- &eVer coordenadas."
+      - "&f/getpos [jugador] &7» &bVer coordenadas."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&a<player> &7@ &f<world> &7(&f<x>&7, &f<y>&7, &f<z>&7) yaw=&f<yaw> &7pitch=&f<pitch>"
   DISPOSAL:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/disposal &7- &eAbrir cofre de basura."
+      - "&f/disposal &7» &bAbrir cofre de basura."
       - "&7&m------------------------------------------&r"
     TITLE: "&8Basura"
     OPEN: "<prefix>&aDisposal abierto. Lo que dejes dentro se elimina."
   KIT:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/kit [nombre] &7- &eReclamar un kit o listar kits."
+      - "&f/kit [nombre] &7» &bReclamar un kit o listar kits."
       - "&7&m------------------------------------------&r"
     LIST: "<prefix>&aKits: &f<kits>"
     EMPTY: "<prefix>&cNo hay kits. &7El staff los crea con &f/createkit <nombre>&7."
@@ -1246,7 +1282,7 @@ ESSENTIALS:
   CREATEKIT:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/createkit <nombre> &7- &eGuardar tu inventario como kit."
+      - "&f/createkit <nombre> &7» &bGuardar tu inventario como kit."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aKit &f<kit> &acreado."
     EXISTS: "<prefix>&cEl kit &f<kit> &cya existe."
@@ -1254,27 +1290,27 @@ ESSENTIALS:
   DELETEKIT:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/deletekit <nombre> &7- &eEliminar un kit."
+      - "&f/deletekit <nombre> &7» &bEliminar un kit."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aKit &f<kit> &aeliminado."
     NOT-FOUND: "<prefix>&cKit &f<kit> &cno encontrado."
   WORKBENCH:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/workbench &7- &eAbrir mesa de crafteo."
+      - "&f/workbench &7» &bAbrir mesa de crafteo."
       - "&7&m------------------------------------------&r"
     OPEN: "<prefix>&aMesa de crafteo abierta."
   HAT:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/hat &7- &ePoner el ítem en la mano como casco."
+      - "&f/hat &7» &bPoner el ítem en la mano como casco."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aSombrero equipado."
     EMPTY: "<prefix>&cSostén un ítem para usarlo como sombrero."
   NEAR:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/near [radio] &7- &eListar jugadores cercanos."
+      - "&f/near [radio] &7» &bListar jugadores cercanos."
       - "&7&m------------------------------------------&r"
     LIST: "<prefix>&aCerca (&f<radius>m&a): &f<players>"
     EMPTY: "<prefix>&cNadie dentro de &f<radius>m&c."
@@ -1282,20 +1318,20 @@ ESSENTIALS:
   PING:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/ping [jugador] &7- &eMostrar ping."
+      - "&f/ping [jugador] &7» &bMostrar ping."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&a<player> &7ping: &f<ping>ms"
   REALNAME:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/realname <nick> &7- &eResolver un nickname."
+      - "&f/realname <nick> &7» &bResolver un nickname."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aEl nick &f<nick> &aes de &f<player>&a."
     NOT-FOUND: "<prefix>&cNadie con nickname &f<nick>&c."
   TPCANCEL:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tpcancel &7- &eCancelar tu petición de teletransporte."
+      - "&f/tpcancel &7» &bCancelar tu petición de teletransporte."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aPetición de teletransporte cancelada."
     NONE: "<prefix>&cNo tienes petición saliente."
@@ -1303,21 +1339,21 @@ ESSENTIALS:
   TPPOS:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/tppos <x> <y> <z> [mundo] [yaw] [pitch]"
+      - "&f/tppos <x> <y> <z> [mundo] [yaw] [pitch]"
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aTeletransportado a &f<x> <y> <z> &7(&f<world>&7)."
     INVALID: "<prefix>&cCoordenadas inválidas."
   ME:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/me <acción> &7- &eAnunciar una acción."
+      - "&f/me <acción> &7» &bAnunciar una acción."
       - "&7&m------------------------------------------&r"
     FORMAT: "&d* &f<player> &d<message>"
     TOO-LONG: "<prefix>&cLa acción es demasiado larga."
   IGNORE:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/ignore <jugador> &7- &eAlternar ignore de mensajes privados."
+      - "&f/ignore <jugador> &7» &bAlternar ignore de mensajes privados."
       - "&7&m------------------------------------------&r"
     ADDED: "<prefix>&aAhora ignoras a &f<player>&a."
     REMOVED: "<prefix>&aYa no ignoras a &f<player>&a."
@@ -1326,7 +1362,7 @@ ESSENTIALS:
   SKULL:
     USAGE:
       - "&7&m------------------------------------------&r"
-      - "&8• &f/skull [jugador] &7- &eObtener una cabeza."
+      - "&f/skull [jugador] &7» &bObtener una cabeza."
       - "&7&m------------------------------------------&r"
     SUCCESS: "<prefix>&aRecibiste la cabeza de &f<player>&a."
     INVALID: "<prefix>&cNombre inválido &f<player>&c."
@@ -1334,22 +1370,22 @@ ESSENTIALS:
   HELP:
     - "&7&m------------------------------------------&r"
     - "&b&lAyuda"
-    - "&8• &f/hub &7- &eVolver al lobby."
-    - "&8• &f/server &7- &eCambiar de modalidad."
-    - "&8• &f/friend &7- &eTus amigos."
-    - "&8• &f/msg <jugador> <mensaje> &7- &eMensaje privado."
-    - "&8• &f/report <jugador> <motivo> &7- &eReportar a un jugador."
-    - "&8• &f/request <mensaje> &7- &ePedir ayuda al staff."
-    - "&8• &f/settings &7- &eIdioma, sonidos y marcador."
-    - "&8• &f/link &7- &eVincular tu Discord."
+    - "&f/hub &7» &bVolver al lobby."
+    - "&f/server &7» &bCambiar de modalidad."
+    - "&f/friend &7» &bTus amigos."
+    - "&f/msg <jugador> <mensaje> &7» &bMensaje privado."
+    - "&f/report <jugador> <motivo> &7» &bReportar a un jugador."
+    - "&f/request <mensaje> &7» &bPedir ayuda al staff."
+    - "&f/settings &7» &bIdioma, sonidos y marcador."
+    - "&f/link &7» &bVincular tu Discord."
     - "&7&m------------------------------------------&r"
 
 # — SCOREBOARD ——————————————————
 SCOREBOARD:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/scoreboard &7- &eAlternar tu sidebar."
-    - "&8• &f/scoreboard style <id> &7- &eCambiar layout (lobby, compact)."
+    - "&f/scoreboard &7» &bAlternar tu sidebar."
+    - "&f/scoreboard style <id> &7» &bCambiar layout (lobby, compact)."
     - "&7&m------------------------------------------&r"
   TOGGLE-ON: "<prefix>&aScoreboard activado."
   TOGGLE-OFF: "<prefix>&cScoreboard desactivado."
@@ -1368,12 +1404,12 @@ ECONOMY:
   BALANCE: "<prefix>&7Saldo de &e<player>&7: &a<balance>"
   BALANCE-USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/balance &7- &eVer tu saldo."
-    - "&8• &f/balance <jugador> &7- &eVer el saldo de otro."
+    - "&f/balance &7» &bVer tu saldo."
+    - "&f/balance <jugador> &7» &bVer el saldo de otro."
     - "&7&m------------------------------------------&r"
   PAY-USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/pay <jugador> <cantidad> &7- &eEnviar dinero."
+    - "&f/pay <jugador> <cantidad> &7» &bEnviar dinero."
     - "&7&m------------------------------------------&r"
   PAY-SELF: "<prefix>&cNo puedes pagarte a ti mismo."
   PAY-FAILED: "<prefix>&cEl pago falló."
@@ -1381,9 +1417,9 @@ ECONOMY:
   PAY-RECEIVED: "<prefix>&aRecibiste &f<amount> &ade &f<player>&a."
   ECO-USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/eco give <jugador> <cantidad> &7- &eDar dinero."
-    - "&8• &f/eco take <jugador> <cantidad> &7- &eQuitar dinero."
-    - "&8• &f/eco set <jugador> <cantidad> &7- &eFijar saldo."
+    - "&f/eco give <jugador> <cantidad> &7» &bDar dinero."
+    - "&f/eco take <jugador> <cantidad> &7» &bQuitar dinero."
+    - "&f/eco set <jugador> <cantidad> &7» &bFijar saldo."
     - "&7&m------------------------------------------&r"
   ECO-FAILED: "<prefix>&cLa acción de economía falló."
   ECO-GIVE: "<prefix>&aDiste &f<amount> &aa &f<player>&a."
@@ -1397,9 +1433,9 @@ ECONOMY:
 TAGS:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/tag &7- &eListar tags."
-    - "&8• &f/tag equip <id> &7- &eEquipar un tag."
-    - "&8• &f/tag unequip &7- &eQuitar tu tag."
+    - "&f/tag &7» &bListar tags."
+    - "&f/tag equip <id> &7» &bEquipar un tag."
+    - "&f/tag unequip &7» &bQuitar tu tag."
     - "&7&m------------------------------------------&r"
   NONE: "<prefix>&cNo tienes tags disponibles."
   LIST-HEADER: "<prefix>&eTags disponibles:"
@@ -1430,7 +1466,7 @@ TAGS:
 COINSHOP:
   USAGE:
     - "&7&m------------------------------------------&r"
-    - "&8• &f/coinshop &7- &eAbrir la tienda de coins RoyalCTW."
+    - "&f/coinshop &7» &bAbrir la tienda de coins RoyalCTW."
     - "&7&m------------------------------------------&r"
   PURCHASED: "<prefix>&aCompraste &r<display> &apor &f<price>&a."
   ALREADY-OWNED: "<prefix>&eYa tienes &r<display>&e."
@@ -1588,8 +1624,8 @@ CHAT-GAMES:
   USAGE-ADMIN:
     - "&7&m------------------------------------------&r"
     - "&b&lJuegos de chat"
-    - "&8• &f/chatgames start [tipo] &7- &eLanzar una pregunta ahora."
-    - "&8• &f/chatgames skip &7- &eTerminar la pregunta actual."
+    - "&f/chatgames start [tipo] &7» &bLanzar una pregunta ahora."
+    - "&f/chatgames skip &7» &bTerminar la pregunta actual."
     - "&8• &7Tipos: &ftrivia, reaction, unscramble, math, algebra"
     - "&7&m------------------------------------------&r"
   NO-PRIZE: "la gloria"
@@ -1612,9 +1648,9 @@ DISCORD:
   UNAVAILABLE: "<prefix>&cEl sync de Discord no está disponible ahora."
   COOLDOWN: "<prefix>&cEspera &f{SECONDS}s &cantes de pedir otro código."
   SYNC-USAGE:
-    - "&8• &f/sync &7- &eGenera un código de un solo uso para Discord."
+    - "&f/sync &7» &bGenera un código de un solo uso para Discord."
   UNSYNC-USAGE:
-    - "&8• &f/unsync &7- &eDesvincula tu cuenta de Discord."
+    - "&f/unsync &7» &bDesvincula tu cuenta de Discord."
   SYNC-CODE:
     - "<prefix>&aTu código Discord: &f{CODE}&a."
     - "<prefix>&7Caduca en &f{MINUTES}&7 min. Usa &f/link {CODE}&7 en Discord."
@@ -1647,7 +1683,7 @@ KITS:
       - "&7Cierra este menú."
 
 JOIN-EFFECTS:
-  USAGE: "<prefix>&eUso: &f/joineffects <secuencia|efecto> &7(dentro del juego)"
+  USAGE: "<prefix>&c¡Uso incorrecto!, usa: &6/joineffects <secuencia|efecto> &7(dentro del juego)"
   UNKNOWN: "<prefix>&cNo existe la secuencia o efecto &f<name>&c."
 CHAT-FILTER:
   WARN-WORDS: "<prefix>&cCuida tu lenguaje. &7Si sigues así serás silenciado."

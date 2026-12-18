@@ -98,6 +98,13 @@ public final class YamlMenu extends Menu {
         if (definition.dynamicTemplate() == null || definition.dynamicSlots().isEmpty()) return;
 
         List<Map<String, String>> entries = menus.dynamics().provide(definition.dynamicSource(), player, placeholders);
+        if (entries.isEmpty() && definition.dynamicEmpty() != null && definition.dynamicEmpty().slots() != null) {
+            YamlButton empty = new YamlButton(menus, definition.dynamicEmpty(), placeholders, items, runner);
+            for (Integer slot : definition.dynamicEmpty().slots()) {
+                if (slot != null) buttons.put(slot, empty);
+            }
+            return;
+        }
         int page = menus.sessions().page(player.getUniqueId(), definition.id());
         int pageSize = definition.dynamicSlots().size();
         int start = page * pageSize;

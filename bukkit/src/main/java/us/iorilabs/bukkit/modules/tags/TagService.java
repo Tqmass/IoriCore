@@ -37,7 +37,6 @@ public final class TagService {
 
     private final IoriCorePlugin plugin;
     private final File definitionsFile;
-    private final File playersFolder;
     private final boolean persist;
     private final Map<String, Tag> tags = new LinkedHashMap<>();
     private final Map<UUID, String> equipped = new ConcurrentHashMap<>();
@@ -45,19 +44,13 @@ public final class TagService {
     public TagService(IoriCorePlugin plugin) {
         this.plugin = plugin;
         this.persist = plugin.settings().getBoolean("PERSISTENCE.TAGS", true);
-        File legacyDefs = new File(plugin.getDataFolder(), "data/tags.yml");
-        this.definitionsFile = StoragePaths.storage(plugin, "tags.yml");
-        StoragePaths.migrateIfPresent(legacyDefs, definitionsFile);
-        File legacyPlayers = new File(plugin.getDataFolder(), "tags/players");
-        this.playersFolder = StoragePaths.storage(plugin, "tags", "players");
-        StoragePaths.migrateIfPresent(legacyPlayers, playersFolder);
-        if (persist && !playersFolder.exists()) playersFolder.mkdirs();
+        this.definitionsFile = new File(plugin.getDataFolder(), "tags.yml");
     }
 
     public void load() {
         tags.clear();
         if (!definitionsFile.exists()) {
-            us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "data/tags.yml");
+            us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "tags.yml");
         }
 
         migrateCoinshopIntoTags(definitionsFile);
@@ -191,8 +184,6 @@ public final class TagService {
             plugin.profiles().set(uuid, PROFILE_KEY, id == null || id.isEmpty() ? NONE : id);
             return;
         }
-        if (!playersFolder.exists()) playersFolder.mkdirs();
-
         File file = fileFor(uuid);
         FileConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         yaml.set("equipped", id == null || id.isEmpty() ? null : id);
@@ -204,7 +195,7 @@ public final class TagService {
     }
 
     private File fileFor(UUID uuid) {
-        return new File(playersFolder, uuid.toString() + ".yml");
+        return StoragePaths.playerDataFile(plugin, uuid, "tags.yml");
     }
 
     private void migrateCoinshopIntoTags(File tagsFile) {

@@ -23,7 +23,7 @@ public final class SpawnService {
 
     public SpawnService(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        this.file = StoragePaths.core(plugin, "spawn.yml");
+        this.file = StoragePaths.server(plugin, "spawn.yml");
         load();
     }
 

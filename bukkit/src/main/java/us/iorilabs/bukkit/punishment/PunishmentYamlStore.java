@@ -24,9 +24,7 @@ public final class PunishmentYamlStore {
     private FileConfiguration yaml = new YamlConfiguration();
 
     public PunishmentYamlStore(File dataFolder, Logger logger) {
-        File dir = new File(dataFolder, "data");
-        if (!dir.exists()) dir.mkdirs();
-        this.file = new File(dir, "punishments.yml");
+        this.file = new File(dataFolder, "data/server/punishments.yml");
         this.logger = logger;
         load();
     }

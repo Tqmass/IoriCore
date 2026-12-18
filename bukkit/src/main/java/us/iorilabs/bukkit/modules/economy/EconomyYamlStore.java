@@ -11,17 +11,14 @@ import us.iorilabs.bukkit.storage.StoragePaths;
 
 public final class EconomyYamlStore {
 
-    private final File folder;
+    private final File dataFolder;
     private final Logger logger;
     private final boolean persist;
 
     public EconomyYamlStore(File dataFolder, Logger logger, boolean persist) {
-        File legacy = new File(dataFolder, "essentials/economy");
-        this.folder = new File(dataFolder, "data/economy");
-        StoragePaths.migrateIfPresent(legacy, folder);
+        this.dataFolder = dataFolder;
         this.logger = logger;
         this.persist = persist;
-        if (persist && !folder.exists()) folder.mkdirs();
     }
 
     public double load(UUID uuid, double fallback) {
@@ -35,8 +32,6 @@ public final class EconomyYamlStore {
 
     public void save(UUID uuid, double balance) {
         if (!persist || uuid == null) return;
-        if (!folder.exists()) folder.mkdirs();
-
         File file = fileFor(uuid);
         FileConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         yaml.set("balance", balance);
@@ -48,6 +43,6 @@ public final class EconomyYamlStore {
     }
 
     private File fileFor(UUID uuid) {
-        return new File(folder, uuid.toString() + ".yml");
+        return StoragePaths.playerDataFile(dataFolder, uuid, "economy.yml");
     }
 }

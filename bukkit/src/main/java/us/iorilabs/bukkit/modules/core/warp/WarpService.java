@@ -27,7 +27,7 @@ public final class WarpService {
 
     public WarpService(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        this.file = StoragePaths.core(plugin, "warps.yml");
+        this.file = StoragePaths.server(plugin, "warps.yml");
         load();
     }
 
