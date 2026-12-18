@@ -8,8 +8,8 @@
 # — CORE ——————————————————————————
 CORE:
   VERSION:
-    - "&c&m------------------------------------------"
+    - ""
     - "&cIoriCore &fv<version> &7· &fRoyalCTW"
     - "&8• &7Servidor: &f<server>"
     - "&8• &7NMS: &f<revision> &8· &7Storage: &f<storage>"
-    - "&c&m------------------------------------------"
+    - ""

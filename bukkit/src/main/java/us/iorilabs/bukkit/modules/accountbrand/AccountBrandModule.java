@@ -44,7 +44,7 @@ public final class AccountBrandModule implements CoreModule {
         service = new AccountBrandService(plugin, geyser, nLogin);
         WelcomeService welcome = new WelcomeService(
             plugin,
-            plugin.settings().getInt("ACCOUNT-BRAND.WELCOME-SECONDS", 120) * 1000L
+            plugin.settings().getInt("ACCOUNT-BRAND.WELCOME-SECONDS", 300) * 1000L
         );
         listener = new AccountBrandListener(plugin, service, welcome);
         BukkitCommandBridge.register(plugin, new WelcomeCommand(plugin, welcome));

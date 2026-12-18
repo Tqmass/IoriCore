@@ -65,7 +65,7 @@ COMMANDS:
   # — /welcome ————————————————————————
   WELCOME:
     ENABLED: true
-    ALIASES: [bienvenida, bienvenido]
+    ALIASES: [wc, bienvenida, bienvenido]
 
   # — /joineffects —————————————————————
   JOINEFFECTS:

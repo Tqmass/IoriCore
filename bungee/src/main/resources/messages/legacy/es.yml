@@ -20,18 +20,18 @@ MAINTENANCE:
 # — STREAM ————————————————————————
 STREAM:
   BROADCAST:
-    - "&c&m------------------------------------------"
+    - ""
     - "&c&l<title>"
     - "&7× &cStreamer&7: &f<player>"
     - "&7× <stream_click>"
-    - "&c&m------------------------------------------"
+    - ""
   BROADCAST-LEGACY:
-    - "&c&m------------------------------------------"
+    - ""
     - "&c&l<title>"
     - "&7× &cStreamer&7: &f<player>"
     - "&7× &a[ Clic para ver ]"
     - "&8  &7<url>"
-    - "&c&m------------------------------------------"
+    - ""
 
 # — REPORT ————————————————————————
 REPORT:
@@ -52,7 +52,7 @@ PING:
 DONATIONS:
   GG-TRIGGER: "&c<player> &7dice &aGG&7! &8(&f<count>&8)"
   BROADCAST:
-    - "&c&m------------------------------------------"
+    - ""
     - "&c&lRoyalCTW &7• &aNueva Compra"
     - "&7 * &aModalidad&7: &f<mode>"
     - "&7 * &aComprador&7: &f<player>"
@@ -61,6 +61,6 @@ DONATIONS:
     - "&7 * &aMeta&7: &f<collected>$ &8| &f<meta>$"
     - "&7 * &cTienda&7: &f<store>"
     - "&7Escribe &aGG &7en el chat para celebrar."
-    - "&c&m------------------------------------------"
+    - ""
   BAR-FILLED: "&a■"
   BAR-EMPTY: "&c■"
