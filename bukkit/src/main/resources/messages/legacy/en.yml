@@ -8,16 +8,16 @@
 # — CORE ——————————————————————————
 CORE:
   VERSION:
-    - "&7&m------------------------------------------&r"
-    - "&bIoriCore &fv<version> &7· &fRoyalCTW"
+    - "&c&m------------------------------------------"
+    - "&cIoriCore &fv<version> &7· &fRoyalCTW"
     - "&8• &7Server: &f<server>"
     - "&8• &7NMS: &f<revision> &8· &7Storage: &f<storage>"
-    - "&7&m------------------------------------------&r"
+    - "&c&m------------------------------------------"
 
 # — STAFF-MODE ————————————————————
 STAFF-MODE:
   STAFF-CHAT-TIP:
-    - "&7&m------------------------------------------&r"
-    - "&8• &fStaff chat &7is handled by the proxy (&e/sc&7)."
-    - "&8• &fTools: &brandom TP · freeze · inspect · players · vanish · thru · exit"
-    - "&7&m------------------------------------------&r"
+    - "&c&m------------------------------------------"
+    - "&8• &fStaff chat &7is handled by the proxy (&c/sc&7)."
+    - "&8• &fTools: &crandom TP · freeze · inspect · players · vanish · thru · exit"
+    - "&c&m------------------------------------------"

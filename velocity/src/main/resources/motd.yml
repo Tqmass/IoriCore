@@ -35,11 +35,11 @@ MODERN:
 # ~ Clientes hasta 1.12.2. Colores con &. Vacío = usar MODERN.
 LEGACY:
   - |
-    &b&lRoyalCTW &7NETWORK &bゝ &f[&b1.8 - 1.21&f]
-    &fNUEVO &8▾ &bCAPTURE THE WOOL
+    &c&lRoyalCTW &7NETWORK &cゝ &f[&c1.8 - 1.21&f]
+    &fNUEVO &8▾ &cCAPTURE THE WOOL
   - |
-    &b&lRoyalCTW &7NETWORK &bゝ &f[&b1.8 - 1.21&f]
+    &c&lRoyalCTW &7NETWORK &cゝ &f[&c1.8 - 1.21&f]
     &fNUEVO &8▾ &aFRIENDS &f& &dPARTIES
   - |
-    &b&lRoyalCTW &7NETWORK &bゝ &f[&b1.8 - 1.21&f]
-    &a¡APERTURA! &8▾ &bSURVIVAL VANILLA
+    &c&lRoyalCTW &7NETWORK &cゝ &f[&c1.8 - 1.21&f]
+    &a¡APERTURA! &8▾ &cSURVIVAL VANILLA

@@ -36,10 +36,10 @@ MOTD:
       <reset>            <dark_red>✗</dark_red> <red>¡En mantenimiento!, volvemos pronto.</red>
   LEGACY:
     - |-
-      &6&lRoyalCTW &b〻 &7[1.8 - 1.21]
+      &6&lRoyalCTW &c〻 &7[1.8 - 1.21]
       &4✗ &c¡Estamos en mantenimiento!
     - |-
-      &6&lRoyalCTW &b〻 &7[1.8 - 1.21]
+      &6&lRoyalCTW &c〻 &7[1.8 - 1.21]
       &4✗ &c¡En mantenimiento!, volvemos pronto.
   # ~ Mantenimiento con hora de fin (<time> = tiempo restante)
   TIMER-MODERN:
@@ -48,8 +48,8 @@ MOTD:
       <reset>            <dark_red>✗</dark_red> <red>¡Volvemos en </red><aqua><time></aqua><red>!</red>
   TIMER-LEGACY:
     - |-
-      &6&lRoyalCTW &b〻 &7[1.8 - 1.21]
-      &4✗ &c¡Volvemos en &b<time>&c!
+      &6&lRoyalCTW &c〻 &7[1.8 - 1.21]
+      &4✗ &c¡Volvemos en &c<time>&c!
 
 # ────────────────────────────
 # PLAYER-LIST
@@ -96,12 +96,12 @@ KICK:
     <aqua><italic>¡Para ver las nuevas novedades!</italic></aqua>
   # ~ Mensaje de expulsión (hasta 1.12.2). Vacío = usar DESCRIPTION.
   DESCRIPTION-LEGACY: |
-    &b&lRoyalCTW &8· &4&lMANTENIMIENTO
+    &c&lRoyalCTW &8· &4&lMANTENIMIENTO
 
-    &b&o¡Actualmente nos encontramos cerrados!
+    &c&o¡Actualmente nos encontramos cerrados!
 
-    &e&o¡Únete a nuestro Discord! &8| &9&odiscord.gg/royalctw
-    &b&o¡Para ver las nuevas novedades!
+    &c&o¡Únete a nuestro Discord! &8| &c&odiscord.gg/royalctw
+    &c&o¡Para ver las nuevas novedades!
 
 # ────────────────────────────
 # COUNTDOWN

@@ -30,14 +30,14 @@ UPDATE-TICKS: 40
 MODERN:
   HEADER:
     - ""
-    - "&b&l{brand}"
+    - "&c&l▚ &c&l{brand} &c&l▚"
     - "&7{mode} &8» &f{server}"
     - "&7Hay &f{online} &7jugadores en la network."
     - ""
   FOOTER:
     - ""
     - "&7Ping &8» &f{ping}ms &8· &7Max &8» &f{max}"
-    - "&fEstás en &bplay.royalctw.net&f!"
+    - "&fEstás en &cplay.royalctw.net&f!"
     - "{promo}"
     - ""
 
@@ -48,12 +48,12 @@ MODERN:
 LEGACY:
   HEADER:
     - ""
-    - "&b&l{brand}"
+    - "&c&l▚ &c&l{brand} &c&l▚"
     - "&7{server} &8· &a{online}&7/&f{max} &8· &7{mode}"
     - ""
   FOOTER:
     - ""
     - "&7Ping &f{ping}ms"
-    - "&bplay.royalctw.net"
+    - "&cplay.royalctw.net"
     - "{promo}"
     - ""

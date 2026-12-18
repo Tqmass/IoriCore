@@ -50,9 +50,9 @@ SEQUENCES:
     DELAY: 20
     COOLDOWN: 0
     STEPS:
-      - "0 title &e&l¡BIENVENIDO! | &fEres nuestro jugador &enº {join_number} | 10 70 20"
+      - "0 title &c&l¡BIENVENIDO! | &fEres nuestro jugador &cnº {join_number} | 10 70 20"
       - "0 sound LEVEL-UP"
-      - "0 bossbar 8 YELLOW &f¡Hola, &e{player}&f! Explora {brand} con &e/server"
+      - "0 bossbar 8 RED &f¡Hola, &c{player}&f! Explora {brand} con &c/server"
       - "20 firework #FFD54A #FFFFFF"
       - "40 firework #FF5555 #FFAA00"
 

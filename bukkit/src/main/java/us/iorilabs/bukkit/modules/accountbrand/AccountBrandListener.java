@@ -22,6 +22,8 @@ import us.iorilabs.bukkit.util.ClickableLine;
 
 public final class AccountBrandListener implements Listener {
 
+    private static final String NO_BUTTON = "{no-welcome-button}";
+
     private final IoriCorePlugin plugin;
     private final AccountBrandService service;
     private final WelcomeService welcome;
@@ -82,8 +84,10 @@ public final class AccountBrandListener implements Listener {
         boolean self = viewer.getUniqueId().equals(newcomer.getUniqueId());
         String button = self ? "" : plugin.language().raw(viewer, "ACCOUNT-BRAND.WELCOME.BUTTON", values);
         String hover = plugin.language().raw(viewer, "ACCOUNT-BRAND.WELCOME.HOVER", values);
-        values.put("welcome", button);
+        // ~ the newcomer has no one to greet: the button line is dropped instead of left empty
+        values.put("welcome", self ? NO_BUTTON : button);
         for (String line : plugin.language().list(viewer, "ACCOUNT-BRAND.FIRST-JOIN", values)) {
+            if (self && line.contains(NO_BUTTON)) continue;
             ClickableLine.send(viewer, line, button, "/welcome " + newcomer.getName(), hover);
         }
     }
