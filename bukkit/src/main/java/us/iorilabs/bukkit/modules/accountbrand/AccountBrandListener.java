@@ -88,7 +88,9 @@ public final class AccountBrandListener implements Listener {
         values.put("welcome", self ? NO_BUTTON : button);
         for (String line : plugin.language().list(viewer, "ACCOUNT-BRAND.FIRST-JOIN", values)) {
             if (self && line.contains(NO_BUTTON)) continue;
-            ClickableLine.send(viewer, line, button, "/welcome " + newcomer.getName(), hover);
+            // ~ no button in the template: the whole line is the button
+            String target = !self && !line.contains(button) ? line : button;
+            ClickableLine.send(viewer, line, self ? "" : target, "/welcome " + newcomer.getName(), hover);
         }
     }
 

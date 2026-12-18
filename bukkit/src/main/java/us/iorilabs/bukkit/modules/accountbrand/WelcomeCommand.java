@@ -14,7 +14,7 @@ public final class WelcomeCommand extends CommandParent {
     private final WelcomeService welcome;
 
     public WelcomeCommand(IoriCorePlugin plugin, WelcomeService welcome) {
-        super("welcome", List.of("bienvenida", "bienvenido"), "ioricore.welcome");
+        super("welcome", List.of("wc", "bienvenida", "bienvenido"), "ioricore.welcome");
         this.language = plugin.language();
         this.welcome = welcome;
     }

@@ -44,7 +44,7 @@ commands:
     permission: ioricore.punish.ban
   welcome:
     description: Greet a player who just joined for the first time.
-    aliases: [bienvenida, bienvenido]
+    aliases: [wc, bienvenida, bienvenido]
     permission: ioricore.welcome
   joineffects:
     description: Choose your join effect.

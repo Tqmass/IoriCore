@@ -36,34 +36,28 @@ STYLES:
     MODERN:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
-        - "  &7⌚ <time:dd/MM/yyyy>"
-        - ""
-        - " &f¡Hola &c{player}&f!"
-        - ""
-        - " &fRango: &c<rank>"
+        - "&8&m--------------------"
+        - " &#FF4D4DRango: &f<rank>"
         - "<animation:PLAYER_CURRENCY>"
         - ""
-        - " &fAmigos: &c{friends}"
-        - " &fConectados: &c{online}"
-        - " &fPing: &c{ping}ms"
-        - ""
-        - " &c&oplay.royalctw.net"
+        - " &#FF4D4DConectados: &f{online}"
+        - " &#FF4D4DAmigos: &f{friends}"
+        - " &#FF4D4DPing: &f{ping}ms"
+        - "&8&m--------------------&r"
+        - " &7play.royalctw.net"
 
     LEGACY:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
-        - "    &7⌚ <time:dd/MM/yyyy>"
-        - ""
-        - " &f¡Hola &c{player}&f!"
-        - ""
-        - " &fRango: {rank_color}{rank}"
+        - "&8&m--------------------"
+        - " &#FF4D4DRango: {rank_color}{rank}"
         - "<animation:PLAYER_CURRENCY>"
         - ""
-        - " &fAmigos: &c{friends}"
-        - " &fConectados: &c{online}"
-        - " &fPing: &c{ping}ms"
-        - ""
-        - " &c&oplay.royalctw.net"
+        - " &#FF4D4DConectados: &f{online}"
+        - " &#FF4D4DAmigos: &f{friends}"
+        - " &#FF4D4DPing: &f{ping}ms"
+        - "&8&m--------------------&r"
+        - " &7play.royalctw.net"
 
 # ────────────────────────────
 # ANIMATIONS
@@ -95,5 +89,5 @@ ANIMATIONS:
   PLAYER_CURRENCY:
     INTERVAL: 40
     FRAMES:
-      - " &fRoyal Coins: &c{coins}"
-      - " &fJugado: &c{playtime}"
+      - " &#FF4D4DRoyal Coins: &#FFB02E{coins}"
+      - " &#FF4D4DJugado: &f{playtime}"

@@ -30,14 +30,12 @@ UPDATE-TICKS: 40
 MODERN:
   HEADER:
     - ""
-    - "&c&l▚ &c&l{brand} &c&l▚"
-    - "&7{mode} &8» &f{server}"
-    - "&7Hay &f{online} &7jugadores en la network."
+    - "&#FFB02E&l♛ &#FF4D4D&l{brand} &f&lNETWORK &#FFB02E&l♛"
+    - "&7Estás en &f{mode} &8· &#FF4D4D{online} &7conectados"
     - ""
   FOOTER:
     - ""
-    - "&7Ping &8» &f{ping}ms &8· &7Max &8» &f{max}"
-    - "&fEstás en &cplay.royalctw.net&f!"
+    - "&#FF4D4D&lTIENDA &8▸ &fstore.royalctw.net  &8|  &#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalctw"
     - "{promo}"
     - ""
 
@@ -48,12 +46,11 @@ MODERN:
 LEGACY:
   HEADER:
     - ""
-    - "&c&l▚ &c&l{brand} &c&l▚"
-    - "&7{server} &8· &a{online}&7/&f{max} &8· &7{mode}"
+    - "&#FFB02E&l♛ &#FF4D4D&l{brand} &f&lNETWORK &#FFB02E&l♛"
+    - "&7Estás en &f{mode} &8· &#FF4D4D{online} &7conectados"
     - ""
   FOOTER:
     - ""
-    - "&7Ping &f{ping}ms"
-    - "&cplay.royalctw.net"
+    - "&#FF4D4D&lTIENDA &8▸ &fstore.royalctw.net  &8|  &#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalctw"
     - "{promo}"
     - ""
