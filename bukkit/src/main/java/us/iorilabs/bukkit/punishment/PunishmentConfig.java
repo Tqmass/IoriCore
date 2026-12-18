@@ -6,12 +6,13 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import us.iorilabs.bukkit.IoriCorePlugin;
 
 public final class PunishmentConfig {
+
+    public static final String FILE = "punishments.yml";
 
     private final FileConfiguration file;
     private final FileConfiguration fallback;
@@ -22,14 +23,13 @@ public final class PunishmentConfig {
     }
 
     public static PunishmentConfig load(IoriCorePlugin plugin) {
-        File onDisk = new File(plugin.getDataFolder(), "punishment.yml");
-        migrateFromStaffMode(plugin, onDisk);
+        File onDisk = new File(plugin.getDataFolder(), FILE);
         if (!onDisk.exists()) {
-            us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "punishment.yml");
+            us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, FILE);
         }
 
         FileConfiguration file = YamlConfiguration.loadConfiguration(onDisk);
-        InputStream bundled = plugin.getResource("punishment.yml");
+        InputStream bundled = plugin.getResource(FILE);
         if (bundled != null) {
             YamlConfiguration defaults = YamlConfiguration.loadConfiguration(
                 new InputStreamReader(bundled, StandardCharsets.UTF_8)
@@ -49,11 +49,6 @@ public final class PunishmentConfig {
     public String menuReasons() {
         String value = getString("MENUS.REASONS", "punish-reasons");
         return value == null || value.isBlank() ? "punish-reasons" : value.trim();
-    }
-
-    public String reasonsPackFile() {
-        String value = getString("REASONS-PACK", "punishments.yml");
-        return value == null || value.isBlank() ? "punishments.yml" : value.trim();
     }
 
     public List<String> staffInspectConsole(String section) {
@@ -79,43 +74,5 @@ public final class PunishmentConfig {
     public String getString(String path, String def) {
         if (file != null && file.contains(path)) return file.getString(path, def);
         return def;
-    }
-
-    private static void migrateFromStaffMode(IoriCorePlugin plugin, File punishmentFile) {
-        if (punishmentFile.exists()) return;
-
-        File staffMode = new File(plugin.getDataFolder(), "staff-mode.yml");
-        if (!staffMode.exists()) return;
-
-        FileConfiguration staff = YamlConfiguration.loadConfiguration(staffMode);
-        ConfigurationSection punish = staff.getConfigurationSection("PUNISH");
-        if (punish == null || !punishHasCommands(punish)) return;
-
-        YamlConfiguration out = new YamlConfiguration();
-        out.set("MENUS.MAIN", "punish");
-        out.set("MENUS.REASONS", "punish-reasons");
-        out.set("REASONS-PACK", "punishments.yml");
-        for (String key : punish.getKeys(false)) {
-            ConfigurationSection section = punish.getConfigurationSection(key);
-            if (section == null) continue;
-            out.set("STAFF-INSPECT." + key + ".CONSOLE", section.getStringList("CONSOLE"));
-            out.set("STAFF-INSPECT." + key + ".PLAYER", section.getStringList("PLAYER"));
-        }
-
-        File parent = punishmentFile.getParentFile();
-        if (parent != null && !parent.exists()) parent.mkdirs();
-        try {
-            out.save(punishmentFile);
-        } catch (Exception ignored) {}
-    }
-
-    private static boolean punishHasCommands(ConfigurationSection punish) {
-        for (String key : punish.getKeys(false)) {
-            ConfigurationSection section = punish.getConfigurationSection(key);
-            if (section == null) continue;
-            if (!section.getStringList("CONSOLE").isEmpty()) return true;
-            if (!section.getStringList("PLAYER").isEmpty()) return true;
-        }
-        return false;
     }
 }

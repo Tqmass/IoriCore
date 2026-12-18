@@ -1,8 +1,12 @@
 package us.iorilabs.bukkit.modules.joineffects;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
@@ -10,18 +14,28 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
+import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
 import us.iorilabs.api.messaging.PlayerProfilePayload;
+import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.fx.ParticleService;
 import us.iorilabs.bukkit.modules.core.vanish.VanishVisibility;
+import us.iorilabs.bukkit.modules.settings.PlayerSettings;
+import us.iorilabs.bukkit.modules.settings.PlayerSettingsModule;
+import us.iorilabs.bukkit.modules.settings.PlayerSettingsStore;
 import us.iorilabs.bukkit.profile.ArrivalService;
 import us.iorilabs.bukkit.util.BoardPlaceholders;
 import us.iorilabs.bukkit.util.ColorUtil;
 import us.iorilabs.bukkit.util.DisplayYaml;
+import us.iorilabs.bukkit.util.ItemToken;
 import us.iorilabs.bukkit.util.PlaceholderApiBridge;
 
 public final class JoinEffectsService {
@@ -35,6 +49,10 @@ public final class JoinEffectsService {
     private final ParticleService particles = new ParticleService();
     private final Map<UUID, Long> readyAt = new ConcurrentHashMap<>();
     private final List<JoinSequence> sequences = new ArrayList<>();
+    private final Map<String, JoinCosmetic> cosmetics = new LinkedHashMap<>();
+    private final Map<UUID, Long> cosmeticReadyAt = new ConcurrentHashMap<>();
+    private final Set<Item> dropped = new HashSet<>();
+    private int cosmeticCooldownSeconds;
     private boolean running = true;
 
     JoinEffectsService(IoriCorePlugin plugin, JoinFireworks fireworks) {
@@ -46,23 +64,36 @@ public final class JoinEffectsService {
 
     private void load() {
         FileConfiguration yaml = DisplayYaml.load(plugin, FILE);
+        cosmeticCooldownSeconds = Math.max(0, yaml.getInt("EFFECTS-COOLDOWN", 30));
         ConfigurationSection root = yaml.getConfigurationSection("SEQUENCES");
-        if (root == null) return;
-        for (String id : root.getKeys(false)) {
-            ConfigurationSection section = root.getConfigurationSection(id);
+        if (root != null) {
+            for (String id : root.getKeys(false)) {
+                ConfigurationSection section = root.getConfigurationSection(id);
+                if (section == null || !section.getBoolean("ENABLED", true)) continue;
+                sequences.add(JoinSequence.read(section, plugin.getLogger()));
+            }
+        }
+        ConfigurationSection effects = yaml.getConfigurationSection("EFFECTS");
+        if (effects == null) return;
+        for (String id : effects.getKeys(false)) {
+            ConfigurationSection section = effects.getConfigurationSection(id);
             if (section == null || !section.getBoolean("ENABLED", true)) continue;
-            sequences.add(JoinSequence.read(section, plugin.getLogger()));
+            JoinCosmetic cosmetic = JoinCosmetic.read(section, plugin.getLogger());
+            cosmetics.put(cosmetic.id(), cosmetic);
         }
     }
 
     void stop() {
         running = false;
         bossBars.clear();
+        dropped.forEach(Item::remove);
+        dropped.clear();
     }
 
     public List<String> names() {
         List<String> names = new ArrayList<>();
         sequences.forEach(sequence -> names.add(sequence.id()));
+        names.addAll(cosmetics.keySet());
         for (JoinEffect effect : JoinEffect.values()) names.add(effect.name().toLowerCase());
         return names;
     }
@@ -83,6 +114,49 @@ public final class JoinEffectsService {
         play(player, sequence);
     }
 
+    public void cosmetic(Player player, PlayerProfilePayload profile) {
+        if (VanishVisibility.vanished(plugin, player.getUniqueId())) return;
+        JoinCosmetic cosmetic = selected(player);
+        if (cosmetic == null || !cosmetic.usableBy(player)) return;
+
+        long now = System.currentTimeMillis();
+        cosmeticReadyAt.values().removeIf(ready -> ready <= now);
+        if (cosmeticReadyAt.containsKey(player.getUniqueId())) return;
+        if (cosmeticCooldownSeconds > 0) {
+            cosmeticReadyAt.put(player.getUniqueId(), now + cosmeticCooldownSeconds * 1000L);
+        }
+        play(player, cosmetic.steps(), 20);
+    }
+
+    public List<JoinCosmetic> cosmetics() {
+        return List.copyOf(cosmetics.values());
+    }
+
+    public JoinCosmetic cosmetic(String id) {
+        return id == null ? null : cosmetics.get(id.trim().toLowerCase(Locale.ROOT));
+    }
+
+    public JoinCosmetic selected(Player player) {
+        PlayerSettingsStore store = settings();
+        return store == null ? null : cosmetic(store.get(player.getUniqueId()).joinEffect());
+    }
+
+    public boolean select(Player player, JoinCosmetic cosmetic) {
+        PlayerSettingsStore store = settings();
+        if (store == null) return false;
+        PlayerSettings data = store.get(player.getUniqueId());
+        data.joinEffect(cosmetic == null ? null : cosmetic.id());
+        store.save(data);
+        if (cosmetic != null) play(player, cosmetic.steps(), 0);
+        return true;
+    }
+
+    private PlayerSettingsStore settings() {
+        if (plugin.modules() == null) return null;
+        PlayerSettingsModule module = plugin.modules().get(ModuleId.PLAYER_SETTINGS);
+        return module == null ? null : module.store();
+    }
+
     public boolean preview(Player player, String name) {
         JoinEffect effect = JoinEffect.of(name);
         if (effect != null) {
@@ -94,7 +168,10 @@ public final class JoinEffectsService {
             play(player, sequence);
             return true;
         }
-        return false;
+        JoinCosmetic cosmetic = cosmetic(name);
+        if (cosmetic == null) return false;
+        play(player, cosmetic.steps(), 0);
+        return true;
     }
 
     private JoinSequence choose(Player player, boolean first) {
@@ -109,13 +186,17 @@ public final class JoinEffectsService {
     }
 
     private void play(Player player, JoinSequence sequence) {
-        for (JoinStep step : sequence.steps()) {
+        play(player, sequence.steps(), sequence.delay());
+    }
+
+    private void play(Player player, List<JoinStep> steps, int delay) {
+        for (JoinStep step : steps) {
             Bukkit.getScheduler().runTaskLater(
                 plugin,
                 () -> {
                     if (running && player.isOnline()) run(player, step);
                 },
-                sequence.delay() + step.tick()
+                delay + step.tick()
             );
         }
     }
@@ -133,6 +214,7 @@ public final class JoinEffectsService {
             case "soundall" -> plugin.sounds().playAt(player.getLocation(), argument);
             case "bossbar" -> bossBar(player, argument);
             case "firework" -> fireworks.launch(player.getLocation(), colors(argument));
+            case "items" -> burst(player, argument);
             case "command" -> Bukkit.dispatchCommand(
                 Bukkit.getConsoleSender(),
                 argument.replace("{player}", player.getName())
@@ -159,6 +241,45 @@ public final class JoinEffectsService {
                 effect.frame().draw(particles, player.getLocation(), tick++, colors);
             }
         }.runTaskTimer(plugin, 0L, 1L);
+    }
+
+    private void burst(Player player, String argument) {
+        String[] parts = argument.trim().split("\\s+");
+        int count = Math.max(1, Math.min(64, number(parts[0], 16)));
+        List<ItemToken> items = new ArrayList<>();
+        for (int i = 1; i < parts.length; i++) {
+            ItemToken item = ItemToken.parse(parts[i]);
+            if (item != null) items.add(item);
+        }
+        if (items.isEmpty()) return;
+
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        Location origin = player.getLocation().add(0, 1.2, 0);
+        List<Item> spawned = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            ItemStack stack = items.get(i % items.size()).stack();
+            ItemMeta meta = stack.getItemMeta();
+            if (meta != null) {
+                // ~ a unique name keeps the server from merging the drops into one stack
+                meta.setDisplayName(UUID.randomUUID().toString());
+                stack.setItemMeta(meta);
+            }
+            Item item = origin.getWorld().dropItem(origin, stack);
+            item.setPickupDelay(Short.MAX_VALUE);
+            item.setVelocity(
+                new Vector(random.nextDouble(-0.28, 0.28), random.nextDouble(0.3, 0.6), random.nextDouble(-0.28, 0.28))
+            );
+            spawned.add(item);
+        }
+        dropped.addAll(spawned);
+        Bukkit.getScheduler().runTaskLater(
+            plugin,
+            () -> {
+                spawned.forEach(Item::remove);
+                dropped.removeAll(spawned);
+            },
+            50L
+        );
     }
 
     private void title(Player player, String argument) {

@@ -19,6 +19,7 @@ public final class JoinEffectsModule implements CoreModule {
 
     private final IoriCorePlugin plugin;
     private BiConsumer<Player, PlayerProfilePayload> welcome;
+    private BiConsumer<Player, PlayerProfilePayload> cosmetic;
     private JoinFireworks fireworks;
 
     @Getter
@@ -42,15 +43,19 @@ public final class JoinEffectsModule implements CoreModule {
         service = new JoinEffectsService(plugin, fireworks);
         welcome = service::welcome;
         plugin.arrivals().subscribe(welcome);
+        cosmetic = service::cosmetic;
+        plugin.arrivals().subscribe(cosmetic);
         BukkitCommandBridge.register(plugin, new JoinEffectsCommand(plugin, this));
     }
 
     @Override
     public void disable() {
         if (welcome != null && plugin.arrivals() != null) plugin.arrivals().unsubscribe(welcome);
+        if (cosmetic != null && plugin.arrivals() != null) plugin.arrivals().unsubscribe(cosmetic);
         if (fireworks != null) HandlerList.unregisterAll(fireworks);
         if (service != null) service.stop();
         welcome = null;
+        cosmetic = null;
         fireworks = null;
         service = null;
     }

@@ -142,12 +142,12 @@ public final class EconomyService {
     }
 
     public String primaryName() {
-        if (plugin.language() == null) return "Royales";
+        if (plugin.language() == null) return "Royal Coins";
         String lang = plugin.language().language();
         boolean english = lang != null && lang.toLowerCase(Locale.ROOT).startsWith("en");
         String path = english ? "ECONOMY.PRIMARY-NAME.EN" : "ECONOMY.PRIMARY-NAME.ES";
         String value = plugin.language().plainLang(lang, path);
-        return value == null || value.isBlank() ? "Royales" : value;
+        return value == null || value.isBlank() ? "Royal Coins" : value;
     }
 
     public void unload(UUID uuid) {

@@ -47,9 +47,9 @@ commands:
     aliases: [bienvenida, bienvenido]
     permission: ioricore.welcome
   joineffects:
-    description: Preview a join sequence or effect.
-    aliases: [joineffect]
-    permission: ioricore.joineffects
+    description: Choose your join effect.
+    aliases: [joineffect, efectos]
+    permission: ioricore.joineffects.menu
   banip:
     description: Ban the IP of a player.
     aliases: [ipban, tempbanip]
@@ -844,6 +844,12 @@ permissions:
   ioricore.gender:
     description: Use /gender.
     default: true
+  ioricore.joineffects.menu:
+    description: Open the join effects menu.
+    default: true
+  ioricore.joineffect.*:
+    description: Use every join effect.
+    default: op
   ioricore.welcome:
     description: Use the welcome button and /welcome.
     default: true

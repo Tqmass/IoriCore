@@ -427,7 +427,7 @@ public final class CoreLanguage {
             copy.set("TEXT", colorizeChatPart(p.getString("TEXT", ""), format));
             if (p.isList("HOVER")) copy.set("HOVER", colorizeChatHover(p.getStringList("HOVER"), format));
             if (p.isConfigurationSection("CLICK")) {
-                copy.set("CLICK", p.getConfigurationSection("CLICK").getValues(false));
+                copy.createSection("CLICK", p.getConfigurationSection("CLICK").getValues(false));
             }
         }
         return out;

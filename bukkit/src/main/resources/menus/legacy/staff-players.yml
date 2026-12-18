@@ -38,7 +38,7 @@ SOUND:
 
 FILLER:
   MATERIAL: STAINED_GLASS_PANE
-  DATA: 7
+  DATA: 15
   NAME: " "
   GLOW: false
 

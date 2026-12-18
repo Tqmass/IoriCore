@@ -1,0 +1,92 @@
+# *************************************
+# *    IoriCore | Efectos de entrada    *
+# *************************************
+# ~ Efectos que el jugador elige para cuando entra. El catálogo está en join-effects.yml. Se abre con /joineffects o desde /settings.
+# ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
+# ~ Aplica cambios con /ioricore reload.
+#
+# ~ Campos que usa este archivo:
+#   · ID / TYPE: internos, no los cambies
+#   · TITLE-KEY: título; es la ruta del texto en messages/
+#   · ROWS: filas, de 1 a 6
+#   · SOUND: nombres de sounds.yml (CLICK al pulsar)
+#   · BORDER: true = rodea el menú con el ítem FILLER
+#   · ACCENT-FILLER: ítem decorativo que se pone en sus SLOTS
+#   · DYNAMIC: lista que se rellena sola. SOURCE es interno; SLOTS son los huecos y TEMPLATE el aspecto de cada entrada
+#   · SLOT / SLOTS: huecos contados desde 0, de izquierda a derecha y de arriba abajo. "10-16" = del 10 al 16
+#   · MATERIAL: ítem de Minecraft
+#   · DATA: variante o color del ítem en servidores 1.8–1.12
+#   · GLOW: true = brillo de encantado
+#   · NAME / LORE: nombre y descripción del ítem, con colores &
+#   · NAME-KEY / LORE-KEY: igual, pero el texto está en messages/ en esa ruta
+#   · ACTIONS: qué pasa al pulsar, según el clic (ANY cualquier clic)
+#   · Acciones usadas: [internal] función del plugin, no la renombres · [back] vuelve al anterior · [close] cierra
+#   · Otras disponibles: [player] <comando> · [console] <comando> · [message] <texto> · [sound] <nombre>
+# ~ Placeholders: {id} {display} {description} {status} {action} {current}
+
+ID: join-effects
+TITLE-KEY: JOIN-EFFECTS.MENU.TITLE
+ROWS: 6
+TYPE: CHEST
+BORDER: true
+
+SOUND:
+  CLICK: UI-CLICK
+
+FILLER:
+  MATERIAL: BLACK_STAINED_GLASS_PANE
+  DATA: 0
+  NAME: " "
+  GLOW: false
+
+ACCENT-FILLER:
+  MATERIAL: BLACK_STAINED_GLASS_PANE
+  DATA: 0
+  NAME: " "
+  GLOW: false
+  SLOTS: [0, 8, 45, 53]
+
+DYNAMIC:
+  SOURCE: joineffects.all
+  SLOTS: ["10-16", "19-25", "28-34"]
+  TEMPLATE:
+    MATERIAL: "{material}"
+    MATERIAL-FALLBACK: "{material-fallback}"
+    NAME-KEY: JOIN-EFFECTS.MENU.ITEM-NAME
+    LORE-KEY: JOIN-EFFECTS.MENU.ITEM-LORE
+    ACTIONS:
+      ANY: ["[internal] joineffects.select {id}"]
+  EMPTY:
+    SLOT: 22
+    MATERIAL: BARRIER
+    MATERIAL-FALLBACK: BARRIER
+    NAME-KEY: JOIN-EFFECTS.MENU.EMPTY-NAME
+    LORE-KEY: JOIN-EFFECTS.MENU.EMPTY-LORE
+
+PAGINATION:
+  PREV: 48
+  NEXT: 50
+
+ITEMS:
+  PREV:
+    MATERIAL: ARROW
+    NAME-KEY: GENERAL.MENU-PREV
+  NEXT:
+    MATERIAL: ARROW
+    NAME-KEY: GENERAL.MENU-NEXT
+  CLEAR:
+    SLOT: 49
+    MATERIAL: BARRIER
+    MATERIAL-FALLBACK: BARRIER
+    NAME-KEY: JOIN-EFFECTS.MENU.CLEAR-NAME
+    LORE-KEY: JOIN-EFFECTS.MENU.CLEAR-LORE
+    ACTIONS:
+      ANY: ["[internal] joineffects.clear"]
+  BACK:
+    SLOT: 53
+    MATERIAL: RED_BED
+    MATERIAL-FALLBACK: BED
+    NAME-KEY: JOIN-EFFECTS.MENU.BACK-NAME
+    LORE-KEY: JOIN-EFFECTS.MENU.BACK-LORE
+    ACTIONS:
+      ANY: ["[close]"]

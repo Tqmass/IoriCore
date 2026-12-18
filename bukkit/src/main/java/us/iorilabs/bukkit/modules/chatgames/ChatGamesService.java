@@ -149,7 +149,7 @@ public final class ChatGamesService {
 
     public boolean tryStartGame(ChatGameType forced) {
         if (active.get()) return false;
-        if (Bukkit.getOnlinePlayers().size() < minPlayers) return false;
+        if (forced == null && Bukkit.getOnlinePlayers().size() < minPlayers) return false;
 
         ChatGameType type = forced == null ? pickType() : forced;
         if (type == null) return false;

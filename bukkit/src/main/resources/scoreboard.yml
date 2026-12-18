@@ -95,5 +95,5 @@ ANIMATIONS:
   PLAYER_CURRENCY:
     INTERVAL: 40
     FRAMES:
-      - " &b❘ &fRoyales: &b{coins}"
+      - " &b❘ &fRoyal Coins: &b{coins}"
       - " &b❘ &fJugado: &b{playtime}"

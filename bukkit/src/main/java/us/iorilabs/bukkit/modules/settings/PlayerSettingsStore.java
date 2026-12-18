@@ -54,6 +54,7 @@ public final class PlayerSettingsStore {
         yaml.set("language", settings.language());
         yaml.set("scoreboard", settings.scoreboard());
         yaml.set("scoreboard-style", settings.scoreboardStyle());
+        yaml.set("join-effect", settings.joinEffect());
         try {
             File parent = file.getParentFile();
             if (parent != null && !parent.exists()) parent.mkdirs();
@@ -77,6 +78,7 @@ public final class PlayerSettingsStore {
             settings.language(profile.get(uuid, PREFIX + "language"));
             settings.scoreboard(flag(profile.get(uuid, PREFIX + "scoreboard")));
             settings.scoreboardStyle(profile.get(uuid, PREFIX + "scoreboard-style"));
+            settings.joinEffect(profile.get(uuid, PREFIX + "join-effect"));
             return settings;
         }
 
@@ -88,6 +90,7 @@ public final class PlayerSettingsStore {
         settings.language(yaml.getString("language", null));
         settings.scoreboard(yaml.getBoolean("scoreboard", true));
         settings.scoreboardStyle(yaml.getString("scoreboard-style", null));
+        settings.joinEffect(yaml.getString("join-effect", null));
         if (profile.active()) profile.setAll(uuid, fields(settings));
         return settings;
     }
@@ -106,6 +109,7 @@ public final class PlayerSettingsStore {
         fields.put(PREFIX + "language", settings.language());
         fields.put(PREFIX + "scoreboard", String.valueOf(settings.scoreboard()));
         fields.put(PREFIX + "scoreboard-style", settings.scoreboardStyle());
+        fields.put(PREFIX + "join-effect", settings.joinEffect());
         return fields;
     }
 }

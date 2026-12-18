@@ -163,7 +163,7 @@ MAINTENANCE:
     - "&8• &bReason&7: &f<reason>"
     - "&7&m------------------------------------------&r"
   COUNTDOWN:
-    TITLE-MAIN: "<gradient:#FF5555:#FFAA00><bold>Maintenance</bold></gradient>"
+    TITLE-MAIN: "&e&l<bold>Maintenance</bold>"
     TITLE-SUB: "<gray>Starts in </gray><aqua><bold><time></bold></aqua>"
     CHAT: "<prefix>&eMaintenance<where> &ein &f<time>&e."
     STARTED: "<prefix>&cMaintenance is active<where>&c."
@@ -310,7 +310,7 @@ STAFF:
 
 # — STAFFCHAT ———————————————————
 STAFFCHAT:
-  FORMAT: "&8[<gradient:#00D4FF:#00FF88>SC</gradient>&8] &f<player> &8» &7<message>"
+  FORMAT: "&8[&e&lSC&8] &f<player> &8» &7<message>"
   FORMAT-DISCORD: "&8[&dSC&8] &5DISCORD &e<player> &8» &f<message>"
   TOGGLE-ON: "<prefix>&aStaffChat enabled. &7Your messages go to staff."
   TOGGLE-OFF: "<prefix>&cStaffChat disabled. &7Your messages are public."
@@ -319,7 +319,7 @@ STAFFCHAT:
 
 # — ADMINCHAT ———————————————————
 ADMINCHAT:
-  FORMAT: "&8[<gradient:#FF5555:#FFAA00>AC</gradient>&8] &f<player> &8» &7<message>"
+  FORMAT: "&8[&e&lAC&8] &f<player> &8» &7<message>"
   TOGGLE-ON: "<prefix>&aAdminChat enabled."
   TOGGLE-OFF: "<prefix>&cAdminChat disabled."
   USAGE: "<prefix>&cWrong usage! Use: &6/adminchat <message> &7» &bAdmin channel. &8(/ac)"
@@ -366,48 +366,52 @@ STREAM:
 ANNOUNCEMENTS:
   DEFAULT:
     - |2
-
-      <center><gradient:#FF5F6D:#FFC371>&l✦ HELP ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lHELP</center>
 
       <center>&fGot a question or a problem?</center>
       <center>&7Type &e/request &7and staff will help you.</center>
 
       <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&b&nnobody online? ask us on Discord</hover></click> &8«</center>
+      <center>&7&m-----------------------------</center>
     - |2
-
-      <center><gradient:#5865F2:#00D2FF>&l✦ DISCORD ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lDISCORD</center>
 
       <center>&fJoin our community!</center>
       <center>&7News, events, giveaways and support.</center>
 
       <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&b&ndiscord.gg/royalctw</hover></click> &8«</center>
+      <center>&7&m-----------------------------</center>
     - |2
-
-      <center><gradient:#F7971E:#FFD200>&l✦ STORE ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lSTORE</center>
 
       <center>&fSupport the network and get</center>
       <center>&7ranks, cosmetics and much more.</center>
 
       <center>&8» <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click> &8«</center>
+      <center>&7&m-----------------------------</center>
   LOBBY:
     - |2
-
-      <center><gradient:#43E97B:#38F9D7>&l✦ WELCOME! ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lWELCOME!</center>
 
       <center>&fPick a game mode from the menu</center>
-      <center>&7or use &b/server &7to start playing.</center>
+      <center>&7or use &e/server &7to start playing.</center>
 
       <center>&8» <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&b&ndiscord.gg/royalctw</hover></click> &8«</center>
+      <center>&7&m-----------------------------</center>
   CTW:
     - |2
-
-      <center><gradient:#FA709A:#FEE140>&l✦ CAPTURE THE WOOL ✦</gradient></center>
+      <center>&7&m-----------------------------</center>
+      <center>&e&lCAPTURE THE WOOL</center>
 
       <center>&fPlay as a team and steal the enemy wool.</center>
       <center>&7Seen a cheater? Use &c/report&7.</center>
 
       <center>&8» <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click> &8«</center>
-
+      <center>&7&m-----------------------------</center>
 # — REPORT ——————————————————————
 REPORT:
   USAGE: "<prefix>&cWrong usage! Use: &6/report <player> <reason...> &7» &bReport a player."
@@ -637,7 +641,7 @@ ACCOUNT-TRANSFER:
 ANNOUNCE:
   USAGE: "<prefix>&cWrong usage! Use: &6/announce [server|all] <title> | <subtitle>"
   SENT: "<prefix>&aAnnouncement sent to &f<target> &7(&f<count> &7players)."
-  TITLE-MODERN: "<gradient:#FFAA00:#FFD700><bold><text></bold></gradient>"
+  TITLE-MODERN: "&e&l<bold><text></bold>"
   SUBTITLE-MODERN: "<white><text></white>"
   TITLE-LEGACY: "&6&l<text>"
   SUBTITLE-LEGACY: "&f<text>"
@@ -653,7 +657,7 @@ ALERT:
   SENT: "<prefix>&aAlert sent to &f<count> &aplayers."
   BROADCAST-MODERN:
     - "&7&m------------------------------------------&r"
-    - "<gradient:#00B0E5:#00E7F4><bold>ALERT</bold></gradient>"
+    - "&e&l<bold>ALERT</bold>"
     - "&f<message>"
     - "&7&m------------------------------------------&r"
   BROADCAST-LEGACY:

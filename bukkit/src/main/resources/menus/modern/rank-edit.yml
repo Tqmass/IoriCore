@@ -32,13 +32,13 @@ SOUND:
   CLICK: UI-CLICK
 
 FILLER:
-  MATERIAL: GRAY_STAINED_GLASS_PANE
+  MATERIAL: BLACK_STAINED_GLASS_PANE
   DATA: 0
   NAME: " "
   GLOW: false
 
 ACCENT-FILLER:
-  MATERIAL: LIGHT_BLUE_STAINED_GLASS_PANE
+  MATERIAL: BLACK_STAINED_GLASS_PANE
   DATA: 0
   NAME: " "
   GLOW: false
@@ -94,9 +94,7 @@ ITEMS:
     NAME-KEY: RANKS.MENU.EDIT-COLOR-NAME
     LORE-KEY: RANKS.MENU.EDIT-COLOR-LORE
     ACTIONS:
-      LEFT: ["[internal] ranks.cycle-color"]
-      SHIFT_LEFT: ["[internal] ranks.cycle-color anvil"]
-      SHIFT_RIGHT: ["[internal] ranks.cycle-color anvil"]
+      ANY: ["[internal] ranks.open-colors"]
   BOLD:
     SLOT: 16
     MATERIAL: GOLD_BLOCK

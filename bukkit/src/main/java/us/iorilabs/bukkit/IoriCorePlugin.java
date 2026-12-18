@@ -125,7 +125,6 @@ public final class IoriCorePlugin extends JavaPlugin {
             "chat-games.yml",
             "punishments.yml",
             "staff-mode.yml",
-            "punishment.yml",
             "chat-formats.yml",
             "commands.yml",
             "database.yml",

@@ -45,7 +45,17 @@ DYNAMIC:
     ACTIONS:
       ANY: ["[internal] punish.apply {id}"]
 
+PAGINATION:
+  PREV: 48
+  NEXT: 50
+
 ITEMS:
+  PREV:
+    MATERIAL: ARROW
+    NAME-KEY: GENERAL.MENU-PREV
+  NEXT:
+    MATERIAL: ARROW
+    NAME-KEY: GENERAL.MENU-NEXT
   BACK:
     SLOT: 49
     MATERIAL: ARROW

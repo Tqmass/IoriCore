@@ -39,7 +39,7 @@ public final class PunishReasonService {
         File file = resolveCatalogFile();
         FileConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         for (String typeKey : yaml.getKeys(false)) {
-            if ("CONFIG-VERSION".equalsIgnoreCase(typeKey)) continue;
+            if (!yaml.isList(typeKey)) continue;
             List<?> entries = yaml.getList(typeKey);
             if (entries == null) continue;
             for (Object entry : entries) {
@@ -52,24 +52,8 @@ public final class PunishReasonService {
     }
 
     private File resolveCatalogFile() {
-        String pack =
-            config == null || config.reasonsPackFile() == null || config.reasonsPackFile().isBlank()
-                ? "punishments.yml"
-                : config.reasonsPackFile().trim();
-        if ("punish-reasons.yml".equalsIgnoreCase(pack)) pack = "punishments.yml";
-
-        File rootFile = new File(plugin.getDataFolder(), pack);
-        File dataLegacy = new File(plugin.getDataFolder(), "data/punish-reasons.yml");
-        us.iorilabs.bukkit.storage.StoragePaths.migrateIfPresent(dataLegacy, rootFile);
-
-        if (!rootFile.exists()) {
-            if (plugin.getResource(pack) != null) {
-                us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, pack);
-            } else {
-                us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "punishments.yml");
-                rootFile = new File(plugin.getDataFolder(), "punishments.yml");
-            }
-        }
+        File rootFile = new File(plugin.getDataFolder(), PunishmentConfig.FILE);
+        if (!rootFile.exists()) us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, PunishmentConfig.FILE);
 
         ensureCatalogVersion(rootFile, plugin.getLogger());
         return rootFile;
