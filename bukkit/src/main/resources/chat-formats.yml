@@ -61,7 +61,7 @@ EN:
         rank:
           TEXT: "{RANK-COLOR}%vault_prefix%"
           HOVER:
-            - "&eOwner of the network"
+            - "&cOwner of the network"
             - "&7Playtime: &f%ioricore_playtime%"
           CLICK:
             TYPE: "OPEN_URL"
@@ -92,7 +92,7 @@ EN:
         rank:
           TEXT: "{RANK-COLOR}%vault_prefix%"
           HOVER:
-            - "&eStaff member"
+            - "&cStaff member"
           CLICK:
             TYPE: "OPEN_URL"
             VALUE: "https://store.royalctw.net"
@@ -118,7 +118,7 @@ EN:
         rank:
           TEXT: "{RANK-COLOR}%vault_prefix%"
           HOVER:
-            - "&eGet a rank in our store"
+            - "&cGet a rank in our store"
           CLICK:
             TYPE: "OPEN_URL"
             VALUE: "https://store.royalctw.net"
@@ -158,7 +158,7 @@ ES:
         rank:
           TEXT: "{RANK-COLOR}%vault_prefix%"
           HOVER:
-            - "&eDueño de la network"
+            - "&cDueño de la network"
             - "&7Playtime: &f%ioricore_playtime%"
           CLICK:
             TYPE: "OPEN_URL"
@@ -189,7 +189,7 @@ ES:
         rank:
           TEXT: "{RANK-COLOR}%vault_prefix%"
           HOVER:
-            - "&eMiembro del staff"
+            - "&cMiembro del staff"
           CLICK:
             TYPE: "OPEN_URL"
             VALUE: "https://store.royalctw.net"
@@ -215,7 +215,7 @@ ES:
         rank:
           TEXT: "{RANK-COLOR}%vault_prefix%"
           HOVER:
-            - "&eConsigue un rango en la tienda"
+            - "&cConsigue un rango en la tienda"
           CLICK:
             TYPE: "OPEN_URL"
             VALUE: "https://store.royalctw.net"
@@ -255,7 +255,7 @@ LEGACY:
           rank:
             TEXT: "{RANK-COLOR}%vault_prefix%"
             HOVER:
-              - "&eOwner of the network"
+              - "&cOwner of the network"
             CLICK:
               TYPE: "OPEN_URL"
               VALUE: "https://store.royalctw.net"
@@ -284,7 +284,7 @@ LEGACY:
           rank:
             TEXT: "{RANK-COLOR}%vault_prefix%"
             HOVER:
-              - "&eStaff member"
+              - "&cStaff member"
           player:
             TEXT: "{NAME-COLOR}{PLAYER}"
             HOVER:
@@ -306,7 +306,7 @@ LEGACY:
           rank:
             TEXT: "{RANK-COLOR}%vault_prefix%"
             HOVER:
-              - "&eGet a rank in the store"
+              - "&cGet a rank in the store"
             CLICK:
               TYPE: "OPEN_URL"
               VALUE: "https://store.royalctw.net"
@@ -339,7 +339,7 @@ LEGACY:
           rank:
             TEXT: "{RANK-COLOR}%vault_prefix%"
             HOVER:
-              - "&eDueño de la network"
+              - "&cDueño de la network"
             CLICK:
               TYPE: "OPEN_URL"
               VALUE: "https://store.royalctw.net"
@@ -368,7 +368,7 @@ LEGACY:
           rank:
             TEXT: "{RANK-COLOR}%vault_prefix%"
             HOVER:
-              - "&eMiembro del staff"
+              - "&cMiembro del staff"
           player:
             TEXT: "{NAME-COLOR}{PLAYER}"
             HOVER:
@@ -390,7 +390,7 @@ LEGACY:
           rank:
             TEXT: "{RANK-COLOR}%vault_prefix%"
             HOVER:
-              - "&eConsigue un rango en la tienda"
+              - "&cConsigue un rango en la tienda"
             CLICK:
               TYPE: "OPEN_URL"
               VALUE: "https://store.royalctw.net"

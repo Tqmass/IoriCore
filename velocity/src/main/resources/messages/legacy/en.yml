@@ -17,35 +17,35 @@ MAINTENANCE:
 # — STREAM ————————————————————————
 STREAM:
   BROADCAST:
-    - "&7&m------------------------------------------&r"
-    - "&b&l<title>"
-    - "&7× &bStreamer&7: &f<player>"
+    - "&c&m------------------------------------------"
+    - "&c&l<title>"
+    - "&7× &cStreamer&7: &f<player>"
     - "&7× <stream_click>"
-    - "&7&m------------------------------------------&r"
+    - "&c&m------------------------------------------"
   BROADCAST-LEGACY:
-    - "&7&m------------------------------------------&r"
-    - "&b&l<title>"
-    - "&7× &bStreamer&7: &f<player>"
+    - "&c&m------------------------------------------"
+    - "&c&l<title>"
+    - "&7× &cStreamer&7: &f<player>"
     - "&7× &a[ Click to watch ]"
     - "&8  &7<url>"
-    - "&7&m------------------------------------------&r"
+    - "&c&m------------------------------------------"
 
 # — ANALYTICS —————————————————————
 ANALYTICS:
 
 # — DONATIONS —————————————————————
 DONATIONS:
-  GG-TRIGGER: "&e<player> &7says &aGG&7! &8(&f<count>&8)"
+  GG-TRIGGER: "&c<player> &7says &aGG&7! &8(&f<count>&8)"
   BROADCAST:
-    - "&7&m------------------------------------------&r"
-    - "&b&lRoyalCTW &7• &aNew Purchase"
+    - "&c&m------------------------------------------"
+    - "&c&lRoyalCTW &7• &aNew Purchase"
     - "&7 * &aMode&7: &f<mode>"
     - "&7 * &aBuyer&7: &f<player>"
     - "&7 * &aPackage&7: &f<package>"
     - "&7 * &aPrice&7: &f<price>"
     - "&7 * &aGoal&7: &f<collected>$ &8| &f<meta>$"
-    - "&7 * &bStore&7: &f<store>"
+    - "&7 * &cStore&7: &f<store>"
     - "&7Type &aGG &7in chat to celebrate."
-    - "&7&m------------------------------------------&r"
+    - "&c&m------------------------------------------"
   BAR-FILLED: "&a■"
   BAR-EMPTY: "&c■"

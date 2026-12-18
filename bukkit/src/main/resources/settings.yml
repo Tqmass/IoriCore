@@ -257,7 +257,7 @@ CUSTOM-JOINS:
       PERMISSION: ioricore.rank.donor
       JOIN:
         ENABLED: true
-        MESSAGE: "<prefix>&6&l+ &e{player} &7ha entrado &8· &6Donor"
+        MESSAGE: "&a&l+ &c{player} &7ha entrado &8· &6Donor"
         SOUND: ORB_PICKUP
       LEAVE:
         ENABLED: false
@@ -273,8 +273,8 @@ ACTION-BAR:
   INTERVAL: 8
   # ~ Placeholders: {player} {online} {max} {server} {ping} {world} {rank} {balance}
   MESSAGES:
-    - "&9discord.gg/royalctw"
-    - "&7Store &8» &bstore.royalctw.net"
+    - "&cdiscord.gg/royalctw"
+    - "&7Store &8» &cstore.royalctw.net"
     - "&7Hola &f{player}&7 · &a{online}&7/&a{max} &7conectados"
 
 # ────────────────────────────

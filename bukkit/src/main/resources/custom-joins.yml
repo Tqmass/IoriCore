@@ -13,7 +13,7 @@
 #     PERMISSION: ioricore.rank.donor     (permiso que debe tener el jugador)
 #     JOIN:
 #       ENABLED: true
-#       MESSAGE: "&6+ &e{player} &7entró"
+#       MESSAGE: "&6+ &c{player} &7entró"
 #       SOUND: ORB_PICKUP                 (vacío = sin sonido)
 #     LEAVE:
 #       ENABLED: false
