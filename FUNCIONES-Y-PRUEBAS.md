@@ -81,13 +81,13 @@ Orden recomendado: 1 → 2 → 3 → 4. Si falla la base (1), lo demás también
 | Formato de chat | Rango, tag, género, hover y MiniMessage | – | ✅ 1.8, 1.12 y 1.21 · 🟡 hover | Habla con un cliente 1.8 y otro 1.21 |
 | Scoreboard, tab y nametag | Diseño para 1.8–1.12 y otro para 1.13+ | – | ✅ 1.8 · 🟡 verlo en pantalla en 1.21 | Entra con las dos versiones. `/sb` lo quita y lo pone |
 | Barra de acción | Mensajes que rotan | – | ✅ | Espera 8 segundos |
-| Entradas y MOTD | Bienvenida con tu cara y mensaje VIP | – | ✅ bienvenida · 🟡 mensaje VIP | Entra con y sin `ioricore.rank.donor` |
+| Entradas y MOTD | Bienvenida centrada con tu cara y mensaje VIP. En la primera entrada sale un botón para darle la bienvenida (`/welcome`) | – | ✅ bienvenida · 🟡 mensaje VIP | Entra con y sin `ioricore.rank.donor` |
 | Tipo de cuenta | Al entrar a la network: "X ha entrado » Premium / No premium / Bedrock" (Geyser y Floodgate). `ACCOUNT-BRAND` | Proxy | ✅ no premium · 🟡 premium y Bedrock | Entra con cada tipo de cuenta |
 | Efectos de entrada | 17 efectos (partículas, rayo, fuegos HEX, título, bossbar, sonidos...) en secuencias con retrasos, permisos, mundos, primera entrada y azar. `join-effects.yml` | – | ✅ 1.8 y 1.21 · 🟡 bossbar en pantalla | `/joineffects <secuencia o efecto>` los prueba sin reconectar |
 | Filtro de chat | Insultos (aunque los disfracen), enlaces, mayúsculas, flood, repetición y velocidad. Cambia el mensaje por uno tuyo, avisa al jugador y sanciona a las 3, 5 y 8 faltas. `chat-filter.yml` | – | ✅ | B escribe un insulto: los demás ven una frase amable y B un aviso. También en `/msg` |
 | Filtro de comandos | Lo mismo que en el proxy, para servidores sin proxy. `COMMAND-FILTER` | – | ✅ | B: `/` + Tab |
 | Modo staff | `/staff` entra y sale; `/staff menu`, `freeze`, `help`. Vanish, congelar, `/invsee` | – | ✅ entrar, vanish e invsee · 🟡 cada ítem | `/staff`, usa cada ítem y `/staff` otra vez: debes recuperar tu inventario |
-| Chat logs | Guarda chat y comandos, ocultando contraseñas | – | 🟡 | Haz `/login 1234` y busca el archivo: no debe salir "1234" |
+| Chat logs | Guarda chat y comandos por jugador (`logs/players/<nick>/`) y todos los comandos del servidor (`logs/server/`), con cabecera y contador. Oculta contraseñas | – | ✅ | Habla y usa comandos; abre los archivos. Haz `/login 1234`: no debe salir "1234" |
 | Básicos | `/setspawn` `/spawn`, homes, warps, kits, tpa, back, msg, ignore, nick, fly… | – | ✅ los más usados · 🟡 el resto | `/setspawn`, `/spawn`, `/sethome casa`, `/home casa`, `/tpa B`, `/msg B hola`, `/r` |
 | Ayuda para jugadores | `/help` propio, sin lista de plugins. Se edita en `messages/` (`ESSENTIALS.HELP`) | – | ✅ | `/help` con B |
 | Protecciones de mundo | Sin lluvia, mobs, explosiones, hambre… | – | 🟡 | Activa una en `WORLD` y `/ioricore reload` |
@@ -95,7 +95,7 @@ Orden recomendado: 1 → 2 → 3 → 4. Si falla la base (1), lo demás también
 | Género | `/gender`, símbolo en el chat | – | ✅ | Elige uno y habla |
 | Economía | `/balance` `/pay` `/eco`, con Vault o propia | – | ✅ propia, compartida entre servidores · 🟡 Vault | `/eco give B 100`, `/pay` |
 | Tags y tienda | `/tag` y `/coinshop` | Economía | ✅ | Compra un tag y mira el chat |
-| Juegos de chat | Trivia, reacción, letras, cálculo y álgebra, centrados y con degradado. Premio y tiempo del ganador | Economía para dar dinero | ✅ | `/chatgames start math` y responde. Preguntas en `data/chatgames.yml`, textos en `messages/` |
+| Juegos de chat | Trivia, reacción, letras, cálculo y álgebra, centrados y con degradado. Premio y tiempo del ganador | Economía para dar dinero | ✅ | `/chatgames start math` y responde. Preguntas en `chat-games.yml`, textos en `messages/` |
 | PlaceholderAPI | `%ioricore_balance%`, `%ioricore_rank%`, `%ioricore_playtime%`… | PlaceholderAPI | 🟡 | `/papi parse me %ioricore_rank%` |
 | API para plugins | `IoriCoreProvider.get()` | – | 🟡 | Desde otro plugin tuyo |
 

@@ -180,6 +180,9 @@ ACCOUNT-BRAND:
   AUDIENCE: ALL
   # ~ true = anunciar a todos cuando alguien entra por primera vez, con su número de jugador
   FIRST-JOIN: true
+  # ~ Segundos que dura el botón de bienvenida del aviso. Cada jugador puede pulsarlo una vez.
+  # ~ Lo que dice al pulsarlo está en messages/ (ACCOUNT-BRAND.WELCOME.MESSAGES).
+  WELCOME-SECONDS: 120
   # ~ De dónde se saca el tipo de cuenta: Geyser (Bedrock) y nLogin (premium / no premium).
   HOOKS:
     GEYSER: true

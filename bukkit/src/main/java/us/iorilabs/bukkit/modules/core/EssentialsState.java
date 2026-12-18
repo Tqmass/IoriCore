@@ -30,7 +30,7 @@ public final class EssentialsState {
 
     public EssentialsState(IoriCorePlugin plugin) {
         this.plugin = plugin;
-        this.nickFile = StoragePaths.core(plugin, "nicks.yml");
+        this.nickFile = StoragePaths.server(plugin, "nicks.yml");
         loadNicks();
     }
 

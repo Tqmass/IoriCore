@@ -34,6 +34,7 @@ public final class YamlMenuDefinition {
     private String dynamicSource = "";
     private List<Integer> dynamicSlots = Collections.emptyList();
     private YamlMenuItemDef dynamicTemplate;
+    private YamlMenuItemDef dynamicEmpty;
     private String parentId = "";
     private String themeName = "";
     private int pagePrev = -1;
@@ -94,6 +95,8 @@ public final class YamlMenuDefinition {
             def.dynamicSlots(YamlSlotParser.parse(slots));
             ConfigurationSection template = dynamic.getConfigurationSection("TEMPLATE");
             if (template != null) def.dynamicTemplate(YamlMenuItemDef.fromTemplate(template));
+            ConfigurationSection empty = dynamic.getConfigurationSection("EMPTY");
+            if (empty != null) def.dynamicEmpty(YamlMenuItemDef.from("EMPTY", empty));
         } else if (yaml.contains("CONTENT-SLOTS")) {
             def.dynamicSlots(YamlSlotParser.parse(yaml.get("CONTENT-SLOTS")));
         }

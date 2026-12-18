@@ -14,7 +14,8 @@ public final class ChatLogListener implements Listener {
         this.service = service;
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    // ~ LOWEST: se guarda lo que el jugador escribió, antes de que el filtro lo cambie.
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onChat(AsyncPlayerChatEvent event) {
         service.logChat(event.getPlayer(), event.getMessage());
     }

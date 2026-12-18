@@ -1,7 +1,7 @@
 # *************************************
 # *     IoriCore | Tienda · tags      *
 # *************************************
-# ~ Lista de tags a la venta: los de data/tags.yml con PRICE mayor que 0.
+# ~ Lista de tags a la venta: los de tags.yml con PRICE mayor que 0.
 # ~ Se abre desde el menú coinshop.
 # ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
 # ~ Aplica cambios con /ioricore reload.

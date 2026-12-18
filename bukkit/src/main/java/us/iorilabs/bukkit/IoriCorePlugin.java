@@ -121,8 +121,8 @@ public final class IoriCorePlugin extends JavaPlugin {
         saveDefaults(
             "settings.yml",
             "ranks.yml",
-            "data/tags.yml",
-            "data/chatgames.yml",
+            "tags.yml",
+            "chat-games.yml",
             "punishments.yml",
             "staff-mode.yml",
             "punishment.yml",
@@ -134,7 +134,6 @@ public final class IoriCorePlugin extends JavaPlugin {
             "sounds.yml",
             "discord.yml"
         );
-        us.iorilabs.bukkit.storage.StoragePaths.migrateLegacyRoots(this);
 
         settings = loadYaml("settings.yml");
         commands = loadYaml("commands.yml");

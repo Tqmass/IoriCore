@@ -12,7 +12,8 @@
 #   · ROWS: filas, de 1 a 6
 #   · SOUND: nombres de sounds.yml (OPEN al abrir, CLICK al pulsar)
 #   · BORDER: true = rodea el menú con el ítem FILLER
-#   · DYNAMIC: lista que se rellena sola. SOURCE es interno; SLOTS son los huecos y TEMPLATE el aspecto de cada entrada
+#   · DYNAMIC: lista que se rellena sola. SOURCE es interno; SLOTS son los huecos, TEMPLATE el aspecto de cada entrada
+#     y EMPTY el ítem que aparece si la lista está vacía
 #   · PAGINATION: huecos de los botones de página; su aspecto está en ITEMS (PREV, NEXT, INFO)
 #   · SLOT / SLOTS: huecos contados desde 0, de izquierda a derecha y de arriba abajo. "10-16" = del 10 al 16
 #   · MATERIAL: ítem de Minecraft. Si no existe en la versión del servidor se usa MATERIAL-FALLBACK
@@ -57,6 +58,13 @@ DYNAMIC:
         - "[internal] staff.teleport {player}"
       RIGHT:
         - "[open] staff-inspect {player}"
+  # ~ Lo que se ve cuando no hay nadie más conectado.
+  EMPTY:
+    SLOT: 22
+    MATERIAL: BARRIER
+    MATERIAL-FALLBACK: BARRIER
+    NAME-KEY: STAFF-MODE.MENU.PLAYERS-EMPTY-NAME
+    LORE-KEY: STAFF-MODE.MENU.PLAYERS-EMPTY-LORE
 
 PAGINATION:
   PREV: 48

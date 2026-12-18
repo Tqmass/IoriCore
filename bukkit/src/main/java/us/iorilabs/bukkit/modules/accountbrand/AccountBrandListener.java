@@ -9,6 +9,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import us.iorilabs.api.messaging.PlayerProfilePayload;
 import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
@@ -17,19 +18,22 @@ import us.iorilabs.bukkit.modules.accountbrand.enums.AccountKind;
 import us.iorilabs.bukkit.modules.customjoins.CustomJoinsModule;
 import us.iorilabs.bukkit.modules.customjoins.CustomJoinsService;
 import us.iorilabs.bukkit.profile.ArrivalService;
+import us.iorilabs.bukkit.util.ClickableLine;
 
 public final class AccountBrandListener implements Listener {
 
     private final IoriCorePlugin plugin;
     private final AccountBrandService service;
+    private final WelcomeService welcome;
     private final String staffPermission;
     private final String seePermission;
     private final boolean everyone;
     private final boolean firstJoins;
 
-    public AccountBrandListener(IoriCorePlugin plugin, AccountBrandService service) {
+    public AccountBrandListener(IoriCorePlugin plugin, AccountBrandService service, WelcomeService welcome) {
         this.plugin = plugin;
         this.service = service;
+        this.welcome = welcome;
         this.everyone = "ALL".equalsIgnoreCase(plugin.settings().getString("ACCOUNT-BRAND.AUDIENCE", "ALL"));
         this.firstJoins = plugin.settings().getBoolean("ACCOUNT-BRAND.FIRST-JOIN", true);
         FileConfiguration permissions = plugin.permissions();
@@ -48,22 +52,39 @@ public final class AccountBrandListener implements Listener {
         event.setJoinMessage(null);
     }
 
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        welcome.forget(event.getPlayer().getUniqueId());
+    }
+
     public void announce(Player player, PlayerProfilePayload profile) {
         if (!profile.networkJoin() || !player.isOnline()) return;
 
         boolean first = ArrivalService.firstJoin(profile);
         boolean discreet = isStaff(player) || (!first && vipJoin(player));
         AccountKind kind = service.resolveKind(player);
+        boolean celebrated = first && firstJoins && !isStaff(player);
+        if (celebrated) welcome.arrived(player);
         for (Player viewer : Bukkit.getOnlinePlayers()) {
             Map<String, String> values = placeholders(viewer, player, profile, kind);
-            if (first && firstJoins && !isStaff(player)) {
-                plugin.language().list(viewer, "ACCOUNT-BRAND.FIRST-JOIN", values).forEach(viewer::sendMessage);
+            if (celebrated) {
+                sendFirstJoin(viewer, player, values);
             } else if (everyone && !discreet && !canSee(viewer)) {
                 viewer.sendMessage(plugin.language().raw(viewer, "ACCOUNT-BRAND.JOIN", values));
             }
             if (canSee(viewer)) {
                 viewer.sendMessage(plugin.language().raw(viewer, "ACCOUNT-BRAND.STAFF-BRAND", values));
             }
+        }
+    }
+
+    private void sendFirstJoin(Player viewer, Player newcomer, Map<String, String> values) {
+        boolean self = viewer.getUniqueId().equals(newcomer.getUniqueId());
+        String button = self ? "" : plugin.language().raw(viewer, "ACCOUNT-BRAND.WELCOME.BUTTON", values);
+        String hover = plugin.language().raw(viewer, "ACCOUNT-BRAND.WELCOME.HOVER", values);
+        values.put("welcome", button);
+        for (String line : plugin.language().list(viewer, "ACCOUNT-BRAND.FIRST-JOIN", values)) {
+            ClickableLine.send(viewer, line, button, "/welcome " + newcomer.getName(), hover);
         }
     }
 

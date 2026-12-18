@@ -61,14 +61,12 @@ public final class ChatGamesService {
     public ChatGamesService(IoriCorePlugin plugin) {
         this.plugin = plugin;
         this.language = plugin.language();
-        File legacy = new File(plugin.getDataFolder(), "data/chatgames.yml");
-        this.configFile = StoragePaths.storage(plugin, "chatgames.yml");
-        StoragePaths.migrateIfPresent(legacy, configFile);
+        this.configFile = new File(plugin.getDataFolder(), "chat-games.yml");
     }
 
     public void load() {
         if (!configFile.exists()) {
-            us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "data/chatgames.yml");
+            us.iorilabs.bukkit.util.PluginResources.saveDefault(plugin, "chat-games.yml");
         }
 
         FileConfiguration yaml = YamlConfiguration.loadConfiguration(configFile);

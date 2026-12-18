@@ -42,6 +42,10 @@ commands:
     description: Ban a player.
     aliases: [tempban]
     permission: ioricore.punish.ban
+  welcome:
+    description: Greet a player who just joined for the first time.
+    aliases: [bienvenida, bienvenido]
+    permission: ioricore.welcome
   joineffects:
     description: Preview a join sequence or effect.
     aliases: [joineffect]
@@ -493,7 +497,7 @@ permissions:
       ioricore.staffmode.thru: true
       ioricore.staffmode.teleport: true
   ioricore.tags.*:
-    description: Every tag from data/tags.yml.
+    description: Every tag from tags.yml.
     default: op
     children:
       ioricore.tags.heart: true
@@ -840,6 +844,9 @@ permissions:
   ioricore.gender:
     description: Use /gender.
     default: true
+  ioricore.welcome:
+    description: Use the welcome button and /welcome.
+    default: true
   ioricore.essentials.give:
     description: Use /give.
     default: op
@@ -939,7 +946,7 @@ permissions:
   ioricore.essentials.sethome.unlimited:
     description: No home limit.
     default: op
-  # ── Tags (data/tags.yml) ──
+  # ── Tags (tags.yml) ──
   ioricore.tags.heart:
     description: Tag heart.
     default: op

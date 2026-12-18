@@ -2,7 +2,7 @@
 # *          IoriCore | Tags          *
 # *************************************
 # ~ Lista de tags para equiparse. Se abre con /tag list.
-# ~ Los tags se definen en data/tags.yml.
+# ~ Los tags se definen en tags.yml.
 # ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
 # ~ Aplica cambios con /ioricore reload.
 #
