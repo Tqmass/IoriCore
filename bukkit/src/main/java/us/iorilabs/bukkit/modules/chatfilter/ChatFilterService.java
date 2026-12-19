@@ -48,6 +48,7 @@ public final class ChatFilterService {
     private final int capsPercent;
     private final int floodRepeats;
     private final long repeatMillis;
+    private final int repeatTimes;
     private final long speedMillis;
     private final long strikeMillis;
 
@@ -67,10 +68,11 @@ public final class ChatFilterService {
         privateMessages = yaml.getBoolean("PRIVATE-MESSAGES", true);
         warn = yaml.getBoolean("WARN-PLAYER", true);
         alertStaff = yaml.getBoolean("ALERT-STAFF", true);
-        capsLetters = yaml.getInt("RULES.CAPS.MIN-LETTERS", 8);
-        capsPercent = yaml.getInt("RULES.CAPS.PERCENT", 70);
-        floodRepeats = Math.max(2, yaml.getInt("RULES.FLOOD.MAX-REPEATED", 4));
-        repeatMillis = yaml.getLong("RULES.REPEAT.SECONDS", 20) * 1000L;
+        capsLetters = yaml.getInt("RULES.CAPS.MIN-LETTERS", 20);
+        capsPercent = yaml.getInt("RULES.CAPS.PERCENT", 80);
+        floodRepeats = Math.max(2, yaml.getInt("RULES.FLOOD.MAX-REPEATED", 15));
+        repeatMillis = yaml.getLong("RULES.REPEAT.SECONDS", 15) * 1000L;
+        repeatTimes = Math.max(2, yaml.getInt("RULES.REPEAT.TIMES", 3));
         speedMillis = (long) (yaml.getDouble("RULES.SPEED.SECONDS", 1) * 1000D);
         strikeMillis = yaml.getLong("STRIKES.RESET-MINUTES", 30) * 60_000L;
         loadPatterns(yaml.getStringList("PATTERNS"));
@@ -109,11 +111,11 @@ public final class ChatFilterService {
         long now = System.currentTimeMillis();
         String normalized = message.trim().toLowerCase(Locale.ROOT);
         if (speedRule.enabled() && now - state.lastAt < speedMillis) return punish(player, message, message, speedRule);
-        if (repeatRule.enabled() && normalized.equals(state.lastText) && now - state.lastAt < repeatMillis) {
-            return punish(player, message, message, repeatRule);
-        }
+        boolean again = normalized.equals(state.lastText) && now - state.lastAt < repeatMillis;
+        state.sameCount = again ? state.sameCount + 1 : 1;
         state.lastAt = now;
         state.lastText = normalized;
+        if (repeatRule.enabled() && state.sameCount >= repeatTimes) return punish(player, message, message, repeatRule);
 
         if (wordRule.enabled() && forbidden(message)) {
             return punish(player, message, words.censor(message), wordRule);
@@ -171,7 +173,7 @@ public final class ChatFilterService {
     }
 
     private String punish(Player player, String original, String cleaned, FilterRule rule) {
-        if (warn) {
+        if (warn && rule.warn()) {
             player.sendMessage(plugin.language().raw(player, "CHAT-FILTER.WARN-" + rule.id()));
         }
         if (rule.strike()) {
@@ -212,6 +214,7 @@ public final class ChatFilterService {
 
         private volatile long lastAt;
         private volatile String lastText = "";
+        private volatile int sameCount;
         private volatile long strikeAt;
         private int strikes;
 

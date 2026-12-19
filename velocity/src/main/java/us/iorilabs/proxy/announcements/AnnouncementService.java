@@ -196,11 +196,16 @@ public final class AnnouncementService {
 
     private List<List<String>> poolFor(String mode, boolean legacy) {
         Map<String, List<List<String>>> bag = legacy ? legacyByMode : modernByMode;
-        List<List<String>> pool = bag.get(mode);
-        if (pool != null && !pool.isEmpty()) return pool;
-
-        pool = bag.get(DEFAULT_MODE);
-        if (pool != null && !pool.isEmpty()) return pool;
+        // ~ a mode with a single text would repeat it forever: the general ones join its rotation
+        List<List<String>> own = bag.getOrDefault(mode, List.of());
+        List<List<String>> shared = bag.getOrDefault(DEFAULT_MODE, List.of());
+        if (!own.isEmpty() && (DEFAULT_MODE.equals(mode) || shared.isEmpty())) return own;
+        if (!own.isEmpty()) {
+            List<List<String>> pool = new ArrayList<>(own);
+            pool.addAll(shared);
+            return pool;
+        }
+        if (!shared.isEmpty()) return shared;
 
         if (legacy && bag != modernByMode) {
             return poolFor(mode, false);
@@ -215,7 +220,6 @@ public final class AnnouncementService {
             return;
         }
         String line = placeholders == null ? raw : placeholders.apply(raw, player);
-        if (!line.toLowerCase(Locale.ROOT).contains("<center>")) line = "<center>" + line + "</center>";
         player.sendMessage(TextCenter.apply(clickable(line)));
     }
 
