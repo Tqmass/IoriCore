@@ -2,10 +2,12 @@ package us.iorilabs.bukkit.modules.staffauth.command;
 
 import com.google.gson.JsonObject;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
 import us.iorilabs.api.redis.NetworkEventType;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.redis.CoreRedisEvent;
@@ -18,7 +20,7 @@ public final class ProxyStaffRegBridge {
     private static final long TIMEOUT_TICKS = 60L;
 
     private final IoriCorePlugin plugin;
-    private final Set<String> waiting = ConcurrentHashMap.newKeySet();
+    private final Map<String, CommandSender> waiting = new ConcurrentHashMap<>();
 
     public ProxyStaffRegBridge(IoriCorePlugin plugin) {
         this.plugin = plugin;
@@ -33,9 +35,9 @@ public final class ProxyStaffRegBridge {
         );
     }
 
-    public void forward(String[] args) {
+    public void forward(CommandSender sender, String[] args) {
         String request = UUID.randomUUID().toString();
-        waiting.add(request);
+        waiting.put(request, sender);
         JsonObject data = new JsonObject();
         data.addProperty("request", request);
         data.addProperty("args", String.join(" ", args));
@@ -43,7 +45,8 @@ public final class ProxyStaffRegBridge {
         Bukkit.getScheduler().runTaskLater(
             plugin,
             () -> {
-                if (waiting.remove(request)) print(plugin.language().plain("STAFFREG.PROXY-NO-REPLY"));
+                CommandSender late = waiting.remove(request);
+                if (late != null) late.sendMessage(plugin.language().raw(late, "STAFFREG.PROXY-NO-REPLY"));
             },
             TIMEOUT_TICKS
         );
@@ -52,13 +55,15 @@ public final class ProxyStaffRegBridge {
     private void onReply(CoreRedisEvent event) {
         JsonObject data = event == null ? null : event.data();
         if (data == null || !data.has("request") || !data.has("lines")) return;
-        if (!waiting.remove(data.get("request").getAsString())) return;
-        print(data.get("lines").getAsString());
+        CommandSender sender = waiting.remove(data.get("request").getAsString());
+        if (sender == null) return;
+        String lines = data.get("lines").getAsString();
+        Bukkit.getScheduler().runTask(plugin, () -> print(sender, lines));
     }
 
-    private void print(String lines) {
+    private void print(CommandSender sender, String lines) {
         for (String line : lines.split("\n")) {
-            if (!line.trim().isEmpty()) Bukkit.getConsoleSender().sendMessage(line);
+            if (!line.trim().isEmpty()) sender.sendMessage(line);
         }
     }
 }

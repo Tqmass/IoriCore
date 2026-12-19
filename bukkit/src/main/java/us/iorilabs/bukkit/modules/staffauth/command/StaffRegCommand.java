@@ -42,8 +42,13 @@ public final class StaffRegCommand extends CommandParent {
 
     @Override
     public void execute(CommandSource source, String label, String[] args) {
-        if (!source.isPlayer() && proxy.handles(args)) {
-            proxy.forward(args);
+        // ~ Las cuentas son del proxy: la consola y los administradores le pasan el comando.
+        if (
+            source instanceof BukkitCommandSource bukkit &&
+            proxy.handles(args) &&
+            (bukkit.isConsole() || source.hasPermission("ioricore.admin"))
+        ) {
+            proxy.forward(bukkit.handle(), args);
             return;
         }
         if (args.length > 0) {

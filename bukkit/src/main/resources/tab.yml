@@ -30,7 +30,7 @@ UPDATE-TICKS: 40
 LEGACY:
   HEADER:
     - ""
-    - "&c&l{brand} NETWORK"
+    - "&c&l{brand}"
     - "&fEstás en &c{mode} &7- &c{online} &fconectados"
     - ""
   FOOTER:
@@ -42,7 +42,7 @@ LEGACY:
 LEGACY-EN:
   HEADER:
     - ""
-    - "&c&l{brand} NETWORK"
+    - "&c&l{brand}"
     - "&fYou are in &c{mode} &7- &c{online} &fonline"
     - ""
   FOOTER:
@@ -58,7 +58,7 @@ LEGACY-EN:
 MODERN:
   HEADER:
     - ""
-    - "&#FFB02E&l♛ &#FF4D4D&l{brand} &f&lNETWORK &#FFB02E&l♛"
+    - "&#FFB02E&l♛ &#FF4D4D&l{brand} &#FFB02E&l♛"
     - "&7Estás en &f{mode} &8· &#FF4D4D{online} &7conectados"
     - ""
   FOOTER:
@@ -70,7 +70,7 @@ MODERN:
 MODERN-EN:
   HEADER:
     - ""
-    - "&#FFB02E&l♛ &#FF4D4D&l{brand} &f&lNETWORK &#FFB02E&l♛"
+    - "&#FFB02E&l♛ &#FF4D4D&l{brand} &#FFB02E&l♛"
     - "&7You are in &f{mode} &8· &#FF4D4D{online} &7online"
     - ""
   FOOTER:

@@ -1090,7 +1090,7 @@ SETTINGS:
 JOIN-MOTD:
   LEGACY:
     - "&7&m--------------------------------------------"
-    - "&fBienvenido a &c&l<brand> Network&f, &c<player>&f."
+    - "&fBienvenido a &c&l<brand>&f, &c<player>&f."
     - ""
     - " &c* &fModalidad&7: &c<mode>"
     - " &c* &fTienda&7: &cstore.royalnetwork.net"
@@ -1100,7 +1100,7 @@ JOIN-MOTD:
     - "&7&m--------------------------------------------"
   MODERN:
     - "&7&m--------------------------------------------"
-    - "&c&l<brand> &f&lNETWORK &8(&7<mode>&8)"
+    - "&c&l<brand> &8(&7<mode>&8)"
     - ""
     - "&c&lTIENDA  &8» &fstore.royalnetwork.net"
     - "&c&lDISCORD &8» &fdiscord.gg/royalnet"

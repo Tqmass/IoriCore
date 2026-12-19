@@ -1074,7 +1074,7 @@ SETTINGS:
 JOIN-MOTD:
   LEGACY:
     - ""
-    - "&#FFB02E&l♛ &#FF4D4D&l<brand> &f&lNETWORK &#FFB02E&l♛ &8(&7<mode>&8)"
+    - "&#FFB02E&l♛ &#FF4D4D&l<brand> &#FFB02E&l♛ &8(&7<mode>&8)"
     - ""
     - "&#FF4D4D&lSTORE   &8▸ &fstore.royalnetwork.net"
     - "&#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalnet"
@@ -1083,7 +1083,7 @@ JOIN-MOTD:
     - ""
   MODERN:
     - ""
-    - "&#FFB02E&l♛ &#FF4D4D&l<brand> &f&lNETWORK &#FFB02E&l♛ &8(&7<mode>&8)"
+    - "&#FFB02E&l♛ &#FF4D4D&l<brand> &#FFB02E&l♛ &8(&7<mode>&8)"
     - ""
     - "&#FF4D4D&lSTORE   &8▸ &fstore.royalnetwork.net"
     - "&#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalnet"

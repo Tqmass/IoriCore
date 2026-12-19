@@ -654,7 +654,8 @@ public final class StaffRegService {
         session.promptKey(null);
         session.loaded(true);
         session.verified(true);
-        if (prompted) session.stepUpUntil(System.currentTimeMillis() + config.stepUpTtlSeconds() * 1000L);
+        // ~ Entrar ya cuenta como confirmación reciente, también desde una IP recordada.
+        session.stepUpUntil(System.currentTimeMillis() + config.stepUpTtlSeconds() * 1000L);
         StaffGate.release(session.uuid());
         pushSession(session);
         trust.remember(session.uuid(), session.ipHash()).exceptionally(error -> {
