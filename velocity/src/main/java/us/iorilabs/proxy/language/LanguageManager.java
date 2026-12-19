@@ -21,6 +21,7 @@ import us.iorilabs.proxy.platform.ProxyPlatform;
 import us.iorilabs.proxy.player.ProxyPlayer;
 import us.iorilabs.proxy.utilities.ColorUtil;
 import us.iorilabs.proxy.utilities.TextCenter;
+import us.iorilabs.proxy.utilities.ViewerContext;
 
 @Accessors(fluent = true)
 public final class LanguageManager {
@@ -93,11 +94,11 @@ public final class LanguageManager {
     }
 
     public String raw(String key) {
-        return raw(key, null, Integer.MAX_VALUE);
+        return raw(key, null, ViewerContext.protocol());
     }
 
     public String raw(String key, Map<String, String> placeholders) {
-        return raw(key, placeholders, Integer.MAX_VALUE);
+        return raw(key, placeholders, ViewerContext.protocol());
     }
 
     public String raw(String key, Map<String, String> placeholders, int protocol) {
@@ -148,11 +149,11 @@ public final class LanguageManager {
     }
 
     public List<String> rawList(String key) {
-        return rawList(key, null, Integer.MAX_VALUE);
+        return rawList(key, null, ViewerContext.protocol());
     }
 
     public List<String> rawList(String key, Map<String, String> placeholders) {
-        return rawList(key, placeholders, Integer.MAX_VALUE);
+        return rawList(key, placeholders, ViewerContext.protocol());
     }
 
     public List<String> rawList(String key, int protocol) {

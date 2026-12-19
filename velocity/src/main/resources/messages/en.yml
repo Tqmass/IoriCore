@@ -2,6 +2,8 @@
 # *   IoriProxy | Messages Modern EN  *
 # *   1.16+                  *
 # *************************************
+# ~ Texts for 1.13+ clients (up to the latest version). Supports &#RRGGBB and <gradient:#A:#B>text</gradient>.
+# ~ 1.8 – 1.12.2 clients read messages/legacy/en.yml, a separate full file.
 PREFIX: "&8(&#FF4D4D&l!&8) &7"
 
 # — GENERAL —————————————————————
@@ -129,7 +131,7 @@ MAINTENANCE:
   STATUS-ENTRY: " &8▸ &f<scope> &8- &7<until>"
   USAGE:
     - ""
-    - "&8(&#FF4D4D&l!&8) &#FF4D4D&lMAINTENANCE"
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lMAINTENANCE</gradient>"
     - " &8▸ &#FFB02E/maintenance on [duration] &8· &7Close the whole network."
     - " &8▸ &#FFB02E/maintenance off &8· &7Open it."
     - " &8▸ &#FFB02E/maintenance <server> [duration|off] &8· &7Close or open a single server."
@@ -159,7 +161,7 @@ MAINTENANCE:
   WHITELIST-FOOTER: ""
   KICK:
     - ""
-    - "&8(&#FF4D4D&l!&8) &#FF4D4D&lMAINTENANCE"
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lMAINTENANCE</gradient>"
     - " &8▸ &cReason&7: &f<reason>"
     - ""
   COUNTDOWN:
@@ -361,33 +363,33 @@ ANNOUNCEMENTS:
   DEFAULT:
     - |-
 
-      &8(&#FF4D4D&l!&8) &#FF4D4D&lHELP
+      &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lHELP</gradient>
        &8▸ &fGot a question or a problem?
        &8▸ &7Type &c/request &7and staff will help you.
        &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&c&nnobody online? ask us on Discord</hover></click>
     - |-
 
-      &8(&#FF4D4D&l!&8) &#FF4D4D&lDISCORD
+      &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lDISCORD</gradient>
        &8▸ &fJoin our community!
        &8▸ &7News, events, giveaways and support.
        &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&c&ndiscord.gg/royalctw</hover></click>
     - |-
 
-      &8(&#FF4D4D&l!&8) &#FF4D4D&lSTORE
+      &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lSTORE</gradient>
        &8▸ &fSupport the network and get
        &8▸ &7ranks, cosmetics and much more.
        &8▸ <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click>
   LOBBY:
     - |-
 
-      &8(&#FF4D4D&l!&8) &#FF4D4D&lWELCOME!
+      &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lWELCOME!</gradient>
        &8▸ &fPick a game mode from the menu
        &8▸ &7or use &c/server &7to start playing.
        &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&c&ndiscord.gg/royalctw</hover></click>
   CTW:
     - |-
 
-      &8(&#FF4D4D&l!&8) &#FF4D4D&lCAPTURE THE WOOL
+      &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lCAPTURE THE WOOL</gradient>
        &8▸ &fPlay as a team and steal the enemy wool.
        &8▸ &7Seen a cheater? Use &c/report&7.
        &8▸ <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click>
@@ -449,7 +451,7 @@ PLAYTIME:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/playtime [player]"
   RESULT-HEADER:
     - ""
-    - "&8(&#FF4D4D&l!&8) &#FF4D4D&lPLAYTIME"
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lPLAYTIME</gradient>"
     - " &8▸ &cPlayer&7: &f<player>"
     - " &8▸ &cTotal&7: &f<total>"
   SERVERS-LABEL: "&cServers"
@@ -462,7 +464,7 @@ PLAYTIME:
 ANALYTICS:
   SUMMARY:
     - ""
-    - "&8(&#FF4D4D&l!&8) &#FF4D4D&lANALYTICS"
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lANALYTICS</gradient>"
     - " &8▸ &cProxy&7: &f<proxy>"
     - " &8▸ &cJoins&7: &f<joins>"
     - " &8▸ &cPeak&7: &f<peak>"

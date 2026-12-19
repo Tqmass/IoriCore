@@ -1,6 +1,8 @@
 # *************************************
 # *     IoriCore | Messages EN        *
 # *************************************
+# ~ Texts for 1.13+ clients (up to the latest version). Supports &#RRGGBB and <gradient:#A:#B>text</gradient>.
+# ~ 1.8 – 1.12.2 clients read messages/legacy/en.yml, a separate full file.
 PREFIX: "&8(&#FF4D4D&l!&8) &7"
 # Global PREFIX above. Optional per module:
 # PUNISHMENTS.PREFIX: "&c&lSANCTIONS &8» &r"  # blank = global PREFIX
@@ -421,7 +423,7 @@ PUNISHMENTS:
     IP-TEMPBAN: "Temporary IP ban"
   BROADCAST:
     - ""
-    - "&8(&#FF4D4D&l⚡&8) &#FF4D4D&lPLAYER PUNISHED"
+    - "&8(&#FF4D4D&l⚡&8) <gradient:#FF4D4D:#FFB02E>&lPLAYER PUNISHED</gradient>"
     - " &8▸ &f<player> &7received: &#FF4D4D<type>"
     - " &8▸ &fExpires: &7<expires>"
     - " &8▸ &fReason: &7<reason>"
@@ -453,7 +455,7 @@ PUNISHMENTS:
     SUCCESS: "&8(&#FF4D4D&l!&8) &7Muted &f<player>&7 · &8#<id> &8(&f<expires>&8)"
     NOTIFY:
       - ""
-      - "&8(&#FF4D4D&l!&8) &#FF4D4D&lYOU HAVE BEEN MUTED"
+      - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lYOU HAVE BEEN MUTED</gradient>"
       - ""
       - " &8▸ &fReason: &c<reason>"
       - " &8▸ &fStaff: &c<actor>"
@@ -468,7 +470,7 @@ PUNISHMENTS:
     SUCCESS: "&8(&#FF4D4D&l!&8) &7Warned &f<player>&7 · &8#<id>"
     NOTIFY:
       - ""
-      - "&8(&#FF4D4D&l!&8) &#FF4D4D&lYOU HAVE BEEN WARNED"
+      - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lYOU HAVE BEEN WARNED</gradient>"
       - ""
       - " &8▸ &fReason: &c<reason>"
       - " &8▸ &fStaff: &c<actor>"
@@ -1703,7 +1705,7 @@ CHAT-GAMES:
   SKIPPED: "&8(&#FF4D4D&l!&8) &7ChatGames round ended."
   USAGE-ADMIN:
     - ""
-    - "&8(&#FF4D4D&l!&8) &#FF4D4D&lCHAT GAMES"
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lCHAT GAMES</gradient>"
     - " &8▸ &#FFB02E/chatgames start [type] &8· &7Start a question now."
     - " &8▸ &#FFB02E/chatgames skip &8· &7End the current question."
     - " &8▸ &7Types: &ftrivia, reaction, unscramble, math, algebra"

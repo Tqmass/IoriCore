@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Locale;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.commands.ProxyCommand;
+import us.iorilabs.proxy.utilities.ViewerContext;
 
 public final class VelocityBrigadierCommand {
 
@@ -62,7 +63,11 @@ public final class VelocityBrigadierCommand {
             return;
         }
 
-        command.execute(wrapped, label, args == null ? new String[0] : args);
+        int protocol =
+            source instanceof com.velocitypowered.api.proxy.Player player
+                ? player.getProtocolVersion().getProtocol()
+                : ViewerContext.MODERN;
+        ViewerContext.run(protocol, () -> command.execute(wrapped, label, args == null ? new String[0] : args));
     }
 
     private static boolean allows(ProxyCommand command, CommandSource source) {
