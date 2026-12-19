@@ -22,7 +22,7 @@ GENERAL:
   REDIS-NOT-CONNECTED: "&cRedis no está conectado."
   REDIS-TEST-OK: "&aPING=&f<ping> &7| &aevento (&f<event_id>&a)"
   UNKNOWN-COMMAND: "&cComando desconocido."
-  COMMAND-BLOCKED: "&cEse comando no existe o no puedes usarlo."
+  COMMAND-BLOCKED: "&cI'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is in error."
   HELP-BAR: ""
   HELP-TITLE: "&c&lProxy &8» &7Comandos"
   PAGE-LABEL: "&7Página &f<page>&7/&f<pages>"
@@ -73,8 +73,8 @@ GENERAL:
 # ALERTS
 # ────────────────────────────
 ALERTS:
-  JOIN: "&8[&cStaff&8] &f<player> &7entró a &c<server>&7."
-  QUIT: "&8[&cStaff&8] &f<player> &7salió de la network."
+  JOIN: "&c[S] &c<player> &fha entrado a &c<server>&f."
+  QUIT: "&c[S] &c<player> &fha salido de la network."
   SWITCH: ""
   SEND: ""
   MAINTENANCE-ON: "&c[S] &cMantenimiento &cactivado &7(&c<scope>&7) &8por &c<by>&8."
@@ -107,15 +107,15 @@ TRANSFER:
   GOTO-SUCCESS: "&aRedirigiéndote donde &f<player> &a(&f<server>&a)."
   FIND-RESULT:
     - "&7&m--------------------------------------------"
-    - " &cJugador&7: &f<player>"
-    - " &cServidor&7: &f<server>"
-    - " &cProxy&7: &f<proxy>"
+    - " &7* &cJugador&7: &f<player>"
+    - " &7* &cServidor&7: &f<server>"
+    - " &7* &cProxy&7: &f<proxy>"
     - "&7&m--------------------------------------------"
   TARGET-SERVER-UNAVAILABLE: "&c<player> está en &f<server>&c, no disponible aquí."
   SERVERS-HEADER:
     - ""
     - "&cServidores &f(<count>)"
-  SERVERS-ENTRY: " &f<server> &8- <status> &f(<players>)"
+  SERVERS-ENTRY: " &7* &f<server> &8- <status> &f(<players>)"
   SERVERS-STATUS-ONLINE: "&aEncendido"
   SERVERS-STATUS-OFFLINE: "&cApagado"
   SERVERS-FOOTER: ""
@@ -140,7 +140,7 @@ LOBBY:
 # ────────────────────────────
 MAINTENANCE:
   NONE: "&aNo hay mantenimientos activos."
-  STATUS-ENTRY: " &f<scope> &8- &7<until>"
+  STATUS-ENTRY: " &7* &f<scope> &8- &7<until>"
   USAGE:
     - "&7&m--------------------------------------------"
     - "&c&lMANTENIMIENTO"
@@ -151,7 +151,7 @@ MAINTENANCE:
     - " &c/maintenance list &7- &fVer qué está cerrado."
     - " &c/maintenance whitelist add|remove <jugador> &7- &fQuién puede entrar."
     - " &c/maintenance whitelist list &7- &fVer quién puede entrar."
-    - " &fDuración&7: &c30m&f, &c2h&f, &c1d"
+    - " &7* &fDuración&7: &c30m&f, &c2h&f, &c1d"
     - "&7&m--------------------------------------------"
   ENABLED: "&aMantenimiento activado<where>&a."
   COUNTDOWN-SCHEDULED: "&fCuenta atrás de &c<time>&f. Después, mantenimiento<where>&f."
@@ -169,12 +169,12 @@ MAINTENANCE:
   WHITELIST-HEADER:
     - ""
     - "&cWhitelist mantenimiento"
-  WHITELIST-ENTRY: " &f<entry>"
+  WHITELIST-ENTRY: " &7* &f<entry>"
   WHITELIST-FOOTER: ""
   KICK:
     - "&7&m--------------------------------------------"
     - "&c&lMANTENIMIENTO"
-    - " &cMotivo&7: &f<reason>"
+    - " &7* &cMotivo&7: &f<reason>"
     - "&7&m--------------------------------------------"
   COUNTDOWN:
     TITLE-MAIN: "&c&l<bold>Mantenimiento</bold>"
@@ -270,25 +270,32 @@ STAFF-AUTH:
   PROMPT-ANY:
     - "&c&m------------------------------------------"
     - "&fConfirma que eres tú"
-    - ' &fPulsa &c"Sí, soy yo" &fen el mensaje del bot de Discord'
-    - " &fo usa &c/staffauth login <contraseña>"
+    - ' &7* &fPulsa &c"Sí, soy yo" &fen el mensaje del bot de Discord'
+    - " &7* &fo usa &c/staffauth login <contraseña>"
     - "&c&m------------------------------------------"
   PROMPT-BOTH:
     - "&c&m------------------------------------------"
     - "&fConfirma que eres tú"
-    - ' &fPulsa &c"Sí, soy yo" &fen el mensaje del bot de Discord'
-    - " &fy usa &c/staffauth login <contraseña>"
+    - ' &7* &fPulsa &c"Sí, soy yo" &fen el mensaje del bot de Discord'
+    - " &7* &fy usa &c/staffauth login <contraseña>"
     - "&c&m------------------------------------------"
   PROMPT-DISCORD:
     - "&c&m------------------------------------------"
     - "&fConfirma que eres tú"
-    - ' &fPulsa &c"Sí, soy yo" &fen el mensaje del bot de Discord.'
-    - " &f¿No te ha llegado? Usa &c/staffauth"
+    - ' &7* &fPulsa &c"Sí, soy yo" &fen el mensaje del bot de Discord.'
+    - " &7* &f¿No te ha llegado? Usa &c/staffauth"
     - "&c&m------------------------------------------"
   PROMPT-PASSWORD:
     - "&7&m--------------------------------------------"
-    - "&fConfirma que eres tú"
-    - " &fUsa &c/staffauth login <contraseña>"
+    - "&c&lVerificación de staff"
+    - " &7* &fConfirma que eres tú."
+    - " &7* &fUsa&7: &c/staffauth login <contraseña>"
+    - "&7&m--------------------------------------------"
+  PROMPT-CHANGE:
+    - "&7&m--------------------------------------------"
+    - "&c&lCrea tu contraseña"
+    - " &7* &fTu contraseña actual es temporal."
+    - " &7* &fUsa&7: &c/staffauth password <temporal> <nueva>"
     - "&7&m--------------------------------------------"
 
 # ────────────────────────────
@@ -306,10 +313,10 @@ STAFFREG:
   INFO:
     - "&7&m--------------------------------------------"
     - "&c<player>"
-    - " &fEstado&7: &c<status>"
-    - " &fDiscord vinculado&7: &c<discord>"
-    - " &fIP recordadas&7: &c<devices>"
-    - " &fContraseña temporal&7: &c<must_change>"
+    - " &7* &fEstado&7: &c<status>"
+    - " &7* &fDiscord vinculado&7: &c<discord>"
+    - " &7* &fIP recordadas&7: &c<devices>"
+    - " &7* &fContraseña temporal&7: &c<must_change>"
     - "&7&m--------------------------------------------"
   CREATE-OK: "&aCuenta de staff de &f<player> &acreada."
   RESET-OK: "&aContraseña temporal de &f<player> &aguardada."
@@ -330,8 +337,8 @@ STAFF:
   LIST-HEADER:
     - ""
     - "&cStaff &7(<count>)"
-  LIST-ENTRY: " &c<player> &7@ &f<server>"
-  LIST-ENTRY-RANK: " &f<rank>&r &c<player> &7@ &f<server>"
+  LIST-ENTRY: " &7* &c<player> &7@ &f<server>"
+  LIST-ENTRY-RANK: " &7* &f<rank>&r &c<player> &7@ &f<server>"
   LIST-FOOTER: ""
 
 # ────────────────────────────
@@ -369,20 +376,20 @@ STREAM:
   BROADCAST-VIDEO:
     - "&7&m--------------------------------------------"
     - "&6¡Nuevo vídeo publicado!"
-    - " &fCreador&8: &c<player>"
-    - " <stream_click>"
+    - " &7* &fCreador&8: &c<player>"
+    - " &7* <stream_click>"
     - "&7&m--------------------------------------------"
   BROADCAST-LIVE:
     - "&7&m--------------------------------------------"
     - "&d¡Transmitiendo en directo!"
-    - " &fStreamer&8: &c<player>"
-    - " <stream_click>"
+    - " &7* &fStreamer&8: &c<player>"
+    - " &7* <stream_click>"
     - "&7&m--------------------------------------------"
   BROADCAST:
     - "&7&m--------------------------------------------"
     - "&d¡Transmitiendo en directo!"
-    - " &fStreamer&8: &c<player>"
-    - " <stream_click>"
+    - " &7* &fStreamer&8: &c<player>"
+    - " &7* <stream_click>"
     - "&7&m--------------------------------------------"
   CLICK-HOVER: "&7Clic para abrir"
 
@@ -439,16 +446,16 @@ REPORT:
   NOTIFY:
     - "&7&m--------------------------------------------"
     - "&c&lREPORTE &7#<ID>"
-    - " &cAutor&7: &f<reporter>"
-    - " &cReportado&7: &f<target>"
-    - " &cMotivo&7: &f<reason>"
-    - " &cServidor&7: &f<server>"
+    - " &7* &cAutor&7: &f<reporter>"
+    - " &7* &cReportado&7: &f<target>"
+    - " &7* &cMotivo&7: &f<reason>"
+    - " &7* &cServidor&7: &f<server>"
     - "&7&m--------------------------------------------"
   RESOLVED: "&aReporte &f#<id> &aresuelto por &c<staff> &8(&a<target>&8)"
   LIST-HEADER:
     - ""
     - "&cReportes &7(<count>)"
-  LIST-ENTRY: " &f#<id> &c<target> &7por &c<reporter>"
+  LIST-ENTRY: " &7* &f#<id> &c<target> &7por &c<reporter>"
   LIST-FOOTER:
     - ""
   REASONS-HEADER: "&cMotivos de reporte"
@@ -469,20 +476,26 @@ REPORT:
 HELPOP:
   USAGE: "&cUso: &f/request <mensaje> &7» &cSolicitar un staff en la network."
   SENT: "&aSolicitud &f#<id> &aenviada al staff."
-  NOTIFY-TITLE: "&8(&cSoporte&8) &f#<id> &7- &c<player> &7@ &f<server>"
+  NOTIFY-TITLE: "&c[SOPORTE] &7(<server>) &c<player> &fpide ayuda &7(#<id>)"
   NOTIFY: "&8(&cSoporte&8) &f<player> &7- &c<message> &a[RESPONDER] &c[IR]"
   REPLY-USAGE: "&cUso: &f/request reply <id> <mensaje>"
-  REPLIED: "&8(&cSoporte&8) &f<staff> &7- &7<message>"
-  REPLIED-STAFF: "&aRespuesta enviada al ticket &f#<id>&a."
+  REPLIED: "&c[SOPORTE] &7(#<id>) &c<staff>&7: &f<message>"
+  REPLIED-SELF: "&c[SOPORTE] &7(#<id>) &fTú&7: &f<message>"
+  THREAD-STAFF: "&c[SOPORTE] &7(#<id>) &c<staff> &7» &f<player>&7: &f<message>"
+  THREAD-PLAYER: "&c[SOPORTE] &7(#<id>) &c<player>&7: &f<message>"
+  CLOSE-USAGE: "&cUso: &f/request close <id>"
+  CLOSED: "&c[SOPORTE] &fSolicitud &c#<id> &fcerrada por &c<staff>&f."
   MOVE-USAGE: "&cUso: &f/request move <id>"
   MOVED: "&aConectando al jugador del ticket &f#<id>&a..."
   COOLDOWN: "&cEspera &f<seconds>s &cantes de otra solicitud."
   NOT-FOUND: "&cTicket no encontrado: &f<id>"
-  NOTIFY-LINE: "&c(Soporte) &f<player> &7- &c<message>"
+  NOTIFY-LINE: "&c[SOPORTE] &f<message>"
   REPLY-BUTTON: "&a[RESPONDER]"
   REPLY-HOVER: "&7Responder"
   MOVE-BUTTON: "&c[IR]"
   MOVE-HOVER: "&7Ir al jugador"
+  CLOSE-BUTTON: "&4[CERRAR]"
+  CLOSE-HOVER: "&7Cerrar la solicitud"
 
 # ────────────────────────────
 # PLAYTIME
@@ -492,11 +505,11 @@ PLAYTIME:
   RESULT-HEADER:
     - ""
     - "&c&lTIEMPO JUGADO"
-    - " &cJugador&7: &f<player>"
-    - " &cTotal&7: &f<total>"
+    - " &7* &cJugador&7: &f<player>"
+    - " &7* &cTotal&7: &f<total>"
   SERVERS-LABEL: "&cServidores"
-  SERVER-ENTRY: " &f<server>&7: &f<time>"
-  SERVERS-EMPTY: " &fSin datos por servidor."
+  SERVER-ENTRY: " &7* &f<server>&7: &f<time>"
+  SERVERS-EMPTY: " &7* &fSin datos por servidor."
   RESULT-FOOTER:
     - ""
 
@@ -507,22 +520,22 @@ ANALYTICS:
   SUMMARY:
     - ""
     - "&c&lANALÍTICAS"
-    - " &cProxy&7: &f<proxy>"
-    - " &cEntradas&7: &f<joins>"
-    - " &cPico&7: &f<peak>"
-    - " &cOnline&7: &f<online>"
-    - " &cRAM&7: <ram_color><ram_used>MB&7/&f<ram_max>MB &8(<ram_pct>%)"
+    - " &7* &cProxy&7: &f<proxy>"
+    - " &7* &cEntradas&7: &f<joins>"
+    - " &7* &cPico&7: &f<peak>"
+    - " &7* &cOnline&7: &f<online>"
+    - " &7* &cRAM&7: <ram_color><ram_used>MB&7/&f<ram_max>MB &8(<ram_pct>%)"
   SERVERS-LABEL: "&cServidores"
-  SERVER-ENTRY: " &f<server> &8- <status> &7(&f<online>&7)"
+  SERVER-ENTRY: " &7* &f<server> &8- <status> &7(&f<online>&7)"
   FOOTER:
     - ""
-  VERSIONS-HINT: " &f/analytics versions &8- &ccon qué cliente entran"
+  VERSIONS-HINT: " &7* &f/analytics versions &8- &ccon qué cliente entran"
   VERSIONS-HEADER:
     - ""
     - "&cClientes &7(<count>) &7- &7pág. &f<page>&7/&f<pages>"
-  VERSIONS-ENTRY: " &f<player> &7@ &f<server> &8- &c<brand>"
+  VERSIONS-ENTRY: " &7* &f<player> &7@ &f<server> &8- &c<brand>"
   VERSIONS-BREAKDOWN: "&cResumen por cliente"
-  VERSIONS-BUCKET: " &f<brand>&7: &f<count>"
+  VERSIONS-BUCKET: " &7* &f<brand>&7: &f<count>"
 
 # ────────────────────────────
 # PING
@@ -568,8 +581,8 @@ FRIENDS:
   REQUESTS-HEADER:
     - ""
     - "&cSolicitudes &7(<count>)"
-  REQUESTS-ENTRY: " &f<player>"
-  REQUESTS-EMPTY: " &fNo tienes solicitudes pendientes."
+  REQUESTS-ENTRY: " &7* &f<player>"
+  REQUESTS-EMPTY: " &7* &fNo tienes solicitudes pendientes."
   REQUESTS-FOOTER:
     - ""
   ACCEPTED: "&aAhora eres amigo de &f<player>&a."
@@ -583,8 +596,8 @@ FRIENDS:
   LIST-HEADER:
     - ""
     - "&cAmigos &7(<count>)"
-  LIST-ENTRY-ONLINE: " &c<player> &7@ &f<server>"
-  LIST-ENTRY-OFFLINE: " &f<player> &8(desconectado)"
+  LIST-ENTRY-ONLINE: " &7* &c<player> &7@ &f<server>"
+  LIST-ENTRY-OFFLINE: " &7* &f<player> &8(desconectado)"
   LIST-MSG-BUTTON: "&a✎"
   LIST-REMOVE-BUTTON: "&cx"
   LIST-MSG-HOVER: "Escribir mensaje"
@@ -639,12 +652,12 @@ DONATIONS:
   BROADCAST:
     - "&7&m--------------------------------------------"
     - "&c&lROYALCTW &7* &ANUEVA COMPRA"
-    - " &aModalidad&7: &f<mode>"
-    - " &aComprador&7: &f<player>"
-    - " &aPaquete&7: &f<package>"
-    - " &aPrecio&7: &f<price>"
-    - " &aMeta&7: &f<collected>$ &7| &f<meta>$"
-    - " &cTienda&7: &f<store>"
+    - " &7* &aModalidad&7: &f<mode>"
+    - " &7* &aComprador&7: &f<player>"
+    - " &7* &aPaquete&7: &f<package>"
+    - " &7* &aPrecio&7: &f<price>"
+    - " &7* &aMeta&7: &f<collected>$ &7| &f<meta>$"
+    - " &7* &cTienda&7: &f<store>"
     - "&7Escribe &aGG &7en el chat para celebrar."
     - "&7&m--------------------------------------------"
 
@@ -688,7 +701,7 @@ GLIST:
   HEADER:
     - ""
     - "&cJugadores online &7(<total>)"
-  ENTRY: " &f<server>&7: &f<count>"
+  ENTRY: " &7* &f<server>&7: &f<count>"
   FOOTER:
     - ""
 
@@ -700,26 +713,26 @@ SEEN:
   HEADER:
     - ""
     - "&c&lFicha &7- &f<player>"
-  LINE-UUID: " &cUUID&7: &f<uuid>"
-  LINE-IP: " &cDirección IP&7: &f<ip>"
-  LINE-NAME: " &cNombre&7: &f<player>"
-  LINE-STATUS: " &cEstado&7: &f<status>"
+  LINE-UUID: " &7* &cUUID&7: &f<uuid>"
+  LINE-IP: " &7* &cDirección IP&7: &f<ip>"
+  LINE-NAME: " &7* &cNombre&7: &f<player>"
+  LINE-STATUS: " &7* &cEstado&7: &f<status>"
   STATUS-ONLINE: "&aConectado"
   STATUS-OFFLINE: "&cDesconectado"
   STATUS-BLACKLISTED: "&4Blacklisteado"
   STATUS-BANNED: "&4Baneado"
-  LINE-SERVER-ONLINE: " &cServidor&7: &f<server>"
-  LINE-SERVER-OFFLINE: " &cÚltimo servidor conectado&7: &f<server>"
-  LINE-FIRST: " &cFecha primera conexión&7: &f<when>"
-  LINE-LAST: " &cFecha última conexión&7: &f<when>"
-  LINE-PLAYTIME-LABEL: " &cTiempo jugado&7:"
-  PLAYTIME-NETWORK: " &fNetwork &7(Todo)&7: &f<time>"
-  SERVER-ENTRY: " &f<server>&7: &f<time>"
+  LINE-SERVER-ONLINE: " &7* &cServidor&7: &f<server>"
+  LINE-SERVER-OFFLINE: " &7* &cÚltimo servidor conectado&7: &f<server>"
+  LINE-FIRST: " &7* &cFecha primera conexión&7: &f<when>"
+  LINE-LAST: " &7* &cFecha última conexión&7: &f<when>"
+  LINE-PLAYTIME-LABEL: " &7* &cTiempo jugado&7:"
+  PLAYTIME-NETWORK: " &7* &fNetwork &7(Todo)&7: &f<time>"
+  SERVER-ENTRY: " &7* &f<server>&7: &f<time>"
   FOOTER:
     - ""
-  LINE-COUNTRY: " &cPaís&7: &f<country> &8(<code>)"
-  LINE-ACCOUNT: " &cCuenta&7: &f<account>"
-  LINE-JOINS: " &cEntradas&7: &f<joins> &8(jugador nº <number>)"
+  LINE-COUNTRY: " &7* &cPaís&7: &f<country> &8(<code>)"
+  LINE-ACCOUNT: " &7* &cCuenta&7: &f<account>"
+  LINE-JOINS: " &7* &cEntradas&7: &f<joins> &8(jugador nº <number>)"
   ACCOUNT-PREMIUM: "Premium"
   ACCOUNT-CRACKED: "No premium"
   ACCOUNT-BEDROCK: "Bedrock"
@@ -732,8 +745,8 @@ ALTS:
   HEADER:
     - ""
     - "&cAlts &7- &f<player> &7(<count>)"
-  ENTRY: " <status> &f<player>"
-  EMPTY: " &fSin multicuentas detectadas."
+  ENTRY: " &7* <status> &f<player>"
+  EMPTY: " &7* &fSin multicuentas detectadas."
   STATUS-ONLINE: "&a[Conectado]"
   STATUS-OFFLINE: "&8[Desconectado]"
   STATUS-BANNED: "&c[Baneado]"
@@ -756,14 +769,14 @@ PROFILE:
   LINES:
     - "&7&m--------------------------------------------"
     - "&c&lPERFIL &7- &F<PLAYER>"
-    - " &cUUID&7: &f<uuid>"
-    - " &cRango&7: &f<rank>"
-    - " &cEstado&7: &f<status>"
-    - " &cPrimera conexión&7: &f<first>"
-    - " &cÚltima conexión&7: &f<last>"
-    - " &cTiempo jugado&7: &f<playtime>"
-    - " &cAmigos&7: &f<friends>"
-    - " &cDiscord&7: &f<discord>"
+    - " &7* &cUUID&7: &f<uuid>"
+    - " &7* &cRango&7: &f<rank>"
+    - " &7* &cEstado&7: &f<status>"
+    - " &7* &cPrimera conexión&7: &f<first>"
+    - " &7* &cÚltima conexión&7: &f<last>"
+    - " &7* &cTiempo jugado&7: &f<playtime>"
+    - " &7* &cAmigos&7: &f<friends>"
+    - " &7* &cDiscord&7: &f<discord>"
     - "&7&m--------------------------------------------"
   STATUS-ONLINE: "&aConectado &7(&f<server>&7)"
   STATUS-OFFLINE: "&cDesconectado"
@@ -777,8 +790,13 @@ PROFILE:
 # ────────────────────────────
 SYNC:
   CODE:
-    - "&fTu código para vincular Discord: &c&l<code>"
-    - "&fEn Discord escribe &c/link <code> &f(caduca en <minutes> min)."
+    - "&7&m--------------------------------------------"
+    - "&c&lVincular Discord"
+    - " &7* &fTu código&7: &c&l<code> &7(clic)"
+    - " &7* &fEn Discord escribe&7: &c/link <code>"
+    - " &7* &fCaduca en&7: &c<minutes> min"
+    - "&7&m--------------------------------------------"
+  CODE-HOVER: "&7Clic para copiar el código"
   ALREADY-LINKED: "&cTu cuenta ya está vinculada a Discord."
   NOT-LINKED: "&cTu cuenta de Minecraft no está vinculada a Discord."
   UNLINKED: "&aCuenta de Discord desvinculada."

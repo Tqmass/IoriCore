@@ -2,11 +2,17 @@ package us.iorilabs.proxy.commands;
 
 import java.util.List;
 import java.util.Map;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.discord.link.DiscordLinkService;
 import us.iorilabs.proxy.player.ProxyPlayer;
+import us.iorilabs.proxy.utilities.ColorUtil;
 
 public final class SyncCommand implements ProxyCommand {
+
+    private static final int COPY_PROTOCOL = 573;
 
     private final IoriProxy proxy;
     private final DiscordLinkService links;
@@ -68,8 +74,17 @@ public final class SyncCommand implements ProxyCommand {
                         "minutes",
                         String.valueOf(Math.max(1, links.codeTtlSeconds() / 60))
                     );
+                    // ~ Copiar al portapapeles existe desde 1.15; antes el clic deja el código escrito en el chat.
+                    ClickEvent click =
+                        player.protocolVersion() >= COPY_PROTOCOL
+                            ? ClickEvent.copyToClipboard(code.get())
+                            : ClickEvent.suggestCommand(code.get());
+                    HoverEvent<Component> hover = HoverEvent.showText(
+                        ColorUtil.parse(proxy.language().rawFor(player, "sync.code_hover"))
+                    );
                     for (String line : proxy.language().rawList("sync.code", ph, player.protocolVersion())) {
-                        player.sendMessage(line);
+                        Component text = ColorUtil.parse(line);
+                        player.sendMessage(line.contains(code.get()) ? text.clickEvent(click).hoverEvent(hover) : text);
                     }
                 });
             });

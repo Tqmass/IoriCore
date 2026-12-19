@@ -20,7 +20,7 @@ GENERAL:
   REDIS-NOT-CONNECTED: "&8(&#FF4D4D&l!&8) &7Redis no está conectado."
   REDIS-TEST-OK: "&8(&a&l✔&8) &7PING=&f<ping> &8| &7evento (&f<event_id>&7)"
   UNKNOWN-COMMAND: "&8(&#FF4D4D&l!&8) &7Comando desconocido."
-  COMMAND-BLOCKED: "&8(&#FF4D4D&l!&8) &7Ese comando no existe o no puedes usarlo."
+  COMMAND-BLOCKED: "&cI'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is in error."
   HELP-BAR: ""
   HELP-TITLE: "&c&lProxy &8» &7Comandos"
   PAGE-LABEL: "&7Página &f<page>&7/&f<pages>"
@@ -288,6 +288,12 @@ STAFF-AUTH:
     - "&8(&#FF4D4D&l!&8) &7Confirma que eres tú"
     - " &8▸ &7Usa &f/staffauth login <contraseña>"
     - ""
+  PROMPT-CHANGE:
+    - ""
+    - "&8(&#FF4D4D&l!&8) &7Crea tu contraseña"
+    - " &8▸ &7Tu contraseña actual es temporal."
+    - " &8▸ &7Usa &f/staffauth password <temporal> <nueva>"
+    - ""
 
 # ────────────────────────────
 # STAFFREG
@@ -470,8 +476,12 @@ HELPOP:
   NOTIFY-TITLE: "&8(&cSoporte&8) &f#<id> &8• &c<player> &7@ &f<server>"
   NOTIFY: "&8(&cSoporte&8) &f<player> &8• &c<message> &a[RESPONDER] &c[IR]"
   REPLY-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSO &8▸ &f/request reply <id> <mensaje>"
-  REPLIED: "&8(&cSoporte&8) &f<staff> &8• &7<message>"
-  REPLIED-STAFF: "&8(&a&l✔&8) &7Respuesta enviada al ticket &f#<id>&7."
+  REPLIED: "&8(&cSoporte&8) &f#<id> &8• &c<staff>&8: &f<message>"
+  REPLIED-SELF: "&8(&cSoporte&8) &f#<id> &8• &7Tú&8: &f<message>"
+  THREAD-STAFF: "&8(&cSoporte&8) &f#<id> &8• &c<staff> &7» &f<player>&8: &7<message>"
+  THREAD-PLAYER: "&8(&cSoporte&8) &f#<id> &8• &f<player>&8: &c<message>"
+  CLOSE-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSO &8▸ &f/request close <id>"
+  CLOSED: "&8(&a&l✔&8) &7Solicitud &f#<id> &7cerrada por &f<staff>&7."
   MOVE-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSO &8▸ &f/request move <id>"
   MOVED: "&8(&a&l✔&8) &7Conectando al jugador del ticket &f#<id>&7..."
   COOLDOWN: "&8(&#FF4D4D&l!&8) &7Espera &f<seconds>s &7antes de otra solicitud."
@@ -481,6 +491,8 @@ HELPOP:
   REPLY-HOVER: "&7Responder"
   MOVE-BUTTON: "&c[IR]"
   MOVE-HOVER: "&7Ir al jugador"
+  CLOSE-BUTTON: "&4[CERRAR]"
+  CLOSE-HOVER: "&7Cerrar la solicitud"
 
 # ────────────────────────────
 # PLAYTIME
@@ -775,8 +787,13 @@ PROFILE:
 # ────────────────────────────
 SYNC:
   CODE:
-    - "&8(&#FF4D4D&l!&8) &7Tu código para vincular Discord: &c&l<code>"
-    - "&8(&#FF4D4D&l!&8) &7En Discord escribe &f/link <code> &7(caduca en <minutes> min)."
+    - ""
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lVINCULAR DISCORD</gradient>"
+    - " &8▸ &7Tu código&8: &c&l<code>"
+    - " &8▸ &7En Discord escribe &f/link <code>"
+    - " &8▸ &7Caduca en &f<minutes> min"
+    - ""
+  CODE-HOVER: "&7Clic para copiar el código"
   ALREADY-LINKED: "&8(&#FF4D4D&l!&8) &7Tu cuenta ya está vinculada a Discord."
   NOT-LINKED: "&8(&#FF4D4D&l!&8) &7Tu cuenta de Minecraft no está vinculada a Discord."
   UNLINKED: "&8(&a&l✔&8) &7Cuenta de Discord desvinculada."

@@ -90,6 +90,64 @@ STYLES:
         - "&8&m--------------------&r"
         - " &7play.royalctw.net"
 
+  # ~ Lo ve el staff mientras no confirma su identidad (login de staff). No se puede elegir en /settings.
+  STAFF-AUTH:
+    LEGACY:
+      TITLE: "<animation:SERVER_NAME>"
+      LINES:
+        - "&7&m--------------------"
+        - "&c&lVERIFICACIÓN"
+        - "&fConfirma que eres tú"
+        - "&fpara usar tu cuenta."
+        - ""
+        - "&fEscribe en el chat&7:"
+        - "&c/staffauth login"
+        - ""
+        - "&cplay.royalctw.net"
+        - "&7&m--------------------&r"
+
+    LEGACY-EN:
+      TITLE: "<animation:SERVER_NAME>"
+      LINES:
+        - "&7&m--------------------"
+        - "&c&lVERIFICATION"
+        - "&fConfirm it is you"
+        - "&fto use your account."
+        - ""
+        - "&fType in chat&7:"
+        - "&c/staffauth login"
+        - ""
+        - "&cplay.royalctw.net"
+        - "&7&m--------------------&r"
+
+    MODERN:
+      TITLE: "<animation:SERVER_NAME>"
+      LINES:
+        - "&8&m--------------------"
+        - "&#FF4D4D&lVERIFICACIÓN"
+        - "&fConfirma que eres tú"
+        - "&fpara usar tu cuenta."
+        - ""
+        - "&fEscribe en el chat&7:"
+        - "&#FFB02E/staffauth login"
+        - ""
+        - "&7play.royalctw.net"
+        - "&8&m--------------------&r"
+
+    MODERN-EN:
+      TITLE: "<animation:SERVER_NAME>"
+      LINES:
+        - "&8&m--------------------"
+        - "&#FF4D4D&lVERIFICATION"
+        - "&fConfirm it is you"
+        - "&fto use your account."
+        - ""
+        - "&fType in chat&7:"
+        - "&#FFB02E/staffauth login"
+        - ""
+        - "&7play.royalctw.net"
+        - "&8&m--------------------&r"
+
 # ────────────────────────────
 # ANIMATIONS
 # ────────────────────────────

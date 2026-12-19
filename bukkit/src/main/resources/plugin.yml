@@ -84,6 +84,10 @@ commands:
   staff:
     description: Toggle staff mode; menu, freeze and login subcommands.
     permission: ioricore.staff
+  freeze:
+    description: Freeze or unfreeze a player.
+    aliases: [ss, halt, congelar]
+    permission: ioricore.staffmode.freeze
   staffreg:
     description: Legacy alias for Discord staff link (/staff oauth).
     permission: ioricore.staffreg
@@ -674,7 +678,7 @@ permissions:
     description: Receive staff chat messages.
     default: op
   ioricore.staffmode.freeze:
-    description: Freeze players via /staff freeze or hotbar.
+    description: Freeze players via /freeze, /staff freeze or hotbar.
     default: op
   ioricore.staffmode.freeze.bypass:
     description: Cannot be frozen by staff.

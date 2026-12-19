@@ -238,7 +238,8 @@ STAFFREG:
     # ~ true = el admin debe haber confirmado su identidad hace poco (sección STEP-UP).
     REQUIRE-STEP-UP: true
   PASSWORD:
-    MIN-LENGTH: 12
+    # ~ Longitud mínima de la contraseña (mínimo 4).
+    MIN-LENGTH: 6
     # ~ true = la contraseña que pone el admin es temporal y el staff debe cambiarla.
     MUST-CHANGE-ON-FIRST-LOGIN: true
   UNLINKED:
@@ -277,7 +278,7 @@ AUTH:
 # ────────────────────────────
 # ~ Contraseñas falladas antes de bloquear la cuenta, y en cuántos segundos se cuentan.
 FAILS:
-  MAX-FAILS: 5
+  MAX-FAILS: 3
   WINDOW-SECONDS: 900
   # ~ Minutos de bloqueo. 0 = hasta que un admin use /staffreg unlock.
   LOCK-MINUTES: 60

@@ -23,7 +23,7 @@ public final class RanksMenuInternals {
 
     private static final String FLAGS_PERMISSION = "ioricore.ranks.edit.flags";
     // ~ key · chat code · menu icon ("modern/legacy:data")
-    private static final String[][] COLORS = {
+    static final String[][] COLORS = {
         { "BLACK", "0", "BLACK_WOOL/WOOL:15" },
         { "DARK_BLUE", "1", "BLUE_WOOL/WOOL:11" },
         { "DARK_GREEN", "2", "GREEN_WOOL/WOOL:13" },

@@ -2,6 +2,10 @@ package us.iorilabs.bukkit.modules.staffauth;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -30,6 +34,7 @@ public final class StaffAuthEnforceListener implements Listener {
     private static final List<String> LOGIN_COMMANDS = List.of("/staff login ", "/staff register ", "/staff password ");
 
     private final StaffAuthEnforceService service;
+    private final Map<UUID, Location> anchors = new ConcurrentHashMap<>();
 
     public StaffAuthEnforceListener(StaffAuthEnforceService service) {
         this.service = service;
@@ -42,21 +47,31 @@ public final class StaffAuthEnforceListener implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
+        anchors.remove(event.getPlayer().getUniqueId());
         service.onQuit(event.getPlayer().getUniqueId());
     }
 
+    // ~ Solo puede girar la cámara y caer hasta el suelo: cualquier otro movimiento lo devuelve al punto donde quedó bloqueado.
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onMove(PlayerMoveEvent event) {
-        if (!service.isRestricted(event.getPlayer().getUniqueId())) return;
-        if (event.getTo() == null) return;
-        if (
-            event.getFrom().getBlockX() == event.getTo().getBlockX() &&
-            event.getFrom().getBlockY() == event.getTo().getBlockY() &&
-            event.getFrom().getBlockZ() == event.getTo().getBlockZ()
-        ) {
+        UUID id = event.getPlayer().getUniqueId();
+        if (!service.isRestricted(id)) {
+            if (!anchors.isEmpty()) anchors.remove(id);
             return;
         }
-        event.setTo(event.getFrom());
+        Location to = event.getTo();
+        if (to == null) return;
+
+        Location anchor = anchors.computeIfAbsent(id, key -> event.getFrom().clone());
+        boolean sameColumn = to.getX() == anchor.getX() && to.getZ() == anchor.getZ();
+        if (sameColumn && to.getY() <= anchor.getY() && to.getWorld().equals(anchor.getWorld())) {
+            anchor.setY(to.getY());
+            return;
+        }
+        Location back = anchor.clone();
+        back.setYaw(to.getYaw());
+        back.setPitch(to.getPitch());
+        event.setTo(back);
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)

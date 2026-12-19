@@ -20,7 +20,7 @@ GENERAL:
   MENU-PREV: "&#FFB02E« &fPágina anterior"
   MENU-NEXT: "&fPágina siguiente &#FFB02E»"
   MENU-PAGE: "&7Página &f{page}&8/&f{pages}"
-  COMMAND-BLOCKED: "&8(&#FF4D4D&l!&8) &7Ese comando no existe o no puedes usarlo."
+  COMMAND-BLOCKED: "&cI'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is in error."
 
 # ────────────────────────────
 # WHITELIST
@@ -617,9 +617,12 @@ PUNISHMENTS:
 # ────────────────────────────
 ACCOUNT-BRAND:
   # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
-  # ~ {player} {account} {device} {country} {joins} {join_number}
+  # ~ STAFF-BRAND y STAFF-ACCOUNT son las dos líneas que ve el staff.
+  # ~ {player} {client} {account} {device} {country} {joins} {join_number}
   # ~ {welcome} = botón de bienvenida (WELCOME.BUTTON). Al pulsarlo, el jugador dice una frase al azar de WELCOME.MESSAGES.
-  STAFF-BRAND: "&a&l+ &f{player} &8┃ {account} &8┃ &f{country}"
+  STAFF-BRAND: "&a&l+ &f{player} &7ha entrado usando &f{client}"
+  STAFF-ACCOUNT: "   &8▸ &7Cuenta: {account}"
+  UNKNOWN-CLIENT: "Cliente desconocido"
   UNKNOWN-COUNTRY: "País desconocido"
   ACCOUNT-BEDROCK: "&cBedrock"
   ACCOUNT-PREMIUM: "&aPremium"
@@ -803,7 +806,12 @@ STAFF-MODE:
   VANISH-OFF: "&8(&#FF4D4D&l!&8) &7Vanish &fdesactivado&7."
   FREEZE-ON: "&8(&#FF4D4D&l!&8) &7Congelaste a &f<player>&7."
   FREEZE-OFF: "&8(&#FF4D4D&l!&8) &7Descongelaste a &f<player>&7."
-  FREEZE-TARGET-ON: "&8(&#FF4D4D&l!&8) &7Has sido congelado por el staff."
+  FREEZE-TARGET-ON:
+    - ""
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lHAS SIDO CONGELADO</gradient>"
+    - " &8▸ &7No te desconectes o serás sancionado."
+    - " &8▸ &7Espera las instrucciones del staff."
+    - ""
   FREEZE-TARGET-OFF: "&8(&a&l✔&8) &7Ya no estás congelado."
   FREEZE-ACTIONBAR: "&c&lCONGELADO &8· &fNo te desconectes · espera al staff"
   INSPECT: "&8(&#FF4D4D&l!&8) &7Inspeccionando a &f<player>&7."
@@ -812,6 +820,7 @@ STAFF-MODE:
   NAMETAG-PREFIX: "&8[&cStaff&8] &f"
   FREEZE-BYPASS: "&8(&#FF4D4D&l!&8) &7No puedes congelar a &f<player>&7."
   FREEZE-REQUIRE-MODE: "&8(&#FF4D4D&l!&8) &7Entra en modo staff antes de congelar."
+  FREEZE-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSO &8▸ &f/freeze <jugador>"
   FREEZE-COMMAND-BLOCKED: "&8(&#FF4D4D&l!&8) &7No puedes usar comandos mientras estás congelado."
   FREEZE-CHAT: "&c[Congelado] &f<player>&7: &f<message>"
   FREEZE-QUIT: "&8(&#FF4D4D&l!&8) &7<player> &fse desconectó estando congelado &7(por <staff>)&f."
@@ -1591,7 +1600,7 @@ ESSENTIALS:
   CHATCOLOR:
     USAGE:
       - ""
-      - " &8▸ &#FFB02E/chatcolor &8· &7Ver los colores que puedes usar."
+      - " &8▸ &#FFB02E/chatcolor &8· &7Abrir el menú de colores."
       - " &8▸ &#FFB02E/chatcolor <color> &8· &7Elegir el color de tu chat."
       - " &8▸ &#FFB02E/chatcolor off &8· &7Volver al color normal."
       - ""
@@ -1608,6 +1617,40 @@ ESSENTIALS:
     CLEARED: "&8(&#FF4D4D&l!&8) &7Tu chat volvió a su color normal."
     UNKNOWN: "&8(&#FF4D4D&l!&8) &7No existe el color &f<color>&7. Usa el TAB para verlos."
     LOCKED: "&8(&#FF4D4D&l!&8) &7No tienes permiso para usar el color <color>&7."
+    MENU:
+      TITLE: "&8Color del chat"
+      ITEM-NAME: "<display>"
+      ITEM-LORE:
+        - "&#FF4D4D&l» INFORMACIÓN"
+        - " &8▪ &7Vista previa: <color-code>Hola, soy <player>"
+        - " &8▪ &7Estado: &f<status>"
+        - ""
+        - "<action>"
+      NAME-SELECTED: "<color-code>&l<color-name> &8[&a✔&8]"
+      NAME-CLICK: "<color-code>&l<color-name> &8[&#FFB02E•&8]"
+      NAME-LOCKED: "&c&m<color-name>"
+      STATUS-SELECTED: "&aLo estás usando"
+      STATUS-CLICK: "&fDisponible"
+      STATUS-LOCKED: "&cBloqueado"
+      ACTION-SELECTED: "&8[▸] &7Ya escribes con este color"
+      ACTION-CLICK: "&#FFB02E[▸] ¡Clic para usarlo!"
+      ACTION-LOCKED: "&8[▸] &7No tienes permiso para este color"
+      SELF-NAME: "&#FF4D4D&lTU COLOR DE CHAT &8[&#FFB02E•&8]"
+      SELF-LORE:
+        - "&#FF4D4D&l» DESCRIPCIÓN"
+        - " &8▪ &fElige el color con el que"
+        - " &8▪ &fescribes en el chat."
+        - ""
+        - "&#FF4D4D&l» INFORMACIÓN"
+        - " &8▪ &7Actual: <current>"
+      CLEAR-NAME: "&#FF4D4D&lQUITAR COLOR &8[&#FFB02E•&8]"
+      CLEAR-LORE:
+        - "&#FF4D4D&l» INFORMACIÓN"
+        - " &8▪ &7Actual: <current>"
+        - ""
+        - "&#FFB02E[▸] ¡Clic para quitarlo!"
+      BACK-NAME: "&#FF4D4D&lCERRAR &8[&#FFB02E•&8]"
+      BACK-LORE: []
   AUTOFEED:
     USAGE:
       - ""

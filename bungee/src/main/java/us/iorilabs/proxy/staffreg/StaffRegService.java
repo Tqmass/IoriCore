@@ -279,6 +279,7 @@ public final class StaffRegService {
             repos.accounts().save(account).join();
             audit("STAFF_PASSWORD_CHANGED", session.uuid(), session.uuid(), "");
             send(session.uuid(), "staff-auth.password-changed");
+            session.mustChange(false);
             if (session.verified()) return;
             session.passwordOk(true);
             advance(session);
@@ -434,11 +435,11 @@ public final class StaffRegService {
         session.account(true);
         StaffGate.hold(session.uuid());
         if (locked(account)) {
-            session.loaded(true);
-            hold(session, "staff-auth.locked");
+            kick(session.uuid(), "staff-auth.kick-locked");
             return;
         }
-        if (trust.trusted(session.uuid(), session.ipHash(), config).join()) {
+        session.mustChange(account.mustChangePassword());
+        if (!session.mustChange() && trust.trusted(session.uuid(), session.ipHash(), config).join()) {
             complete(session);
             return;
         }
@@ -489,6 +490,13 @@ public final class StaffRegService {
         if (discordLinks != null) discordLinks.evict(session.uuid());
         Optional<String> discordId = discordId(session.uuid());
         session.linked(discordId.isPresent());
+
+        // ~ Con contraseña temporal lo único que vale es cambiarla: ni botón de Discord ni login normal.
+        if (session.mustChange()) {
+            session.promptKey("staff-auth.prompt-change");
+            remind(session);
+            return;
+        }
 
         boolean asksDiscord = false;
         StaffRegDiscordPort port = discord;
