@@ -60,26 +60,32 @@ RULES:
       - tiktok.com
 
   # — Mayúsculas —————————————————————————
+  # ~ Solo actúa en mensajes largos casi todo en mayúsculas; los pasa a minúsculas sin avisar.
   CAPS:
     ENABLED: true
     ACTION: FIX
     STRIKE: false
-    MIN-LETTERS: 8
-    PERCENT: 70
+    WARN: false
+    MIN-LETTERS: 20
+    PERCENT: 80
 
   # — Letras repetidas: holaaaaaaa ———————
+  # ~ Solo recorta cuando una letra se repite más de MAX-REPEATED veces seguidas, sin avisar.
   FLOOD:
     ENABLED: true
     ACTION: FIX
     STRIKE: false
-    MAX-REPEATED: 4
+    WARN: false
+    MAX-REPEATED: 15
 
   # — Repetir el mismo mensaje ———————————
+  # ~ Se bloquea a partir de la vez número TIMES seguida del mismo texto en menos de SECONDS.
   REPEAT:
     ENABLED: true
     ACTION: BLOCK
     STRIKE: false
-    SECONDS: 20
+    TIMES: 3
+    SECONDS: 15
 
   # — Escribir demasiado rápido ——————————
   SPEED:
@@ -87,6 +93,8 @@ RULES:
     ACTION: BLOCK
     STRIKE: false
     SECONDS: 1
+
+# ~ WARN: false en una regla = se aplica sin mandar aviso al jugador.
 
 # ────────────────────────────
 # STRIKES

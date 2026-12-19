@@ -248,10 +248,11 @@ COMMAND-WHITELIST:
 # ────────────────────────────
 # ~ Anuncios automáticos. Textos en messages/{lang}.yml → ANNOUNCEMENTS.<MODO>
 # ~ (hasta 1.12.2: messages/legacy/{lang}.yml).
-# ~ MODO = nombre del servidor sin el número final (lobby-1 → LOBBY). Si no existe se usa DEFAULT.
+# ~ MODO = nombre del servidor sin el número final (lobby-1 → LOBBY).
+# ~ Cada servidor rota los de su MODO junto con los de DEFAULT, sin repetir el anterior.
 ANNOUNCEMENTS:
   # ~ Segundos entre anuncios (mínimo 5)
-  INTERVAL-SECONDS: 180
+  INTERVAL-SECONDS: 300
   # ~ true = orden aleatorio | false = en el orden de la lista
   RANDOM: true
   # ~ Servidores donde se muestran. [] = todos.
