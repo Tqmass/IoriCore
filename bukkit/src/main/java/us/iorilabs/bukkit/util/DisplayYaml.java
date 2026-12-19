@@ -45,6 +45,17 @@ public final class DisplayYaml {
         return legacy ? "LEGACY" : "MODERN";
     }
 
+    // ~ Un bloque LEGACY-EN / MODERN-EN (o del idioma que sea) sustituye al normal para quien use ese idioma.
+    public static String sectionKey(FileConfiguration config, String style, boolean legacy, String language) {
+        String base = sectionKey(legacy);
+        if (language == null || language.isEmpty()) return base;
+
+        String localized = base + "-" + language.toUpperCase(java.util.Locale.ROOT);
+        ConfigurationSection styled = findStylesChild(config.getConfigurationSection("STYLES"), style);
+        if (styled != null && styled.isConfigurationSection(localized)) return localized;
+        return config.isConfigurationSection(localized) ? localized : base;
+    }
+
     public static int frameIndex(long serverTicks, int intervalTicks, int frameCount) {
         if (frameCount <= 0) return 0;
         long step = Math.max(1L, intervalTicks);

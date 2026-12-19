@@ -10,6 +10,7 @@ import org.bukkit.scoreboard.Team;
 import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.modules.CoreModule;
+import us.iorilabs.bukkit.modules.disguise.Disguises;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeModule;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeService;
 import us.iorilabs.bukkit.ranks.RankDisplay;
@@ -64,6 +65,21 @@ public final class NametagService {
         }
     }
 
+    public void dropEntry(String entry) {
+        if (entry == null || entry.isEmpty()) return;
+        Scoreboard main = Bukkit.getScoreboardManager().getMainScoreboard();
+        dropEntry(main, entry);
+        for (Player viewer : Bukkit.getOnlinePlayers()) {
+            Scoreboard board = viewer.getScoreboard();
+            if (board != null && !board.equals(main)) dropEntry(board, entry);
+        }
+    }
+
+    private static void dropEntry(Scoreboard board, String entry) {
+        Team team = board.getEntryTeam(entry);
+        if (team != null && team.getName().startsWith(TEAM_PREFIX)) team.removeEntry(entry);
+    }
+
     public void clear(Player player) {
         if (player == null) return;
         Scoreboard main = Bukkit.getScoreboardManager().getMainScoreboard();
@@ -114,6 +130,11 @@ public final class NametagService {
             if (!suffix.equals(team.getSuffix())) team.setSuffix(suffix);
         } catch (NoSuchMethodError ignored) {}
         if (!team.hasPlayer(player)) team.addPlayer(player);
+
+        // ~ Disfrazado: los clientes reciben otro nombre, y el equipo tiene que contenerlo para pintar el prefijo.
+        if (!Disguises.active(player.getUniqueId())) return;
+        String shown = Disguises.name(player);
+        if (!team.hasEntry(shown)) team.addEntry(shown);
     }
 
     @SuppressWarnings("deprecation")

@@ -7,6 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
+import org.bukkit.Bukkit;
 import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
@@ -493,6 +494,15 @@ public final class RanksMenuInternals {
         return module == null ? null : module.ranks();
     }
 
+    private static String colorLabel(CoreLanguage language, String key) {
+        if (key == null || key.isEmpty()) return "";
+        for (String[] color : COLORS) {
+            if (!color[0].equalsIgnoreCase(key)) continue;
+            return "&" + color[1] + language.raw(Bukkit.getConsoleSender(), "RANKS.MENU.COLORS." + color[0]);
+        }
+        return key;
+    }
+
     static Map<String, String> placeholders(CoreLanguage language, Rank rank, String sampleName) {
         Map<String, String> placeholders = new HashMap<>();
         placeholders.put("id", String.valueOf(rank.id()));
@@ -504,7 +514,7 @@ public final class RanksMenuInternals {
         placeholders.put("priority", String.valueOf(rank.priority()));
         placeholders.put("type", rank.type() == null ? "Normal" : rank.type().display());
         placeholders.put("scope", rank.scope() == null ? "SERVER" : rank.scope().name());
-        placeholders.put("color", nullToEmpty(rank.colorKey()));
+        placeholders.put("color", colorLabel(language, rank.colorKey()));
         placeholders.put("default", language.bool(rank.defaultRank()));
         placeholders.put("italic", language.bool(rank.italic()));
         placeholders.put("bold", language.bool(rank.bold()));

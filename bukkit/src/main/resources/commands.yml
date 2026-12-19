@@ -517,6 +517,30 @@ COMMANDS:
     ENABLED: true
     ALIASES: [stack]
 
+  # — /note ————————————————————————————————
+  # ~ Notas del staff sobre un jugador: /note <jugador> add|list|remove.
+  NOTE:
+    ENABLED: true
+    ALIASES: [notes, nota]
+
+  # — /chatcolor ———————————————————————————
+  # ~ Color del chat de cada jugador. Un permiso por color: ioricore.chatcolor.<color>.
+  CHATCOLOR:
+    ENABLED: true
+    ALIASES: [color, colorchat]
+
+  # — /autofeed ————————————————————————————
+  # ~ Mientras está activo, el hambre del jugador no baja.
+  AUTOFEED:
+    ENABLED: true
+    ALIASES: [af]
+
+  # — /masssay —————————————————————————————
+  # ~ Hace que todos escriban un mensaje (menos quien tenga ioricore.essentials.sudo.exempt).
+  MASSSAY:
+    ENABLED: true
+    ALIASES: [forceall]
+
   # ── DISGUISE ──────────────────────────
 
   # — /disguise ————————————————————————————

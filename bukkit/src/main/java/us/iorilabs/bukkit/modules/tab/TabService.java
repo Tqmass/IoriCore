@@ -58,7 +58,7 @@ public final class TabService {
 
         int protocol = ProtocolProbe.protocol(player, ProtocolProbe.serverFallbackProtocol());
         boolean legacy = ProtocolVersions.isLegacy(protocol);
-        String section = DisplayYaml.sectionKey(legacy);
+        String section = DisplayYaml.sectionKey(layout, null, legacy, plugin.language().languageOf(player));
 
         Map<String, String> placeholders = BoardPlaceholders.of(plugin, player);
         List<String> headerLines = DisplayYaml.resolveLines(layout, section, "HEADER", placeholders, protocol, plugin);

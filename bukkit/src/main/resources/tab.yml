@@ -1,32 +1,60 @@
 # *************************************
 # *          IoriCore | Tab           *
 # *************************************
-# ~ Texto de arriba (HEADER) y de abajo (FOOTER) de la lista de jugadores (tecla TAB).
+# ~ Cabecera y pie de la lista de jugadores (tecla TAB).
 # ~ Se activa con MODULES.TAB en settings.yml. Aplica cambios con /ioricore reload.
 
 # ────────────────────────────
-# GENERAL SETTINGS
+# SETTINGS
 # ────────────────────────────
 # ~ Cada cuántos ticks se refresca (20 ticks = 1s, mínimo 20).
 UPDATE-TICKS: 40
 
-# ────────────────────────────
-# PLACEHOLDERS
-# ────────────────────────────
-# ~ Válidos en MODERN y LEGACY:
+# Placeholders ↓
 #   · Jugador: {player} {ping} {world}
-#   · Servidor: {server} {online} {max}
-#   · Textos de BRANDING en settings.yml: {brand} {promo} {mode}
+#   · Servidor: {server} {online} {max} {brand} {promo} {mode}
 #   · Rango: {rank} {rank_prefix} {rank_suffix} {rank_color}
-#   · Economía: {balance} {coins} (iguales; necesitan MODULES.ECONOMY)
-#   · Hora: <time> <time:HH:mm> <time:dd/MM/yyyy>
+#   · Economía: {balance} {coins}
 #   · Estadísticas: {kills} {deaths} {playtime} {friends} {first_join} {last_join}
-# ~ También admite PlaceholderAPI si está instalado (ej. %luckperms_prefix%).
+#   · Hora: <time> <time:HH:mm> <time:dd/MM/yyyy>
+#  También admite PlaceholderAPI si está instalado (ej. %luckperms_prefix%).
+
+# Idiomas ↓
+#   · LEGACY-EN / MODERN-EN: lo ve quien tenga el idioma EN en /settings.
+#     Sirve para cualquier idioma de messages/. Si no existe, se usa el normal.
+
+# ────────────────────────────
+# LEGACY
+# ────────────────────────────
+# ~ Lo ven los clientes 1.8 – 1.12.2. "" = línea vacía.
+LEGACY:
+  HEADER:
+    - ""
+    - "&c&l{brand} NETWORK"
+    - "&fEstás en &c{mode} &7- &c{online} &fconectados"
+    - ""
+  FOOTER:
+    - ""
+    - "&fTienda&7: &cstore.royalctw.net  &7|  &fDiscord&7: &cdiscord.gg/royalctw"
+    - "{promo}"
+    - ""
+
+LEGACY-EN:
+  HEADER:
+    - ""
+    - "&c&l{brand} NETWORK"
+    - "&fYou are in &c{mode} &7- &c{online} &fonline"
+    - ""
+  FOOTER:
+    - ""
+    - "&fStore&7: &cstore.royalctw.net  &7|  &fDiscord&7: &cdiscord.gg/royalctw"
+    - "{promo}"
+    - ""
 
 # ────────────────────────────
 # MODERN
 # ────────────────────────────
-# ~ Lo ven los clientes 1.13 o superior. "" = línea vacía.
+# ~ Lo ven los clientes 1.13 o superior.
 MODERN:
   HEADER:
     - ""
@@ -39,18 +67,14 @@ MODERN:
     - "{promo}"
     - ""
 
-# ────────────────────────────
-# LEGACY
-# ────────────────────────────
-# ~ Lo ven los clientes 1.12.2 o inferior.
-LEGACY:
+MODERN-EN:
   HEADER:
     - ""
     - "&#FFB02E&l♛ &#FF4D4D&l{brand} &f&lNETWORK &#FFB02E&l♛"
-    - "&7Estás en &f{mode} &8· &#FF4D4D{online} &7conectados"
+    - "&7You are in &f{mode} &8· &#FF4D4D{online} &7online"
     - ""
   FOOTER:
     - ""
-    - "&#FF4D4D&lTIENDA &8▸ &fstore.royalctw.net  &8|  &#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalctw"
+    - "&#FF4D4D&lSTORE &8▸ &fstore.royalctw.net  &8|  &#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalctw"
     - "{promo}"
     - ""

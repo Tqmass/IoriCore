@@ -11,11 +11,14 @@ import us.iorilabs.bukkit.commands.BukkitCommandBridge;
 import us.iorilabs.bukkit.config.CoreFeatureSettings;
 import us.iorilabs.bukkit.modules.CoreModule;
 import us.iorilabs.bukkit.modules.ModuleToggle;
+import us.iorilabs.bukkit.modules.core.chat.ChatColorService;
 import us.iorilabs.bukkit.modules.core.chat.ChatControlListener;
 import us.iorilabs.bukkit.modules.core.chat.ChatControlService;
 import us.iorilabs.bukkit.modules.core.chat.SocialSpyService;
+import us.iorilabs.bukkit.modules.core.command.AutoFeedCommand;
 import us.iorilabs.bukkit.modules.core.command.BackCommand;
 import us.iorilabs.bukkit.modules.core.command.BroadcastCommand;
+import us.iorilabs.bukkit.modules.core.command.ChatColorCommand;
 import us.iorilabs.bukkit.modules.core.command.ClearChatCommand;
 import us.iorilabs.bukkit.modules.core.command.ClearCommand;
 import us.iorilabs.bukkit.modules.core.command.CreateKitCommand;
@@ -44,12 +47,14 @@ import us.iorilabs.bukkit.modules.core.command.KitCommand;
 import us.iorilabs.bukkit.modules.core.command.LinkCommand;
 import us.iorilabs.bukkit.modules.core.command.ListCommand;
 import us.iorilabs.bukkit.modules.core.command.LoreCommand;
+import us.iorilabs.bukkit.modules.core.command.MassSayCommand;
 import us.iorilabs.bukkit.modules.core.command.MeCommand;
 import us.iorilabs.bukkit.modules.core.command.MoreCommand;
 import us.iorilabs.bukkit.modules.core.command.MsgCommand;
 import us.iorilabs.bukkit.modules.core.command.MuteChatCommand;
 import us.iorilabs.bukkit.modules.core.command.NearCommand;
 import us.iorilabs.bukkit.modules.core.command.NickCommand;
+import us.iorilabs.bukkit.modules.core.command.NoteCommand;
 import us.iorilabs.bukkit.modules.core.command.PingCommand;
 import us.iorilabs.bukkit.modules.core.command.RealnameCommand;
 import us.iorilabs.bukkit.modules.core.command.RenameCommand;
@@ -81,9 +86,11 @@ import us.iorilabs.bukkit.modules.core.command.WeatherCommand;
 import us.iorilabs.bukkit.modules.core.command.WhitelistCommand;
 import us.iorilabs.bukkit.modules.core.command.WorkbenchCommand;
 import us.iorilabs.bukkit.modules.core.command.WorldCommand;
+import us.iorilabs.bukkit.modules.core.feed.AutoFeedListener;
 import us.iorilabs.bukkit.modules.core.home.HomeService;
 import us.iorilabs.bukkit.modules.core.ignore.IgnoreService;
 import us.iorilabs.bukkit.modules.core.kit.KitService;
+import us.iorilabs.bukkit.modules.core.notes.NoteService;
 import us.iorilabs.bukkit.modules.core.spawn.SpawnService;
 import us.iorilabs.bukkit.modules.core.tpa.TpaService;
 import us.iorilabs.bukkit.modules.core.vanish.VanishService;
@@ -104,6 +111,9 @@ public final class CoreFeaturesModule implements CoreModule {
     private IgnoreService ignore;
     private ChatControlService chatControl;
     private SocialSpyService socialSpy;
+    private ChatColorService chatColors;
+    private NoteService notes;
+    private AutoFeedListener autoFeed;
     private ChatControlListener chatControlListener;
     private EssentialsListener essentialsListener;
     private WorldManagementListener worldListener;
@@ -134,6 +144,9 @@ public final class CoreFeaturesModule implements CoreModule {
         ignore = new IgnoreService(plugin);
         chatControl = new ChatControlService();
         socialSpy = new SocialSpyService(plugin.language());
+        chatColors = new ChatColorService(plugin);
+        notes = new NoteService(plugin);
+        autoFeed = new AutoFeedListener();
 
         registerCommands();
 
@@ -152,6 +165,7 @@ public final class CoreFeaturesModule implements CoreModule {
         chatControlListener = new ChatControlListener(chatControl, socialSpy, plugin.language());
         Bukkit.getPluginManager().registerEvents(worldListener, plugin);
         Bukkit.getPluginManager().registerEvents(chatControlListener, plugin);
+        Bukkit.getPluginManager().registerEvents(autoFeed, plugin);
     }
 
     @Override
@@ -168,6 +182,12 @@ public final class CoreFeaturesModule implements CoreModule {
             HandlerList.unregisterAll(worldListener);
             worldListener = null;
         }
+        if (autoFeed != null) {
+            HandlerList.unregisterAll(autoFeed);
+            autoFeed = null;
+        }
+        notes = null;
+        chatColors = null;
         socialSpy = null;
         chatControl = null;
         ignore = null;
@@ -247,6 +267,10 @@ public final class CoreFeaturesModule implements CoreModule {
         BukkitCommandBridge.register(plugin, new LoreCommand(plugin));
         BukkitCommandBridge.register(plugin, new EnchantCommand(plugin));
         BukkitCommandBridge.register(plugin, new MoreCommand(plugin));
+        BukkitCommandBridge.register(plugin, new NoteCommand(plugin, notes));
+        BukkitCommandBridge.register(plugin, new ChatColorCommand(plugin, chatColors));
+        BukkitCommandBridge.register(plugin, new AutoFeedCommand(plugin, autoFeed));
+        BukkitCommandBridge.register(plugin, new MassSayCommand(plugin));
         registerLinks();
     }
 

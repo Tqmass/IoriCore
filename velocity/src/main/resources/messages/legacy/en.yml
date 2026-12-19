@@ -73,8 +73,8 @@ GENERAL:
 # ALERTS
 # ────────────────────────────
 ALERTS:
-  JOIN: "&c[S] &c<player> &fjoined &c<server>&f."
-  QUIT: "&c[S] &c<player> &fleft the network."
+  JOIN: "&8[&cStaff&8] &f<player> &7joined &c<server>&7."
+  QUIT: "&8[&cStaff&8] &f<player> &7left the network."
   SWITCH: "&c[S] &4<player> &cjoined &f<server> &cfrom &f<from>&c."
   SEND: "&c[S] &4<player> &csent to &f<server> &7(&c<by>&7)."
   MAINTENANCE-ON: "&c[S] &cMaintenance &cenabled &7(&c<scope>&7) &8by &c<by>&8."
@@ -338,22 +338,22 @@ STAFF:
 # STAFFCHAT
 # ────────────────────────────
 STAFFCHAT:
-  FORMAT: "&c[SC] &7(<server>) <rank> &c<player>&7: &f<message>"
+  FORMAT: "&8[&c&lSC&8] &f<player> &8» &7<message>"
   FORMAT-DISCORD: "&8[&dSC&8] &5DISCORD &c<player> &8» &f<message>"
   TOGGLE-ON: "&aStaffChat enabled. &aYour messages go to staff."
   TOGGLE-OFF: "&fStaffChat disabled. &fYour messages are public."
   USAGE: "&cUsage: &f/staffchat <message> &7» &cStaff channel. &8(/sc)"
-  FORMAT-PLAIN: "&c[SC] &7(<server>) &c<player>&7: &f<message>"
+  FORMAT-PLAIN: "&c[SC] &c<player> &7(<server>) &8» &f<message>"
 
 # ────────────────────────────
 # ADMINCHAT
 # ────────────────────────────
 ADMINCHAT:
-  FORMAT: "&4[AC] &7(<server>) <rank> &4<player>&7: &f<message>"
+  FORMAT: "&8[&c&lAC&8] &f<player> &8» &7<message>"
   TOGGLE-ON: "&aAdminChat enabled."
   TOGGLE-OFF: "&fAdminChat disabled."
   USAGE: "&cUsage: &f/adminchat <message> &7» &cAdmin channel. &8(/ac)"
-  FORMAT-PLAIN: "&4[AC] &7(<server>) &4<player>&7: &f<message>"
+  FORMAT-PLAIN: "&c[AC] &c<player> &7(<server>) &8» &f<message>"
   REQUEST-ALERT: "&c[AC] &cRequest &7- &f<player> &7(<server>) &8» &f<message>"
   REQUEST-SENT: "&aYour request was sent to staff."
 

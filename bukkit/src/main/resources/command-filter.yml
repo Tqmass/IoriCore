@@ -1,0 +1,191 @@
+# *************************************
+# *     IoriCore | Command Filter     *
+# *************************************
+# ~ Qué comandos puede usar y ver con TAB un jugador en este servidor.
+# ~ Se activa con MODULES.COMMAND-FILTER en settings.yml. Aplica cambios con /ioricore reload.
+
+# Permisos ↓
+#   · ioricore.commandfilter.bypass       → usa y ve todo (lo tienen los OP)
+#   · ioricore.commandfilter.tab.<grupo>  → ve con TAB los comandos de ese grupo
+
+# ────────────────────────────
+# SETTINGS
+# ────────────────────────────
+SETTINGS:
+  # ~ BLACKLIST = se bloquean los comandos de COMMANDS
+  # ~ WHITELIST = solo se pueden usar los comandos de COMMANDS; todo lo demás se bloquea
+  MODE: BLACKLIST
+  # ~ true = bloquea cualquier comando con dos puntos (/bukkit:ver, /minecraft:me, /ioricore:spawn...)
+  BLOCK-COLON-COMMANDS: true
+  # ~ true = los OP se saltan el filtro · false = el filtro también se aplica a los OP
+  OPS-BYPASS: true
+
+# ────────────────────────────
+# COMMANDS
+# ────────────────────────────
+# ~ Sin barra. Se bloquea el comando y todo lo que se escriba detrás.
+COMMANDS:
+  # Información del servidor ↓
+  - plugins
+  - pl
+  - version
+  - ver
+  - about
+  - icanhasbukkit
+  - "?"
+  - bukkit
+  - minecraft
+
+  # Otros plugins ↓
+  - viaversion
+  - viaver
+  - vvbukkit
+  - protocolsupport
+  - bungee
+  - bungeecord
+
+  # WorldEdit ↓
+  - /calc
+  - /calculate
+  - /eval
+  - /evaluate
+  - /solve
+
+# ────────────────────────────
+# TAB
+# ────────────────────────────
+TAB:
+  # ~ HIDE   = con TAB se ven todos los comandos menos los bloqueados
+  # ~ GROUPS = cada jugador ve con TAB solo los comandos de su grupo (lo demás sigue funcionando si lo escribe)
+  MODE: GROUPS
+
+  # ~ Un jugador usa el grupo de mayor PRIORITY para el que tenga permiso. DEFAULT es para todos.
+  #   · EXTENDS: suma los comandos de otro grupo (o de varios: [A, B])
+  GROUPS:
+    DEFAULT:
+      PRIORITY: 0
+      COMMANDS:
+        # General ↓
+        - help
+        - spawn
+        - list
+        - ping
+        - settings
+        - scoreboard
+        - gender
+        - welcome
+
+        # Network ↓
+        - hub
+        - lobby
+        - server
+        - discord
+        - store
+        - website
+        - report
+        - request
+        - friend
+        - profile
+        - sync
+        - unsync
+        - login
+        - register
+
+        # Chat ↓
+        - msg
+        - reply
+        - r
+        - ignore
+        - me
+
+        # Teletransporte ↓
+        - home
+        - sethome
+        - delhome
+        - homes
+        - warp
+        - back
+        - tpa
+        - tpahere
+        - tpaccept
+        - tpdeny
+        - tpcancel
+
+        # Economía y cosméticos ↓
+        - balance
+        - pay
+        - coinshop
+        - kit
+        - tag
+        - joineffects
+
+    VIP:
+      PRIORITY: 1
+      EXTENDS: DEFAULT
+      COMMANDS:
+        - fly
+        - nick
+        - hat
+        - chatcolor
+        - disguise
+        - undisguise
+
+    STAFF:
+      PRIORITY: 2
+      EXTENDS: VIP
+      COMMANDS:
+        # Moderación ↓
+        - staff
+        - staffchat
+        - sc
+        - punish
+        - history
+        - alts
+        - note
+        - ban
+        - tempban
+        - mute
+        - tempmute
+        - warn
+        - kick
+        - unban
+        - unmute
+
+        # Herramientas ↓
+        - vanish
+        - invsee
+        - tp
+        - tphere
+        - clearchat
+        - mutechat
+        - slowchat
+        - socialspy
+        - checkdisguise
+
+# ────────────────────────────
+# ACTIONS
+# ────────────────────────────
+# ~ Qué pasa cuando un jugador usa un comando bloqueado.
+#   · MESSAGE                              → el texto GENERAL.COMMAND-BLOCKED de messages/, en su idioma
+#   · MESSAGE: <texto>                     → un texto fijo
+#   · SOUND: <sonido de sounds.yml>
+#   · TITLE: <entrada>;<duración>;<salida>;<título>;<subtítulo>   (tiempos en ticks, 20 = 1s)
+#   · CONSOLE: <comando>                   → lo ejecuta la consola; admite {player} y {command}
+ACTIONS:
+  DEFAULT:
+    - "MESSAGE"
+    - "SOUND: DENY"
+
+  # ~ Acciones distintas para algunos comandos (tienen que estar también en COMMANDS).
+  CUSTOM:
+    SERVER-INFO:
+      COMMANDS:
+        - plugins
+        - pl
+        - version
+        - ver
+        - about
+      ACTIONS:
+        - "MESSAGE"
+        - "SOUND: DENY"
+        - "TITLE: 5;40;10;&c&lRoyalCTW;&7Ese comando no está disponible"

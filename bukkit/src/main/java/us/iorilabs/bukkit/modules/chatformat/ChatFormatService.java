@@ -22,6 +22,7 @@ import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.modules.CoreModule;
+import us.iorilabs.bukkit.modules.core.CoreFeaturesModule;
 import us.iorilabs.bukkit.modules.disguise.Disguises;
 import us.iorilabs.bukkit.modules.gender.GenderModule;
 import us.iorilabs.bukkit.modules.gender.GenderService;
@@ -56,11 +57,7 @@ public final class ChatFormatService {
     public void broadcast(Player sender, String message, Set<Player> recipients) {
         if (sender == null || message == null || recipients == null || recipients.isEmpty()) return;
 
-        String playerText = ChatText.sanitize(sender, message);
-        if (Disguises.active(sender.getUniqueId())) {
-            broadcastDisguised(sender, playerText, recipients);
-            return;
-        }
+        String playerText = chatColor(sender) + ChatText.sanitize(sender, message);
         for (Player receiver : recipients) {
             if (receiver == null) continue;
             int protocol = protocolOf(receiver);
@@ -73,22 +70,15 @@ public final class ChatFormatService {
             }
         }
 
-        Bukkit.getConsoleSender().sendMessage(format(sender, playerText, Integer.MAX_VALUE));
+        // ~ En consola queda quién es de verdad el que habla disfrazado.
+        String real = Disguises.active(sender.getUniqueId()) ? "[disguise " + sender.getName() + "] " : "";
+        Bukkit.getConsoleSender().sendMessage(real + format(sender, playerText, Integer.MAX_VALUE));
     }
 
-    // ~ Disfrazado: sale con el nombre falso y sin rango ni tag. En consola queda quién es de verdad.
-    private void broadcastDisguised(Player sender, String playerText, Set<Player> recipients) {
-        String shown = Disguises.name(sender);
-        for (Player receiver : recipients) {
-            if (receiver == null) continue;
-            String line = language.rawFor(
-                receiver,
-                "DISGUISE.CHAT-FORMAT",
-                Map.of("player", shown, "message", ChatText.SLOT)
-            );
-            receiver.sendMessage(ChatText.inject(line, playerText));
-        }
-        Bukkit.getConsoleSender().sendMessage("[disguise " + sender.getName() + "] " + shown + ": " + playerText);
+    private String chatColor(Player sender) {
+        if (plugin.modules() == null || Disguises.active(sender.getUniqueId())) return "";
+        CoreFeaturesModule core = plugin.modules().get(ModuleId.CORE);
+        return core == null || core.chatColors() == null ? "" : core.chatColors().prefixFor(sender);
     }
 
     public String format(Player sender, String playerText, int protocol) {
@@ -96,7 +86,8 @@ public final class ChatFormatService {
     }
 
     private BaseComponent[] formatComponents(Player sender, String playerText, int protocol) {
-        String fallback = colored("&7" + sender.getName() + "&8 » &f") + playerText;
+        boolean disguised = Disguises.active(sender.getUniqueId());
+        String fallback = colored("&7" + Disguises.name(sender) + "&8 » &f") + playerText;
         FileConfiguration formats = language.formatsForProtocol(protocol);
         ConfigurationSection root = formats.getConfigurationSection("FORMATS");
         if (root == null) return TextComponent.fromLegacyText(fallback);
@@ -110,9 +101,10 @@ public final class ChatFormatService {
 
         String prefix = resolvePrefix(sender);
         String suffix = resolveSuffix(sender);
-        String tag = resolveTag(sender);
-        Tag equippedTag = resolveEquippedTag(sender);
-        String gender = resolveGender(sender);
+        // ~ Disfrazado: sin tag ni género, que delatarían quién es.
+        String tag = disguised ? "" : resolveTag(sender);
+        Tag equippedTag = disguised ? null : resolveEquippedTag(sender);
+        String gender = disguised ? "" : resolveGender(sender);
         List<BaseComponent> out = new ArrayList<>();
 
         for (String partKey : orderedPartKeys(parts, partOrder)) {
@@ -203,6 +195,7 @@ public final class ChatFormatService {
     private ConfigurationSection pickFormat(ConfigurationSection root, Player sender) {
         List<String> keys = new ArrayList<>(root.getKeys(false));
         ConfigurationSection fallback = root.getConfigurationSection("default");
+        if (Disguises.active(sender.getUniqueId())) return fallback;
         for (String key : keys) {
             if ("default".equalsIgnoreCase(key)) continue;
             ConfigurationSection section = root.getConfigurationSection(key);
@@ -250,7 +243,7 @@ public final class ChatFormatService {
         String safeTag = tag == null ? "" : tag;
         String safeGender = gender == null ? "" : gender;
         String out = text
-            .replace("{PLAYER}", sender.getName())
+            .replace("{PLAYER}", Disguises.name(sender))
             .replace("{MESSAGE}", ChatText.SLOT)
             .replace("{TAG}", safeTag)
             .replace(" {GENDER}", safeGender.isEmpty() ? "" : " " + safeGender)
@@ -265,7 +258,7 @@ public final class ChatFormatService {
             .replace("%rank_prefix%", prefix == null ? "" : prefix)
             .replace("%rank_suffix%", suffix == null ? "" : suffix)
             .replace("%rank_display%", rankDisplay(sender))
-            .replace("%player_name%", sender.getName())
+            .replace("%player_name%", Disguises.name(sender))
             .replace("%player_ping%", String.valueOf(safePing(sender)));
         return applyPapi(sender, applyCore(sender, out));
     }

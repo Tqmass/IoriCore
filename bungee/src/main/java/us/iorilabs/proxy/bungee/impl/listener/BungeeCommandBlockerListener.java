@@ -32,19 +32,17 @@ public final class BungeeCommandBlockerListener implements Listener {
         if (!core.commandBlocker().isBlocked(source, event.getMessage())) return;
 
         event.setCancelled(true);
-        source.sendMessage(core.language().raw("general.command_blocked"));
+        int protocol = player.getPendingConnection().getVersion();
+        source.sendMessage(core.language().raw("general.command_blocked", null, protocol));
 
         String notifyPerm = core.configs().commands().permission("commandwhitelist-notify");
         if (notifyPerm == null || notifyPerm.isBlank()) return;
 
         String root = CommandBlockerService.normalizeRoot(event.getMessage());
-        String line = core
-            .language()
-            .raw("alerts.command_blocked", Map.of("player", source.name(), "command", "/" + root));
+        Map<String, String> values = Map.of("player", source.name(), "command", "/" + root);
         for (ProxyPlayer online : core.platform().onlinePlayers()) {
-            if (online.hasPermission(notifyPerm)) {
-                online.sendMessage(line);
-            }
+            if (!online.hasPermission(notifyPerm)) continue;
+            online.sendMessage(core.language().rawFor(online, "alerts.command_blocked", values));
         }
     }
 }

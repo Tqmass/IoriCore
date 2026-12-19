@@ -300,6 +300,18 @@ commands:
   more:
     description: Fill the stack of the held item.
     permission: ioricore.essentials.more
+  note:
+    description: Staff notes about a player.
+    permission: ioricore.staff.note
+  chatcolor:
+    description: Pick the colour of your chat messages.
+    permission: ioricore.chatcolor
+  autofeed:
+    description: Keep your hunger bar from dropping.
+    permission: ioricore.essentials.autofeed
+  masssay:
+    description: Make every player say a message.
+    permission: ioricore.essentials.masssay
   disguise:
     description: Disguise with another name and skin.
     permission: ioricore.disguise
@@ -904,6 +916,9 @@ permissions:
   ioricore.commandfilter.bypass:
     description: Use and tab-complete blocked commands.
     default: op
+  ioricore.commandfilter.tab.*:
+    description: See every tab group of command-filter.yml.
+    default: false
   ioricore.essentials.kit:
     description: Use /kit.
     default: true
@@ -948,6 +963,21 @@ permissions:
     default: op
   ioricore.essentials.more:
     description: Use /more.
+    default: op
+  ioricore.staff.note:
+    description: Use /note.
+    default: op
+  ioricore.chatcolor:
+    description: Use /chatcolor.
+    default: op
+  ioricore.chatcolor.*:
+    description: Use every chat colour (single colours are ioricore.chatcolor.<color>).
+    default: op
+  ioricore.essentials.autofeed:
+    description: Use /autofeed.
+    default: op
+  ioricore.essentials.masssay:
+    description: Use /masssay.
     default: op
   ioricore.disguise:
     description: Use /disguise.

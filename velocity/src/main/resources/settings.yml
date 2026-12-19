@@ -1,84 +1,62 @@
 # *************************************
-# *       IoriProxy | Settings        *
+# *             IoriProxy             *
+# *         play.royalctw.net         *
+# *        store.royalctw.net         *
 # *************************************
-# ~ Ajustes generales del proxy: idioma, módulos, límites y anuncios.
-# ~ Los textos se editan en messages/{lang}.yml y los comandos en commands.yml.
+# ~ Ajustes generales del proxy. Textos → messages/ · Comandos → commands.yml · Permisos → permissions.yml
 
 # ────────────────────────────
-# SETTINGS
+# PROXY CONFIGURATION
 # ────────────────────────────
 SETTINGS:
-  # ~ Idioma de los mensajes: ES | EN (carga messages/{lang}.yml)
-  LANGUAGE: ES
-  # ~ true = registros extra en consola y comando /redistest disponible
-  DEBUG: false
-  # ~ Nombre de este proxy en Redis. Debe ser distinto en cada proxy de la red.
+  # ~ Nombre de este proxy en Redis; distinto en cada proxy de la network.
   PROXY-ID: proxy-1
+  # ~ Idioma por defecto (archivos de messages/): ES | EN
+  LANGUAGE: ES
+  # ~ true = registros extra en consola y /redistest
+  DEBUG: false
 
 # ────────────────────────────
-# MODULES
+# MODULES CONFIGURATION
 # ────────────────────────────
-# ~ Enciende (true) o apaga (false) cada función. Al apagarla, sus comandos dejan de registrarse.
+# ~ true = se carga · false = no existe (ni sus comandos).
 MODULES:
-  # ~ Módulo base: solo muestra en consola el estado del almacenamiento y de Redis
-  CORE: true
-  # ~ Comando /maintenance (maintenance.yml)
-  MAINTENANCE: true
-  # ~ Texto de la lista de servidores (motd.yml)
-  MOTD: true
-  # ~ Comando /hub (fallback.yml)
-  LOBBY: true
-  # ~ Amigos: /friend
-  FRIENDS: true
-  # ~ Tiempo jugado: /playtime
-  PLAYTIME: true
-  # ~ Estadísticas de la red: /analytics
-  ANALYTICS: true
-  # ~ Chat del staff: /staffchat
-  STAFFCHAT: true
-  # ~ Chat de administración: /adminchat
-  ADMINCHAT: true
-  # ~ Anuncios automáticos (sección ANNOUNCEMENTS)
-  ANNOUNCEMENTS: true
-  # ~ Avisos de directos y vídeos: /stream y /youtube
-  STREAM: true
-  # ~ Reportes de jugadores: /report y /reports
-  REPORT: true
-  # ~ Pedir ayuda al staff: /request
-  HELPOP: true
-  # ~ Comando /ping
-  PING: true
-  # ~ Comandos /blacklist y /unblacklist
-  BLACKLIST: true
-  # ~ Filtro de comandos (sección COMMAND-WHITELIST)
-  COMMAND-WHITELIST: true
-  # ~ Anuncio de donaciones: /donation (donations.yml)
-  DONATIONS: true
-  # ~ Oleada de "gg" tras una donación: /ggwave (donations.yml)
-  GGWAVE: true
-  # ~ Webhook de estado periódico (webhooks/status.yml) y vínculo con /sync
-  DISCORD: true
-  # ~ Placeholders del proxy, también dentro de los anuncios
+  # Base ↓
+  CORE: true # estado del almacenamiento y de Redis en consola
+  PLUGIN-MESSAGING: true # canal con los servidores
   PLACEHOLDERS: true
-  # ~ Comandos /send, /goto y /servers
-  SEND: true
-  # ~ Comando /find
-  WHEREIS: true
-  # ~ Detección de multicuentas por IP: /alts
+  SERVER-HEALTH: true # avisa al staff si un servidor se cae o vuelve
+
+  # Network ↓
+  MOTD: true # motd.yml
+  MAINTENANCE: true # maintenance.yml
+  LOBBY: true # /hub (fallback.yml)
+  SEND: true # /send /goto /servers
+  WHEREIS: true # /find
+  PING: true
+  ANNOUNCEMENTS: true
+
+  # Jugadores ↓
+  FRIENDS: true
+  PLAYTIME: true
+  ANALYTICS: true
+  REPORT: true # /report /reports
+  HELPOP: true # /request
+  STREAM: true # /stream /youtube
+  DONATIONS: true # donations.yml
+  GGWAVE: true # oleada de "gg" tras una donación
+
+  # Staff y seguridad ↓
+  STAFFCHAT: true
+  ADMINCHAT: true
+  STAFF-AUTH: true # /staffauth /staffreg (discord.yml → AUTH). Necesita MySQL
+  RANKS: true # los rangos de /grant dan sus permisos también aquí. Necesita MySQL
+  PUNISHMENTS: true # comprueba baneos y silencios. Necesita MySQL
+  BLACKLIST: true
   ALTS: true
-  # ~ Pasar los datos de una cuenta a otra: /transfer
-  TRANSFER: true
-  # ~ Avisa al staff cuando un servidor se cae o vuelve
-  SERVER-HEALTH: true
-  # ~ Comunicación directa entre el proxy y los servidores
-  PLUGIN-MESSAGING: true
-  # ~ Login de staff: /staffauth y /staffreg. Se configura en discord.yml (AUTH). Requiere MYSQL
-  STAFF-AUTH: true
-  # ~ Los rangos dados con /grant también dan sus permisos en el proxy (/sc, /seen, /alts...). Requiere MYSQL
-  # ~ Si usas LuckPerms en el proxy, lo que diga LuckPerms manda.
-  RANKS: true
-  # ~ Comprueba baneos y silencios en la base de datos (requiere MYSQL)
-  PUNISHMENTS: true
+  TRANSFER: true # pasar los datos de una cuenta a otra
+  COMMAND-WHITELIST: true # filtro de comandos, más abajo
+  DISCORD: true # webhook de estado y /sync
 
 # ────────────────────────────
 # PLAYTIME
