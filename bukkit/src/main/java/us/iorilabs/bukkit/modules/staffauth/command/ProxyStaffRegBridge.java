@@ -31,7 +31,7 @@ public final class ProxyStaffRegBridge {
     public boolean handles(String[] args) {
         CoreRedisService redis = plugin.redis();
         return (
-            redis != null && redis.enabled() && args.length > 0 && ACTIONS.contains(args[0].toLowerCase(Locale.ROOT))
+            redis != null && redis.enabled() && (args.length == 0 || ACTIONS.contains(args[0].toLowerCase(Locale.ROOT)))
         );
     }
 
