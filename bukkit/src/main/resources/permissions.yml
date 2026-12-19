@@ -33,6 +33,7 @@ COMMANDS:
   UNWARN: ioricore.punish.unwarn
   HISTORY: ioricore.punish.history
   STAFF: ioricore.staff
+  FREEZE: ioricore.staffmode.freeze
   STAFFREG: ioricore.staffreg
   PUNISH: ioricore.punish.menu
   VANISH: ioricore.essentials.vanish

@@ -81,30 +81,34 @@ public final class FreezeService {
         if (!enable) {
             if (frozen.remove(id) == null) return;
             clearEffects(target);
-            if (staff != null) staff.sendMessage(language.raw("STAFF-MODE.FREEZE-OFF", placeholders));
-            target.sendMessage(language.raw("STAFF-MODE.FREEZE-TARGET-OFF"));
+            if (staff != null) staff.sendMessage(language.raw(staff, "STAFF-MODE.FREEZE-OFF", placeholders));
+            target.sendMessage(language.raw(target, "STAFF-MODE.FREEZE-TARGET-OFF"));
             if (sync) publish(id, false);
             return;
         }
 
         if (frozen(id)) return;
         if (staff != null && !staffInMode(staff)) {
-            staff.sendMessage(language.raw("STAFF-MODE.FREEZE-REQUIRE-MODE"));
+            staff.sendMessage(language.raw(staff, "STAFF-MODE.FREEZE-REQUIRE-MODE"));
             return;
         }
         if (target.hasPermission(BYPASS_PERM) || (staff != null && staff.equals(target))) {
-            if (staff != null) staff.sendMessage(language.raw("STAFF-MODE.FREEZE-BYPASS", placeholders));
+            if (staff != null) staff.sendMessage(language.raw(staff, "STAFF-MODE.FREEZE-BYPASS", placeholders));
             return;
         }
 
         frozen.put(id, staff == null ? CONSOLE : staff.getUniqueId());
         applyEffects(target);
-        if (staff != null) staff.sendMessage(language.raw("STAFF-MODE.FREEZE-ON", placeholders));
-        target.sendMessage(language.raw("STAFF-MODE.FREEZE-TARGET-ON"));
+        if (staff != null) staff.sendMessage(language.raw(staff, "STAFF-MODE.FREEZE-ON", placeholders));
+        language.list(target, "STAFF-MODE.FREEZE-TARGET-ON", Map.of()).forEach(target::sendMessage);
         if (plugin.titles() != null) {
             plugin
                 .titles()
-                .send(target, language.raw("STAFF-MODE.FREEZE-TITLE"), language.raw("STAFF-MODE.FREEZE-SUBTITLE"));
+                .send(
+                    target,
+                    language.raw(target, "STAFF-MODE.FREEZE-TITLE"),
+                    language.raw(target, "STAFF-MODE.FREEZE-SUBTITLE")
+                );
         }
         if (sync) publish(id, true);
     }
@@ -145,10 +149,9 @@ public final class FreezeService {
 
         String staffName = staffName(staffId);
         Map<String, String> placeholders = Map.of("player", player.getName(), "staff", staffName);
-        String alert = language.raw("STAFF-MODE.FREEZE-QUIT", placeholders);
         for (Player online : Bukkit.getOnlinePlayers()) {
             if (online.equals(player)) continue;
-            if (isStaff(online)) online.sendMessage(alert);
+            if (isStaff(online)) online.sendMessage(language.raw(online, "STAFF-MODE.FREEZE-QUIT", placeholders));
         }
 
         if (config.getBoolean("FREEZE.ON-DISCONNECT-AUTOBAN", false)) {
@@ -187,11 +190,15 @@ public final class FreezeService {
         if (player == null) return;
         if (!frozen(player.getUniqueId())) return;
         applyEffects(player);
-        player.sendMessage(language.raw("STAFF-MODE.FREEZE-TARGET-ON"));
+        language.list(player, "STAFF-MODE.FREEZE-TARGET-ON", Map.of()).forEach(player::sendMessage);
         if (plugin.titles() != null) {
             plugin
                 .titles()
-                .send(player, language.raw("STAFF-MODE.FREEZE-TITLE"), language.raw("STAFF-MODE.FREEZE-SUBTITLE"));
+                .send(
+                    player,
+                    language.raw(player, "STAFF-MODE.FREEZE-TITLE"),
+                    language.raw(player, "STAFF-MODE.FREEZE-SUBTITLE")
+                );
         }
     }
 

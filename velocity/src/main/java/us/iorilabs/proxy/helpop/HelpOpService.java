@@ -32,6 +32,9 @@ import us.iorilabs.proxy.webhooks.WebhookRegistry;
 public final class HelpOpService {
 
     private static final String MESSAGE_SLOT = "{iori:helpop-message}";
+    private static final String KIND_STAFF = "STAFF";
+    private static final String KIND_PLAYER = "PLAYER";
+    private static final String KIND_CLOSE = "CLOSE";
 
     private final ProxyPlatform platform;
     private final RedisService redis;
@@ -115,18 +118,37 @@ public final class HelpOpService {
         return Optional.ofNullable(byId.get(ShortId.normalize(id)));
     }
 
-    public boolean reply(ProxyPlayer staff, String id, String replyMessage) {
+    public boolean owns(ProxyPlayer player, String id) {
+        HelpOpTicket ticket = byId.get(ShortId.normalize(id));
+        return ticket != null && ticket.playerUuid().equals(player.uuid());
+    }
+
+    public boolean reply(ProxyPlayer sender, String id, String message) {
         HelpOpTicket ticket = byId.get(ShortId.normalize(id));
         if (ticket == null || !ticket.open()) return false;
 
-        deliverReply(ticket.playerUuid(), ticket.playerName(), staff.name(), replyMessage);
-        JsonObject data = new JsonObject();
-        data.addProperty("player_uuid", ticket.playerUuid().toString());
-        data.addProperty("player", ticket.playerName());
-        data.addProperty("staff", staff.name());
-        data.addProperty("message", replyMessage);
-        redis.publish(new RedisEvent(ProxyEventType.HELPOP_REPLY.id(), proxyId, data));
+        boolean owner = ticket.playerUuid().equals(sender.uuid());
+        share(ticket, owner ? KIND_PLAYER : KIND_STAFF, sender.name(), message);
         return true;
+    }
+
+    public boolean close(ProxyPlayer actor, String id) {
+        HelpOpTicket ticket = byId.get(ShortId.normalize(id));
+        if (ticket == null || !ticket.open()) return false;
+
+        share(ticket, KIND_CLOSE, actor.name(), "");
+        persistAsync(ticket);
+        return true;
+    }
+
+    private void share(HelpOpTicket ticket, String kind, String from, String message) {
+        deliver(ticket, kind, from, message);
+        JsonObject data = new JsonObject();
+        data.addProperty("id", ticket.id());
+        data.addProperty("kind", kind);
+        data.addProperty("from", from);
+        data.addProperty("message", message);
+        redis.publish(new RedisEvent(ProxyEventType.HELPOP_REPLY.id(), proxyId, data));
     }
 
     public boolean moveStaffToTicket(ProxyPlayer staff, String id) {
@@ -143,19 +165,40 @@ public final class HelpOpService {
         return platform.connectPlayer(staff.uuid(), server.get());
     }
 
-    private void deliverReply(UUID targetUuid, String targetName, String staffName, String message) {
-        platform
-            .findPlayerByUuid(targetUuid)
-            .ifPresentOrElse(
-                player ->
-                    player.sendMessage(
-                        language.raw(
-                            "helpop.replied",
-                            Map.of("staff", staffName, "message", ColorUtil.escapeTags(message))
-                        )
-                    ),
-                () -> logger.module("HelpOp", "reply for offline " + targetName)
-            );
+    private void deliver(HelpOpTicket ticket, String kind, String from, String message) {
+        Map<String, String> ph = Map.of(
+            "id",
+            ticket.id(),
+            "player",
+            ticket.playerName(),
+            "staff",
+            from,
+            "message",
+            MESSAGE_SLOT
+        );
+        Optional<ProxyPlayer> owner = platform.findPlayerByUuid(ticket.playerUuid());
+        String staffPermission = commands.permission("request_receive");
+
+        if (KIND_CLOSE.equals(kind)) {
+            ticket.close();
+            owner.ifPresent(player -> player.sendMessage(language.rawFor(player, "helpop.closed", ph)));
+            for (ProxyPlayer online : platform.onlinePlayers()) {
+                if (online.uuid().equals(ticket.playerUuid()) || !online.hasPermission(staffPermission)) continue;
+                online.sendMessage(language.rawFor(online, "helpop.closed", ph));
+            }
+            return;
+        }
+
+        boolean fromStaff = KIND_STAFF.equals(kind);
+        owner.ifPresent(player -> {
+            Component line = line(player, fromStaff ? "helpop.replied" : "helpop.replied_self", ph, message);
+            player.sendMessage(fromStaff ? withButtons(player, line, ticket, false) : line);
+        });
+        for (ProxyPlayer online : platform.onlinePlayers()) {
+            if (online.uuid().equals(ticket.playerUuid()) || !online.hasPermission(staffPermission)) continue;
+            Component line = line(online, fromStaff ? "helpop.thread_staff" : "helpop.thread_player", ph, message);
+            online.sendMessage(fromStaff ? line : withButtons(online, line, ticket, true));
+        }
     }
 
     private void notifyStaff(HelpOpTicket ticket) {
@@ -166,42 +209,46 @@ public final class HelpOpService {
             "player",
             ticket.playerName(),
             "message",
-            ColorUtil.escapeUser(ticket.message()),
+            MESSAGE_SLOT,
             "server",
             TextNames.displayServer(ticket.server())
         );
         for (ProxyPlayer online : platform.onlinePlayers()) {
             if (!online.hasPermission(perm)) continue;
 
-            for (String line : language.rawList("helpop.notify_title", ph)) {
+            for (String line : language.rawList("helpop.notify_title", ph, online.protocolVersion())) {
                 online.sendMessage(line);
             }
-
-            online.sendMessage(notifyBody(online, ticket));
+            Component body = line(online, "helpop.notify_line", ph, ticket.message());
+            online.sendMessage(withButtons(online, body, ticket, true));
         }
     }
 
-    private Component notifyBody(ProxyPlayer viewer, HelpOpTicket ticket) {
-        Component reply = ColorUtil.parse(language.rawFor(viewer, "helpop.reply_button"))
-            .clickEvent(ClickEvent.suggestCommand("/request reply " + ticket.id() + " "))
-            .hoverEvent(HoverEvent.showText(ColorUtil.parse(language.rawFor(viewer, "helpop.reply_hover"))));
-        Component move = ColorUtil.parse(language.rawFor(viewer, "helpop.move_button"))
-            .clickEvent(ClickEvent.runCommand("/request move " + ticket.id()))
-            .hoverEvent(HoverEvent.showText(ColorUtil.parse(language.rawFor(viewer, "helpop.move_hover"))));
-        Component line = ColorUtil.parse(
-            language.rawFor(
-                viewer,
-                "helpop.notify_line",
-                Map.of("player", ticket.playerName(), "message", MESSAGE_SLOT)
-            )
-        ).replaceText(
-            TextReplacementConfig.builder()
-                .matchLiteral(MESSAGE_SLOT)
-                .replacement(Component.text(ticket.message()))
-                .build()
+    // ~ El texto del jugador entra como texto plano: nunca se interpreta como colores ni etiquetas.
+    private Component line(ProxyPlayer viewer, String key, Map<String, String> ph, String message) {
+        return ColorUtil.parse(language.rawFor(viewer, key, ph)).replaceText(
+            TextReplacementConfig.builder().matchLiteral(MESSAGE_SLOT).replacement(Component.text(message)).build()
         );
+    }
 
-        return line.append(Component.space()).append(reply).append(Component.space()).append(move);
+    private Component withButtons(ProxyPlayer viewer, Component line, HelpOpTicket ticket, boolean staff) {
+        Component out = line
+            .append(Component.space())
+            .append(button(viewer, "reply", ClickEvent.suggestCommand("/request reply " + ticket.id() + " ")));
+        if (staff) {
+            out = out
+                .append(Component.space())
+                .append(button(viewer, "move", ClickEvent.runCommand("/request move " + ticket.id())));
+        }
+        return out
+            .append(Component.space())
+            .append(button(viewer, "close", ClickEvent.runCommand("/request close " + ticket.id())));
+    }
+
+    private Component button(ProxyPlayer viewer, String name, ClickEvent click) {
+        return ColorUtil.parse(language.rawFor(viewer, "helpop." + name + "_button"))
+            .clickEvent(click)
+            .hoverEvent(HoverEvent.showText(ColorUtil.parse(language.rawFor(viewer, "helpop." + name + "_hover"))));
     }
 
     private void publishCreated(HelpOpTicket ticket) {
@@ -236,15 +283,15 @@ public final class HelpOpService {
         if (proxyId.equals(event.originProxyId())) return;
 
         JsonObject data = event.data();
-        if (!data.has("player_uuid") || !data.has("message")) return;
+        if (!data.has("id") || !data.has("kind")) return;
 
-        UUID uuid = UUID.fromString(data.get("player_uuid").getAsString());
-        String staff = data.has("staff") ? data.get("staff").getAsString() : "Staff";
-        deliverReply(
-            uuid,
-            data.has("player") ? data.get("player").getAsString() : "?",
-            staff,
-            data.get("message").getAsString()
+        HelpOpTicket ticket = byId.get(ShortId.normalize(data.get("id").getAsString()));
+        if (ticket == null) return;
+        deliver(
+            ticket,
+            data.get("kind").getAsString(),
+            data.has("from") ? data.get("from").getAsString() : "Staff",
+            data.has("message") ? data.get("message").getAsString() : ""
         );
     }
 

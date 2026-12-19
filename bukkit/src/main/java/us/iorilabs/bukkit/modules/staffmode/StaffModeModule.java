@@ -10,6 +10,7 @@ import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.commands.BukkitCommandBridge;
 import us.iorilabs.bukkit.modules.CoreModule;
+import us.iorilabs.bukkit.modules.staffmode.command.FreezeCommand;
 import us.iorilabs.bukkit.modules.staffmode.command.StaffChatCommand;
 import us.iorilabs.bukkit.modules.staffmode.command.StaffCommand;
 import us.iorilabs.bukkit.modules.staffmode.freeze.FreezeListener;
@@ -52,6 +53,7 @@ public final class StaffModeModule implements CoreModule {
 
         BukkitCommandBridge.register(plugin, new StaffCommand(plugin, plugin.language(), service));
         BukkitCommandBridge.register(plugin, new StaffChatCommand(plugin.language(), staffChat));
+        BukkitCommandBridge.register(plugin, new FreezeCommand(plugin.language(), service));
 
         listener = new StaffModeListener(service, staffChat, plugin.language());
         Bukkit.getPluginManager().registerEvents(listener, plugin);

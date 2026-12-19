@@ -23,6 +23,7 @@ final class StaffLoginSession {
     private volatile boolean account;
     private volatile boolean linked;
     private volatile boolean passwordOk;
+    private volatile boolean mustChange;
     private volatile boolean discordOk;
     private volatile ChallengeKind pending;
     private volatile UUID challengeId;

@@ -49,7 +49,7 @@ public final class FreezeListener implements Listener {
         if (!freeze.frozen(player.getUniqueId())) return;
         if (freeze.commandAllowed(event.getMessage())) return;
         event.setCancelled(true);
-        player.sendMessage(language.raw("STAFF-MODE.FREEZE-COMMAND-BLOCKED"));
+        player.sendMessage(language.raw(player, "STAFF-MODE.FREEZE-COMMAND-BLOCKED"));
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)

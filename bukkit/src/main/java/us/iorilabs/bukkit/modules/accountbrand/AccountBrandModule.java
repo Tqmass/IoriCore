@@ -20,6 +20,7 @@ public final class AccountBrandModule implements CoreModule {
     private final boolean enabledFlag;
     private AccountBrandService service;
     private AccountBrandListener listener;
+    private ClientBrandService brands;
     private BiConsumer<Player, PlayerProfilePayload> announcer;
 
     public AccountBrandModule(IoriCorePlugin plugin) {
@@ -46,7 +47,9 @@ public final class AccountBrandModule implements CoreModule {
             plugin,
             plugin.settings().getInt("ACCOUNT-BRAND.WELCOME-SECONDS", 300) * 1000L
         );
-        listener = new AccountBrandListener(plugin, service, welcome);
+        brands = new ClientBrandService(plugin);
+        brands.register();
+        listener = new AccountBrandListener(plugin, service, welcome, brands);
         BukkitCommandBridge.register(plugin, new WelcomeCommand(plugin, welcome));
         Bukkit.getPluginManager().registerEvents(listener, plugin);
         announcer = listener::announce;
@@ -61,6 +64,8 @@ public final class AccountBrandModule implements CoreModule {
             HandlerList.unregisterAll(listener);
             listener = null;
         }
+        if (brands != null) brands.unregister();
+        brands = null;
         service = null;
     }
 }

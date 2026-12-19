@@ -288,6 +288,12 @@ STAFF-AUTH:
     - "&8(&#FF4D4D&l!&8) &7Confirm it's you"
     - " &8▸ &7Use &f/staffauth login <password>"
     - ""
+  PROMPT-CHANGE:
+    - ""
+    - "&8(&#FF4D4D&l!&8) &7Create your password"
+    - " &8▸ &7Your current password is temporary."
+    - " &8▸ &7Use &f/staffauth password <temporary> <new>"
+    - ""
 
 # ────────────────────────────
 # STAFFREG
@@ -469,8 +475,12 @@ HELPOP:
   NOTIFY-TITLE: "&8(&cSupport&8) &f#<id> &8• &c<player> &7@ &f<server>"
   NOTIFY: "&8(&cSupport&8) &f<player> &8• &c<message> &a[REPLY] &c[MOVE]"
   REPLY-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/request reply <id> <message>"
-  REPLIED: "&8(&cSupport&8) &f<staff> &8• &7<message>"
-  REPLIED-STAFF: "&8(&a&l✔&8) &7Reply sent to ticket &f#<id>&7."
+  REPLIED: "&8(&cSupport&8) &f#<id> &8• &c<staff>&8: &f<message>"
+  REPLIED-SELF: "&8(&cSupport&8) &f#<id> &8• &7You&8: &f<message>"
+  THREAD-STAFF: "&8(&cSupport&8) &f#<id> &8• &c<staff> &7» &f<player>&8: &7<message>"
+  THREAD-PLAYER: "&8(&cSupport&8) &f#<id> &8• &f<player>&8: &c<message>"
+  CLOSE-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/request close <id>"
+  CLOSED: "&8(&a&l✔&8) &7Request &f#<id> &7closed by &f<staff>&7."
   MOVE-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/request move <id>"
   MOVED: "&8(&a&l✔&8) &7Connecting to ticket player &f#<id>&7..."
   COOLDOWN: "&8(&#FF4D4D&l!&8) &7Wait &f<seconds>s &7before another request."
@@ -480,6 +490,8 @@ HELPOP:
   REPLY-HOVER: "&7Reply"
   MOVE-BUTTON: "&c[MOVE]"
   MOVE-HOVER: "&7Go to player"
+  CLOSE-BUTTON: "&4[CLOSE]"
+  CLOSE-HOVER: "&7Close the request"
 
 # ────────────────────────────
 # PLAYTIME
@@ -772,8 +784,13 @@ PROFILE:
 # ────────────────────────────
 SYNC:
   CODE:
-    - "&8(&#FF4D4D&l!&8) &7Your Discord link code: &c&l<code>"
-    - "&8(&#FF4D4D&l!&8) &7On Discord type &f/link <code> &7(expires in <minutes> min)."
+    - ""
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lLINK DISCORD</gradient>"
+    - " &8▸ &7Your code&8: &c&l<code>"
+    - " &8▸ &7On Discord type &f/link <code>"
+    - " &8▸ &7Expires in &f<minutes> min"
+    - ""
+  CODE-HOVER: "&7Click to copy the code"
   ALREADY-LINKED: "&8(&#FF4D4D&l!&8) &7Your account is already linked to Discord."
   NOT-LINKED: "&8(&#FF4D4D&l!&8) &7Your Minecraft account is not linked to Discord."
   UNLINKED: "&8(&a&l✔&8) &7Discord account unlinked."

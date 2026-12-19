@@ -19,5 +19,6 @@ public final class MenuYamlBootstrap {
         GenderMenuInternals.register(plugin, menus);
         JoinEffectsMenuInternals.register(plugin, menus);
         DisguiseMenuInternals.register(plugin, menus);
+        ChatColorMenuInternals.register(plugin, menus);
     }
 }

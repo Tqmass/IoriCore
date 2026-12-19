@@ -24,6 +24,7 @@ import us.iorilabs.bukkit.modules.nametag.NametagService;
 import us.iorilabs.bukkit.modules.settings.PlayerSettings;
 import us.iorilabs.bukkit.modules.settings.PlayerSettingsModule;
 import us.iorilabs.bukkit.modules.settings.PlayerSettingsStore;
+import us.iorilabs.bukkit.modules.staffauth.StaffAuthEnforceModule;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeModule;
 import us.iorilabs.bukkit.modules.staffmode.StaffModeService;
 import us.iorilabs.bukkit.util.BoardPlaceholders;
@@ -37,6 +38,7 @@ public final class ScoreboardService {
     private static final String OBJECTIVE = "ioricore";
     private static final String TEAM_PREFIX = "icSb";
     private static final int MAX_LINES = 15;
+    private static final String AUTH_STYLE = "STAFF-AUTH";
     private static final int MODERN_TEAM_PROTOCOL = 393;
     private static final int HEX_LENGTH = 14;
 
@@ -164,11 +166,19 @@ public final class ScoreboardService {
 
     public String styleOf(Player player) {
         if (player == null) return defaultStyle;
+        if (authPending(player)) return AUTH_STYLE;
         PlayerSettingsStore store = settingsStore();
         if (store == null) return defaultStyle;
         String style = store.get(player.getUniqueId()).scoreboardStyle();
         String normalized = normalizeStyle(style);
         return styleIds.contains(normalized) ? normalized : defaultStyle;
+    }
+
+    // ~ Staff sin confirmar su identidad: ve el panel STAFF-AUTH de scoreboard.yml en vez del suyo.
+    private boolean authPending(Player player) {
+        if (plugin.modules() == null || !layout.isConfigurationSection("STYLES." + AUTH_STYLE)) return false;
+        StaffAuthEnforceModule auth = plugin.modules().get(ModuleId.STAFF_AUTH);
+        return auth != null && auth.service() != null && auth.service().isRestricted(player.getUniqueId());
     }
 
     public void handleJoin(Player player) {
@@ -356,6 +366,7 @@ public final class ScoreboardService {
         if (styles != null) {
             for (String key : styles.getKeys(false)) {
                 String normalized = normalizeStyle(key);
+                if (AUTH_STYLE.equalsIgnoreCase(key)) continue;
                 if (!normalized.isEmpty() && !ids.contains(normalized)) ids.add(normalized);
             }
         }

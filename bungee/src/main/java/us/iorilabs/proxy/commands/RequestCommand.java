@@ -22,13 +22,8 @@ public final class RequestCommand extends CommandParent {
         );
         this.proxy = proxy;
         this.helpOpService = helpOpService;
-        register(
-            new LambdaCommandArgument(
-                "reply",
-                proxy.configs().commands().permission("request_reply"),
-                this::handleReply
-            )
-        );
+        register(new LambdaCommandArgument("reply", null, this::handleReply));
+        register(new LambdaCommandArgument("close", null, this::handleClose));
         register(new LambdaCommandArgument("move", null, this::handleMove));
         setDefaultArgument(
             new LambdaCommandArgument(
@@ -92,13 +87,39 @@ public final class RequestCommand extends CommandParent {
         if (staff == null) return;
 
         String id = args[0];
+        if (!mayUse(source, staff, id)) return;
+
         String reply = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
         if (!helpOpService.reply(staff, id, reply)) {
             source.sendMessage(proxy.language().raw("helpop.not_found", Map.of("id", id)));
+        }
+    }
+
+    private void handleClose(CommandSource source, String[] args) {
+        if (!source.isPlayer()) {
+            source.sendMessage(proxy.language().raw("general.player_only"));
             return;
         }
+        if (args.length < 1) {
+            source.sendMessage(proxy.language().raw("helpop.close_usage"));
+            return;
+        }
+        UUID uuid = source.uuidOrNull();
+        if (uuid == null) return;
 
-        source.sendMessage(proxy.language().raw("helpop.replied_staff", Map.of("id", id, "player", staff.name())));
+        ProxyPlayer actor = proxy.platform().findPlayerByUuid(uuid).orElse(null);
+        if (actor == null || !mayUse(source, actor, args[0])) return;
+        if (!helpOpService.close(actor, args[0])) {
+            source.sendMessage(proxy.language().raw("helpop.not_found", Map.of("id", args[0])));
+        }
+    }
+
+    // ~ Responde o cierra quien abrió la solicitud o el staff que puede responderlas.
+    private boolean mayUse(CommandSource source, ProxyPlayer player, String id) {
+        if (helpOpService.owns(player, id)) return true;
+        if (source.hasPermission(proxy.configs().commands().permission("request_reply"))) return true;
+        source.sendMessage(proxy.language().raw("general.no_permission"));
+        return false;
     }
 
     private void handleMove(CommandSource source, String[] args) {

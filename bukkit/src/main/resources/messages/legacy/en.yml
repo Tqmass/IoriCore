@@ -23,7 +23,7 @@ GENERAL:
   MENU-PREV: "&6« &fPrevious page"
   MENU-NEXT: "&fNext page &6»"
   MENU-PAGE: "&7Page &f{page}&8/&f{pages}"
-  COMMAND-BLOCKED: "&cThat command does not exist or you cannot use it."
+  COMMAND-BLOCKED: "&cI'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is in error."
 
 # ────────────────────────────
 # WHITELIST
@@ -64,11 +64,11 @@ CORE:
   VERSION:
     - "&7&m--------------------------------------------"
     - "&bIoriCore &fv<version> &7· &fRoyalCTW"
-    - " &fServer&7: &c<server>"
-    - " &fNMS&7: &c<revision> &7- &fStorage&7: &c<storage>"
+    - " &7* &fServer&7: &c<server>"
+    - " &7* &fNMS&7: &c<revision> &7- &fStorage&7: &c<storage>"
     - "&7&m--------------------------------------------"
   MODULES-HEADER: "&fModules &8(&a<on>&8/&c<total>&8)"
-  MODULE-LINE: " &f<module> &8- <state>"
+  MODULE-LINE: " &7* &f<module> &8- <state>"
   MODULE-ON: "&aON"
   MODULE-OFF: "&cOFF"
 
@@ -131,17 +131,17 @@ RANKS:
   UNGRANT-NONE: "&cNo active grant of &f<rank> &cfor &f<player>&c."
   GRANTS-HEADER: "&fGrants for &c<player> &8(&c<count>&8)"
   GRANTS-EMPTY: "&cNo grants for &f<player>&c."
-  GRANTS-LINE: " &f<rank> &7[<state>] &7- &7by &f<by> &7- &7expires &f<expires> &7- &f<reason>"
+  GRANTS-LINE: " &7* &f<rank> &7[<state>] &7- &7by &f<by> &7- &7expires &f<expires> &7- &f<reason>"
   PLAYER-NOT-FOUND: "&cPlayer &f<player> &cwas not found."
   INFO:
     - "&7&m--------------------------------------------"
-    - " &fRank&7: &c<rank> &8(&r<display>&8)"
-    - " &fWeight&7: &c<weight> &7- &fType&7: &c<type> &7- &fScope&7: &c<scope>"
-    - " &fPrefix&7: &r<prefix> &7- &fSuffix&7: &r<suffix>"
-    - " &fColor&7: &c<color> &7- &fDefault&7: &c<default>"
-    - " &fFlags&7: &c<flags>"
-    - " &fParents&7: &c<parents>"
-    - " &fPermissions&7: &c<permissions>"
+    - " &7* &fRank&7: &c<rank> &8(&r<display>&8)"
+    - " &7* &fWeight&7: &c<weight> &7- &fType&7: &c<type> &7- &fScope&7: &c<scope>"
+    - " &7* &fPrefix&7: &r<prefix> &7- &fSuffix&7: &r<suffix>"
+    - " &7* &fColor&7: &c<color> &7- &fDefault&7: &c<default>"
+    - " &7* &fFlags&7: &c<flags>"
+    - " &7* &fParents&7: &c<parents>"
+    - " &7* &fPermissions&7: &c<permissions>"
     - "&7&m--------------------------------------------"
   MENU:
     TITLE: "&8Ranks"
@@ -441,9 +441,11 @@ PUNISHMENTS:
     IP-BAN: "IP ban"
     IP-TEMPBAN: "Temporary IP ban"
   BROADCAST:
-    - "&c<player> &fhas been punished by &c<actor>&f. &7(<type>)"
-    - "&cReason: &f<reason>"
-    - "&cExpires: &f<expires>"
+    - "&8&m------------------------------------------------"
+    - "&c<actor> &fpunished &c<player>&f. &7(<type>)"
+    - "&cReason&7: &f<reason>"
+    - "&cExpires&7: &f<expires>"
+    - "&8&m------------------------------------------------"
   BAN:
     USAGE:
       - "&7&m--------------------------------------------"
@@ -452,13 +454,14 @@ PUNISHMENTS:
       - "&7&m--------------------------------------------"
     SUCCESS: "&fBanned &c<player>&f - &8#<id> &8(&c<expires>&8)"
     SCREEN:
-      - "&cYou have been banned from &lRoyalCTW&c."
+      - "&7&m--------------------"
+      - "&cYou have been banned from &lRoyalCTW"
+      - "&cReason&7: &f<reason>"
+      - "&cBy&7: &f<actor>"
+      - "&cExpires&7: &f<expires>"
       - ""
-      - "&cReason: &f<reason>"
-      - "&cBy: &f<actor>"
-      - "&cExpires: &f<expires>"
-      - ""
-      - "&7&oAppeal at discord.gg/royalctw"
+      - "&7Appeal at &cdiscord.gg/royalctw"
+      - "&7&m--------------------"
   MUTE:
     USAGE:
       - "&7&m--------------------------------------------"
@@ -491,10 +494,11 @@ PUNISHMENTS:
       - "&cUsage: &f/kick <player> [-s] [reason] &7- Kick a player."
     SUCCESS: "&fKicked &c<player>&f - &8#<id>"
     SCREEN:
-      - "&cYou have been kicked from &lRoyalCTW&c."
-      - ""
-      - "&cReason: &f<reason>"
-      - "&cBy: &f<actor>"
+      - "&7&m--------------------"
+      - "&cYou have been kicked from &lRoyalCTW"
+      - "&cReason&7: &f<reason>"
+      - "&cBy&7: &f<actor>"
+      - "&7&m--------------------"
   UNBAN:
     USAGE:
       - "&cUsage: &f/unban <player|id|ip> &7- Remove a ban, IP bans included."
@@ -607,9 +611,12 @@ PUNISHMENTS:
 # ────────────────────────────
 ACCOUNT-BRAND:
   # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
-  # ~ {player} {account} {device} {country} {joins} {join_number}
+  # ~ STAFF-BRAND y STAFF-ACCOUNT son las dos líneas que ve el staff.
+  # ~ {player} {client} {account} {device} {country} {joins} {join_number}
   # ~ {welcome} = botón de bienvenida (WELCOME.BUTTON). Al pulsarlo, el jugador dice una frase al azar de WELCOME.MESSAGES.
-  STAFF-BRAND: "&c[S] &f{player} &7joined &8({account}&8, &f{country}&8)"
+  STAFF-BRAND: "&c[S] &f{player} &7joined using &c{client}&7."
+  STAFF-ACCOUNT: "&c[S] &fAccount&7: {account}"
+  UNKNOWN-CLIENT: "Unknown client"
   UNKNOWN-COUNTRY: "Unknown country"
   ACCOUNT-BEDROCK: "&cBedrock"
   ACCOUNT-PREMIUM: "&aPremium"
@@ -656,8 +663,8 @@ STAFF-AUTH:
   DISCORD-LINK-CODE:
     - "&7&m--------------------------------------------"
     - "&cDiscord link code: &f&l{CODE}"
-    - " &fIn Discord&7: &c/link code:{CODE}"
-    - " &fExpires in &c{MINUTES} &fminutes."
+    - " &7* &fIn Discord&7: &c/link code:{CODE}"
+    - " &7* &fExpires in &c{MINUTES} &fminutes."
     - "&7&m--------------------------------------------"
   RESTRICTED:
     - "&7&m--------------------------------------------"
@@ -792,10 +799,15 @@ STAFF-MODE:
   PLAYER-NOT-FOUND: "&cPlayer &f<player> &cwas not found."
   VANISH-ON: "&aVanish &fenabled&a."
   VANISH-OFF: "&fVanish &cdisabled&f."
-  FREEZE-ON: "&fFroze &c<player>&f."
-  FREEZE-OFF: "&fUnfroze &c<player>&f."
-  FREEZE-TARGET-ON: "&fYou have been frozen by staff."
-  FREEZE-TARGET-OFF: "&aYou are no longer frozen."
+  FREEZE-ON: "&c[S] &fYou froze &c<player>&f."
+  FREEZE-OFF: "&c[S] &fYou unfroze &c<player>&f."
+  FREEZE-TARGET-ON:
+    - "&7&m--------------------------------------------"
+    - "&c&lYou have been frozen"
+    - " &7* &fDo not log out or you will be punished."
+    - " &7* &fWait for staff instructions."
+    - "&7&m--------------------------------------------"
+  FREEZE-TARGET-OFF: "&aYou have been unfrozen. Thanks for your patience."
   FREEZE-ACTIONBAR: "&c&lFROZEN &7- &fDo not disconnect - wait for staff"
   INSPECT: "&fInspecting &c<player>&f."
   RANDOM-TP: "&fTeleported to &c<player>&f."
@@ -803,9 +815,10 @@ STAFF-MODE:
   NAMETAG-PREFIX: "&8[&cStaff&8] &f"
   FREEZE-BYPASS: "&cYou cannot freeze &f<player>&c."
   FREEZE-REQUIRE-MODE: "&fEnter staff mode before freezing a player."
+  FREEZE-USAGE: "&cUsage: &f/freeze <player>"
   FREEZE-COMMAND-BLOCKED: "&cYou cannot use commands while frozen."
   FREEZE-CHAT: "&c[Frozen] &f<player>&7: &f<message>"
-  FREEZE-QUIT: "&f<player> &cdisconnected while frozen &f(by <staff>)&c."
+  FREEZE-QUIT: "&c[S] &c<player> &fdisconnected while frozen. &7(by <staff>)"
   FREEZE-DISCONNECT: "Disconnected while frozen (staff review)"
   FREEZE-TITLE: "&c&lFROZEN"
   FREEZE-SUBTITLE: "&fDo not disconnect - wait for staff"
@@ -834,7 +847,7 @@ STAFF-MODE:
   STAFF-CHAT-TIP:
     - "&7&m--------------------------------------------"
     - " &c/staff &7or this item toggles &cstaff chat&7."
-    - " &fTools: &crandom TP - freeze - inspect - players - vanish - thru - exit"
+    - " &7* &fTools: &crandom TP - freeze - inspect - players - vanish - thru - exit"
     - "&7&m--------------------------------------------"
   HOTBAR:
     RANDOM-TP:
@@ -1430,7 +1443,7 @@ ESSENTIALS:
     FORMAT:
       - "&7&m--------------------------------------------"
       - "&c&lONLINE PLAYERS &8(&f<online>&8/&f<max>&8)"
-      - " &f<players>"
+      - " &7* &f<players>"
       - "&7&m--------------------------------------------"
     SEPARATOR: "&7, &f"
     VANISHED: "&8[&7V&8] &7<player>&f"
@@ -1481,7 +1494,7 @@ ESSENTIALS:
     HEADER:
       - ""
       - "&c&lNOTES &7- &f<player> &8(&f<count>&8/&f<max>&8)"
-    ENTRY: " &6#<number> &f<text> &7- &7<author>, <date>"
+    ENTRY: " &7* &6#<number> &f<text> &7- &7<author>, <date>"
     FOOTER:
       - ""
     DATE-FORMAT: "dd/MM/yyyy HH:mm"
@@ -1494,15 +1507,15 @@ ESSENTIALS:
   CHATCOLOR:
     USAGE:
       - "&7&m--------------------------------------------"
-      - " &c/chatcolor &7- &fSee the colours you can use."
+      - " &c/chatcolor &7- &fOpen the colour menu."
       - " &c/chatcolor <color> &7- &fPick the colour of your chat."
       - " &c/chatcolor off &7- &fGo back to the normal colour."
       - "&7&m--------------------------------------------"
     LIST:
       - "&7&m--------------------------------------------"
       - "&c&lCHAT COLOURS &8(&f<count>&8)"
-      - " &fAvailable&7: <colors>"
-      - " &fCurrent&7: <current>"
+      - " &7* &fAvailable&7: <colors>"
+      - " &7* &fCurrent&7: <current>"
       - " &c/chatcolor <color> &7- &fPick one. &6/chatcolor off &8· &fRemove it."
       - "&7&m--------------------------------------------"
     SEPARATOR: "&7, "
@@ -1511,6 +1524,42 @@ ESSENTIALS:
     CLEARED: "&fYour chat is back to its normal colour."
     UNKNOWN: "&cUnknown colour &f<color>&c. Press TAB to list them."
     LOCKED: "&cYou do not have permission to use the colour <color>&c."
+    MENU:
+      TITLE: "&8Chat colour"
+      ITEM-NAME: "<display>"
+      ITEM-LORE:
+        - "&7&m------------------------"
+        - "&7Preview: <color-code>Hi, I am <player>"
+        - "&fStatus&7: &c<status>"
+        - ""
+        - "<action>"
+        - "&7&m------------------------"
+      NAME-SELECTED: "<color-code>&l<color-name> &8[&a+&8]"
+      NAME-CLICK: "<color-code>&l<color-name>"
+      NAME-LOCKED: "&c&m<color-name>"
+      STATUS-SELECTED: "&aYou are using it"
+      STATUS-CLICK: "&fAvailable"
+      STATUS-LOCKED: "&cLocked"
+      ACTION-SELECTED: "&7You already write in this colour"
+      ACTION-CLICK: "&eClick to use it!"
+      ACTION-LOCKED: "&7You do not have permission for this colour"
+      SELF-NAME: "&c&lYOUR CHAT COLOUR"
+      SELF-LORE:
+        - "&7&m------------------------"
+        - "&7Pick the colour you write"
+        - "&7with in the chat."
+        - ""
+        - "&7Current: <current>"
+        - "&7&m------------------------"
+      CLEAR-NAME: "&c&lREMOVE COLOUR"
+      CLEAR-LORE:
+        - "&7&m------------------------"
+        - "&7Current: <current>"
+        - ""
+        - "&eClick to remove it!"
+        - "&7&m------------------------"
+      BACK-NAME: "&c&lCLOSE"
+      BACK-LORE: []
   AUTOFEED:
     USAGE:
       - "&cUsage: &f/autofeed &7- Your hunger stops dropping."
@@ -1583,8 +1632,8 @@ TAGS:
     - "&7&m--------------------------------------------"
   NONE: "&cYou have no tags available."
   LIST-HEADER: "&fAvailable tags:"
-  LIST-LINE: " &f<id> &7- &r<display>"
-  LIST-LINE-ACTIVE: " &a<id> &7- &r<display> &a(equipped)"
+  LIST-LINE: " &7* &f<id> &7- &r<display>"
+  LIST-LINE-ACTIVE: " &7* &a<id> &7- &r<display> &a(equipped)"
   EQUIPPED: "&fEquipped: &r<display> &8(&c<id>&8)"
   EQUIPPED-NONE: "&cNo tag equipped."
   EQUIPPED-SET: "&aEquipped tag &r<display> &8(&f<id>&8)&a."
@@ -1717,61 +1766,61 @@ CHAT-GAMES:
   START:
     - "&7&m--------------------------------------------"
     - "&c&lCHAT GAME"
-    - " &fFirst correct answer wins"
-    - " &f&l<question>"
-    - " &f<seconds>s to answer &7- &8Prize: &6<reward>"
+    - " &7* &fFirst correct answer wins"
+    - " &7* &f&l<question>"
+    - " &7* &f<seconds>s to answer &7- &8Prize: &6<reward>"
     - "&7&m--------------------------------------------"
   START-TRIVIA:
     - "&7&m--------------------------------------------"
     - "&c&lTRIVIA"
-    - " &fWho knows the answer?"
-    - " &f&l<question>"
-    - " &f<seconds>s to answer &7- &8Prize: &6<reward>"
+    - " &7* &fWho knows the answer?"
+    - " &7* &f&l<question>"
+    - " &7* &f<seconds>s to answer &7- &8Prize: &6<reward>"
     - "&7&m--------------------------------------------"
   START-REACTION:
     - "&7&m--------------------------------------------"
     - "&c&lREACTION"
-    - " &fType this word before anyone else"
-    - " &f&l<question>"
-    - " &f<seconds>s to answer &7- &8Prize: &6<reward>"
+    - " &7* &fType this word before anyone else"
+    - " &7* &f&l<question>"
+    - " &7* &f<seconds>s to answer &7- &8Prize: &6<reward>"
     - "&7&m--------------------------------------------"
   START-UNSCRAMBLE:
     - "&7&m--------------------------------------------"
     - "&c&lUNSCRAMBLE"
-    - " &fPut the letters back in order"
-    - " &f&l<question>"
-    - " &f<seconds>s to answer &7- &8Prize: &6<reward>"
+    - " &7* &fPut the letters back in order"
+    - " &7* &f&l<question>"
+    - " &7* &f<seconds>s to answer &7- &8Prize: &6<reward>"
     - "&7&m--------------------------------------------"
   START-MATH:
     - "&7&m--------------------------------------------"
     - "&c&lQUICK MATH"
-    - " &fWhat is the result?"
-    - " &f&l<question>"
-    - " &f<seconds>s to answer &7- &8Prize: &6<reward>"
+    - " &7* &fWhat is the result?"
+    - " &7* &f&l<question>"
+    - " &7* &f<seconds>s to answer &7- &8Prize: &6<reward>"
     - "&7&m--------------------------------------------"
   START-ALGEBRA:
     - "&7&m--------------------------------------------"
     - "&c&lALGEBRA"
-    - " &fWhat is &cx&f?"
-    - " &f&l<question>"
-    - " &f<seconds>s to answer &7- &8Prize: &6<reward>"
+    - " &7* &fWhat is &cx&f?"
+    - " &7* &f&l<question>"
+    - " &7* &f<seconds>s to answer &7- &8Prize: &6<reward>"
     - "&7&m--------------------------------------------"
   WIN:
     - "&7&m--------------------------------------------"
     - "&a&lWE HAVE A WINNER!"
-    - " &a&l<player> &7got it in &c<time>s"
-    - " &fAnswer&7: &c<answer> &7- &fPrize&7: &6+<money>"
+    - " &7* &a&l<player> &7got it in &c<time>s"
+    - " &7* &fAnswer&7: &c<answer> &7- &fPrize&7: &6+<money>"
     - "&7&m--------------------------------------------"
   WIN-NO-REWARD:
     - "&7&m--------------------------------------------"
     - "&a&lWE HAVE A WINNER!"
-    - " &a&l<player> &7got it in &c<time>s"
-    - " &fAnswer&7: &c<answer>"
+    - " &7* &a&l<player> &7got it in &c<time>s"
+    - " &7* &fAnswer&7: &c<answer>"
     - "&7&m--------------------------------------------"
   TIMEOUT:
     - "&7&m--------------------------------------------"
     - "&c&lTIME IS UP!"
-    - " &fThe answer was&7: &c<answer>"
+    - " &7* &fThe answer was&7: &c<answer>"
     - "&7&m--------------------------------------------"
   COOLDOWN: "&cYou just won. You can play again in &f<seconds>s&c."
   START-FORCED: "&aForced a ChatGames round."
@@ -1783,7 +1832,7 @@ CHAT-GAMES:
     - "&c&lCHAT GAMES"
     - " &c/chatgames start [type] &7- &fStart a question now."
     - " &c/chatgames skip &7- &fEnd the current question."
-    - " &fTypes&7: &ctrivia, reaction, unscramble, math, algebra"
+    - " &7* &fTypes&7: &ctrivia, reaction, unscramble, math, algebra"
     - "&7&m--------------------------------------------"
   NO-PRIZE: "glory"
 
@@ -1950,22 +1999,22 @@ LINKS:
   DEFAULT:
     - "&7&m--------------------------------------------"
     - "&c&l<name>"
-    - " &6<url>"
+    - " &7* &6<url>"
     - "&7&m--------------------------------------------"
   DISCORD:
     - "&7&m--------------------------------------------"
     - "&c&lDISCORD"
-    - " &fJoin the community&7: &6<url>"
+    - " &7* &fJoin the community&7: &6<url>"
     - "&7&m--------------------------------------------"
   STORE:
     - "&7&m--------------------------------------------"
     - "&c&lSTORE"
-    - " &fRanks and perks at &6<url>"
+    - " &7* &fRanks and perks at &6<url>"
     - "&7&m--------------------------------------------"
   WEBSITE:
     - "&7&m--------------------------------------------"
     - "&c&lWEB"
-    - " &fNews and forums at &6<url>"
+    - " &7* &fNews and forums at &6<url>"
     - "&7&m--------------------------------------------"
 
 # ────────────────────────────
@@ -1994,7 +2043,7 @@ DISGUISE:
   CUSTOM-DENIED: "&cYou cannot pick a free name. Use &f/disguise &cto see the available ones."
   CHECK-NONE: "&cNobody is disguised right now."
   CHECK-HEADER: "&c&lACTIVE DISGUISES &8(&f<count>&8)"
-  CHECK-LINE: " &f<player> &8» &7shown as &f<name> &7- &7skin &f<skin> &7- &7rank &f<rank>"
+  CHECK-LINE: " &7* &f<player> &8» &7shown as &f<name> &7- &7skin &f<skin> &7- &7rank &f<rank>"
   RANK-MENU:
     TITLE: "&8Disguise rank"
     ITEM-NAME: "<rank>"

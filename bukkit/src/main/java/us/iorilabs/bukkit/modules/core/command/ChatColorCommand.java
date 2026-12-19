@@ -9,6 +9,7 @@ import java.util.Map;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import us.iorilabs.bukkit.IoriCorePlugin;
+import us.iorilabs.bukkit.menu.api.yaml.internal.ChatColorMenuInternals;
 import us.iorilabs.bukkit.modules.core.EssentialsPlayers;
 import us.iorilabs.bukkit.modules.core.chat.ChatColorService;
 import us.iorilabs.proxy.commands.CommandSource;
@@ -30,7 +31,7 @@ public final class ChatColorCommand extends EssentialsCommand {
         Player player = requirePlayer(source);
         if (player == null) return;
         if (args.length == 0) {
-            list(source, player);
+            plugin.yamlMenus().open(player, ChatColorMenuInternals.MENU);
             return;
         }
         if (OFF.equalsIgnoreCase(args[0])) {
@@ -44,35 +45,13 @@ public final class ChatColorCommand extends EssentialsCommand {
             send(source, "ESSENTIALS.CHATCOLOR.UNKNOWN", Map.of("color", args[0]));
             return;
         }
+        String shown = ChatColorMenuInternals.shown(plugin, player, color);
         if (!colors.allowed(player, color)) {
-            send(source, "ESSENTIALS.CHATCOLOR.LOCKED", Map.of("color", shown(color)));
+            send(source, "ESSENTIALS.CHATCOLOR.LOCKED", Map.of("color", shown));
             return;
         }
         colors.set(player.getUniqueId(), color);
-        send(source, "ESSENTIALS.CHATCOLOR.SET", Map.of("color", shown(color)));
-    }
-
-    private void list(CommandSource source, Player player) {
-        List<String> names = new ArrayList<>();
-        for (ChatColor color : colors.available(player)) names.add(shown(color));
-        String none = language.raw(source, "ESSENTIALS.CHATCOLOR.NONE");
-        ChatColor current = colors.current(player);
-
-        Map<String, String> values = Map.of(
-            "count",
-            String.valueOf(names.size()),
-            "colors",
-            names.isEmpty() ? none : String.join(language.raw(source, "ESSENTIALS.CHATCOLOR.SEPARATOR"), names),
-            "current",
-            current == null ? none : shown(current)
-        );
-        for (String line : language.list(source, "ESSENTIALS.CHATCOLOR.LIST", values)) {
-            source.sendMessage(line);
-        }
-    }
-
-    private String shown(ChatColor color) {
-        return color + ChatColorService.label(color);
+        send(source, "ESSENTIALS.CHATCOLOR.SET", Map.of("color", shown));
     }
 
     @Override

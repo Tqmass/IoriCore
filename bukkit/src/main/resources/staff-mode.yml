@@ -47,7 +47,7 @@ STAFF-COMMAND:
 # ~ El jugador congelado no puede moverse ni saltar hasta que el staff lo libere.
 FREEZE:
   # ~ true = solo se puede congelar estando en staff mode.
-  REQUIRE-STAFF-MODE: true
+  REQUIRE-STAFF-MODE: false
   # ~ Aplica ceguera al congelado.
   BLIND: true
   # ~ Le pone un bloque de hielo en la cabeza (su casco se devuelve al descongelar).

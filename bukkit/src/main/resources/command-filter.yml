@@ -136,6 +136,8 @@ TAB:
       COMMANDS:
         # Moderación ↓
         - staff
+        - freeze
+        - ss
         - staffchat
         - sc
         - punish
@@ -177,15 +179,10 @@ ACTIONS:
     - "SOUND: DENY"
 
   # ~ Acciones distintas para algunos comandos (tienen que estar también en COMMANDS).
-  CUSTOM:
-    SERVER-INFO:
-      COMMANDS:
-        - plugins
-        - pl
-        - version
-        - ver
-        - about
-      ACTIONS:
-        - "MESSAGE"
-        - "SOUND: DENY"
-        - "TITLE: 5;40;10;&c&lRoyalCTW;&7Ese comando no está disponible"
+  # ~ Ejemplo:
+  #   SERVER-INFO:
+  #     COMMANDS: [plugins, pl, version, ver, about]
+  #     ACTIONS:
+  #       - "MESSAGE"
+  #       - "TITLE: 5;40;10;&c&lRoyalCTW;&7Ese comando no está disponible"
+  CUSTOM: {}

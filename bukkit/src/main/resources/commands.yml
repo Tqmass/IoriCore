@@ -127,6 +127,12 @@ COMMANDS:
     ENABLED: true
     ALIASES: [sc]
 
+  # — /freeze ——————————————————————————
+  # ~ Congela o descongela a un jugador (lo mismo que /staff freeze). Necesita MODULES.STAFF-MODE.
+  FREEZE:
+    ENABLED: true
+    ALIASES: [ss, halt, congelar]
+
   # — /staffreg ————————————————————————
   # ~ Opcional. El registro normal de staff se hace con /staff register | login | oauth.
   STAFFREG:

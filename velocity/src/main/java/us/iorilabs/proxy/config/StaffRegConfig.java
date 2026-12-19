@@ -40,7 +40,7 @@ public final class StaffRegConfig {
 
         this.createPermission = staffreg.section("CREATE").getString("PERMISSION", "royalctw.staffreg.create");
         this.requireStepUpOnCreate = staffreg.section("CREATE").getBoolean("REQUIRE-STEP-UP", true);
-        this.passwordMinLength = Math.max(8, staffreg.section("PASSWORD").getInt("MIN-LENGTH", 12));
+        this.passwordMinLength = Math.max(4, staffreg.section("PASSWORD").getInt("MIN-LENGTH", 6));
         this.mustChangeOnFirstLogin = staffreg.section("PASSWORD").getBoolean("MUST-CHANGE-ON-FIRST-LOGIN", true);
         this.unlinkedNoticeOnJoin = staffreg.section("UNLINKED").getBoolean("NOTICE-ON-JOIN", true);
 
@@ -54,7 +54,7 @@ public final class StaffRegConfig {
         this.trustEnabled = trust.getBoolean("ENABLED", true);
         this.trustExpireDays = Math.max(0, trust.getInt("EXPIRE-DAYS", 14));
 
-        this.maxFails = Math.max(1, fails.getInt("MAX-FAILS", 5));
+        this.maxFails = Math.max(1, fails.getInt("MAX-FAILS", 3));
         this.failWindowSeconds = Math.max(30, fails.getInt("WINDOW-SECONDS", 900));
         this.failLockMinutes = Math.max(0, fails.getInt("LOCK-MINUTES", 60));
 

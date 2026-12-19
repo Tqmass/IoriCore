@@ -23,16 +23,24 @@ import us.iorilabs.bukkit.util.ClickableLine;
 public final class AccountBrandListener implements Listener {
 
     private static final String NO_BUTTON = "{no-welcome-button}";
+    private static final long BRAND_WAIT_TICKS = 20L;
 
     private final IoriCorePlugin plugin;
     private final AccountBrandService service;
     private final WelcomeService welcome;
+    private final ClientBrandService brands;
     private final String staffPermission;
     private final String seePermission;
     private final boolean everyone;
     private final boolean firstJoins;
 
-    public AccountBrandListener(IoriCorePlugin plugin, AccountBrandService service, WelcomeService welcome) {
+    public AccountBrandListener(
+        IoriCorePlugin plugin,
+        AccountBrandService service,
+        WelcomeService welcome,
+        ClientBrandService brands
+    ) {
+        this.brands = brands;
         this.plugin = plugin;
         this.service = service;
         this.welcome = welcome;
@@ -57,10 +65,18 @@ public final class AccountBrandListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         welcome.forget(event.getPlayer().getUniqueId());
+        brands.forget(event.getPlayer().getUniqueId());
     }
 
+    // ~ El cliente dice cuál es un instante después de entrar: se le espera un segundo antes de anunciarlo.
     public void announce(Player player, PlayerProfilePayload profile) {
         if (!profile.networkJoin() || !player.isOnline()) return;
+        if (brands.known(player)) announceNow(player, profile);
+        else Bukkit.getScheduler().runTaskLater(plugin, () -> announceNow(player, profile), BRAND_WAIT_TICKS);
+    }
+
+    private void announceNow(Player player, PlayerProfilePayload profile) {
+        if (!player.isOnline()) return;
 
         boolean first = ArrivalService.firstJoin(profile);
         boolean discreet = isStaff(player) || (!first && vipJoin(player));
@@ -76,6 +92,7 @@ public final class AccountBrandListener implements Listener {
             }
             if (canSee(viewer)) {
                 viewer.sendMessage(plugin.language().raw(viewer, "ACCOUNT-BRAND.STAFF-BRAND", values));
+                viewer.sendMessage(plugin.language().raw(viewer, "ACCOUNT-BRAND.STAFF-ACCOUNT", values));
             }
         }
     }
@@ -102,6 +119,8 @@ public final class AccountBrandListener implements Listener {
     ) {
         Map<String, String> values = new HashMap<>();
         values.put("player", player.getName());
+        String client = brands.display(player);
+        values.put("client", client == null ? plugin.language().plain(viewer, "ACCOUNT-BRAND.UNKNOWN-CLIENT") : client);
         values.put("account", plugin.language().plain(viewer, kind.messageKey()));
         values.put("device", profile.device().isEmpty() ? "Java" : profile.device());
         String country = ArrivalService.countryName(profile, plugin.language().languageOf(viewer));

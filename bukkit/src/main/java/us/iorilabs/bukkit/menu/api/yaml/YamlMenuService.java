@@ -264,6 +264,7 @@ public final class YamlMenuService {
             "join-effects",
             "disguise",
             "disguise-rank",
+            "chat-color",
             "coinshop",
             "coinshop-tags",
             "coinshop-confirm",
