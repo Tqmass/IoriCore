@@ -515,6 +515,70 @@ permissions:
       ioricore.essentials.vanish.others: true
       ioricore.essentials.repair.all: true
       ioricore.essentials.sethome.unlimited: true
+      ioricore.punish.bypass: true
+      ioricore.punish.exempt: true
+      ioricore.ranks.grant.any: true
+      ioricore.joineffects.vip: true
+      ioricore.joineffects.staff: true
+      ioricore.chatfilter.bypass: true
+      ioricore.punish.menu: true
+      ioricore.staffreg: true
+      ioricore.staffchat.send: true
+      ioricore.staffchat.receive: true
+      ioricore.discord.sync: true
+      ioricore.discord.unsync: true
+      ioricore.help: true
+      ioricore.joineffects.menu: true
+      ioricore.joineffect.*: true
+      ioricore.welcome: true
+      ioricore.commandfilter.bypass: true
+      ioricore.commandfilter.tab.*: true
+      ioricore.essentials.socialspy: true
+      ioricore.chat.clear: true
+      ioricore.chat.mute: true
+      ioricore.chat.slow: true
+      ioricore.essentials.sudo: true
+      ioricore.essentials.list: true
+      ioricore.essentials.rename: true
+      ioricore.essentials.lore: true
+      ioricore.essentials.enchant: true
+      ioricore.essentials.more: true
+      ioricore.staff.note: true
+      ioricore.chatcolor: true
+      ioricore.chatcolor.*: true
+      ioricore.essentials.autofeed: true
+      ioricore.essentials.masssay: true
+      ioricore.disguise: true
+      ioricore.disguise.check: true
+      ioricore.chat.bypass: true
+      ioricore.essentials.sudo.exempt: true
+      ioricore.disguise.custom: true
+      ioricore.disguise.see: true
+      ioricore.disguise.vip: true
+      ioricore.tags.heart: true
+      ioricore.tags.star: true
+      ioricore.tags.crown: true
+      ioricore.tags.verified: true
+      ioricore.tags.dollar: true
+      ioricore.tags.fire: true
+      ioricore.tags.ice: true
+      ioricore.tags.lightning: true
+      ioricore.tags.flower: true
+      ioricore.tags.moon: true
+      ioricore.tags.sun: true
+      ioricore.tags.skull: true
+      ioricore.tags.sword: true
+      ioricore.tags.bow: true
+      ioricore.tags.music: true
+      ioricore.tags.king: true
+      ioricore.tags.queen: true
+      ioricore.tags.vip: true
+      ioricore.tags.elite: true
+      ioricore.tags.ultra: true
+      ioricore.tags.christmas: true
+      ioricore.tags.halloween: true
+      ioricore.commandfilter.tab.staff: true
+      ioricore.commandfilter.tab.vip: true
   ioricore.staff:
     description: Staff marker (alerts, vanish view, logs, moderation tools).
     default: op
@@ -540,6 +604,28 @@ permissions:
       ioricore.essentials.tp: true
       ioricore.essentials.tphere: true
       ioricore.essentials.realname: true
+      ioricore.essentials.gamemode: true
+      ioricore.essentials.fly: true
+      ioricore.essentials.god: true
+      ioricore.essentials.heal: true
+      ioricore.essentials.feed: true
+      ioricore.essentials.list: true
+      ioricore.essentials.socialspy: true
+      ioricore.staff.note: true
+      ioricore.chatfilter.alerts: true
+      ioricore.chat.clear: true
+      ioricore.chat.mute: true
+      ioricore.chat.slow: true
+      ioricore.disguise.check: true
+      ioricore.disguise.see: true
+      ioricore.commandfilter.tab.staff: true
+      ioricore.staffmode.freeze: true
+      ioricore.staffmode.vanish: true
+      ioricore.staffmode.inspect: true
+      ioricore.staffmode.randomtp: true
+      ioricore.staffmode.players: true
+      ioricore.staffmode.thru: true
+      ioricore.staffmode.teleport: true
   ioricore.staffmode:
     description: Toggle staff mode with /staff.
     default: op
@@ -1143,3 +1229,249 @@ permissions:
   ioricore.tags.halloween:
     description: Tag halloween.
     default: op
+  # ── Paquetes y nombres cortos ──
+  ioricore.*:
+    description: Everything in IoriCore (same as ioricore.admin).
+    default: op
+    children:
+      ioricore.admin: true
+  ioricore.essentials.*:
+    description: Every essentials command, on yourself and on others.
+    default: op
+    children:
+      ioricore.essentials.heal: true
+      ioricore.essentials.feed: true
+      ioricore.essentials.fly: true
+      ioricore.essentials.god: true
+      ioricore.essentials.gamemode: true
+      ioricore.essentials.speed: true
+      ioricore.essentials.kill: true
+      ioricore.essentials.weather: true
+      ioricore.essentials.time: true
+      ioricore.essentials.top: true
+      ioricore.essentials.world: true
+      ioricore.essentials.tp: true
+      ioricore.essentials.tphere: true
+      ioricore.essentials.back: true
+      ioricore.essentials.nick: true
+      ioricore.essentials.repair: true
+      ioricore.essentials.enderchest: true
+      ioricore.essentials.spawn: true
+      ioricore.essentials.setspawn: true
+      ioricore.essentials.home: true
+      ioricore.essentials.sethome: true
+      ioricore.essentials.delhome: true
+      ioricore.essentials.homes: true
+      ioricore.essentials.warp: true
+      ioricore.essentials.setwarp: true
+      ioricore.essentials.delwarp: true
+      ioricore.essentials.tpa: true
+      ioricore.essentials.tpahere: true
+      ioricore.essentials.tpaccept: true
+      ioricore.essentials.tpdeny: true
+      ioricore.essentials.msg: true
+      ioricore.essentials.reply: true
+      ioricore.essentials.vanish: true
+      ioricore.essentials.invsee: true
+      ioricore.essentials.clear: true
+      ioricore.essentials.broadcast: true
+      ioricore.essentials.healall: true
+      ioricore.essentials.tpall: true
+      ioricore.essentials.give: true
+      ioricore.essentials.getpos: true
+      ioricore.essentials.disposal: true
+      ioricore.essentials.kit: true
+      ioricore.essentials.createkit: true
+      ioricore.essentials.deletekit: true
+      ioricore.essentials.workbench: true
+      ioricore.essentials.hat: true
+      ioricore.essentials.socialspy: true
+      ioricore.essentials.sudo: true
+      ioricore.essentials.list: true
+      ioricore.essentials.rename: true
+      ioricore.essentials.lore: true
+      ioricore.essentials.enchant: true
+      ioricore.essentials.more: true
+      ioricore.essentials.autofeed: true
+      ioricore.essentials.masssay: true
+      ioricore.essentials.near: true
+      ioricore.essentials.ping: true
+      ioricore.essentials.realname: true
+      ioricore.essentials.tpcancel: true
+      ioricore.essentials.tppos: true
+      ioricore.essentials.me: true
+      ioricore.essentials.ignore: true
+      ioricore.essentials.skull: true
+      ioricore.essentials.clear.others: true
+      ioricore.essentials.enderchest.others: true
+      ioricore.essentials.feed.others: true
+      ioricore.essentials.fly.others: true
+      ioricore.essentials.gamemode.others: true
+      ioricore.essentials.getpos.others: true
+      ioricore.essentials.god.others: true
+      ioricore.essentials.heal.others: true
+      ioricore.essentials.kill.others: true
+      ioricore.essentials.ping.others: true
+      ioricore.essentials.spawn.others: true
+      ioricore.essentials.speed.others: true
+      ioricore.essentials.tp.others: true
+      ioricore.essentials.vanish.others: true
+      ioricore.essentials.repair.all: true
+      ioricore.essentials.sethome.unlimited: true
+  ioricore.essentials.others:
+    description: Use the essentials commands on other players (every .others node).
+    default: op
+    children:
+      ioricore.essentials.clear.others: true
+      ioricore.essentials.enderchest.others: true
+      ioricore.essentials.feed.others: true
+      ioricore.essentials.fly.others: true
+      ioricore.essentials.gamemode.others: true
+      ioricore.essentials.getpos.others: true
+      ioricore.essentials.god.others: true
+      ioricore.essentials.heal.others: true
+      ioricore.essentials.kill.others: true
+      ioricore.essentials.ping.others: true
+      ioricore.essentials.spawn.others: true
+      ioricore.essentials.speed.others: true
+      ioricore.essentials.tp.others: true
+      ioricore.essentials.vanish.others: true
+      ioricore.essentials.repair.all: true
+      ioricore.essentials.sethome.unlimited: true
+  ioricore.punish.*:
+    description: Every punishment command.
+    default: op
+    children:
+      ioricore.punish.ban: true
+      ioricore.punish.banip: true
+      ioricore.punish.mute: true
+      ioricore.punish.warn: true
+      ioricore.punish.kick: true
+      ioricore.punish.unban: true
+      ioricore.punish.unmute: true
+      ioricore.punish.unwarn: true
+      ioricore.punish.history: true
+      ioricore.punish.menu: true
+  ioricore.staffmode.*:
+    description: Every staff mode tool.
+    default: op
+    children:
+      ioricore.staffmode.freeze: true
+      ioricore.staffmode.vanish: true
+      ioricore.staffmode.inspect: true
+      ioricore.staffmode.randomtp: true
+      ioricore.staffmode.players: true
+      ioricore.staffmode.thru: true
+      ioricore.staffmode.teleport: true
+      ioricore.staffmode.build: true
+  ioricore.ranks.*:
+    description: Full rank management.
+    default: op
+    children:
+      ioricore.ranks.create: true
+      ioricore.ranks.delete: true
+      ioricore.ranks.info: true
+      ioricore.ranks.edit: true
+      ioricore.ranks.permissions: true
+      ioricore.ranks.grant: true
+      ioricore.ranks.ungrant: true
+      ioricore.ranks.demote: true
+      ioricore.ranks.grants: true
+      ioricore.ranks.edit.flags: true
+      ioricore.ranks.grant.any: true
+  ioricore.disguise.*:
+    description: Every disguise feature.
+    default: op
+    children:
+      ioricore.disguise.check: true
+      ioricore.disguise.custom: true
+      ioricore.disguise.see: true
+      ioricore.disguise.vip: true
+  ioricore.chat.*:
+    description: Chat control (clear, mute, slow, colour, bypass).
+    default: op
+    children:
+      ioricore.chat.color: true
+      ioricore.chat.format.owner: true
+      ioricore.chat.format.staff: true
+      ioricore.chat.clear: true
+      ioricore.chat.mute: true
+      ioricore.chat.slow: true
+      ioricore.chat.bypass: true
+  ioricore.fly:
+    description: Short name of ioricore.essentials.fly.
+    default: op
+    children:
+      ioricore.essentials.fly: true
+  ioricore.fly.others:
+    description: Short name of ioricore.essentials.fly.others.
+    default: op
+    children:
+      ioricore.essentials.fly: true
+      ioricore.essentials.fly.others: true
+  ioricore.gamemode:
+    description: Short name of ioricore.essentials.gamemode.
+    default: op
+    children:
+      ioricore.essentials.gamemode: true
+  ioricore.gamemode.others:
+    description: Short name of ioricore.essentials.gamemode.others.
+    default: op
+    children:
+      ioricore.essentials.gamemode: true
+      ioricore.essentials.gamemode.others: true
+  ioricore.god:
+    description: Short name of ioricore.essentials.god.
+    default: op
+    children:
+      ioricore.essentials.god: true
+  ioricore.god.others:
+    description: Short name of ioricore.essentials.god.others.
+    default: op
+    children:
+      ioricore.essentials.god: true
+      ioricore.essentials.god.others: true
+  ioricore.heal:
+    description: Short name of ioricore.essentials.heal.
+    default: op
+    children:
+      ioricore.essentials.heal: true
+  ioricore.heal.others:
+    description: Short name of ioricore.essentials.heal.others.
+    default: op
+    children:
+      ioricore.essentials.heal: true
+      ioricore.essentials.heal.others: true
+  ioricore.feed:
+    description: Short name of ioricore.essentials.feed.
+    default: op
+    children:
+      ioricore.essentials.feed: true
+  ioricore.feed.others:
+    description: Short name of ioricore.essentials.feed.others.
+    default: op
+    children:
+      ioricore.essentials.feed: true
+      ioricore.essentials.feed.others: true
+  ioricore.speed:
+    description: Short name of ioricore.essentials.speed.
+    default: op
+    children:
+      ioricore.essentials.speed: true
+  ioricore.speed.others:
+    description: Short name of ioricore.essentials.speed.others.
+    default: op
+    children:
+      ioricore.essentials.speed: true
+      ioricore.essentials.speed.others: true
+  ioricore.vanish:
+    description: Short name of ioricore.essentials.vanish.
+    default: op
+    children:
+      ioricore.essentials.vanish: true
+  ioricore.vanish.others:
+    description: Short name of ioricore.essentials.vanish.others.
+    default: op
+    children:
+      ioricore.essentials.vanish: true
+      ioricore.essentials.vanish.others: true

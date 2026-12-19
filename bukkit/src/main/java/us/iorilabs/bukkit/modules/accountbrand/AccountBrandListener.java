@@ -92,7 +92,6 @@ public final class AccountBrandListener implements Listener {
             }
             if (canSee(viewer)) {
                 viewer.sendMessage(plugin.language().raw(viewer, "ACCOUNT-BRAND.STAFF-BRAND", values));
-                viewer.sendMessage(plugin.language().raw(viewer, "ACCOUNT-BRAND.STAFF-ACCOUNT", values));
             }
         }
     }

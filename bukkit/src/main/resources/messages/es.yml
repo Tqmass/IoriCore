@@ -617,16 +617,15 @@ PUNISHMENTS:
 # ────────────────────────────
 ACCOUNT-BRAND:
   # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
-  # ~ STAFF-BRAND y STAFF-ACCOUNT son las dos líneas que ve el staff.
+  # ~ STAFF-BRAND solo lo ve quien tiene el permiso ACCOUNT-BRAND.STAFF o ACCOUNT-BRAND.SEE de permissions.yml.
   # ~ {player} {client} {account} {device} {country} {joins} {join_number}
   # ~ {welcome} = botón de bienvenida (WELCOME.BUTTON). Al pulsarlo, el jugador dice una frase al azar de WELCOME.MESSAGES.
-  STAFF-BRAND: "&a&l+ &f{player} &7ha entrado usando &f{client}"
-  STAFF-ACCOUNT: "   &8▸ &7Cuenta: {account}"
+  STAFF-BRAND: "&a&l+ &f{player} &8[{account}&8] &7ha entrado usando &f{client}"
   UNKNOWN-CLIENT: "Cliente desconocido"
   UNKNOWN-COUNTRY: "País desconocido"
   ACCOUNT-BEDROCK: "&cBedrock"
   ACCOUNT-PREMIUM: "&aPremium"
-  ACCOUNT-CRACKED: "&cNo premium"
+  ACCOUNT-CRACKED: "&cCracked"
   ACCOUNT-UNKNOWN: "&7Desconocido"
   JOIN: "&a&l+ &f{player} &7ha entrado &8(&r{account}&8)"
   FIRST-JOIN:
