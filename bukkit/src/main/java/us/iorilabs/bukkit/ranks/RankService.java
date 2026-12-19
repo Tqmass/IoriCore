@@ -60,6 +60,7 @@ public final class RankService {
     private final Map<String, Rank> byName = new ConcurrentHashMap<>();
     private final Map<UUID, Rank> byId = new ConcurrentHashMap<>();
     private final Map<UUID, PermissionAttachment> attachments = new ConcurrentHashMap<>();
+    private final Map<UUID, UUID> shownAs = new ConcurrentHashMap<>();
     private RankInheritance inheritance;
     private CoreRedisService redis;
     private LuckPermsHook luckPerms = new us.iorilabs.api.hook.NoopLuckPermsHook();
@@ -385,8 +386,18 @@ public final class RankService {
         return best == null ? defaultRank() : best;
     }
 
+    // ~ Solo cambia lo que se ve (prefijo, color); los permisos siguen siendo los del rango real.
+    public void showAs(UUID playerId, Rank rank) {
+        if (rank == null) shownAs.remove(playerId);
+        else shownAs.put(playerId, rank.id());
+    }
+
     public RankDisplay display(Player player) {
         if (player == null) return null;
+
+        UUID shown = shownAs.get(player.getUniqueId());
+        Rank override = shown == null ? null : byId.get(shown);
+        if (override != null) return RankDisplay.of(override);
 
         if (luckPermsMode == LuckPermsMode.READ) {
             RankDisplay fromLp = displayFromLuckPerms(player.getUniqueId());

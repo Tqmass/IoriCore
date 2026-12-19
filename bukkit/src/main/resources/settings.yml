@@ -1,75 +1,81 @@
 # *************************************
-# *        IoriCore | Settings        *
+# *             IoriCore              *
+# *         play.royalctw.net         *
+# *        store.royalctw.net         *
 # *************************************
-# ~ Ajustes generales del servidor y qué módulos se cargan.
-# ~ Aplicar cambios: /ioricore reload (los *-HOOK y database.yml necesitan reiniciar).
-# ~ Conexión SQL → database.yml · Redis → redis.yml
+# ~ Ajustes generales de este servidor. Aplica cambios con /ioricore reload.
+# ~ Conexión SQL → database.yml · Redis → redis.yml · Comandos → commands.yml · Permisos → permissions.yml
 
 # ────────────────────────────
-# SETTINGS
+# SERVER CONFIGURATION
 # ────────────────────────────
 SETTINGS:
-  # ~ Idioma por defecto de los mensajes (archivos de messages/): ES | EN
-  LANGUAGE: ES
-  # ~ Nombre de ESTE servidor. Se usa en logs, staff chat, rangos y en el placeholder {server}.
-  # ~ Debe ser distinto en cada servidor de la network.
+  # ~ Nombre de ESTE servidor; distinto en cada servidor de la network.
   SERVER-NAME: "lobby-1"
-  # ~ Versión de cliente que se asume cuando no se puede detectar la del jugador (ej. 1.8.9, 1.20.4).
-  # ~ Decide si ve los menús/formatos LEGACY (1.8–1.12) o MODERN (1.13+).
+  # ~ Idioma por defecto (archivos de messages/): ES | EN
+  LANGUAGE: ES
+  # ~ Versión que se asume si no se detecta la del jugador. Decide si ve el diseño 1.8 – 1.12 o el 1.13+.
   FALLBACK-VERSION: 1.8.9
 
+# ~ Textos de {brand} {promo} {mode} en tab.yml y scoreboard.yml.
+BRANDING:
+  BRAND: "RoyalCTW"
+  PROMO: ""
+  # ~ Nombre bonito de cada servidor. Si no está aquí se saca del nombre (ctw-2 → CTW).
+  MODES:
+    LOBBY-1: "Lobby"
+
+# ~ Cada clave crea un comando (DISCORD → /discord). Texto en messages/ (LINKS).
+LINKS:
+  DISCORD:
+    ALIASES: [dc]
+    URL: "https://discord.gg/royalctw"
+  STORE:
+    ALIASES: [tienda, shop]
+    URL: "https://store.royalctw.net"
+  WEBSITE:
+    ALIASES: [web]
+    URL: "https://royalctw.net"
+
 # ────────────────────────────
-# MODULES
+# MODULES CONFIGURATION
 # ────────────────────────────
-# ~ true = el módulo se carga · false = no se carga (sus comandos y listeners no existen).
-# ~ Algunos módulos tienen además su propia sección más abajo o su propio archivo.
+# ~ true = se carga · false = no existe (ni sus comandos ni sus eventos).
 MODULES:
-  # ~ Base
-  #   · CORE: homes, warps, kits, tpa, spawn, /near y protecciones de mundo (secciones CORE y WORLD)
-  #   · PLAYER-SETTINGS: menú /settings de cada jugador
-  #   · PLUGIN-MESSAGING: canal de mensajes con el proxy
-  CORE: true
-  PLAYER-SETTINGS: true
-  PLUGIN-MESSAGING: true
+  # Base ↓
+  CORE: true # homes, warps, kits, tpa, spawn y protecciones de mundo
+  PLAYER-SETTINGS: true # /settings
+  PLUGIN-MESSAGING: true # canal con el proxy
 
-  # ~ Rangos y moderación
-  #   · STAFF-AUTH: bloquea al staff hasta que confirme su identidad (sección STAFF-AUTH)
-  #   · ACCOUNT-BRAND: tipo de cuenta y primera entrada (sección ACCOUNT-BRAND)
-  #   · CHAT-FILTER → chat-filter.yml: insultos, enlaces, mayúsculas y spam
-  #   · COMMAND-FILTER: bloquea comandos y los esconde del TAB (sección COMMAND-FILTER)
+  # Rangos y moderación ↓
   RANKS: true
-  PUNISHMENTS: true
-  STAFF-MODE: true
-  STAFF-AUTH: true
-  ACCOUNT-BRAND: true
+  PUNISHMENTS: true # punishments.yml
+  STAFF-MODE: true # staff-mode.yml
+  STAFF-AUTH: true # login extra del staff
+  ACCOUNT-BRAND: true # aviso premium / no premium / Bedrock al entrar
   CHAT-LOGS: true
-  CHAT-FILTER: true
-  COMMAND-FILTER: true
+  CHAT-FILTER: true # chat-filter.yml
+  COMMAND-FILTER: true # command-filter.yml
 
-  # ~ Chat y pantalla
-  #   · SCOREBOARD → scoreboard.yml · TAB → tab.yml · CHAT-FORMAT → chat-formats.yml
-  #   · JOIN-EFFECTS → join-effects.yml: títulos, partículas y fuegos artificiales al entrar
-  CHAT-FORMAT: true
+  # Chat y pantalla ↓
+  CHAT-FORMAT: true # chat-formats.yml
   NAMETAG: true
-  SCOREBOARD: true
-  TAB: true
+  SCOREBOARD: true # scoreboard.yml
+  TAB: true # tab.yml
   ACTION-BAR: true
   CUSTOM-JOINS: true
-  JOIN-EFFECTS: true
+  JOIN-EFFECTS: true # join-effects.yml
 
-  # ~ Extras
-  #   · COINSHOP: tienda /coinshop, vende los tags con PRICE (necesita ECONOMY y TAGS)
-  #   · DISCORD → discord.yml
-  #   · DISGUISE → disguise.yml: /disguise, otro nombre y otra skin
+  # Extras ↓
   ECONOMY: true
-  COINSHOP: true
-  TAGS: true
+  COINSHOP: true # necesita ECONOMY y TAGS
+  TAGS: true # tags.yml
   GENDER: true
-  DISGUISE: true
-  CHAT-GAMES: true
-  DISCORD: true
+  DISGUISE: true # disguise.yml
+  CHAT-GAMES: true # chat-games.yml
+  DISCORD: true # discord.yml
 
-  # ~ Integraciones con otros plugins. Si el plugin no está instalado, se ignoran solas.
+  # Otros plugins (si no están instalados se ignoran) ↓
   VAULT-HOOK: true
   LUCKPERMS-HOOK: true
   LITEBANS-HOOK: true
@@ -77,13 +83,7 @@ MODULES:
   NLOGIN-HOOK: true
   APOLLO-HOOK: true
 
-# ────────────────────────────
-# PERSISTENCE
-# ────────────────────────────
-# ~ true = se guarda en disco y sobrevive a un reinicio · false = se pierde al reiniciar.
-#   · BACK: última posición de /back
-#   · STATS: apodos (/nick) y lista de ignorados
-#   · TAGS: tag equipado por cada jugador
+# ~ true = se guarda en disco · false = se pierde al reiniciar.
 PERSISTENCE:
   HOMES: true
   WARPS: true
@@ -94,114 +94,70 @@ PERSISTENCE:
   TAGS: true
 
 # ────────────────────────────
-# CORE
+# GAMEPLAY CONFIGURATION
 # ────────────────────────────
 CORE:
-  # ~ Segundos que dura una petición de /tpa antes de caducar (mínimo 5).
+  # Teletransporte ↓
   TPA-TIMEOUT-SECONDS: 60
-  # ~ Homes máximos por jugador.
   MAX-HOMES: 3
-  # ~ Llevar al jugador al spawn al entrar / al reaparecer tras morir.
   SPAWN-ON-JOIN: false
   SPAWN-ON-DEATH: true
-  # ~ Radio en bloques que revisa /near.
+
+  # Otros ↓
   NEAR-RADIUS: 100
 
-# ────────────────────────────
-# WORLD
-# ────────────────────────────
-# ~ Protecciones globales (todos los mundos). true = se bloquea esa mecánica.
-# ~ Solo funcionan con MODULES.CORE activo.
+# ~ true = esa mecánica queda bloqueada en todos los mundos.
 WORLD:
+  # Entorno ↓
   DISABLE-MOB-SPAWN: false
   DISABLE-WEATHER: false
   DISABLE-EXPLOSIONS: false
-  DISABLE-HUNGER: false
-  DISABLE-FALL-DAMAGE: false
   DISABLE-FIRE-SPREAD: false
   DISABLE-LEAF-DECAY: false
+
+  # Jugadores ↓
+  DISABLE-HUNGER: false
+  DISABLE-FALL-DAMAGE: false
   DISABLE-BLOCK-BREAK: false
   DISABLE-BLOCK-PLACE: false
 
-# ────────────────────────────
-# ECONOMY
-# ────────────────────────────
 ECONOMY:
-  # ~ AUTO = MySQL si database.yml la usa (mismo saldo en toda la network); si no, archivos locales
-  # ~ YAML = siempre archivos locales, saldo distinto en cada servidor
+  # ~ AUTO = MySQL si database.yml la usa (mismo saldo en toda la network) · YAML = archivos de este servidor
   STORAGE: AUTO
-  # ~ Saldo con el que empieza un jugador nuevo.
   STARTING-BALANCE: 0
 
-# ────────────────────────────
-# RANKS
-# ────────────────────────────
 RANKS:
-  # ~ AUTO = MySQL si database.yml la usa (mismos rangos en toda la network); si no, ranks.yml
-  # ~ YAML = siempre ranks.yml de este servidor
+  # ~ AUTO = MySQL si database.yml la usa (mismos rangos en toda la network) · YAML = ranks.yml
   STORAGE: AUTO
-  # ~ Convivencia con LuckPerms:
-  #   · OFF: IoriCore aplica sus propios permisos y prefijos
-  #   · READ: los permisos y el prefijo los pone LuckPerms; IoriCore solo los lee
-  #   · SYNC: IoriCore copia sus permisos a grupos de LuckPerms (ic_<rango>); requiere LuckPerms
+  # ~ OFF = IoriCore pone permisos y prefijos · READ = los pone LuckPerms · SYNC = IoriCore los copia a LuckPerms
   LUCKPERMS-MODE: OFF
 
 # ────────────────────────────
-# STAFF-AUTH
+# STAFF CONFIGURATION
 # ────────────────────────────
-# ~ Login extra para el staff. Mientras no se identifica queda bloqueado (ceguera y sin moverse).
+# ~ Login extra del staff. Hasta que se identifica queda bloqueado.
+# ~ Con proxy se hace en él (/staffauth); /staff register y /staff login son para servidores sin proxy.
 STAFF-AUTH:
-  # ~ Con proxy, el login se hace en él (/staffauth) y este servidor solo bloquea hasta que confirme.
-  # ~ /staff register y /staff login son para servidores sin proxy.
-  # ~ Ticks de margen tras entrar antes de bloquear (20 ticks = 1s, mínimo 20).
-  GRACE-TICKS: 40
-  # ~ Segundos que vale un código de registro (mínimo 300).
-  REG-CODE-TTL-SECONDS: 900
-  # ~ Longitud mínima de la contraseña (mínimo 6).
+  # Bloqueo ↓
+  GRACE-TICKS: 40 # margen tras entrar (20 ticks = 1s)
+  REQUIRE-LOCAL-LOGIN: true
+  ENFORCE-WITHOUT-PROXY: false
+  RESTRICT-ON-DENY: true
+  RESTRICT-WHILE-PENDING: true # nombre antiguo de RESTRICT-ON-DENY
+
+  # Contraseñas ↓
   MIN-PASSWORD-LENGTH: 8
-  # ~ Intentos fallidos permitidos (mínimo 3) y segundos de bloqueo al superarlos (mínimo 60).
   MAX-LOGIN-ATTEMPTS: 5
   LOCKOUT-SECONDS: 300
-  # ~ true = un staff ya registrado debe hacer login en este servidor al entrar.
-  REQUIRE-LOCAL-LOGIN: true
-  # ~ true = bloquea a todo el staff sin sesión aunque no haya proxy que la confirme.
-  ENFORCE-WITHOUT-PROXY: false
-  # ~ true = bloquea al staff cuando el proxy rechaza su sesión.
-  # ~ RESTRICT-WHILE-PENDING es el nombre antiguo: solo se lee si falta RESTRICT-ON-DENY.
-  RESTRICT-ON-DENY: true
-  RESTRICT-WHILE-PENDING: true
+  REG-CODE-TTL-SECONDS: 900
 
-# ────────────────────────────
-# ACCOUNT-BRAND
-# ────────────────────────────
-# ~ Mensaje al entrar a la red con el tipo de cuenta: premium, no premium o Bedrock.
-# ~ Solo sale al entrar a la red, no al cambiar de servidor. Los textos están en messages/{lang}.yml.
-# ~ Bedrock se detecta con Geyser o Floodgate, instalados en el proxy o en este servidor.
-ACCOUNT-BRAND:
-  # ~ Quién lo ve: ALL (todos) | STAFF (solo el staff). El país y las entradas solo los ve el staff.
-  AUDIENCE: ALL
-  # ~ true = anunciar a todos cuando alguien entra por primera vez, con su número de jugador
-  FIRST-JOIN: true
-  # ~ Segundos que se puede dar la bienvenida (clic en el aviso o /wc). Cada jugador puede pulsarlo una vez.
-  # ~ Lo que dice al pulsarlo está en messages/ (ACCOUNT-BRAND.WELCOME.MESSAGES).
-  WELCOME-SECONDS: 300
-  # ~ De dónde se saca el tipo de cuenta: Geyser (Bedrock) y nLogin (premium / no premium).
-  HOOKS:
-    GEYSER: true
-    NLOGIN: true
-
-# ────────────────────────────
-# CHAT-LOGS
-# ────────────────────────────
 CHAT-LOGS:
-  # ~ Nombre de la carpeta de cada jugador: NAME (nick) | UUID
+  # ~ Carpeta de cada jugador: NAME | UUID
   PLAYER-FOLDER: NAME
-  # ~ Líneas máximas por archivo; al pasarse se borran las más antiguas (mínimo 100).
   MAX-LINES: 100000
-  # ~ Días que se conservan los logs. 0 = no borrar nunca.
+  # ~ Días que se guardan. 0 = siempre.
   PURGE-DAYS: 60
-  # ~ Comandos cuyos argumentos nunca se escriben en los logs (contraseñas).
-  # ~ "comando" oculta todo; "comando sub" oculta lo que va tras el subcomando.
+  # ~ Comandos cuyos argumentos nunca se guardan (contraseñas).
   REDACT-COMMANDS:
     - login
     - l
@@ -215,51 +171,37 @@ CHAT-LOGS:
     - "staffreg create"
 
 # ────────────────────────────
-# COMMAND-FILTER
+# JOIN CONFIGURATION
 # ────────────────────────────
-# ~ Comandos que los jugadores no pueden usar ni ver con TAB en este servidor.
-# ~ El filtro por grupos está en el proxy (settings.yml → COMMAND-WHITELIST). Este es la segunda barrera.
-# ~ Se lo salta quien tenga COMMAND-FILTER.BYPASS (permissions.yml).
-COMMAND-FILTER:
-  # ~ true = bloquea también la forma larga (/bukkit:plugins, /minecraft:help...)
-  BLOCK-NAMESPACED: true
-  BLOCKED:
-    - plugins
-    - pl
-    - version
-    - ver
-    - about
-    - "?"
-    - icanhasbukkit
-    - viaversion
-    - viaver
+# ~ Aviso al entrar a la network con el tipo de cuenta. Textos en messages/ (ACCOUNT-BRAND).
+ACCOUNT-BRAND:
+  # ~ Quién ve el aviso: ALL | STAFF. El país solo lo ve el staff.
+  AUDIENCE: ALL
+  # ~ true = anunciar la primera entrada de cada jugador, con botón de bienvenida
+  FIRST-JOIN: true
+  WELCOME-SECONDS: 300
+  HOOKS:
+    GEYSER: true
+    NLOGIN: true
 
-# ────────────────────────────
-# CUSTOM-JOINS
-# ────────────────────────────
 CUSTOM-JOINS:
-  # ~ true = ocultar los avisos de Minecraft "X joined the game" y "X left the game"
-  HIDE-VANILLA: true
-  # ~ Ticks de espera tras entrar antes de enviar el mensaje de bienvenida (20 ticks = 1s).
+  # Mensajes ↓
+  HIDE-VANILLA: true # oculta "X joined the game"
   DELAY-TICKS: 20
-  # ~ true = la bienvenida muestra la cara del jugador (solo clientes 1.13+).
-  # ~ false = bienvenida de solo texto.
+
+  # Bienvenida con tu cara (solo clientes 1.13+) ↓
   PICTURE-LOGIN: true
-  # ~ Web de la que se descarga la cara. Placeholders: %player% %uuid%
   SKIN-URL: "https://crafthead.net/helm/%player%/8"
-  # ~ true = entrega al jugador su propia cabeza al entrar.
   GIVE-HEAD: false
-  # ~ Mensajes de entrada/salida especiales. Se usa el primer grupo cuyo PERMISSION tenga el jugador
-  # ~ (PERMISSION vacío = todos) y sustituye al mensaje normal. El nombre del grupo es libre.
-  # ~ Ser OP no cuenta: el permiso tiene que estar dado al jugador o a su rango.
+
+  # ~ Entrada especial: se usa el primer grupo cuyo PERMISSION tenga el jugador (ser OP no cuenta).
   # ~ Placeholders: <prefix> {player} {server} {online} {max} {rank} {rank_prefix}
-  # ~ SOUND: nombre de sounds.yml o sonido de Minecraft; lo oyen todos. "" = sin sonido.
   VIP-MESSAGES:
     DONOR:
       PERMISSION: ioricore.rank.donor
       JOIN:
         ENABLED: true
-        MESSAGE: "&a&l+ &c{player} &7ha entrado &8· &6Donor"
+        MESSAGE: "&8[&a+&8] &6{player} &7ha entrado &8(&6Donor&8)"
         SOUND: ORB_PICKUP
       LEAVE:
         ENABLED: false
@@ -267,52 +209,29 @@ CUSTOM-JOINS:
         SOUND: ""
 
 # ────────────────────────────
-# ACTION-BAR
+# DISPLAY CONFIGURATION
 # ────────────────────────────
-# ~ Mensajes que rotan sobre la barra de vida de todos los jugadores.
+# ~ Mensajes que rotan sobre la barra de vida.
 ACTION-BAR:
-  # ~ Segundos entre un mensaje y el siguiente (mínimo 1).
   INTERVAL: 8
   # ~ Placeholders: {player} {online} {max} {server} {ping} {world} {rank} {balance}
   MESSAGES:
     - "&cdiscord.gg/royalctw"
-    - "&7Store &8» &cstore.royalctw.net"
-    - "&7Hola &f{player}&7 · &a{online}&7/&a{max} &7conectados"
+    - "&fTienda&7: &cstore.royalctw.net"
+    - "&fHola &c{player}&7, &fhay &c{online} &fconectados"
 
-# ────────────────────────────
-# GENDER
-# ────────────────────────────
-# ~ Símbolo que aporta cada género al formato del chat. "" = no mostrar nada.
+# ~ Símbolo de cada género en el chat. "" = nada.
 GENDER:
   MALE: "&b♂"
   FEMALE: "&d♀"
   OTHER: "&7·"
   UNKNOWN: ""
 
-# ────────────────────────────
-# BRANDING
-# ────────────────────────────
-# ~ Textos para los placeholders {brand} {promo} {mode} de tab.yml y scoreboard.yml.
-BRANDING:
-  BRAND: "RoyalCTW"
-  PROMO: ""
-  # ~ {mode}: nombre bonito de este servidor según SETTINGS.SERVER-NAME. Si no está en la lista
-  # ~ se saca solo del nombre (lobby-1 → Lobby, ctw-2 → CTW). Añade aquí los que quieras distintos.
-  MODES:
-    LOBBY-1: "Lobby"
-
-# ────────────────────────────
-# MENUS
-# ────────────────────────────
 MENUS:
   STYLE:
-    # ~ Ancho (en espacios tachados) de la línea separadora {sep} en la descripción de los ítems. De 8 a 64.
+    # ~ Ancho de la línea {sep} en los ítems (8 a 64).
     SEPARATOR-WIDTH: 26
-  # ~ Temas reutilizables. Un menú de menus/ lo usa con "THEME: <nombre>" y hereda
-  # ~ el relleno y los sonidos que no defina él mismo.
-  #   · FILLER: ítem de relleno del borde/fondo
-  #   · ACCENT-FILLER: ítem decorativo (el menú indica en qué SLOTS va)
-  #   · SOUND: nombres de sounds.yml
+  # ~ Un menú de menus/ usa un tema con "THEME: <nombre>".
   THEMES:
     default:
       FILLER:
@@ -334,28 +253,7 @@ MENUS:
         SUCCESS: MENU-SUCCESS
         ERROR: MENU-ERROR
 
-# ────────────────────────────
-# LINKS
-# ────────────────────────────
-# ~ Comandos de enlaces. Cada clave crea un comando con ese nombre (DISCORD → /discord).
-# ~ Puedes añadir los que quieras. El texto está en messages/ (LINKS.<CLAVE>, o LINKS.DEFAULT si no existe).
-# ~ Quitar o renombrar un comando necesita reiniciar. Funcionan con MODULES.CORE activo.
-LINKS:
-  DISCORD:
-    ALIASES: [dc]
-    URL: "https://discord.gg/royalctw"
-  STORE:
-    ALIASES: [tienda, shop]
-    URL: "https://store.royalctw.net"
-  WEBSITE:
-    ALIASES: [web]
-    URL: "https://royalctw.net"
-
-# ────────────────────────────
-# GGWAVE-CHAT
-# ────────────────────────────
-# ~ Muestra en este servidor los mensajes de chat GGWave que llegan por Redis (requiere redis.yml activo).
+# ~ Chat GGWave que llega por Redis.
 GGWAVE-CHAT:
   ENABLED: true
-  # ~ Placeholders: {player} {message}
   FORMAT: "&7<{player}&7> &r{message}"

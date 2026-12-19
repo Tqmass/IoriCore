@@ -6,6 +6,7 @@ import java.util.Map;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.commands.CommandBlockerService;
 import us.iorilabs.proxy.player.ProxyPlayer;
+import us.iorilabs.proxy.utilities.ViewerContext;
 import us.iorilabs.proxy.velocity.command.VelocityCommandSource;
 
 public final class VelocityCommandBlockerListener {
@@ -24,19 +25,20 @@ public final class VelocityCommandBlockerListener {
         if (!core.commandBlocker().isBlocked(source, event.getCommand())) return;
 
         event.setResult(CommandExecuteEvent.CommandResult.denied());
-        source.sendMessage(core.language().raw("general.command_blocked"));
+        int protocol =
+            event.getCommandSource() instanceof com.velocitypowered.api.proxy.Player player
+                ? player.getProtocolVersion().getProtocol()
+                : ViewerContext.MODERN;
+        source.sendMessage(core.language().raw("general.command_blocked", null, protocol));
 
         String notifyPerm = core.configs().commands().permission("commandwhitelist-notify");
         if (notifyPerm == null || notifyPerm.isBlank()) return;
 
         String root = CommandBlockerService.normalizeRoot(event.getCommand());
-        String line = core
-            .language()
-            .raw("alerts.command_blocked", Map.of("player", source.name(), "command", "/" + root));
+        Map<String, String> values = Map.of("player", source.name(), "command", "/" + root);
         for (ProxyPlayer online : core.platform().onlinePlayers()) {
-            if (online.hasPermission(notifyPerm)) {
-                online.sendMessage(line);
-            }
+            if (!online.hasPermission(notifyPerm)) continue;
+            online.sendMessage(core.language().rawFor(online, "alerts.command_blocked", values));
         }
     }
 }

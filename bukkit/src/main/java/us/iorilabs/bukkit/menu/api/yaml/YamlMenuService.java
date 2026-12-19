@@ -263,6 +263,7 @@ public final class YamlMenuService {
             "rank-color",
             "join-effects",
             "disguise",
+            "disguise-rank",
             "coinshop",
             "coinshop-tags",
             "coinshop-confirm",

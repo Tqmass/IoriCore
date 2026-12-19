@@ -104,7 +104,11 @@ public final class AccountBrandListener implements Listener {
         values.put("player", player.getName());
         values.put("account", plugin.language().plain(viewer, kind.messageKey()));
         values.put("device", profile.device().isEmpty() ? "Java" : profile.device());
-        values.put("country", ArrivalService.countryName(profile, plugin.language().languageOf(viewer)));
+        String country = ArrivalService.countryName(profile, plugin.language().languageOf(viewer));
+        values.put(
+            "country",
+            "?".equals(country) ? plugin.language().plain(viewer, "ACCOUNT-BRAND.UNKNOWN-COUNTRY") : country
+        );
         values.put("joins", String.valueOf(profile.joins()));
         values.put("join_number", String.valueOf(profile.joinNumber()));
         return values;

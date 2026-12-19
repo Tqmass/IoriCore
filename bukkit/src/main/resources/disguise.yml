@@ -38,6 +38,20 @@ SETTINGS:
 #   · SKIN: cuenta premium de la que se copia la skin. Si no la pones se usa NAME
 #   · PERMISSION: permiso necesario. "none" = lo puede usar cualquiera con ioricore.disguise
 #   · TEXTURE / SIGNATURE: opcional; skin fija en base64 para no preguntar a Mojang
+# ────────────────────────────
+# RANKS
+# ────────────────────────────
+# ~ Al elegir un disfraz se elige también el rango con el que te ven (prefijo en chat, tab y nametag).
+# ~ Solo cambia lo que se ve: tus permisos siguen siendo los de tu rango real.
+RANKS:
+  # ~ false = sin elegir rango; te ven con el tuyo
+  ENABLED: true
+  # ~ false = nadie puede disfrazarse con un rango de staff
+  ALLOW-STAFF: false
+  # ~ Rangos que no se pueden usar como disfraz (nombre del rango en /ranks)
+  BLOCKED: []
+  #   · Nadie puede elegir un rango por encima del suyo (salvo quien tenga ioricore.admin).
+
 TYPES:
   "1":
     NAME: "Kaito_"

@@ -45,7 +45,9 @@ public final class CheckDisguiseCommand extends CommandParent {
                         "name",
                         entry.getValue().name(),
                         "skin",
-                        entry.getValue().skinOwner()
+                        entry.getValue().skinOwner(),
+                        "rank",
+                        entry.getValue().rank()
                     )
                 )
             );

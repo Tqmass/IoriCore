@@ -5,40 +5,71 @@
 # ~ Se activa con MODULES.SCOREBOARD en settings.yml. Aplica cambios con /ioricore reload.
 
 # ────────────────────────────
-# GENERAL SETTINGS
+# SETTINGS
 # ────────────────────────────
-# ~ Cada cuántos ticks se refresca (20 ticks = 1s, mínimo 20).
-# ~ No se usa mientras haya animaciones en ANIMATIONS: entonces se refresca en cada tick.
+# ~ Cada cuántos ticks se refresca (20 ticks = 1s, mínimo 20). Con animaciones se refresca en cada tick.
 UPDATE-TICKS: 20
 # ~ true = oculta los números rojos de la derecha en Lunar Client (necesita el plugin Apollo).
 DISABLE-LUNAR-NUMBERS: true
 # ~ Diseño de STYLES que ve quien no ha elegido otro.
 DEFAULT-SCOREBOARD-STYLE: LOBBY
 
+# Placeholders ↓
+#   · Jugador: {player} {ping} {world}
+#   · Servidor: {server} {online} {max} {brand} {mode} {promo}
+#   · Rango: {rank} {rank_prefix} {rank_suffix} {rank_color}
+#   · Economía: {balance} (con el nombre de la moneda) {coins} (solo el número)
+#   · Estadísticas: {kills} {deaths} {playtime} {friends} {first_join} {last_join}
+#   · Hora: <time> <time:HH:mm> <time:dd/MM/yyyy>
+#   · Animación: <animation:ID> (ID de ANIMATIONS, más abajo)
+#  También admite PlaceholderAPI si está instalado (ej. %luckperms_prefix%).
+
 # ────────────────────────────
 # STYLES
 # ────────────────────────────
 # ~ Cada bloque es un diseño con nombre libre (LOBBY, …). Dentro de cada uno:
-#   · MODERN: lo ven los clientes 1.13 o superior · LEGACY: los clientes 1.12.2 o inferior
+#   · LEGACY: lo ven los clientes 1.8 – 1.12.2 · MODERN: los clientes 1.13 o superior
+#   · LEGACY-EN / MODERN-EN: lo mismo para quien tenga el idioma EN en /settings.
+#     Sirve para cualquier idioma de messages/ (LEGACY-PT...). Si no existe, se usa el normal.
 #   · TITLE: título del panel · LINES: líneas, de arriba abajo ("" = línea vacía)
-# ~ Placeholders:
-#   · Jugador: {player} {ping} {world}
-#   · Servidor: {server} {online} {max} {brand} {mode} {promo}
-#   · Rango: {rank} {rank_prefix} {rank_suffix} {rank_color}
-#   · Economía: {balance} (con el nombre de la moneda) {coins} (solo el número); necesitan MODULES.ECONOMY
-#   · Hora: <time> <time:HH:mm> <time:dd/MM/yyyy>
-#   · Animación: <animation:ID> (ID de ANIMATIONS, más abajo)
-#   · Estadísticas: {kills} {deaths} (de este servidor) {playtime} {friends} {first_join} {last_join}
-#     Con la misma MySQL que el proxy son las de toda la network; si no, las de este servidor.
-# ~ También admite PlaceholderAPI si está instalado (ej. %luckperms_prefix%).
 STYLES:
   LOBBY:
+    # 1.8 – 1.12.2 ↓
+    LEGACY:
+      TITLE: "<animation:SERVER_NAME>"
+      LINES:
+        - "&7&m--------------------"
+        - "&fRango&7: {rank_color}{rank}"
+        - "<animation:INFO_LEGACY>"
+        - ""
+        - "&fConectados&7: &c{online}"
+        - "&fAmigos&7: &c{friends}"
+        - "&fPing&7: &c{ping}ms"
+        - ""
+        - "&cplay.royalctw.net"
+        - "&7&m--------------------&r"
+
+    LEGACY-EN:
+      TITLE: "<animation:SERVER_NAME>"
+      LINES:
+        - "&7&m--------------------"
+        - "&fRank&7: {rank_color}{rank}"
+        - "<animation:INFO_LEGACY_EN>"
+        - ""
+        - "&fOnline&7: &c{online}"
+        - "&fFriends&7: &c{friends}"
+        - "&fPing&7: &c{ping}ms"
+        - ""
+        - "&cplay.royalctw.net"
+        - "&7&m--------------------&r"
+
+    # 1.13+ ↓
     MODERN:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
         - "&8&m--------------------"
         - " &#FF4D4DRango: &f<rank>"
-        - "<animation:PLAYER_CURRENCY>"
+        - "<animation:INFO_MODERN>"
         - ""
         - " &#FF4D4DConectados: &f{online}"
         - " &#FF4D4DAmigos: &f{friends}"
@@ -46,15 +77,15 @@ STYLES:
         - "&8&m--------------------&r"
         - " &7play.royalctw.net"
 
-    LEGACY:
+    MODERN-EN:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
         - "&8&m--------------------"
-        - " &#FF4D4DRango: {rank_color}{rank}"
-        - "<animation:PLAYER_CURRENCY>"
+        - " &#FF4D4DRank: &f<rank>"
+        - "<animation:INFO_MODERN_EN>"
         - ""
-        - " &#FF4D4DConectados: &f{online}"
-        - " &#FF4D4DAmigos: &f{friends}"
+        - " &#FF4D4DOnline: &f{online}"
+        - " &#FF4D4DFriends: &f{friends}"
         - " &#FF4D4DPing: &f{ping}ms"
         - "&8&m--------------------&r"
         - " &7play.royalctw.net"
@@ -86,8 +117,27 @@ ANIMATIONS:
       - "&c&lROYAL NETWO&f&lR&c&lK"
       - "&c&lROYAL NETWOR&f&lK"
 
-  PLAYER_CURRENCY:
+  # Línea que alterna monedas y tiempo jugado ↓
+  INFO_LEGACY:
+    INTERVAL: 40
+    FRAMES:
+      - "&fRoyal Coins&7: &6{coins}"
+      - "&fJugado&7: &c{playtime}"
+
+  INFO_LEGACY_EN:
+    INTERVAL: 40
+    FRAMES:
+      - "&fRoyal Coins&7: &6{coins}"
+      - "&fPlayed&7: &c{playtime}"
+
+  INFO_MODERN:
     INTERVAL: 40
     FRAMES:
       - " &#FF4D4DRoyal Coins: &#FFB02E{coins}"
       - " &#FF4D4DJugado: &f{playtime}"
+
+  INFO_MODERN_EN:
+    INTERVAL: 40
+    FRAMES:
+      - " &#FF4D4DRoyal Coins: &#FFB02E{coins}"
+      - " &#FF4D4DPlayed: &f{playtime}"

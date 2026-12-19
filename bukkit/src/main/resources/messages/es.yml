@@ -619,7 +619,8 @@ ACCOUNT-BRAND:
   # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
   # ~ {player} {account} {device} {country} {joins} {join_number}
   # ~ {welcome} = botón de bienvenida (WELCOME.BUTTON). Al pulsarlo, el jugador dice una frase al azar de WELCOME.MESSAGES.
-  STAFF-BRAND: "&a&l+ &f{player} &8┃ {account} &8┃ &f{country} &8┃ &7entrada &f#{joins}"
+  STAFF-BRAND: "&a&l+ &f{player} &8┃ {account} &8┃ &f{country}"
+  UNKNOWN-COUNTRY: "País desconocido"
   ACCOUNT-BEDROCK: "&cBedrock"
   ACCOUNT-PREMIUM: "&aPremium"
   ACCOUNT-CRACKED: "&cNo premium"
@@ -981,7 +982,7 @@ SETTINGS:
     - " &8▸ &#FFB02E/settings &8· &7Abrir menú de ajustes."
     - ""
   TOGGLED-SOUNDS: "&8(&#FF4D4D&l!&8) &7Sonidos → <value>"
-  TOGGLED-LANG: "&8(&#FF4D4D&l!&8) &7Idioma → &f<lang>"
+  TOGGLED-LANG: "&8(&#FF4D4D&l!&8) &7Ahora ves el servidor en &fespañol&7."
   SCOREBOARD-UNAVAILABLE: "&8(&#FF4D4D&l!&8) &7El scoreboard está desactivado en este servidor."
   PASSWORD-UNAVAILABLE: "&8(&#FF4D4D&l!&8) &7nLogin no está disponible."
   PASSWORD-ANVIL-TITLE: "Nueva contraseña"
@@ -1567,6 +1568,61 @@ ESSENTIALS:
       - " &8▸ &#FFB02E/more &8· &7Llenar el montón del objeto que llevas."
       - ""
     SUCCESS: "&8(&a&l✔&8) &7Ahora tienes &f<amount> &7de &f<item>&7."
+  NOTE:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/note <jugador> add <texto> &8· &7Añadir una nota sobre un jugador."
+      - " &8▸ &#FFB02E/note <jugador> list &8· &7Ver sus notas."
+      - " &8▸ &#FFB02E/note <jugador> remove <número> &8· &7Borrar una nota."
+      - ""
+    HEADER:
+      - ""
+      - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lNOTAS</gradient> &8· &f<player> &8(&f<count>&8/&f<max>&8)"
+    ENTRY: " &8▸ &#FFB02E#<number> &f<text> &8· &7<author>, <date>"
+    FOOTER:
+      - ""
+    DATE-FORMAT: "dd/MM/yyyy HH:mm"
+    ADDED: "&8(&a&l✔&8) &7Nota añadida a &f<player> &7(&f<count> &7en total)."
+    REMOVED: "&8(&#FF4D4D&l!&8) &7Nota &f#<number> &7borrada de &f<player> &7(quedan &f<count>&7)."
+    EMPTY: "&8(&#FF4D4D&l!&8) &f<player> &7no tiene notas."
+    INVALID-NUMBER: "&8(&#FF4D4D&l!&8) &7Esa nota no existe. &f<player> &7tiene &f<count> &7notas."
+    TOO-MANY: "&8(&#FF4D4D&l!&8) &7Un jugador no puede tener más de &f<max> &7notas."
+    TOO-LONG: "&8(&#FF4D4D&l!&8) &7La nota es demasiado larga (máximo &f<max> &7caracteres)."
+  CHATCOLOR:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/chatcolor &8· &7Ver los colores que puedes usar."
+      - " &8▸ &#FFB02E/chatcolor <color> &8· &7Elegir el color de tu chat."
+      - " &8▸ &#FFB02E/chatcolor off &8· &7Volver al color normal."
+      - ""
+    LIST:
+      - ""
+      - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lCOLORES DE CHAT</gradient> &8(&f<count>&8)"
+      - " &8▸ &7Disponibles: <colors>"
+      - " &8▸ &7Actual: <current>"
+      - " &8▸ &#FFB02E/chatcolor <color> &8· &7Elegir uno. &#FFB02E/chatcolor off &8· &7Quitarlo."
+      - ""
+    SEPARATOR: "&7, "
+    NONE: "&7Ninguno"
+    SET: "&8(&a&l✔&8) &7Tu chat ahora se escribe en <color>&7."
+    CLEARED: "&8(&#FF4D4D&l!&8) &7Tu chat volvió a su color normal."
+    UNKNOWN: "&8(&#FF4D4D&l!&8) &7No existe el color &f<color>&7. Usa el TAB para verlos."
+    LOCKED: "&8(&#FF4D4D&l!&8) &7No tienes permiso para usar el color <color>&7."
+  AUTOFEED:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/autofeed &8· &7Tu hambre deja de bajar."
+      - ""
+    ENABLED: "&8(&a&l✔&8) &7Autoalimentación activada."
+    DISABLED: "&8(&#FF4D4D&l!&8) &7Autoalimentación desactivada."
+  MASSSAY:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/masssay <mensaje> &8· &7Hacer que todos lo escriban en el chat."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &f<count> &7jugadores dijeron: &f<message>"
+    NOBODY: "&8(&#FF4D4D&l!&8) &7No hay nadie a quien hacer hablar."
+    NO-COMMANDS: "&8(&#FF4D4D&l!&8) &7Solo mensajes de chat. Para comandos usa &f/sudo&7."
   HELP:
     - ""
     - "&c&lAyuda"
@@ -2011,12 +2067,14 @@ DISGUISE:
   USAGE:
     - ""
     - " &8▸ &#FFB02E/disguise &8· &7Abrir el menú de disfraces."
-    - " &8▸ &#FFB02E/disguise <nombre> [skin] &8· &7Disfraz con el nombre que quieras."
+    - " &8▸ &#FFB02E/disguise <nombre> [skin] [rango] &8· &7Disfraz con el nombre que quieras."
     - " &8▸ &#FFB02E/undisguise &8· &7Quitarte el disfraz."
     - ""
   APPLYING: "&8(&#FF4D4D&l!&8) &7Preparando tu disfraz de &f<name>&7…"
   APPLIED: "&8(&a&l✔&8) &7Ahora te ven como &f<name> &7con la skin de &f<skin>&7."
   APPLIED-NO-SKIN: "&8(&a&l✔&8) &7Ahora te ven como &f<name>&7. No pude cargar la skin de &f<skin>&7."
+  APPLIED-RANK: "&8(&#FF4D4D&l!&8) &7Te ven con el rango <rank>&7."
+  INVALID-RANK: "&8(&#FF4D4D&l!&8) &7No puedes disfrazarte con el rango &f<rank>&7."
   LIMITED: "&8(&#FF4D4D&l!&8) &7En esta versión del servidor cambia tu nombre en el chat y el tab (y la skin si es Paper)."
   REMOVED: "&8(&#FF4D4D&l!&8) &7Te quitaste el disfraz."
   NOT-DISGUISED: "&8(&#FF4D4D&l!&8) &7No llevas ningún disfraz."
@@ -2025,10 +2083,27 @@ DISGUISE:
   NAME-ONLINE: "&8(&#FF4D4D&l!&8) &7Ya hay alguien conectado que se llama &f<name>&7."
   LOCKED: "&8(&#FF4D4D&l!&8) &7No tienes ese disfraz. Consíguelo en la tienda."
   CUSTOM-DENIED: "&8(&#FF4D4D&l!&8) &7No puedes elegir un nombre libre. Usa &f/disguise &7para ver los disponibles."
-  CHAT-FORMAT: "&7<player>&8: &f<message>"
   CHECK-NONE: "&8(&#FF4D4D&l!&8) &7Nadie va disfrazado ahora mismo."
   CHECK-HEADER: "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lDISFRACES ACTIVOS</gradient> &8(&f<count>&8)"
-  CHECK-LINE: " &8▸ &f<player> &8→ &7se ve como &f<name> &8· &7skin &f<skin>"
+  CHECK-LINE: " &8▸ &f<player> &8→ &7se ve como &f<name> &8· &7skin &f<skin> &8· &7rango &f<rank>"
+  RANK-MENU:
+    TITLE: "&8Rango del disfraz"
+    ITEM-NAME: "<rank>"
+    ITEM-LORE:
+      - "&#FF4D4D&l» INFORMACIÓN"
+      - " &8▪ &7Así te verán: <rank-prefix>&f<name>"
+      - ""
+      - "&#FFB02E[▸] ¡Clic para usar este rango!"
+    SELF-NAME: "&#FF4D4D&lRANGO DEL DISFRAZ &8[&#FFB02E•&8]"
+    SELF-LORE:
+      - "&#FF4D4D&l» DESCRIPCIÓN"
+      - " &8▪ &fElige el rango con el que"
+      - " &8▪ &fte verán los demás."
+      - ""
+      - "&#FF4D4D&l» INFORMACIÓN"
+      - " &8▪ &7Disfraz: &f<disguise-name>"
+    EMPTY-NAME: "&#FF4D4D&lSIN RANGOS &8[&#FFB02E•&8]"
+    BACK-NAME: "&#FF4D4D&lVOLVER &8[&#FFB02E•&8]"
   MENU:
     TITLE: "&8Disfraces"
     NONE: "&7Ninguno"

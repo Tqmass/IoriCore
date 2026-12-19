@@ -609,7 +609,8 @@ ACCOUNT-BRAND:
   # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
   # ~ {player} {account} {device} {country} {joins} {join_number}
   # ~ {welcome} = botón de bienvenida (WELCOME.BUTTON). Al pulsarlo, el jugador dice una frase al azar de WELCOME.MESSAGES.
-  STAFF-BRAND: "&c[S] &f{player} &7| {account} &7| &f{country} &7| entrada &f#{joins}"
+  STAFF-BRAND: "&c[S] &f{player} &7ha entrado &8({account}&8, &f{country}&8)"
+  UNKNOWN-COUNTRY: "País desconocido"
   ACCOUNT-BEDROCK: "&cBedrock"
   ACCOUNT-PREMIUM: "&aPremium"
   ACCOUNT-CRACKED: "&cNo premium"
@@ -987,7 +988,7 @@ SETTINGS:
   USAGE:
     - "&cUso: &f/settings &7- Abrir menú de ajustes."
   TOGGLED-SOUNDS: "&fSonidos » <value>"
-  TOGGLED-LANG: "&fIdioma » &c<lang>"
+  TOGGLED-LANG: "&fAhora ves el servidor en &cespañol&f."
   SCOREBOARD-UNAVAILABLE: "&cEl scoreboard está desactivado en este servidor."
   PASSWORD-UNAVAILABLE: "&cnLogin no está disponible."
   PASSWORD-ANVIL-TITLE: "Nueva contraseña"
@@ -1470,6 +1471,57 @@ ESSENTIALS:
     USAGE:
       - "&cUso: &f/more &7- Llenar el montón del objeto que llevas."
     SUCCESS: "&aAhora tienes &f<amount> &ade &f<item>&a."
+  NOTE:
+    USAGE:
+      - "&7&m--------------------------------------------"
+      - " &c/note <jugador> add <texto> &7- &fAñadir una nota sobre un jugador."
+      - " &c/note <jugador> list &7- &fVer sus notas."
+      - " &c/note <jugador> remove <número> &7- &fBorrar una nota."
+      - "&7&m--------------------------------------------"
+    HEADER:
+      - ""
+      - "&c&lNOTAS &7- &f<player> &8(&f<count>&8/&f<max>&8)"
+    ENTRY: " &6#<number> &f<text> &7- &7<author>, <date>"
+    FOOTER:
+      - ""
+    DATE-FORMAT: "dd/MM/yyyy HH:mm"
+    ADDED: "&aNota añadida a &f<player> &a(&f<count> &aen total)."
+    REMOVED: "&fNota &c#<number> &fborrada de &c<player> &f(quedan &c<count>&f)."
+    EMPTY: "&c&f<player> &cno tiene notas."
+    INVALID-NUMBER: "&cEsa nota no existe. &f<player> &ctiene &f<count> &cnotas."
+    TOO-MANY: "&cUn jugador no puede tener más de &f<max> &cnotas."
+    TOO-LONG: "&cLa nota es demasiado larga (máximo &f<max> &ccaracteres)."
+  CHATCOLOR:
+    USAGE:
+      - "&7&m--------------------------------------------"
+      - " &c/chatcolor &7- &fVer los colores que puedes usar."
+      - " &c/chatcolor <color> &7- &fElegir el color de tu chat."
+      - " &c/chatcolor off &7- &fVolver al color normal."
+      - "&7&m--------------------------------------------"
+    LIST:
+      - "&7&m--------------------------------------------"
+      - "&c&lCOLORES DE CHAT &8(&f<count>&8)"
+      - " &fDisponibles&7: <colors>"
+      - " &fActual&7: <current>"
+      - " &c/chatcolor <color> &7- &fElegir uno. &6/chatcolor off &8· &fQuitarlo."
+      - "&7&m--------------------------------------------"
+    SEPARATOR: "&7, "
+    NONE: "&7Ninguno"
+    SET: "&aTu chat ahora se escribe en <color>&a."
+    CLEARED: "&fTu chat volvió a su color normal."
+    UNKNOWN: "&cNo existe el color &f<color>&c. Usa el TAB para verlos."
+    LOCKED: "&cNo tienes permiso para usar el color <color>&c."
+  AUTOFEED:
+    USAGE:
+      - "&cUso: &f/autofeed &7- Tu hambre deja de bajar."
+    ENABLED: "&aAutoalimentación activada."
+    DISABLED: "&cAutoalimentación desactivada."
+  MASSSAY:
+    USAGE:
+      - "&cUso: &f/masssay <mensaje> &7- Hacer que todos lo escriban en el chat."
+    SUCCESS: "&a&f<count> &ajugadores dijeron: &f<message>"
+    NOBODY: "&cNo hay nadie a quien hacer hablar."
+    NO-COMMANDS: "&cSolo mensajes de chat. Para comandos usa &f/sudo&c."
   HELP:
     - "&7&m--------------------------------------------"
     - "&c&lAyuda"
@@ -1924,12 +1976,14 @@ DISGUISE:
   USAGE:
     - "&7&m--------------------------------------------"
     - " &c/disguise &7- &fAbrir el menú de disfraces."
-    - " &c/disguise <nombre> [skin] &7- &fDisfraz con el nombre que quieras."
+    - " &c/disguise <nombre> [skin] [rango] &7- &fDisfraz con el nombre que quieras."
     - " &c/undisguise &7- &fQuitarte el disfraz."
     - "&7&m--------------------------------------------"
   APPLYING: "&fPreparando tu disfraz de &c<name>&f…"
   APPLIED: "&fAhora te ven como &c<name> &fcon la skin de &c<skin>&f."
   APPLIED-NO-SKIN: "&aAhora te ven como &f<name>&a. No pude cargar la skin de &f<skin>&a."
+  APPLIED-RANK: "&fTe ven con el rango <rank>&f."
+  INVALID-RANK: "&cNo puedes disfrazarte con el rango &f<rank>&c."
   LIMITED: "&fEn esta versión del servidor cambia tu nombre en el chat y el tab (y la skin si es Paper)."
   REMOVED: "&cTu disfraz ha sido retirado."
   NOT-DISGUISED: "&cNo llevas ningún disfraz."
@@ -1938,10 +1992,28 @@ DISGUISE:
   NAME-ONLINE: "&cYa hay alguien conectado que se llama &f<name>&c."
   LOCKED: "&cNo tienes ese disfraz. Consíguelo en la tienda."
   CUSTOM-DENIED: "&cNo puedes elegir un nombre libre. Usa &f/disguise &cpara ver los disponibles."
-  CHAT-FORMAT: "&7<player>&8: &f<message>"
   CHECK-NONE: "&cNadie va disfrazado ahora mismo."
   CHECK-HEADER: "&c&lDISFRACES ACTIVOS &8(&f<count>&8)"
-  CHECK-LINE: " &f<player> &8» &7se ve como &f<name> &7- &7skin &f<skin>"
+  CHECK-LINE: " &f<player> &8» &7se ve como &f<name> &7- &7skin &f<skin> &7- &7rango &f<rank>"
+  RANK-MENU:
+    TITLE: "&8Rango del disfraz"
+    ITEM-NAME: "<rank>"
+    ITEM-LORE:
+      - "&7&m------------------------"
+      - "&7Así te verán: <rank-prefix>&7<name>"
+      - ""
+      - "&e¡Clic para usar este rango!"
+      - "&7&m------------------------"
+    SELF-NAME: "&c&lRANGO DEL DISFRAZ"
+    SELF-LORE:
+      - "&7&m------------------------"
+      - "&7Elige el rango con el que"
+      - "&7te verán los demás."
+      - ""
+      - "&fDisfraz&7: &c<disguise-name>"
+      - "&7&m------------------------"
+    EMPTY-NAME: "&c&lSIN RANGOS"
+    BACK-NAME: "&c&lVOLVER"
   MENU:
     TITLE: "&8Disfraces"
     NONE: "&7Ninguno"

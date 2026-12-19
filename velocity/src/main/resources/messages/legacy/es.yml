@@ -73,8 +73,8 @@ GENERAL:
 # ALERTS
 # ────────────────────────────
 ALERTS:
-  JOIN: "&c[S] &c<player> &fentró a &c<server>&f."
-  QUIT: "&c[S] &c<player> &fsalió de la network."
+  JOIN: "&8[&cStaff&8] &f<player> &7entró a &c<server>&7."
+  QUIT: "&8[&cStaff&8] &f<player> &7salió de la network."
   SWITCH: ""
   SEND: ""
   MAINTENANCE-ON: "&c[S] &cMantenimiento &cactivado &7(&c<scope>&7) &8por &c<by>&8."
@@ -338,8 +338,8 @@ STAFF:
 # STAFFCHAT
 # ────────────────────────────
 STAFFCHAT:
-  FORMAT: "&c[SC] &7(<server>) <rank> &c<player>&7: &f<message>"
-  FORMAT-PLAIN: "&c[SC] &7(<server>) &c<player>&7: &f<message>"
+  FORMAT: "&c[SC] <rank> &c<player> &7(<server>) &8» &f<message>"
+  FORMAT-PLAIN: "&c[SC] &c<player> &7(<server>) &8» &f<message>"
   FORMAT-DISCORD: "&8[&dSC&8] &5DISCORD &c<player> &8» &f<message>"
   TOGGLE-ON: "&aStaffChat activado. &aEscribe en el chat normal para enviar."
   TOGGLE-OFF: "&fStaffChat desactivado."
@@ -349,8 +349,8 @@ STAFFCHAT:
 # ADMINCHAT
 # ────────────────────────────
 ADMINCHAT:
-  FORMAT: "&4[AC] &7(<server>) <rank> &4<player>&7: &f<message>"
-  FORMAT-PLAIN: "&4[AC] &7(<server>) &4<player>&7: &f<message>"
+  FORMAT: "&c[AC] <rank> &c<player> &7(<server>) &8» &f<message>"
+  FORMAT-PLAIN: "&c[AC] &c<player> &7(<server>) &8» &f<message>"
   TOGGLE-ON: "&aAdminChat activado. &aEscribe en el chat normal para enviar."
   TOGGLE-OFF: "&fAdminChat desactivado."
   USAGE: "&cUso: &f/ac &7» &cToggle. &f/ac <msg> &7» &cEnviar / solicitar."

@@ -119,6 +119,10 @@ COMMANDS:
   LORE: ioricore.essentials.lore
   ENCHANT: ioricore.essentials.enchant
   MORE: ioricore.essentials.more
+  NOTE: ioricore.staff.note
+  CHATCOLOR: ioricore.chatcolor
+  AUTOFEED: ioricore.essentials.autofeed
+  MASSSAY: ioricore.essentials.masssay
 
   # ── DISGUISE ──────────────────────────
   DISGUISE: ioricore.disguise
@@ -143,8 +147,10 @@ ACCOUNT-BRAND:
 # COMMAND-FILTER
 # ────────────────────────────
 COMMAND-FILTER:
-  # ~ Usar y ver los comandos bloqueados en settings.yml
+  # ~ Usar y ver los comandos bloqueados en command-filter.yml
   BYPASS: ioricore.commandfilter.bypass
+  # ~ Ver con TAB los comandos de un grupo de command-filter.yml: <este permiso>.<grupo>
+  TAB-GROUP: ioricore.commandfilter.tab
 
 # ────────────────────────────
 # STAFFCHAT

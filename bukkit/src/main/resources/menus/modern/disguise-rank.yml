@@ -1,0 +1,92 @@
+# *************************************
+# *     IoriCore | Disguise Rank      *
+# *************************************
+# ~ Rango con el que te ven al disfrazarte. Se abre al elegir un disfraz. Reglas en disguise.yml (RANKS).
+# ~ Carpeta modern: la ven los clientes 1.13 o superior. El equivalente para 1.8–1.12 está en legacy.
+# ~ Aplica cambios con /ioricore reload.
+#
+# ~ Campos que usa este archivo:
+#   · ID / TYPE: internos, no los cambies
+#   · TITLE-KEY: título; es la ruta del texto en messages/
+#   · ROWS: filas, de 1 a 6
+#   · SOUND: nombres de sounds.yml (CLICK al pulsar)
+#   · BORDER: true = rodea el menú con el ítem FILLER
+#   · ACCENT-FILLER: ítem decorativo que se pone en sus SLOTS
+#   · DYNAMIC: lista que se rellena sola. SOURCE es interno; SLOTS son los huecos y TEMPLATE el aspecto de cada entrada
+#   · SLOT / SLOTS: huecos contados desde 0, de izquierda a derecha y de arriba abajo. "10-16" = del 10 al 16
+#   · MATERIAL: ítem de Minecraft
+#   · DATA: variante o color del ítem en servidores 1.8–1.12
+#   · GLOW: true = brillo de encantado
+#   · SKULL.OWNER: jugador cuya cara muestra la cabeza · SKULL.SELF: la cara de quien abre el menú
+#   · NAME / LORE: nombre y descripción del ítem, con colores &
+#   · NAME-KEY / LORE-KEY: igual, pero el texto está en messages/ en esa ruta
+#   · ACTIONS: qué pasa al pulsar, según el clic (ANY cualquier clic)
+#   · Acciones usadas: [internal] función del plugin, no la renombres · [back] vuelve al anterior · [close] cierra
+#   · Otras disponibles: [player] <comando> · [console] <comando> · [message] <texto> · [sound] <nombre>
+# ~ Placeholders: {id} {rank} {rank-prefix} {name} {disguise-name} {disguise-skin}
+
+ID: disguise-rank
+TITLE-KEY: DISGUISE.RANK-MENU.TITLE
+ROWS: 5
+TYPE: CHEST
+BORDER: true
+
+SOUND:
+  CLICK: UI-CLICK
+
+FILLER:
+  MATERIAL: BLACK_STAINED_GLASS_PANE
+  DATA: 0
+  NAME: " "
+  GLOW: false
+
+ACCENT-FILLER:
+  MATERIAL: BLACK_STAINED_GLASS_PANE
+  DATA: 0
+  NAME: " "
+  GLOW: false
+  SLOTS: [0, 8, 36, 44]
+
+DYNAMIC:
+  SOURCE: disguise.ranks
+  SLOTS: ["10-16", "19-25"]
+  TEMPLATE:
+    MATERIAL: NAME_TAG
+    MATERIAL-FALLBACK: NAME_TAG
+    NAME-KEY: DISGUISE.RANK-MENU.ITEM-NAME
+    LORE-KEY: DISGUISE.RANK-MENU.ITEM-LORE
+    ACTIONS:
+      ANY: ["[internal] disguise.rank {id}"]
+  EMPTY:
+    SLOT: 22
+    MATERIAL: BARRIER
+    MATERIAL-FALLBACK: BARRIER
+    NAME-KEY: DISGUISE.RANK-MENU.EMPTY-NAME
+
+PAGINATION:
+  PREV: 39
+  NEXT: 41
+
+ITEMS:
+  PREV:
+    MATERIAL: ARROW
+    NAME-KEY: GENERAL.MENU-PREV
+  NEXT:
+    MATERIAL: ARROW
+    NAME-KEY: GENERAL.MENU-NEXT
+  SELF:
+    SLOT: 4
+    MATERIAL: PLAYER_HEAD
+    MATERIAL-FALLBACK: SKULL_ITEM
+    DATA: 3
+    SKULL:
+      SELF: true
+    NAME-KEY: DISGUISE.RANK-MENU.SELF-NAME
+    LORE-KEY: DISGUISE.RANK-MENU.SELF-LORE
+  BACK:
+    SLOT: 44
+    MATERIAL: RED_BED
+    MATERIAL-FALLBACK: BED
+    NAME-KEY: DISGUISE.RANK-MENU.BACK-NAME
+    ACTIONS:
+      ANY: ["[back]"]

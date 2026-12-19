@@ -208,8 +208,8 @@ public final class ScoreboardService {
         boolean wide =
             protocol >= MODERN_TEAM_PROTOCOL && ProtocolProbe.serverFallbackProtocol() >= MODERN_TEAM_PROTOCOL;
         int partLimit = wide ? 64 : 16;
-        String section = DisplayYaml.sectionKey(legacy);
         String style = styleOf(player);
+        String section = DisplayYaml.sectionKey(layout, style, legacy, plugin.language().languageOf(player));
 
         Map<String, String> placeholders = placeholders(player);
         String title = DisplayYaml.resolveTitle(layout, section, style, animationTicks, placeholders, protocol, plugin);
