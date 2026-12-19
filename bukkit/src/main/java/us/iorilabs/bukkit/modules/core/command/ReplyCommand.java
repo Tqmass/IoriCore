@@ -10,7 +10,9 @@ import us.iorilabs.bukkit.commands.BukkitCommandSource;
 import us.iorilabs.bukkit.modules.chatfilter.ChatFilterModule;
 import us.iorilabs.bukkit.modules.chatformat.ChatText;
 import us.iorilabs.bukkit.modules.core.EssentialsState;
+import us.iorilabs.bukkit.modules.core.chat.SocialSpyService;
 import us.iorilabs.bukkit.modules.core.ignore.IgnoreService;
+import us.iorilabs.bukkit.modules.disguise.Disguises;
 import us.iorilabs.bukkit.punishment.PunishmentsModule;
 import us.iorilabs.proxy.commands.CommandSource;
 
@@ -18,11 +20,13 @@ public final class ReplyCommand extends EssentialsCommand {
 
     private final EssentialsState state;
     private final IgnoreService ignore;
+    private final SocialSpyService spy;
 
-    public ReplyCommand(IoriCorePlugin plugin, EssentialsState state, IgnoreService ignore) {
+    public ReplyCommand(IoriCorePlugin plugin, EssentialsState state, IgnoreService ignore, SocialSpyService spy) {
         super(plugin, "reply", Collections.singletonList("r"), "ioricore.essentials.reply");
         this.state = state;
         this.ignore = ignore;
+        this.spy = spy;
     }
 
     @Override
@@ -64,8 +68,11 @@ public final class ReplyCommand extends EssentialsCommand {
 
         String text = ChatText.sanitize(player, message);
         state.setReply(player.getUniqueId(), target.getUniqueId());
-        player.sendMessage(render(player, "ESSENTIALS.MSG.TO", target.getName(), text));
-        new BukkitCommandSource(target).sendMessage(render(target, "ESSENTIALS.MSG.FROM", player.getName(), text));
+        player.sendMessage(render(player, "ESSENTIALS.MSG.TO", Disguises.name(target), text));
+        new BukkitCommandSource(target).sendMessage(
+            render(target, "ESSENTIALS.MSG.FROM", Disguises.name(player), text)
+        );
+        spy.relay(player, target, text);
     }
 
     private String render(Player receiver, String key, String player, String text) {

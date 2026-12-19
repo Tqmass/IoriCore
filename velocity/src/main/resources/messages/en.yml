@@ -6,7 +6,9 @@
 # ~ 1.8 – 1.12.2 clients read messages/legacy/en.yml, a separate full file.
 PREFIX: "&8(&#FF4D4D&l!&8) &7"
 
-# — GENERAL —————————————————————
+# ────────────────────────────
+# GENERAL
+# ────────────────────────────
 GENERAL:
   NO-PERMISSION: "&8(&#FF4D4D&l!&8) &7You do not have permission."
   PLAYER-ONLY: "&8(&#FF4D4D&l!&8) &7Only players can use this command."
@@ -65,7 +67,9 @@ GENERAL:
         - " &8▸ &#FFB02E/donation &8· &7Announce a purchase."
         - " &8▸ &#FFB02E/analytics &8· &7Statistics."
 
-# — ALERTS ——————————————————————
+# ────────────────────────────
+# ALERTS
+# ────────────────────────────
 ALERTS:
   JOIN: "&8[&cStaff&8] &f<player> &7joined &c<server>&7."
   QUIT: "&8[&cStaff&8] &f<player> &7left the network."
@@ -79,7 +83,9 @@ ALERTS:
   SERVER-UP: "&a[ADMIN] &7Server online again&8: &f<server>"
   COMMAND-BLOCKED: "&c[S] &c<player> &7tried &c<command>&7."
 
-# — TRANSFER ————————————————————
+# ────────────────────────────
+# TRANSFER
+# ────────────────────────────
 TRANSFER:
   SEND-USAGE:
     - ""
@@ -112,7 +118,9 @@ TRANSFER:
   SERVERS-STATUS-OFFLINE: "&cOffline"
   SERVERS-FOOTER: ""
 
-# — LOBBY ———————————————————————
+# ────────────────────────────
+# LOBBY
+# ────────────────────────────
 LOBBY:
   ALREADY: "&8(&#FF4D4D&l!&8) &7You are already in the lobby."
   SENDING: "&8(&#FF4D4D&l!&8) &7Sending you to the lobby..."
@@ -125,7 +133,9 @@ LOBBY:
   TITLE-LOBBY: "&c&lRoyalCTW"
   SUBTITLE-LOBBY: "&aWelcome!"
 
-# — MAINTENANCE —————————————————
+# ────────────────────────────
+# MAINTENANCE
+# ────────────────────────────
 MAINTENANCE:
   NONE: "&8(&a&l✔&8) &7No active maintenances."
   STATUS-ENTRY: " &8▸ &f<scope> &8- &7<until>"
@@ -176,7 +186,9 @@ MAINTENANCE:
   SERVER-CLOSED: "&8(&#FF4D4D&l!&8) &7<server> &cis under maintenance. &7Try again later."
   WHERE: " on &f<scope>"
 
-# — BLACKLIST ———————————————————
+# ────────────────────────────
+# BLACKLIST
+# ────────────────────────────
 BLACKLIST:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/blacklist <player> [-s] [reason]"
   UN-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/unblacklist <player> [-s] [reason]"
@@ -188,7 +200,9 @@ BLACKLIST:
     - "&7You are blacklisted from the network."
     - ""
 
-# — PUNISHMENTS —————————————————
+# ────────────────────────────
+# PUNISHMENTS
+# ────────────────────────────
 PUNISHMENTS:
   BAN:
     UNAVAILABLE: "&cWe can't check your account right now.\n&7Please try again in a few minutes."
@@ -203,7 +217,9 @@ PUNISHMENTS:
   # ~ Kick screen for punishments issued from Discord.
   DISCORD-KICK: "&c&lYou have been punished &7(<type>)\n\n&7Reason: &f<reason>\n&7Duration: &f<expires>"
 
-# — MOTD ————————————————————————
+# ────────────────────────────
+# MOTD
+# ────────────────────────────
 MOTD:
   DEFAULT:
     - |-
@@ -218,7 +234,9 @@ MOTD:
       &b&lIORIPROXY &7NETWORK
       &7Welcome
 
-# — STAFF-AUTH ——————————————————
+# ────────────────────────────
+# STAFF-AUTH
+# ────────────────────────────
 STAFF-AUTH:
   USAGE:
     - ""
@@ -271,7 +289,9 @@ STAFF-AUTH:
     - " &8▸ &7Use &f/staffauth login <password>"
     - ""
 
-# — STAFFREG ————————————————————
+# ────────────────────────────
+# STAFFREG
+# ────────────────────────────
 STAFFREG:
   USAGE:
     - ""
@@ -300,7 +320,9 @@ STAFFREG:
   STEP-UP-REQUIRED: "&8(&#FF4D4D&l!&8) &7Confirm it's you and run the command again."
   CONSOLE-ONLY: "&8(&#FF4D4D&l!&8) &7You don't have a staff account. Create the first one from the proxy console."
 
-# — STAFF ———————————————————————
+# ────────────────────────────
+# STAFF
+# ────────────────────────────
 STAFF:
   LIST-EMPTY: "&8(&#FF4D4D&l!&8) &7No staff online."
   LIST-HEADER:
@@ -310,7 +332,9 @@ STAFF:
   LIST-ENTRY-RANK: " &8▸ &f<rank>&r &c<player> &7@ &f<server>"
   LIST-FOOTER: ""
 
-# — STAFFCHAT ———————————————————
+# ────────────────────────────
+# STAFFCHAT
+# ────────────────────────────
 STAFFCHAT:
   FORMAT: "&8[&c&lSC&8] &f<player> &8» &7<message>"
   FORMAT-DISCORD: "&8[&dSC&8] &5DISCORD &c<player> &8» &f<message>"
@@ -319,7 +343,9 @@ STAFFCHAT:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/staffchat <message> &7» &cStaff channel. &8(/sc)"
   FORMAT-PLAIN: "&c[SC] &c<player> &7(<server>) &8» &f<message>"
 
-# — ADMINCHAT ———————————————————
+# ────────────────────────────
+# ADMINCHAT
+# ────────────────────────────
 ADMINCHAT:
   FORMAT: "&8[&c&lAC&8] &f<player> &8» &7<message>"
   TOGGLE-ON: "&8(&a&l✔&8) &7AdminChat enabled."
@@ -329,7 +355,9 @@ ADMINCHAT:
   REQUEST-ALERT: "&c[AC] &cRequest &8• &f<player> &7(<server>) &8» &f<message>"
   REQUEST-SENT: "&8(&a&l✔&8) &7Your request was sent to staff."
 
-# — STREAM ——————————————————————
+# ────────────────────────────
+# STREAM
+# ────────────────────────────
 STREAM:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/stream <url> &7» &cAnnounce a livestream. &8(/video)"
   INVALID-URL: "&8(&#FF4D4D&l!&8) &7URL not allowed. Only &fYouTube&7, &fTwitch &7or &fKick&7."
@@ -356,7 +384,9 @@ STREAM:
     - ""
   CLICK-HOVER: "&7Click to open"
 
-# — ANNOUNCEMENTS ———————————————
+# ────────────────────────────
+# ANNOUNCEMENTS
+# ────────────────────────────
 # ~ Per mode (lobby-1 → LOBBY). Missing mode falls back to DEFAULT.
 # ~ Legacy 1.8–1.12: messages/legacy/{lang}.yml (same structure).
 ANNOUNCEMENTS:
@@ -393,7 +423,10 @@ ANNOUNCEMENTS:
        &8▸ &fPlay as a team and steal the enemy wool.
        &8▸ &7Seen a cheater? Use &c/report&7.
        &8▸ <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click>
-# — REPORT ——————————————————————
+
+# ────────────────────────────
+# REPORT
+# ────────────────────────────
 REPORT:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/report <player> <reason...> &7» &cReport a player."
   COOLDOWN: "&8(&#FF4D4D&l!&8) &7Wait &f<seconds>s &7before reporting again."
@@ -427,7 +460,9 @@ REPORT:
   TITLE-MUTED: "&8(&#FF4D4D&l!&8) &7Report titles &cdisabled&7."
   TITLE-UNMUTED: "&8(&#FF4D4D&l!&8) &7Report titles &aenabled&7."
 
-# — HELPOP ——————————————————————
+# ────────────────────────────
+# HELPOP
+# ────────────────────────────
 HELPOP:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/request <message> &7» &cAsk for help. &8(/helpop)"
   SENT: "&8(&a&l✔&8) &7Request &f#<id> &7sent to staff."
@@ -446,7 +481,9 @@ HELPOP:
   MOVE-BUTTON: "&c[MOVE]"
   MOVE-HOVER: "&7Go to player"
 
-# — PLAYTIME ————————————————————
+# ────────────────────────────
+# PLAYTIME
+# ────────────────────────────
 PLAYTIME:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/playtime [player]"
   RESULT-HEADER:
@@ -460,7 +497,9 @@ PLAYTIME:
   RESULT-FOOTER:
     - ""
 
-# — ANALYTICS ———————————————————
+# ────────────────────────────
+# ANALYTICS
+# ────────────────────────────
 ANALYTICS:
   SUMMARY:
     - ""
@@ -482,13 +521,17 @@ ANALYTICS:
   VERSIONS-BREAKDOWN: "&cSummary by brand"
   VERSIONS-BUCKET: " &8▸ &f<brand>&7: &f<count>"
 
-# — PING ————————————————————————
+# ────────────────────────────
+# PING
+# ────────────────────────────
 PING:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/ping [player]"
   RESULT: "&8(&#FF4D4D&l!&8) &7 * &c<player>&7: &f<ping>ms &8(<proxy>)"
   REMOTE: "&8(&#FF4D4D&l!&8) &7 * &c<player> &7en &f<proxy> &8@ &f<server>"
 
-# — FRIENDS —————————————————————
+# ────────────────────────────
+# FRIENDS
+# ────────────────────────────
 FRIENDS:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/friend help"
   HELP:
@@ -564,7 +607,9 @@ FRIENDS:
   USAGE-REQUEST-CANCEL: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/friend request cancel <player>"
   REQUEST-CANCELLED: "&8(&#FF4D4D&l!&8) &7You cancelled your request to &f<player>&7."
 
-# — DONATIONS ———————————————————
+# ────────────────────────────
+# DONATIONS
+# ────────────────────────────
 DONATIONS:
   GGWAVE-STARTED: "&8(&a&l✔&8) &7GG wave started."
   USAGE:
@@ -598,7 +643,9 @@ DONATIONS:
     - "&7Type &aGG &7in chat to celebrate."
     - ""
 
-# — ALTS ————————————————————————
+# ────────────────────────────
+# ALTS
+# ────────────────────────────
 ALTS:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/alts <player> &7» &cView linked accounts by IP."
   HEADER:
@@ -612,13 +659,17 @@ ALTS:
   FOOTER:
     - ""
 
-# — ACCOUNT-TRANSFER ————————————
+# ────────────────────────────
+# ACCOUNT-TRANSFER
+# ────────────────────────────
 ACCOUNT-TRANSFER:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/transfer <from> <to> &7» &cMigrate friends, playtime, whitelist and IPs."
   SELF: "&8(&#FF4D4D&l!&8) &7You cannot transfer an account to itself."
   SUCCESS: "&8(&a&l✔&8) &7Transferred &f<from> &7→ &f<to>&7."
 
-# — ANNOUNCE ————————————————————
+# ────────────────────────────
+# ANNOUNCE
+# ────────────────────────────
 ANNOUNCE:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/announce [server|all] <title> | <subtitle>"
   SENT: "&8(&a&l✔&8) &7Announcement sent to &f<target> &7(&f<count> &7players)."
@@ -632,7 +683,9 @@ ANNOUNCE:
     - "&6&lANNOUNCEMENT &8» &f<message>"
     - ""
 
-# — ALERT ———————————————————————
+# ────────────────────────────
+# ALERT
+# ────────────────────────────
 ALERT:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/alert <message>"
   SENT: "&8(&a&l✔&8) &7Alert sent to &f<count> &7players."
@@ -647,7 +700,9 @@ ALERT:
     - "&f<message>"
     - ""
 
-# — GLIST ———————————————————————
+# ────────────────────────────
+# GLIST
+# ────────────────────────────
 GLIST:
   HEADER:
     - ""
@@ -656,7 +711,9 @@ GLIST:
   FOOTER:
     - ""
 
-# — SEEN ————————————————————————
+# ────────────────────────────
+# SEEN
+# ────────────────────────────
 SEEN:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/seen <player> &7» &cPlayer info. &8(/inspect /info)"
   HEADER:
@@ -686,7 +743,9 @@ SEEN:
   ACCOUNT-CRACKED: "Non-premium"
   ACCOUNT-BEDROCK: "Bedrock"
 
-# — PROFILE —————————————————————
+# ────────────────────────────
+# PROFILE
+# ────────────────────────────
 PROFILE:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSAGE &8▸ &f/profile [player] &7» &cView network profile."
   LINES:
@@ -708,7 +767,9 @@ PROFILE:
   NOW: "&aNow"
   RANK-NONE: "&7Default"
 
-# — SYNC ————————————————————————
+# ────────────────────────────
+# SYNC
+# ────────────────────────────
 SYNC:
   CODE:
     - "&8(&#FF4D4D&l!&8) &7Your Discord link code: &c&l<code>"

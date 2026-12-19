@@ -22,6 +22,7 @@ import us.iorilabs.api.modules.ModuleId;
 import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.language.CoreLanguage;
 import us.iorilabs.bukkit.modules.CoreModule;
+import us.iorilabs.bukkit.modules.disguise.Disguises;
 import us.iorilabs.bukkit.modules.gender.GenderModule;
 import us.iorilabs.bukkit.modules.gender.GenderService;
 import us.iorilabs.bukkit.modules.tags.Tag;
@@ -56,6 +57,10 @@ public final class ChatFormatService {
         if (sender == null || message == null || recipients == null || recipients.isEmpty()) return;
 
         String playerText = ChatText.sanitize(sender, message);
+        if (Disguises.active(sender.getUniqueId())) {
+            broadcastDisguised(sender, playerText, recipients);
+            return;
+        }
         for (Player receiver : recipients) {
             if (receiver == null) continue;
             int protocol = protocolOf(receiver);
@@ -69,6 +74,21 @@ public final class ChatFormatService {
         }
 
         Bukkit.getConsoleSender().sendMessage(format(sender, playerText, Integer.MAX_VALUE));
+    }
+
+    // ~ Disfrazado: sale con el nombre falso y sin rango ni tag. En consola queda quién es de verdad.
+    private void broadcastDisguised(Player sender, String playerText, Set<Player> recipients) {
+        String shown = Disguises.name(sender);
+        for (Player receiver : recipients) {
+            if (receiver == null) continue;
+            String line = language.rawFor(
+                receiver,
+                "DISGUISE.CHAT-FORMAT",
+                Map.of("player", shown, "message", ChatText.SLOT)
+            );
+            receiver.sendMessage(ChatText.inject(line, playerText));
+        }
+        Bukkit.getConsoleSender().sendMessage("[disguise " + sender.getName() + "] " + shown + ": " + playerText);
     }
 
     public String format(Player sender, String playerText, int protocol) {

@@ -78,6 +78,7 @@ Orden recomendado: 1 → 2 → 3 → 4. Si falla la base (1), lo demás también
 | Sanciones | `/ban` `/tempban` `/banip` `/tempbanip` `/mute` `/tempmute` `/warn` `/kick` y `/unban` `/unmute` `/unwarn` | M para compartirlas | ✅ | `/mute B 1m prueba` y que B hable; `/unmute B`. `/tempbanip B 5m prueba` y entra con otra cuenta desde la misma IP |
 | Menú e historial | `/punish B` y `/history B` | – | ✅ | Sanciona, retira y mira `/history B`: sale quién la quitó |
 | Rangos | `/ranks`, `/rank create`, `/grant B vip 1d` (subir), `/demote B` (bajar un escalón), `/ungrant` | M para `/grant` | ✅ dar, bajar y chat · 🟡 editar por menú | Da un rango y mira chat, tab y nametag |
+| Mensajes en dos estilos | `messages/<idioma>.yml` (1.13+, degradados) y `messages/legacy/<idioma>.yml` (1.8–1.12.2, estilo clásico: errores en rojo, avisos en blanco con el dato en rojo, líneas `-----`). Cada uno se edita por separado | – | ✅ 1.8 y 1.21 | Usa `/list` o `/pay` con un cliente 1.8 y otro 1.21 |
 | Formato de chat | Rango, tag, género, hover y MiniMessage | – | ✅ 1.8, 1.12 y 1.21 · 🟡 hover | Habla con un cliente 1.8 y otro 1.21 |
 | Scoreboard, tab y nametag | Diseño para 1.8–1.12 y otro para 1.13+ | – | ✅ 1.8 · 🟡 verlo en pantalla en 1.21 | Entra con las dos versiones. `/sb` lo quita y lo pone |
 | Barra de acción | Mensajes que rotan | – | ✅ | Espera 8 segundos |
@@ -97,6 +98,12 @@ Orden recomendado: 1 → 2 → 3 → 4. Si falla la base (1), lo demás también
 | Economía | `/balance` `/pay` `/eco`, con Vault o propia | – | ✅ propia, compartida entre servidores · 🟡 Vault | `/eco give B 100`, `/pay` |
 | Tags y tienda | `/tag` y `/coinshop` | Economía | ✅ | Compra un tag y mira el chat |
 | Juegos de chat | Trivia, reacción, letras, cálculo y álgebra, centrados y con degradado. Premio y tiempo del ganador | Economía para dar dinero | ✅ | `/chatgames start math` y responde. Preguntas en `chat-games.yml`, textos en `messages/` |
+| Control del chat | `/clearchat` limpia el chat, `/mutechat` lo cierra o lo abre y `/slowchat <segundos|off>` pone modo lento. El staff con `ioricore.chat.bypass` no se ve afectado | – | ✅ 1.8 | `/mutechat` y que B hable; `/slowchat 5` y que B escriba dos veces seguidas |
+| Social spy | `/socialspy`: ver los `/msg` de los demás | – | ✅ | Actívalo y que B y C se escriban por `/msg` |
+| Sudo y lista | `/sudo B <comando>` o `/sudo B c:<mensaje>`; `/list` muestra los conectados | – | ✅ | `/sudo B c:hola` y `/list` |
+| Editar objetos | `/rename`, `/lore add|set|remove|clear`, `/enchant <encantamiento> <nivel>` y `/more` sobre el objeto de la mano | – | 🟡 probado solo el aviso de mano vacía | Coge una espada: `/rename &cEspada`, `/lore add &7Hola`, `/enchant DAMAGE_ALL 5` |
+| Enlaces | Un comando por cada entrada de `LINKS` en `settings.yml` (`/discord`, `/store`, `/website`). Al pulsar el texto se abre el enlace | – | ✅ 1.8 | `/discord` y pulsa la línea |
+| Disguise | `/disguise` abre el menú de disfraces de `disguise.yml` (nombre + skin de una cuenta premium, con permiso por disfraz). `/disguise <nombre> [skin]` con `ioricore.disguise.custom`, `/undisguise` y `/checkdisguise`. En el chat sale con el nombre falso y sin rango. Se pierde al salir | Internet para pedir la skin a Mojang | ✅ servidor 1.8: nombre, tab, chat y skin · 🟡 servidor 1.21: solo chat y tab comprobados · 🟡 verlo en un cliente real | `/disguise`, elige uno y que B te mire, te hable por `/msg` y pulse Tab. `/checkdisguise` desde la consola |
 | PlaceholderAPI | `%ioricore_balance%`, `%ioricore_rank%`, `%ioricore_playtime%`… | PlaceholderAPI | 🟡 | `/papi parse me %ioricore_rank%` |
 | API para plugins | `IoriCoreProvider.get()` | – | 🟡 | Desde otro plugin tuyo |
 

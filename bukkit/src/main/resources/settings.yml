@@ -60,10 +60,12 @@ MODULES:
   # ~ Extras
   #   · COINSHOP: tienda /coinshop, vende los tags con PRICE (necesita ECONOMY y TAGS)
   #   · DISCORD → discord.yml
+  #   · DISGUISE → disguise.yml: /disguise, otro nombre y otra skin
   ECONOMY: true
   COINSHOP: true
   TAGS: true
   GENDER: true
+  DISGUISE: true
   CHAT-GAMES: true
   DISCORD: true
 
@@ -331,6 +333,23 @@ MENUS:
         LOCKED: MENU-LOCKED
         SUCCESS: MENU-SUCCESS
         ERROR: MENU-ERROR
+
+# ────────────────────────────
+# LINKS
+# ────────────────────────────
+# ~ Comandos de enlaces. Cada clave crea un comando con ese nombre (DISCORD → /discord).
+# ~ Puedes añadir los que quieras. El texto está en messages/ (LINKS.<CLAVE>, o LINKS.DEFAULT si no existe).
+# ~ Quitar o renombrar un comando necesita reiniciar. Funcionan con MODULES.CORE activo.
+LINKS:
+  DISCORD:
+    ALIASES: [dc]
+    URL: "https://discord.gg/royalctw"
+  STORE:
+    ALIASES: [tienda, shop]
+    URL: "https://store.royalctw.net"
+  WEBSITE:
+    ALIASES: [web]
+    URL: "https://royalctw.net"
 
 # ────────────────────────────
 # GGWAVE-CHAT

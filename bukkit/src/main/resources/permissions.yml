@@ -108,6 +108,23 @@ COMMANDS:
   HELP: ioricore.help
   SKULL: ioricore.essentials.skull
 
+  # ── CHAT Y OBJETOS ──────────────────────────
+  SOCIALSPY: ioricore.essentials.socialspy
+  CLEARCHAT: ioricore.chat.clear
+  MUTECHAT: ioricore.chat.mute
+  SLOWCHAT: ioricore.chat.slow
+  SUDO: ioricore.essentials.sudo
+  LIST: ioricore.essentials.list
+  RENAME: ioricore.essentials.rename
+  LORE: ioricore.essentials.lore
+  ENCHANT: ioricore.essentials.enchant
+  MORE: ioricore.essentials.more
+
+  # ── DISGUISE ──────────────────────────
+  DISGUISE: ioricore.disguise
+  UNDISGUISE: ioricore.disguise
+  CHECKDISGUISE: ioricore.disguise.check
+
   # ── DISCORD ──────────────────────────
   SYNC: ioricore.discord.sync
   UNSYNC: ioricore.discord.unsync

@@ -270,6 +270,45 @@ commands:
   hat:
     description: Wear held item as helmet.
     permission: ioricore.essentials.hat
+  socialspy:
+    description: See private messages of other players.
+    permission: ioricore.essentials.socialspy
+  clearchat:
+    description: Clear the chat for everyone.
+    permission: ioricore.chat.clear
+  mutechat:
+    description: Close or open the public chat.
+    permission: ioricore.chat.mute
+  slowchat:
+    description: Set the chat slow mode.
+    permission: ioricore.chat.slow
+  sudo:
+    description: Make a player run a command or chat.
+    permission: ioricore.essentials.sudo
+  list:
+    description: List online players.
+    permission: ioricore.essentials.list
+  rename:
+    description: Rename the held item.
+    permission: ioricore.essentials.rename
+  lore:
+    description: Edit the lore of the held item.
+    permission: ioricore.essentials.lore
+  enchant:
+    description: Enchant the held item.
+    permission: ioricore.essentials.enchant
+  more:
+    description: Fill the stack of the held item.
+    permission: ioricore.essentials.more
+  disguise:
+    description: Disguise with another name and skin.
+    permission: ioricore.disguise
+  undisguise:
+    description: Remove your disguise.
+    permission: ioricore.disguise
+  checkdisguise:
+    description: See who is disguised.
+    permission: ioricore.disguise.check
   near:
     description: List nearby players.
     permission: ioricore.essentials.near
@@ -880,6 +919,57 @@ permissions:
   ioricore.essentials.hat:
     description: Use /hat.
     default: true
+  ioricore.essentials.socialspy:
+    description: Use /socialspy.
+    default: op
+  ioricore.chat.clear:
+    description: Use /clearchat.
+    default: op
+  ioricore.chat.mute:
+    description: Use /mutechat.
+    default: op
+  ioricore.chat.slow:
+    description: Use /slowchat.
+    default: op
+  ioricore.essentials.sudo:
+    description: Use /sudo.
+    default: op
+  ioricore.essentials.list:
+    description: Use /list.
+    default: true
+  ioricore.essentials.rename:
+    description: Use /rename.
+    default: op
+  ioricore.essentials.lore:
+    description: Use /lore.
+    default: op
+  ioricore.essentials.enchant:
+    description: Use /enchant.
+    default: op
+  ioricore.essentials.more:
+    description: Use /more.
+    default: op
+  ioricore.disguise:
+    description: Use /disguise.
+    default: op
+  ioricore.disguise.check:
+    description: Use /checkdisguise.
+    default: op
+  ioricore.chat.bypass:
+    description: Talk while the chat is closed or slowed.
+    default: op
+  ioricore.essentials.sudo.exempt:
+    description: Cannot be targeted by /sudo.
+    default: op
+  ioricore.disguise.custom:
+    description: Pick any disguise name.
+    default: op
+  ioricore.disguise.see:
+    description: Use the real name of disguised players.
+    default: op
+  ioricore.disguise.vip:
+    description: Unlock the VIP disguises of disguise.yml.
+    default: op
   ioricore.essentials.near:
     description: Use /near.
     default: true

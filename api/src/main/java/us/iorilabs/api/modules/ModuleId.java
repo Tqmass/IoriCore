@@ -34,7 +34,8 @@ public enum ModuleId {
     TAB,
     COINSHOP,
     DISCORD,
-    NAMETAG;
+    NAMETAG,
+    DISGUISE;
 
     public ModuleId canonical() {
         return this == ESSENTIALS ? CORE : this;
