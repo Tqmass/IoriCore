@@ -25,7 +25,7 @@ public final class BukkitLogger {
         logger.info(ansi("&b  |___|\\___/|_|  |_|\\____\\___/|_|  \\___|"));
         logger.info(ansi("&f  IoriCore &8- &7Bukkit Core"));
         logger.info(ansi("&7  v&f" + version + " &8| &7Platform: &f" + platformName));
-        logger.info(ansi("&7  Made for &cRoyalCTW"));
+        logger.info(ansi("&7  Made for &cRoyal Network"));
         logger.info(ansi("&b════════════════════════════════════════"));
         logger.info("");
     }

@@ -134,9 +134,9 @@ COMMANDS:
     ALIASES: [ss, halt, congelar]
 
   # — /staffreg ————————————————————————
-  # ~ Opcional. El registro normal de staff se hace con /staff register | login | oauth.
+  # ~ Desde la consola pasa el comando al proxy (create, reset, lock, unlock, remove, info). Necesita Redis.
   STAFFREG:
-    ENABLED: false
+    ENABLED: true
     ALIASES: []
 
   # — /punish ——————————————————————————

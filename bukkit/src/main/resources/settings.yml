@@ -1,7 +1,7 @@
 # *************************************
 # *             IoriCore              *
-# *         play.royalctw.net         *
-# *        store.royalctw.net         *
+# *         play.royalnetwork.net         *
+# *        store.royalnetwork.net         *
 # *************************************
 # ~ Ajustes generales de este servidor. Aplica cambios con /ioricore reload.
 # ~ Conexión SQL → database.yml · Redis → redis.yml · Comandos → commands.yml · Permisos → permissions.yml
@@ -19,7 +19,7 @@ SETTINGS:
 
 # ~ Textos de {brand} {promo} {mode} en tab.yml y scoreboard.yml.
 BRANDING:
-  BRAND: "RoyalCTW"
+  BRAND: "Royal Network"
   PROMO: ""
   # ~ Nombre bonito de cada servidor. Si no está aquí se saca del nombre (ctw-2 → CTW).
   MODES:
@@ -29,13 +29,13 @@ BRANDING:
 LINKS:
   DISCORD:
     ALIASES: [dc]
-    URL: "https://discord.gg/royalctw"
+    URL: "https://discord.gg/royalnet"
   STORE:
     ALIASES: [tienda, shop]
-    URL: "https://store.royalctw.net"
+    URL: "https://store.royalnetwork.net"
   WEBSITE:
     ALIASES: [web]
-    URL: "https://royalctw.net"
+    URL: "https://royalnetwork.net"
 
 # ────────────────────────────
 # MODULES CONFIGURATION
@@ -191,6 +191,7 @@ CUSTOM-JOINS:
 
   # Bienvenida con tu cara (solo clientes 1.13+) ↓
   PICTURE-LOGIN: true
+  CLEAR-CHAT: true # limpia el chat del jugador antes de la bienvenida
   SKIN-URL: "https://crafthead.net/helm/%player%/8"
   GIVE-HEAD: false
 
@@ -216,8 +217,8 @@ ACTION-BAR:
   INTERVAL: 8
   # ~ Placeholders: {player} {online} {max} {server} {ping} {world} {rank} {balance}
   MESSAGES:
-    - "&cdiscord.gg/royalctw"
-    - "&fTienda&7: &cstore.royalctw.net"
+    - "&cdiscord.gg/royalnet"
+    - "&fTienda&7: &cstore.royalnetwork.net"
     - "&fHola &c{player}&7, &fhay &c{online} &fconectados"
 
 # ~ Símbolo de cada género en el chat. "" = nada.

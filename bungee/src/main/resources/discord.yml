@@ -234,7 +234,7 @@ BRIDGE:
 # ~ Cuentas de staff (MODULES.STAFF-AUTH en settings.yml). Alta: /staffreg create <nick> <contraseña>.
 STAFFREG:
   CREATE:
-    PERMISSION: "royalctw.staffreg.create"
+    PERMISSION: "royalnetwork.staffreg.create"
     # ~ true = el admin debe haber confirmado su identidad hace poco (sección STEP-UP).
     REQUIRE-STEP-UP: true
   PASSWORD:
@@ -262,6 +262,8 @@ AUTH:
   FAIL-CLOSED: true
   # ~ Segundos para confirmar antes de ser expulsado.
   LOGIN-TIMEOUT-SECONDS: 180
+  # ~ Segundos de espera tras entrar antes del primer aviso (deja ver la bienvenida).
+  PROMPT-DELAY-SECONDS: 4
   # ~ Cada cuántos segundos se repite el aviso.
   REMINDER-SECONDS: 20
   # ~ Segundos que valen los botones de Discord.
@@ -379,7 +381,7 @@ EMBEDS:
   # ~ %player% %rank% %status% %first_join% %last_join% %playtime% %friends% %discord%
   PROFILE:
     COLOR: "#3498DB"
-    AUTHOR-NAME: "RoyalCTW · Perfil"
+    AUTHOR-NAME: "Royal Network · Perfil"
     TITLE: "%player%"
     DESCRIPTION: |
       🏷️ **Rango:** %rank%
@@ -389,40 +391,40 @@ EMBEDS:
       📅 **Primera entrada:** %first_join%
       🕒 **Última entrada:** %last_join%
       🔗 **Discord:** %discord%
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
     TIMESTAMP: false
 
   # ~ %player% %entries% (una línea REPLIES.HISTORY-LINE por sanción, máximo 15)
   HISTORY:
     COLOR: "#E67E22"
-    AUTHOR-NAME: "RoyalCTW · Sanciones"
+    AUTHOR-NAME: "Royal Network · Sanciones"
     TITLE: "%player%"
     DESCRIPTION: "%entries%"
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
     TIMESTAMP: false
 
   # ~ %online% %servers% (una línea REPLIES.ONLINE-LINE por servidor)
   ONLINE:
     COLOR: "#2ECC71"
-    AUTHOR-NAME: "RoyalCTW"
+    AUTHOR-NAME: "Royal Network"
     TITLE: "%online% jugadores conectados"
     DESCRIPTION: "%servers%"
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     TIMESTAMP: true
 
   # ~ %server% %server_online% %server_players% %online% %maintenance%
   STATUS:
     COLOR: "#5865F2"
-    AUTHOR-NAME: "RoyalCTW"
+    AUTHOR-NAME: "Royal Network"
     TITLE: "Estado · %server%"
     DESCRIPTION: |
       📡 **Estado:** %server_online%
       👥 **Jugadores:** %server_players%
       🌐 **En este proxy:** %online%
       🛠️ **Mantenimiento:** %maintenance%
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     TIMESTAMP: true
 
   # — STAFF ——————————————————————————
@@ -437,7 +439,7 @@ EMBEDS:
   # ~ %actor% %mention% %action%
   COMMAND-LOG:
     COLOR: "#95A5A6"
-    AUTHOR-NAME: "RoyalCTW · Registro"
+    AUTHOR-NAME: "Royal Network · Registro"
     DESCRIPTION: "%mention% (**%actor%**) usó `%action%`"
     TIMESTAMP: true
 
@@ -445,14 +447,14 @@ EMBEDS:
   # ~ Puedes dar un embed propio a un tipo con PUNISHMENT-BAN, PUNISHMENT-TEMPMUTE...
   PUNISHMENT:
     COLOR: "#E67E22"
-    AUTHOR-NAME: "RoyalCTW · Moderación"
+    AUTHOR-NAME: "Royal Network · Moderación"
     TITLE: "%type% · %player%"
     DESCRIPTION: |
       👤 **Jugador:** %player%
       ⏱️ **Duración:** %duration%
       📝 **Razón:** %reason%
       👮 **Staff:** %actor%
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
     TIMESTAMP: true
 
@@ -460,50 +462,50 @@ EMBEDS:
   # ~ %player% %uuid% %ip% %seconds%
   STAFF-AUTH:
     COLOR: "#F1C40F"
-    AUTHOR-NAME: "RoyalCTW · Login de staff"
+    AUTHOR-NAME: "Royal Network · Login de staff"
     TITLE: "¿Eres tú, %player%?"
     DESCRIPTION: |
       🛡️ Alguien ha entrado con tu cuenta de staff desde un sitio nuevo.
 
       🌐 **IP:** %ip%
       ⌛ Tienes %seconds% segundos para confirmarlo.
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
     TIMESTAMP: true
 
   # ~ Confirmación antes de un comando peligroso (STEP-UP). %player% %uuid% %ip% %seconds%
   STAFF-STEP-UP:
     COLOR: "#E67E22"
-    AUTHOR-NAME: "RoyalCTW · Login de staff"
+    AUTHOR-NAME: "Royal Network · Login de staff"
     TITLE: "Confirma un comando, %player%"
     DESCRIPTION: |
       🔐 Tu cuenta quiere usar un comando protegido.
 
       ⌛ Tienes %seconds% segundos para confirmarlo.
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
     TIMESTAMP: true
 
   # ~ %player% %uuid%
   STAFF-REG:
     COLOR: "#3498DB"
-    AUTHOR-NAME: "RoyalCTW · Login de staff"
+    AUTHOR-NAME: "Royal Network · Login de staff"
     TITLE: "Cuenta de staff · %player%"
     DESCRIPTION: "🆕 Se ha creado la cuenta de staff de **%player%**."
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
     TIMESTAMP: true
 
   # ~ %player% %uuid% %reason%
   SECURITY:
     COLOR: "#E74C3C"
-    AUTHOR-NAME: "RoyalCTW · Seguridad"
+    AUTHOR-NAME: "Royal Network · Seguridad"
     TITLE: "Cuenta bloqueada · %player%"
     DESCRIPTION: |
       ⛔ La cuenta de staff de **%player%** se ha bloqueado.
 
       📝 **Motivo:** %reason%
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     THUMBNAIL-URL: "https://visage.surgeplay.com/bust/152/%player%"
     TIMESTAMP: true
 
@@ -511,26 +513,26 @@ EMBEDS:
   # ~ %user% %mention% %guild% %members%
   WELCOME:
     COLOR: "#2ECC71"
-    AUTHOR-NAME: "RoyalCTW"
+    AUTHOR-NAME: "Royal Network"
     TITLE: "¡Bienvenido a %guild%!"
     DESCRIPTION: "👋 %mention% ya está aquí. Somos **%members%**."
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     TIMESTAMP: true
 
   # ~ %user% %mention% %guild% %members%
   GOODBYE:
     COLOR: "#E74C3C"
-    AUTHOR-NAME: "RoyalCTW"
+    AUTHOR-NAME: "Royal Network"
     TITLE: "Hasta pronto"
     DESCRIPTION: "👋 **%user%** ha salido. Quedamos **%members%**."
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     TIMESTAMP: true
 
   # ~ %booster% %guild% %boosts%
   BOOST:
     COLOR: "#F47FFF"
-    AUTHOR-NAME: "RoyalCTW"
+    AUTHOR-NAME: "Royal Network"
     TITLE: "¡Nuevo boost!"
     DESCRIPTION: "🚀 **%booster%** ha mejorado **%guild%**. Ya son **%boosts%** boosts."
-    FOOTER: "RoyalCTW"
+    FOOTER: "Royal Network"
     TIMESTAMP: true

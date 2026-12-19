@@ -163,7 +163,18 @@ public final class StaffAuthEnforceListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
-        if (service.isRestricted(event.getPlayer().getUniqueId())) event.setCancelled(true);
+        UUID id = event.getPlayer().getUniqueId();
+        if (!service.isRestricted(id)) return;
+        // ~ El único teletransporte permitido es el que lo devuelve a su sitio; cancelarlo lo dejaría moverse.
+        Location anchor = anchors.get(id);
+        Location to = event.getTo();
+        boolean correction =
+            anchor != null &&
+            to != null &&
+            to.getX() == anchor.getX() &&
+            to.getY() == anchor.getY() &&
+            to.getZ() == anchor.getZ();
+        if (!correction) event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)

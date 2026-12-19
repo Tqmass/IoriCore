@@ -50,10 +50,10 @@ RULES:
     ENABLED: true
     ACTION: BLOCK
     STRIKE: true
-    # ~ Permitidos: una web entera (royalctw.net) o un enlace concreto (discord.gg/royalctw)
+    # ~ Permitidos: una web entera (royalnetwork.net) o un enlace concreto (discord.gg/royalnet)
     ALLOWED:
-      - royalctw.net
-      - discord.gg/royalctw
+      - royalnetwork.net
+      - discord.gg/royalnet
       - youtube.com
       - youtu.be
       - twitch.tv

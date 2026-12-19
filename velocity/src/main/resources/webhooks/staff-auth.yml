@@ -1,5 +1,5 @@
 # *************************************
-# *  RoyalCTW | Webhook staff-auth    *
+# *  Royal Network | Webhook staff-auth    *
 # *************************************
 # ~ Aviso cuando se bloquea una cuenta de staff.
 # ~ Placeholders: %player% %uuid% %reason%
@@ -9,7 +9,7 @@
 # ────────────────────────────
 ENABLED: false
 URL: ""
-USERNAME: "RoyalCTW | Staff Auth"
+USERNAME: "Royal Network | Staff Auth"
 AVATAR-URL: "https://visage.surgeplay.com/bust/152/%player%"
 
 # ────────────────────────────
@@ -25,7 +25,7 @@ EMBED:
   TIMESTAMP: true
 
   AUTHOR:
-    NAME: "RoyalCTW | Staff Auth"
+    NAME: "Royal Network | Staff Auth"
     URL: ""
     ICON-URL: ""
 

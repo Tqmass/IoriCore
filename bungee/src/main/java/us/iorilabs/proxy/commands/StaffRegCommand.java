@@ -22,6 +22,7 @@ public final class StaffRegCommand extends CommandParent {
         register(new StaffRegAccountArgument(proxy, "reset", 2, (args, actor) -> staff.reset(args[0], args[1], actor)));
         register(new StaffRegAccountArgument(proxy, "lock", 1, (args, actor) -> staff.lock(args[0], actor)));
         register(new StaffRegAccountArgument(proxy, "unlock", 1, (args, actor) -> staff.unlock(args[0], actor)));
+        register(new StaffRegAccountArgument(proxy, "remove", 1, (args, actor) -> staff.remove(args[0], actor)));
         register(new StaffRegAccountArgument(proxy, "info", 1, (args, actor) -> staff.info(args[0])));
     }
 

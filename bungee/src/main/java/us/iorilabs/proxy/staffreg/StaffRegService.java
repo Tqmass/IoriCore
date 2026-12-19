@@ -54,6 +54,8 @@ import us.iorilabs.staffreg.crypto.StaffPasswordHasher;
 public final class StaffRegService {
 
     private static final Set<String> CORE_LOGIN_ARGUMENTS = Set.of("login", "register", "password");
+    private static final String STYLE_CODES =
+        "</?(?:gradient|rainbow|color|bold|italic|reset|#)[^>]*>|&#[0-9A-Fa-f]{6}|&[0-9A-Fa-fK-Ok-oRr]";
     private static final String TICK_TASK = "staff-auth-tick";
 
     private final ProxyPlatform platform;
@@ -101,7 +103,10 @@ public final class StaffRegService {
         if (storage == null || storage.type() != StorageType.MYSQL) {
             logger.warn("STAFF-AUTH needs MYSQL: without it, staff accounts are lost on restart");
         }
-        if (redis != null) redis.subscribe(ProxyEventType.STAFF_AUTH_RESPONSE.id(), this::onRemoteResponse);
+        if (redis != null) {
+            redis.subscribe(ProxyEventType.STAFF_AUTH_RESPONSE.id(), this::onRemoteResponse);
+            redis.subscribe(ProxyEventType.STAFFREG_CONSOLE.id(), this::onConsoleRequest);
+        }
         platform.runTimer(this::tick, 5_000L, 1_000L, TICK_TASK);
     }
 
@@ -149,6 +154,7 @@ public final class StaffRegService {
             StaffDeviceTrust.mask(ip),
             staff
         );
+        session.quietUntil(System.currentTimeMillis() + config.promptDelaySeconds() * 1000L);
         sessions.put(uuid, session);
         if (staff) StaffGate.hold(uuid);
 
@@ -302,7 +308,8 @@ public final class StaffRegService {
     public CompletableFuture<ActionResult> create(String username, String password, UUID actor) {
         return manage(actor, username, known -> {
             if (password.length() < config.passwordMinLength()) return tooShort();
-            if (repos.accounts().findByUuid(known.uuid()).join().isPresent()) {
+            Optional<StaffAccount> existing = repos.accounts().findByUuid(known.uuid()).join();
+            if (existing.isPresent() && existing.get().accountStatus() != AccountStatus.REVOKED) {
                 return ActionResult.of("staffreg.already-registered");
             }
             Instant now = Instant.now();
@@ -350,6 +357,56 @@ public final class StaffRegService {
                 return "staffreg.lock-ok";
             })
         );
+    }
+
+    // ~ La cuenta queda revocada: se trata como si no existiera y se puede volver a crear.
+    public CompletableFuture<ActionResult> remove(String username, UUID actor) {
+        return manage(actor, username, known ->
+            mutate(known, account -> {
+                account.accountStatus(AccountStatus.REVOKED);
+                trust.forget(account.uuid()).join();
+                failCounter.clear(account.uuid());
+                audit("STAFF_REMOVED", actor, account.uuid(), "");
+                return "staffreg.remove-ok";
+            })
+        );
+    }
+
+    // ~ /staffreg escrito en la consola de un servidor: llega por Redis y se responde por Redis.
+    private void onConsoleRequest(RedisEvent event) {
+        JsonObject data = event.data();
+        if (data == null || !data.has("request") || !data.has("args")) return;
+
+        String request = data.get("request").getAsString();
+        String[] args = data.get("args").getAsString().trim().split(" +");
+        console(args).thenAccept(result -> {
+            List<String> lines = language.rawList(result.messageKey(), result.placeholders());
+            JsonObject reply = new JsonObject();
+            reply.addProperty("request", request);
+            reply.addProperty("lines", String.join("\n", lines).replaceAll(STYLE_CODES, ""));
+            redis.publish(new RedisEvent(ProxyEventType.STAFFREG_CONSOLE_REPLY.id(), proxyId, reply));
+        });
+    }
+
+    private CompletableFuture<ActionResult> console(String[] args) {
+        String action = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
+        if (args.length == 3 && action.equals("create")) return create(args[1], args[2], null);
+        if (args.length == 3 && action.equals("reset")) return reset(args[1], args[2], null);
+        if (args.length == 2) {
+            switch (action) {
+                case "lock":
+                    return lock(args[1], null);
+                case "unlock":
+                    return unlock(args[1], null);
+                case "remove":
+                    return remove(args[1], null);
+                case "info":
+                    return info(args[1]);
+                default:
+                    break;
+            }
+        }
+        return CompletableFuture.completedFuture(ActionResult.of("staffreg.usage"));
     }
 
     public CompletableFuture<ActionResult> unlock(String username, UUID actor) {
@@ -722,7 +779,12 @@ public final class StaffRegService {
     }
 
     private void remind(StaffLoginSession session) {
-        session.nextReminder(System.currentTimeMillis() + config.reminderSeconds() * 1000L);
+        long now = System.currentTimeMillis();
+        if (session.quietUntil() > now) {
+            session.nextReminder(session.quietUntil());
+            return;
+        }
+        session.nextReminder(now + config.reminderSeconds() * 1000L);
         String key = session.promptKey();
         if (key == null) return;
         platform.findPlayerByUuid(session.uuid()).ifPresent(player -> {
@@ -856,7 +918,11 @@ public final class StaffRegService {
     }
 
     private void kick(UUID uuid, String key) {
-        platform.findPlayerByUuid(uuid).ifPresent(player -> platform.kickPlayer(uuid, language.rawFor(player, key)));
+        platform
+            .findPlayerByUuid(uuid)
+            .ifPresent(player ->
+                platform.kickPlayer(uuid, String.join("\n", language.rawList(key, player.protocolVersion())))
+            );
     }
 
     private boolean storageDown() {

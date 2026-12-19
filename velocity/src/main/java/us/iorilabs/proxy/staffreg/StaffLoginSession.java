@@ -30,6 +30,7 @@ final class StaffLoginSession {
     private volatile long challengeUntil;
     private volatile long deadline;
     private volatile long nextReminder;
+    private volatile long quietUntil;
     private volatile long stepUpUntil;
     private volatile String promptKey;
 

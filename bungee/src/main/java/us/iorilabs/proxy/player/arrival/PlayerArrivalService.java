@@ -38,6 +38,8 @@ public final class PlayerArrivalService {
     public void push(ProxyPlayer player) {
         PlayerData data = players.cached(player.uuid()).orElse(null);
         if (data == null || player.currentServer() == null || player.currentServer().isBlank()) return;
+        // ~ Si lo expulsan nada más entrar (cuenta bloqueada) ya no hay servidor al que avisar.
+        if (platform.findPlayerByUuid(player.uuid()).isEmpty()) return;
 
         player.sendToServer(
             new PlayerProfilePayload(

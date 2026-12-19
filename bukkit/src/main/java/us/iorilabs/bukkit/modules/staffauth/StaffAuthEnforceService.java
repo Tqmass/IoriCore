@@ -18,6 +18,8 @@ import us.iorilabs.bukkit.redis.CoreRedisService;
 
 public final class StaffAuthEnforceService {
 
+    private static final int LOCK_TICKS = 20 * 60 * 60 * 24;
+
     private final IoriCorePlugin plugin;
     private final String staffPermission;
     private final int graceTicks;
@@ -199,7 +201,12 @@ public final class StaffAuthEnforceService {
 
     private void restrict(Player player, String messageKey) {
         restricted.add(player.getUniqueId());
-        player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 20 * 60 * 60 * 24, 1));
+        player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, LOCK_TICKS, 1));
+        // ~ Salto con amplificador 200 = no despega del suelo.
+        player.addPotionEffect(new PotionEffect(effect("JUMP", "JUMP_BOOST"), LOCK_TICKS, 200, true, false), true);
+        player.addPotionEffect(new PotionEffect(effect("SLOW", "SLOWNESS"), LOCK_TICKS, 7, true, false), true);
+        player.setSprinting(false);
+        player.closeInventory();
         player.setWalkSpeed(0.0f);
         player.setFlySpeed(0.0f);
         if (messageKey == null) return;
@@ -212,8 +219,16 @@ public final class StaffAuthEnforceService {
     private void clearRestrict(Player player) {
         if (!restricted.remove(player.getUniqueId())) return;
         player.removePotionEffect(PotionEffectType.BLINDNESS);
+        player.removePotionEffect(effect("JUMP", "JUMP_BOOST"));
+        player.removePotionEffect(effect("SLOW", "SLOWNESS"));
         player.setWalkSpeed(0.2f);
         player.setFlySpeed(0.1f);
+    }
+
+    // ~ Estos dos efectos cambiaron de nombre en 1.20.5.
+    private static PotionEffectType effect(String legacy, String modern) {
+        PotionEffectType type = PotionEffectType.getByName(legacy);
+        return type != null ? type : PotionEffectType.getByName(modern);
     }
 
     private void cancelPending(UUID uuid) {

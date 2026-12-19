@@ -184,5 +184,5 @@ ACTIONS:
   #     COMMANDS: [plugins, pl, version, ver, about]
   #     ACTIONS:
   #       - "MESSAGE"
-  #       - "TITLE: 5;40;10;&c&lRoyalCTW;&7Ese comando no está disponible"
+  #       - "TITLE: 5;40;10;&c&lRoyal Network;&7Ese comando no está disponible"
   CUSTOM: {}

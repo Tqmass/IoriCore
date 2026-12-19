@@ -11,7 +11,7 @@ public final class StaffRegCreateArgument extends CommandArgument {
     private final StaffRegCommand parent;
 
     public StaffRegCreateArgument(StaffRegCommand parent, StaffRegService service) {
-        super("create", "royalctw.staffreg.create");
+        super("create", "royalnetwork.staffreg.create");
         this.parent = parent;
     }
 

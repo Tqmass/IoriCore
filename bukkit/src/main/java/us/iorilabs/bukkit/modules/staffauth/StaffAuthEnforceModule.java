@@ -10,6 +10,7 @@ import us.iorilabs.bukkit.IoriCorePlugin;
 import us.iorilabs.bukkit.commands.BukkitCommandBridge;
 import us.iorilabs.bukkit.modules.CoreModule;
 import us.iorilabs.bukkit.modules.ModuleToggle;
+import us.iorilabs.bukkit.modules.staffauth.command.ProxyStaffRegBridge;
 import us.iorilabs.bukkit.modules.staffauth.command.StaffRegCommand;
 
 @Getter
@@ -47,7 +48,10 @@ public final class StaffAuthEnforceModule implements CoreModule {
         } else {
             reg.refreshFromSettings(settings);
         }
-        BukkitCommandBridge.register(plugin, new StaffRegCommand(plugin.language(), reg));
+        BukkitCommandBridge.register(
+            plugin,
+            new StaffRegCommand(plugin.language(), reg, new ProxyStaffRegBridge(plugin))
+        );
     }
 
     @Override

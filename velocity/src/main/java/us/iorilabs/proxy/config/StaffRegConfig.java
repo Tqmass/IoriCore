@@ -21,6 +21,7 @@ public final class StaffRegConfig {
     private final boolean failClosed;
     private final int loginTimeoutSeconds;
     private final int reminderSeconds;
+    private final int promptDelaySeconds;
     private final int challengeTtlSeconds;
     private final boolean trustEnabled;
     private final int trustExpireDays;
@@ -38,7 +39,7 @@ public final class StaffRegConfig {
         YamlConfig fails = discordYaml.section("FAILS");
         YamlConfig stepUp = discordYaml.section("STEP-UP");
 
-        this.createPermission = staffreg.section("CREATE").getString("PERMISSION", "royalctw.staffreg.create");
+        this.createPermission = staffreg.section("CREATE").getString("PERMISSION", "royalnetwork.staffreg.create");
         this.requireStepUpOnCreate = staffreg.section("CREATE").getBoolean("REQUIRE-STEP-UP", true);
         this.passwordMinLength = Math.max(4, staffreg.section("PASSWORD").getInt("MIN-LENGTH", 6));
         this.mustChangeOnFirstLogin = staffreg.section("PASSWORD").getBoolean("MUST-CHANGE-ON-FIRST-LOGIN", true);
@@ -50,6 +51,7 @@ public final class StaffRegConfig {
         this.failClosed = auth.getBoolean("FAIL-CLOSED", true);
         this.loginTimeoutSeconds = Math.max(30, auth.getInt("LOGIN-TIMEOUT-SECONDS", 180));
         this.reminderSeconds = Math.max(5, auth.getInt("REMINDER-SECONDS", 20));
+        this.promptDelaySeconds = Math.max(0, auth.getInt("PROMPT-DELAY-SECONDS", 4));
         this.challengeTtlSeconds = Math.max(30, auth.getInt("CHALLENGE-TTL-SECONDS", 120));
         this.trustEnabled = trust.getBoolean("ENABLED", true);
         this.trustExpireDays = Math.max(0, trust.getInt("EXPIRE-DAYS", 14));

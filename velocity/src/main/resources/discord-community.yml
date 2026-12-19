@@ -79,7 +79,7 @@ TICKETS:
           📝 **Compra:** %answer%
 
           Adjunta aquí el recibo si lo tienes. No compartas datos de tu tarjeta.
-        FOOTER: "RoyalCTW"
+        FOOTER: "Royal Network"
 
   # — EMBEDS ——————————————————————
   # ~ Mismos campos que los EMBEDS de discord.yml.
@@ -90,7 +90,7 @@ TICKETS:
       TITLE: "🎫 Soporte"
       DESCRIPTION: |
         ¿Necesitas ayuda? Elige una opción del menú y te atenderemos en un canal privado.
-      FOOTER: "RoyalCTW"
+      FOOTER: "Royal Network"
       TIMESTAMP: false
     # ~ %number% %mention% %user% %category% %player% (nick de Minecraft) %answer%
     OPENED:
@@ -101,7 +101,7 @@ TICKETS:
 
         👤 **Minecraft:** %player%
         📝 **Mensaje:** %answer%
-      FOOTER: "RoyalCTW"
+      FOOTER: "Royal Network"
     # ~ %number% %owner% %category% %staff% %closed_by% %rating% %comment%
     CLOSED:
       COLOR: "#95A5A6"
@@ -113,7 +113,7 @@ TICKETS:
         🔒 **Cerrado por:** %closed_by%
         ⭐ **Valoración:** %rating%
         💬 **Comentario:** %comment%
-      FOOTER: "RoyalCTW"
+      FOOTER: "Royal Network"
 
 # ────────────────────────────
 # GIVEAWAYS

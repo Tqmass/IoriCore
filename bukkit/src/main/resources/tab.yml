@@ -35,7 +35,7 @@ LEGACY:
     - ""
   FOOTER:
     - ""
-    - "&fTienda&7: &cstore.royalctw.net  &7|  &fDiscord&7: &cdiscord.gg/royalctw"
+    - "&fTienda&7: &cstore.royalnetwork.net  &7|  &fDiscord&7: &cdiscord.gg/royalnet"
     - "{promo}"
     - ""
 
@@ -47,7 +47,7 @@ LEGACY-EN:
     - ""
   FOOTER:
     - ""
-    - "&fStore&7: &cstore.royalctw.net  &7|  &fDiscord&7: &cdiscord.gg/royalctw"
+    - "&fStore&7: &cstore.royalnetwork.net  &7|  &fDiscord&7: &cdiscord.gg/royalnet"
     - "{promo}"
     - ""
 
@@ -63,7 +63,7 @@ MODERN:
     - ""
   FOOTER:
     - ""
-    - "&#FF4D4D&lTIENDA &8▸ &fstore.royalctw.net  &8|  &#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalctw"
+    - "&#FF4D4D&lTIENDA &8▸ &fstore.royalnetwork.net  &8|  &#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalnet"
     - "{promo}"
     - ""
 
@@ -75,6 +75,6 @@ MODERN-EN:
     - ""
   FOOTER:
     - ""
-    - "&#FF4D4D&lSTORE &8▸ &fstore.royalctw.net  &8|  &#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalctw"
+    - "&#FF4D4D&lSTORE &8▸ &fstore.royalnetwork.net  &8|  &#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalnet"
     - "{promo}"
     - ""

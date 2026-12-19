@@ -46,7 +46,7 @@ STYLES:
         - "&fAmigos&7: &c{friends}"
         - "&fPing&7: &c{ping}ms"
         - ""
-        - "&cplay.royalctw.net"
+        - "&cplay.royalnetwork.net"
         - "&7&m--------------------&r"
 
     LEGACY-EN:
@@ -60,7 +60,7 @@ STYLES:
         - "&fFriends&7: &c{friends}"
         - "&fPing&7: &c{ping}ms"
         - ""
-        - "&cplay.royalctw.net"
+        - "&cplay.royalnetwork.net"
         - "&7&m--------------------&r"
 
     # 1.13+ ↓
@@ -75,7 +75,7 @@ STYLES:
         - " &#FF4D4DAmigos: &f{friends}"
         - " &#FF4D4DPing: &f{ping}ms"
         - "&8&m--------------------&r"
-        - " &7play.royalctw.net"
+        - " &7play.royalnetwork.net"
 
     MODERN-EN:
       TITLE: "<animation:SERVER_NAME>"
@@ -88,7 +88,7 @@ STYLES:
         - " &#FF4D4DFriends: &f{friends}"
         - " &#FF4D4DPing: &f{ping}ms"
         - "&8&m--------------------&r"
-        - " &7play.royalctw.net"
+        - " &7play.royalnetwork.net"
 
   # ~ Lo ve el staff mientras no confirma su identidad (login de staff). No se puede elegir en /settings.
   STAFF-AUTH:
@@ -96,56 +96,56 @@ STYLES:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
         - "&7&m--------------------"
-        - "&c&lVERIFICACIÓN"
-        - "&fConfirma que eres tú"
-        - "&fpara usar tu cuenta."
+        - "&fCuenta&7: &c{player}"
+        - "&fEstado&7: &cSin verificar"
         - ""
-        - "&fEscribe en el chat&7:"
+        - "&fConfirma tu identidad"
+        - "&fcon tu contraseña&7:"
         - "&c/staffauth login"
         - ""
-        - "&cplay.royalctw.net"
+        - "&cplay.royalnetwork.net"
         - "&7&m--------------------&r"
 
     LEGACY-EN:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
         - "&7&m--------------------"
-        - "&c&lVERIFICATION"
-        - "&fConfirm it is you"
-        - "&fto use your account."
+        - "&fAccount&7: &c{player}"
+        - "&fStatus&7: &cNot verified"
         - ""
-        - "&fType in chat&7:"
+        - "&fConfirm your identity"
+        - "&fwith your password&7:"
         - "&c/staffauth login"
         - ""
-        - "&cplay.royalctw.net"
+        - "&cplay.royalnetwork.net"
         - "&7&m--------------------&r"
 
     MODERN:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
         - "&8&m--------------------"
-        - "&#FF4D4D&lVERIFICACIÓN"
-        - "&fConfirma que eres tú"
-        - "&fpara usar tu cuenta."
+        - "&7Cuenta&8: &#FF4D4D{player}"
+        - "&7Estado&8: &#FF4D4DSin verificar"
         - ""
-        - "&fEscribe en el chat&7:"
+        - "&fConfirma tu identidad"
+        - "&fcon tu contraseña&7:"
         - "&#FFB02E/staffauth login"
         - ""
-        - "&7play.royalctw.net"
+        - "&7play.royalnetwork.net"
         - "&8&m--------------------&r"
 
     MODERN-EN:
       TITLE: "<animation:SERVER_NAME>"
       LINES:
         - "&8&m--------------------"
-        - "&#FF4D4D&lVERIFICATION"
-        - "&fConfirm it is you"
-        - "&fto use your account."
+        - "&7Account&8: &#FF4D4D{player}"
+        - "&7Status&8: &#FF4D4DNot verified"
         - ""
-        - "&fType in chat&7:"
+        - "&fConfirm your identity"
+        - "&fwith your password&7:"
         - "&#FFB02E/staffauth login"
         - ""
-        - "&7play.royalctw.net"
+        - "&7play.royalnetwork.net"
         - "&8&m--------------------&r"
 
 # ────────────────────────────

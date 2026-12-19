@@ -45,6 +45,8 @@ public enum ProxyEventType {
     STAFF_AUTH_REQUEST(NetworkEventType.STAFF_AUTH_REQUEST),
     STAFF_AUTH_RESPONSE(NetworkEventType.STAFF_AUTH_RESPONSE),
     STAFF_AUTH_SESSION(NetworkEventType.STAFF_AUTH_SESSION),
+    STAFFREG_CONSOLE(NetworkEventType.STAFFREG_CONSOLE),
+    STAFFREG_CONSOLE_REPLY(NetworkEventType.STAFFREG_CONSOLE_REPLY),
     COMMAND_EXECUTE(NetworkEventType.COMMAND_EXECUTE);
 
     private final NetworkEventType network;

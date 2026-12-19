@@ -63,7 +63,7 @@ CORE:
   RELOAD-FAILED: "&cReload failed: &f<error>"
   VERSION:
     - "&7&m--------------------------------------------"
-    - "&bIoriCore &fv<version> &7· &fRoyalCTW"
+    - "&bIoriCore &fv<version> &7· &fRoyal Network"
     - " &7* &fServer&7: &c<server>"
     - " &7* &fNMS&7: &c<revision> &7- &fStorage&7: &c<storage>"
     - "&7&m--------------------------------------------"
@@ -414,7 +414,7 @@ PUNISH:
 # ────────────────────────────
 # PUNISHMENTS
 # ────────────────────────────
-# ~ RED theme (black/white/red) rewrite · RoyalCTW
+# ~ RED theme (black/white/red) rewrite · Royal Network
 PUNISHMENTS:
   PREFIX: "&c&lSANCTIONS &8» &r"
   NO-REASON: "No reason was specified."
@@ -455,12 +455,12 @@ PUNISHMENTS:
     SUCCESS: "&fBanned &c<player>&f - &8#<id> &8(&c<expires>&8)"
     SCREEN:
       - "&7&m--------------------"
-      - "&cYou have been banned from &lRoyalCTW"
+      - "&cYou have been banned from &lRoyal Network"
       - "&cReason&7: &f<reason>"
       - "&cBy&7: &f<actor>"
       - "&cExpires&7: &f<expires>"
       - ""
-      - "&7Appeal at &cdiscord.gg/royalctw"
+      - "&7Appeal at &cdiscord.gg/royalnet"
       - "&7&m--------------------"
   MUTE:
     USAGE:
@@ -495,7 +495,7 @@ PUNISHMENTS:
     SUCCESS: "&fKicked &c<player>&f - &8#<id>"
     SCREEN:
       - "&7&m--------------------"
-      - "&cYou have been kicked from &lRoyalCTW"
+      - "&cYou have been kicked from &lRoyal Network"
       - "&cReason&7: &f<reason>"
       - "&cBy&7: &f<actor>"
       - "&7&m--------------------"
@@ -678,6 +678,7 @@ STAFF-AUTH:
 # STAFFREG
 # ────────────────────────────
 STAFFREG:
+  PROXY-NO-REPLY: "&cThe proxy did not answer. Is it running with Redis enabled?"
   USAGE:
     - "&7&m--------------------------------------------"
     - " &c/staffreg create <nick> <password> &7- &fAdmin create staff account."
@@ -1092,8 +1093,8 @@ JOIN-MOTD:
     - "&fWelcome to &c&l<brand> Network&f, &c<player>&f."
     - ""
     - " &c* &fMode&7: &c<mode>"
-    - " &c* &fStore&7: &cstore.royalctw.net"
-    - " &c* &fDiscord&7: &cdiscord.gg/royalctw"
+    - " &c* &fStore&7: &cstore.royalnetwork.net"
+    - " &c* &fDiscord&7: &cdiscord.gg/royalnet"
     - ""
     - "&7Switch game mode with &c/server&7."
     - "&7&m--------------------------------------------"
@@ -1101,8 +1102,8 @@ JOIN-MOTD:
     - "&7&m--------------------------------------------"
     - "&c&l<brand> &f&lNETWORK &8(&7<mode>&8)"
     - ""
-    - "&c&lSTORE   &8» &fstore.royalctw.net"
-    - "&c&lDISCORD &8» &fdiscord.gg/royalctw"
+    - "&c&lSTORE   &8» &fstore.royalnetwork.net"
+    - "&c&lDISCORD &8» &fdiscord.gg/royalnet"
     - ""
     - "&7Hi &f<player>&7! Switch game modes with &6/server"
     - "&7&m--------------------------------------------"
@@ -1113,9 +1114,9 @@ JOIN-MOTD:
     - "&7Hi, &f<player>&7!"
     - "&7Players here: &a<online>"
     - ""
-    - "&fStore &8» &cstore.royalctw.net"
-    - "&fDiscord &8» &cdiscord.gg/royalctw"
-  HEAD-NAME: "&cRoyalCTW - <player>"
+    - "&fStore &8» &cstore.royalnetwork.net"
+    - "&fDiscord &8» &cdiscord.gg/royalnet"
+  HEAD-NAME: "&cRoyal Network - <player>"
   HEAD-LORE:
     - "&7&m------------------------"
     - "&7Welcome head"
@@ -1662,7 +1663,7 @@ TAGS:
 # ────────────────────────────
 COINSHOP:
   USAGE:
-    - "&cUsage: &f/coinshop &7- Open the RoyalCTW coin shop."
+    - "&cUsage: &f/coinshop &7- Open the Royal Network coin shop."
   PURCHASED: "&aPurchased &r<display> &afor &f<price>&a."
   ALREADY-OWNED: "&cYou already own &r<display>&c."
   INSUFFICIENT: "&cNot enough money. &cIt costs &f<price> &cand you have &f<balance>&c."
@@ -1839,10 +1840,10 @@ CHAT-GAMES:
 # BOSSBAR-TIPS
 # ────────────────────────────
 BOSSBAR-TIPS:
-  TITLE: "&cRoyalCTW"
-  FALLBACK: "&7Welcome to &cRoyalCTW&7!"
+  TITLE: "&cRoyal Network"
+  FALLBACK: "&7Welcome to &cRoyal Network&7!"
   LINES:
-    - "&cRoyalCTW &8» &fPlay fair - have fun"
+    - "&cRoyal Network &8» &fPlay fair - have fun"
     - "&cTip &8» &fUse &c/settings &fto tweak preferences"
     - "&cTip &8» &fVisit the &c/coinshop &ffor tags"
     - "&cStore &8» &fSupport the network - thanks!"

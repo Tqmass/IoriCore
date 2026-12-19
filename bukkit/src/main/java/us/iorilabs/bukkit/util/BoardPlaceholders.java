@@ -35,7 +35,10 @@ public final class BoardPlaceholders {
         map.put("max", String.valueOf(Bukkit.getMaxPlayers()));
         String server = plugin == null ? "lobby" : plugin.settings().getString("SETTINGS.SERVER-NAME", "lobby");
         map.put("server", server);
-        map.put("brand", plugin == null ? "RoyalCTW" : plugin.settings().getString("BRANDING.BRAND", "RoyalCTW"));
+        map.put(
+            "brand",
+            plugin == null ? "Royal Network" : plugin.settings().getString("BRANDING.BRAND", "Royal Network")
+        );
         map.put("promo", plugin == null ? "" : plugin.settings().getString("BRANDING.PROMO", ""));
         String modeKey = "BRANDING.MODES." + server.toUpperCase(Locale.ROOT).replace('.', '-');
         map.put("mode", plugin == null ? "Lobby" : plugin.settings().getString(modeKey, modeFromName(server)));

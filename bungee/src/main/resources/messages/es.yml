@@ -128,9 +128,9 @@ LOBBY:
   FALLBACK-KICK: "&8(&#FF4D4D&l!&8) &7Te movimos a &f<server>&7."
   FALLBACK-DOWN: "&8(&#FF4D4D&l!&8) &7Servidor caído. Redirigiendo a &f<server>&7..."
   FALLBACK: "&8(&#FF4D4D&l!&8) &7Te movimos a &f<server>&7."
-  TITLE-FALLBACK: "&c&lRoyalCTW"
+  TITLE-FALLBACK: "&c&lRoyal Network"
   SUBTITLE-FALLBACK: "&7Reconectando al lobby..."
-  TITLE-LOBBY: "&c&lRoyalCTW"
+  TITLE-LOBBY: "&c&lRoyal Network"
   SUBTITLE-LOBBY: "&a¡Bienvenido!"
 
 # ────────────────────────────
@@ -261,10 +261,38 @@ STAFF-AUTH:
   PASSWORD-CHANGED: "&8(&a&l✔&8) &7Contraseña cambiada."
   LOGGED-OUT: "&8(&a&l✔&8) &7IP olvidadas. Se te pedirá confirmar la próxima vez que entres."
   UNLINKED-NOTICE: "&8(&#FF4D4D&l!&8) &7Vincula tu Discord con &f/link &7para confirmar tu cuenta con un botón."
-  KICK-TIMEOUT: "&cNo has confirmado tu identidad a tiempo."
-  KICK-LOCKED: "&cTu cuenta de staff está bloqueada. Avisa a un administrador."
-  KICK-PASSWORD: "&cTienes una contraseña de staff temporal. &fVuelve a entrar y sigue los pasos del chat."
-  KICK-CHANGED: "&cTu cuenta de staff ha cambiado. Vuelve a entrar."
+  KICK-TIMEOUT:
+    - "<gradient:#FF4D4D:#FFB02E>&lROYAL NETWORK</gradient>"
+    - ""
+    - "&#FF4D4D&lVERIFICACIÓN CADUCADA"
+    - "&7No has confirmado tu identidad a tiempo."
+    - "&fVuelve a entrar e inténtalo de nuevo."
+    - ""
+    - "&7discord.gg/royalnet"
+  KICK-LOCKED:
+    - "<gradient:#FF4D4D:#FFB02E>&lROYAL NETWORK</gradient>"
+    - ""
+    - "&#FF4D4D&lCUENTA DE STAFF BLOQUEADA"
+    - "&7Demasiados intentos fallidos o bloqueo manual."
+    - "&fPide a un administrador que la desbloquee."
+    - ""
+    - "&7discord.gg/royalnet"
+  KICK-PASSWORD:
+    - "<gradient:#FF4D4D:#FFB02E>&lROYAL NETWORK</gradient>"
+    - ""
+    - "&#FF4D4D&lCONTRASEÑA TEMPORAL"
+    - "&7Tu cuenta de staff tiene una contraseña temporal."
+    - "&fVuelve a entrar y sigue los pasos del chat."
+    - ""
+    - "&7discord.gg/royalnet"
+  KICK-CHANGED:
+    - "<gradient:#FF4D4D:#FFB02E>&lROYAL NETWORK</gradient>"
+    - ""
+    - "&#FF4D4D&lCUENTA DE STAFF ACTUALIZADA"
+    - "&7Un administrador ha cambiado tu cuenta."
+    - "&fVuelve a entrar para continuar."
+    - ""
+    - "&7discord.gg/royalnet"
   PROMPT-ANY:
     - "&c&m------------------------------------------"
     - "&8(&#FF4D4D&l!&8) &7Confirma que eres tú"
@@ -305,6 +333,7 @@ STAFFREG:
     - " &8▸ &#FFB02E/staffreg reset <nick> <contraseña> &8· &7Poner una contraseña temporal."
     - " &8▸ &#FFB02E/staffreg lock <nick> &8· &7Bloquear la cuenta."
     - " &8▸ &#FFB02E/staffreg unlock <nick> &8· &7Desbloquear la cuenta."
+    - " &8▸ &#FFB02E/staffreg remove <nick> &8· &7Eliminar la cuenta de staff."
     - " &8▸ &#FFB02E/staffreg info <nick> &8· &7Ver el estado de la cuenta."
     - ""
   INFO:
@@ -319,6 +348,7 @@ STAFFREG:
   RESET-OK: "&8(&a&l✔&8) &7Contraseña temporal de &f<player> &7guardada."
   LOCK-OK: "&8(&a&l✔&8) &7Cuenta de &f<player> &7bloqueada."
   UNLOCK-OK: "&8(&a&l✔&8) &7Cuenta de &f<player> &7desbloqueada."
+  REMOVE-OK: "&8(&a&l✔&8) &7Cuenta de staff de &f<player> &7eliminada."
   ALREADY-REGISTERED: "&8(&#FF4D4D&l!&8) &7<player> ya tiene cuenta de staff."
   NOT-REGISTERED: "&8(&#FF4D4D&l!&8) &7<player> no tiene cuenta de staff."
   PLAYER-NEVER-JOINED: "&8(&#FF4D4D&l!&8) &7Ese jugador nunca ha entrado a la network."
@@ -402,33 +432,33 @@ ANNOUNCEMENTS:
       &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lAYUDA</gradient>
        &8▸ &f¿Tienes una duda o un problema?
        &8▸ &7Escribe &c/request &7y el staff te ayudará.
-       &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Abrir Discord'>&c&nsi no hay nadie, te leemos en Discord</hover></click>
+       &8▸ <click:open_url:'https://discord.gg/royalnet'><hover:show_text:'Abrir Discord'>&c&nsi no hay nadie, te leemos en Discord</hover></click>
     - |-
 
       &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lDISCORD</gradient>
        &8▸ &f¡Únete a nuestra comunidad!
        &8▸ &7Noticias, eventos, sorteos y soporte.
-       &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Abrir Discord'>&c&ndiscord.gg/royalctw</hover></click>
+       &8▸ <click:open_url:'https://discord.gg/royalnet'><hover:show_text:'Abrir Discord'>&c&ndiscord.gg/royalnet</hover></click>
     - |-
 
       &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lTIENDA</gradient>
        &8▸ &fApoya a la network y consigue
        &8▸ &7rangos, cosméticos y mucho más.
-       &8▸ <click:open_url:'https://store.royalctw.net'><hover:show_text:'Abrir la tienda'>&6&nstore.royalctw.net</hover></click>
+       &8▸ <click:open_url:'https://store.royalnetwork.net'><hover:show_text:'Abrir la tienda'>&6&nstore.royalnetwork.net</hover></click>
   LOBBY:
     - |-
 
       &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&l¡BIENVENIDO!</gradient>
        &8▸ &fElige una modalidad en el menú
        &8▸ &7o usa &c/server &7para ir a jugar.
-       &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Abrir Discord'>&c&ndiscord.gg/royalctw</hover></click>
+       &8▸ <click:open_url:'https://discord.gg/royalnet'><hover:show_text:'Abrir Discord'>&c&ndiscord.gg/royalnet</hover></click>
   CTW:
     - |-
 
       &8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lCAPTURE THE WOOL</gradient>
        &8▸ &fJuega en equipo y roba la lana rival.
        &8▸ &7¿Un tramposo? Usa &c/report &7y lo revisamos.
-       &8▸ <click:open_url:'https://store.royalctw.net'><hover:show_text:'Abrir la tienda'>&6&nstore.royalctw.net</hover></click>
+       &8▸ <click:open_url:'https://store.royalnetwork.net'><hover:show_text:'Abrir la tienda'>&6&nstore.royalnetwork.net</hover></click>
 
 # ────────────────────────────
 # REPORT
@@ -648,7 +678,7 @@ DONATIONS:
     - '<yellow>Escribe en chat <white>"GG"</white> para celebrar</yellow>'
   BROADCAST:
     - ""
-    - "&8(&#FF4D4D&l!&8) &#FF4D4D&lROYALCTW &7• &ANUEVA COMPRA"
+    - "&8(&#FF4D4D&l!&8) &#FF4D4D&lROYAL NETWORK &7• &ANUEVA COMPRA"
     - " &8▸ &aModalidad&7: &f<mode>"
     - " &8▸ &aComprador&7: &f<player>"
     - " &8▸ &aPaquete&7: &f<package>"

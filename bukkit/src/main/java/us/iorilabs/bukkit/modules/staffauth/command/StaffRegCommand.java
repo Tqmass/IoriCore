@@ -16,9 +16,11 @@ public final class StaffRegCommand extends CommandParent {
 
     private final CoreLanguage language;
     private final StaffRegService service;
+    private final ProxyStaffRegBridge proxy;
 
-    public StaffRegCommand(CoreLanguage language, StaffRegService service) {
+    public StaffRegCommand(CoreLanguage language, StaffRegService service, ProxyStaffRegBridge proxy) {
         super("staffreg", Collections.emptyList(), "ioricore.staffreg");
+        this.proxy = proxy;
         this.language = language;
         this.service = service;
         register(new StaffRegCreateArgument(this, service));
@@ -40,6 +42,10 @@ public final class StaffRegCommand extends CommandParent {
 
     @Override
     public void execute(CommandSource source, String label, String[] args) {
+        if (!source.isPlayer() && proxy.handles(args)) {
+            proxy.forward(args);
+            return;
+        }
         if (args.length > 0) {
             super.execute(source, label, args);
             return;

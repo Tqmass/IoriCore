@@ -130,9 +130,9 @@ LOBBY:
   FALLBACK-KICK: "&fMoved you to &c<server>&f."
   FALLBACK-DOWN: "&fServer down. Redirecting to &c<server>&f..."
   FALLBACK: "&fMoved you to &c<server>&f."
-  TITLE-FALLBACK: "&c&lRoyalCTW"
+  TITLE-FALLBACK: "&c&lRoyal Network"
   SUBTITLE-FALLBACK: "&7Reconnecting to lobby..."
-  TITLE-LOBBY: "&c&lRoyalCTW"
+  TITLE-LOBBY: "&c&lRoyal Network"
   SUBTITLE-LOBBY: "&aWelcome!"
 
 # ────────────────────────────
@@ -263,10 +263,46 @@ STAFF-AUTH:
   PASSWORD-CHANGED: "&aPassword changed."
   LOGGED-OUT: "&aIPs forgotten. You'll be asked to confirm next time you join."
   UNLINKED-NOTICE: "&cLink your Discord with &f/link &cto confirm your account with a button."
-  KICK-TIMEOUT: "&cYou didn't confirm your identity in time."
-  KICK-LOCKED: "&cYour staff account is locked. Tell an administrator."
-  KICK-PASSWORD: "&cYou have a temporary staff password. &fJoin again and follow the steps in chat."
-  KICK-CHANGED: "&cYour staff account has changed. Please join again."
+  KICK-TIMEOUT:
+    - "&7&m--------------------"
+    - "&c&lRoyal Network"
+    - ""
+    - "&cVerification expired"
+    - "&7You did not confirm your identity in time."
+    - "&fJoin again and retry."
+    - ""
+    - "&cdiscord.gg/royalnet"
+    - "&7&m--------------------"
+  KICK-LOCKED:
+    - "&7&m--------------------"
+    - "&c&lRoyal Network"
+    - ""
+    - "&cStaff account locked"
+    - "&7Too many failed attempts or a manual lock."
+    - "&fAsk an administrator to unlock it."
+    - ""
+    - "&cdiscord.gg/royalnet"
+    - "&7&m--------------------"
+  KICK-PASSWORD:
+    - "&7&m--------------------"
+    - "&c&lRoyal Network"
+    - ""
+    - "&cTemporary password"
+    - "&7Your staff account has a temporary password."
+    - "&fJoin again and follow the steps in chat."
+    - ""
+    - "&cdiscord.gg/royalnet"
+    - "&7&m--------------------"
+  KICK-CHANGED:
+    - "&7&m--------------------"
+    - "&c&lRoyal Network"
+    - ""
+    - "&cStaff account updated"
+    - "&7An administrator changed your account."
+    - "&fJoin again to continue."
+    - ""
+    - "&cdiscord.gg/royalnet"
+    - "&7&m--------------------"
   PROMPT-ANY:
     - "&c&m------------------------------------------"
     - "&fConfirm it's you"
@@ -308,6 +344,7 @@ STAFFREG:
     - " &c/staffreg reset <player> <password> &7- &fSet a temporary password."
     - " &c/staffreg lock <player> &7- &fLock the account."
     - " &c/staffreg unlock <player> &7- &fUnlock the account."
+    - " &c/staffreg remove <nick> &7- &fDelete the staff account."
     - " &c/staffreg info <player> &7- &fSee the account status."
     - "&7&m--------------------------------------------"
   INFO:
@@ -322,6 +359,7 @@ STAFFREG:
   RESET-OK: "&aTemporary password for &f<player> &asaved."
   LOCK-OK: "&aLocked &f<player>&a's account."
   UNLOCK-OK: "&aUnlocked &f<player>&a's account."
+  REMOVE-OK: "&aStaff account of &f<player> &adeleted."
   ALREADY-REGISTERED: "&c<player> already has a staff account."
   NOT-REGISTERED: "&c<player> doesn't have a staff account."
   PLAYER-NEVER-JOINED: "&cThat player has never joined the network."
@@ -405,33 +443,33 @@ ANNOUNCEMENTS:
       &8(&c&l!&8) &c&lHELP
        &8▸ &fGot a question or a problem?
        &8▸ &7Type &c/request &7and staff will help you.
-       &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&c&nnobody online? ask us on Discord</hover></click>
+       &8▸ <click:open_url:'https://discord.gg/royalnet'><hover:show_text:'Open Discord'>&c&nnobody online? ask us on Discord</hover></click>
     - |-
 
       &8(&c&l!&8) &c&lDISCORD
        &8▸ &fJoin our community!
        &8▸ &7News, events, giveaways and support.
-       &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&c&ndiscord.gg/royalctw</hover></click>
+       &8▸ <click:open_url:'https://discord.gg/royalnet'><hover:show_text:'Open Discord'>&c&ndiscord.gg/royalnet</hover></click>
     - |-
 
       &8(&c&l!&8) &c&lSTORE
        &8▸ &fSupport the network and get
        &8▸ &7ranks, cosmetics and much more.
-       &8▸ <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click>
+       &8▸ <click:open_url:'https://store.royalnetwork.net'><hover:show_text:'Open the store'>&6&nstore.royalnetwork.net</hover></click>
   LOBBY:
     - |-
 
       &8(&c&l!&8) &c&lWELCOME!
        &8▸ &fPick a game mode from the menu
        &8▸ &7or use &c/server &7to start playing.
-       &8▸ <click:open_url:'https://discord.gg/royalctw'><hover:show_text:'Open Discord'>&c&ndiscord.gg/royalctw</hover></click>
+       &8▸ <click:open_url:'https://discord.gg/royalnet'><hover:show_text:'Open Discord'>&c&ndiscord.gg/royalnet</hover></click>
   CTW:
     - |-
 
       &8(&c&l!&8) &c&lCAPTURE THE WOOL
        &8▸ &fPlay as a team and steal the enemy wool.
        &8▸ &7Seen a cheater? Use &c/report&7.
-       &8▸ <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click>
+       &8▸ <click:open_url:'https://store.royalnetwork.net'><hover:show_text:'Open the store'>&6&nstore.royalnetwork.net</hover></click>
 
 # ────────────────────────────
 # REPORT
@@ -648,7 +686,7 @@ DONATIONS:
     - '<yellow>Type <white>"GG"</white> in chat to celebrate</yellow>'
   BROADCAST:
     - "&7&m--------------------------------------------"
-    - "&c&lROYALCTW &7* &ANEW PURCHASE"
+    - "&c&lROYAL NETWORK &7* &ANEW PURCHASE"
     - " &7* &aMode&7: &f<mode>"
     - " &7* &aBuyer&7: &f<player>"
     - " &7* &aPackage&7: &f<package>"

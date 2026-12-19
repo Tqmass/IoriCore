@@ -60,7 +60,7 @@ CORE:
   RELOAD-FAILED: "&8(&#FF4D4D&l!&8) &7Error al recargar: &f<error>"
   VERSION:
     - ""
-    - "&#5BC0EBIoriCore &fv<version> &7· &fRoyalCTW"
+    - "&#5BC0EBIoriCore &fv<version> &7· &fRoyal Network"
     - " &8▸ &7Servidor: &f<server>"
     - " &8▸ &7NMS: &f<revision> &8· &7Storage: &f<storage>"
     - ""
@@ -405,7 +405,7 @@ PUNISH:
 # ────────────────────────────
 # PUNISHMENTS
 # ────────────────────────────
-# ~ Tema ROJO (negro/blanco/rojo) rewrite · RoyalCTW
+# ~ Tema ROJO (negro/blanco/rojo) rewrite · Royal Network
 PUNISHMENTS:
   PREFIX: "&c&lSANCIONES &8» &r"
   NO-REASON: "No se ha indicado un motivo."
@@ -450,13 +450,13 @@ PUNISHMENTS:
     SUCCESS: "&8(&#FF4D4D&l!&8) &7Baneado &f<player>&7 · &8#<id> &8(&f<expires>&8)"
     SCREEN:
       - ""
-      - "&8(&#FF4D4D&l!&8) &#FF4D4D&lROYALCTW &8· &CACCESO DENEGADO"
+      - "&8(&#FF4D4D&l!&8) &#FF4D4D&lROYAL NETWORK &8· &CACCESO DENEGADO"
       - ""
       - " &8▸ &fMotivo: &c<reason>"
       - " &8▸ &fStaff: &c<actor>"
       - " &8▸ &fExpira: &c<expires>"
       - ""
-      - "&7Apela en &cdiscord.gg/royalctw"
+      - "&7Apela en &cdiscord.gg/royalnet"
       - ""
   MUTE:
     USAGE:
@@ -495,7 +495,7 @@ PUNISHMENTS:
     SUCCESS: "&8(&#FF4D4D&l!&8) &7Expulsado &f<player>&7 · &8#<id>"
     SCREEN:
       - ""
-      - "&8(&#FF4D4D&l!&8) &#FF4D4D&lROYALCTW &8· &CEXPULSIÓN"
+      - "&8(&#FF4D4D&l!&8) &#FF4D4D&lROYAL NETWORK &8· &CEXPULSIÓN"
       - ""
       - " &8▸ &fMotivo: &c<reason>"
       - " &8▸ &fStaff: &c<actor>"
@@ -684,6 +684,7 @@ STAFF-AUTH:
 # STAFFREG
 # ────────────────────────────
 STAFFREG:
+  PROXY-NO-REPLY: "&8(&#FF4D4D&l!&8) &7El proxy no responde. ¿Está encendido y con Redis activo?"
   USAGE:
     - ""
     - " &8▸ &#FFB02E/staffreg create <nick> <password> &8· &7Alta admin de staff."
@@ -1075,8 +1076,8 @@ JOIN-MOTD:
     - ""
     - "&#FFB02E&l♛ &#FF4D4D&l<brand> &f&lNETWORK &#FFB02E&l♛ &8(&7<mode>&8)"
     - ""
-    - "&#FF4D4D&lTIENDA  &8▸ &fstore.royalctw.net"
-    - "&#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalctw"
+    - "&#FF4D4D&lTIENDA  &8▸ &fstore.royalnetwork.net"
+    - "&#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalnet"
     - ""
     - "&7¡Hola &f<player>&7! Cambia de modalidad con &#FFB02E/server"
     - ""
@@ -1084,8 +1085,8 @@ JOIN-MOTD:
     - ""
     - "&#FFB02E&l♛ &#FF4D4D&l<brand> &f&lNETWORK &#FFB02E&l♛ &8(&7<mode>&8)"
     - ""
-    - "&#FF4D4D&lTIENDA  &8▸ &fstore.royalctw.net"
-    - "&#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalctw"
+    - "&#FF4D4D&lTIENDA  &8▸ &fstore.royalnetwork.net"
+    - "&#FF4D4D&lDISCORD &8▸ &fdiscord.gg/royalnet"
     - ""
     - "&7¡Hola &f<player>&7! Cambia de modalidad con &#FFB02E/server"
     - ""
@@ -1096,9 +1097,9 @@ JOIN-MOTD:
     - "&7¡Hola, &f<player>&7!"
     - "&7Jugadores aquí: &a<online>"
     - ""
-    - "&fTienda &8» &cstore.royalctw.net"
-    - "&fDiscord &8» &cdiscord.gg/royalctw"
-  HEAD-NAME: "&cRoyalCTW · <player>"
+    - "&fTienda &8» &cstore.royalnetwork.net"
+    - "&fDiscord &8» &cdiscord.gg/royalnet"
+  HEAD-NAME: "&cRoyal Network · <player>"
   HEAD-LORE:
     - "&#FF4D4D&l» DESCRIPCIÓN"
     - " &8▪ &fCabeza de bienvenida"
@@ -1773,7 +1774,7 @@ TAGS:
 COINSHOP:
   USAGE:
     - ""
-    - " &8▸ &#FFB02E/coinshop &8· &7Abrir la tienda de coins RoyalCTW."
+    - " &8▸ &#FFB02E/coinshop &8· &7Abrir la tienda de coins Royal Network."
     - ""
   PURCHASED: "&8(&a&l✔&8) &7Compraste &r<display> &7por &f<price>&7."
   ALREADY-OWNED: "&8(&#FF4D4D&l!&8) &7Ya tienes &r<display>&7."
@@ -1943,10 +1944,10 @@ CHAT-GAMES:
 # BOSSBAR-TIPS
 # ────────────────────────────
 BOSSBAR-TIPS:
-  TITLE: "&cRoyalCTW"
-  FALLBACK: "&7¡Bienvenido a &cRoyalCTW&7!"
+  TITLE: "&cRoyal Network"
+  FALLBACK: "&7¡Bienvenido a &cRoyal Network&7!"
   LINES:
-    - "&cRoyalCTW &8» &fJuega limpio · diviértete"
+    - "&cRoyal Network &8» &fJuega limpio · diviértete"
     - "&cTip &8» &fUsa &c/settings &fpara preferencias"
     - "&cTip &8» &fVisita &c/coinshop &fpara tags"
     - "&cStore &8» &fApoya la network · ¡gracias!"

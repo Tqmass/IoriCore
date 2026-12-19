@@ -25,9 +25,15 @@ public final class CustomJoinsMotdService {
 
     private final IoriCorePlugin plugin;
     private final CoreLanguage language;
+    private static final int CLEAR_LINES = 100;
 
     public void send(Player player) {
         if (player == null || !player.isOnline()) return;
+
+        // ~ Los clientes conservan el chat al reconectar: se limpia para que la bienvenida no salga repetida.
+        if (plugin.settings().getBoolean("CUSTOM-JOINS.CLEAR-CHAT", true)) {
+            for (int line = 0; line < CLEAR_LINES; line++) player.sendMessage("");
+        }
 
         int protocol = language.protocolOf(player);
         boolean legacy = ProtocolVersions.isLegacy(protocol);

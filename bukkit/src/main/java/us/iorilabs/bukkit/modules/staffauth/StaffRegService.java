@@ -93,7 +93,7 @@ public final class StaffRegService {
             callback.accept(CreateResult.fail("STAFF-AUTH.MODULE-DISABLED"));
             return;
         }
-        if (!actor.hasPermission("royalctw.staffreg.create") && !actor.hasPermission("ioricore.staffreg.create")) {
+        if (!actor.hasPermission("royalnetwork.staffreg.create") && !actor.hasPermission("ioricore.staffreg.create")) {
             callback.accept(CreateResult.fail("GENERAL.NO-PERMISSION"));
             return;
         }

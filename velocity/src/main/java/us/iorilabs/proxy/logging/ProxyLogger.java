@@ -24,7 +24,7 @@ public final class ProxyLogger {
         platform.info(ansi("&b                                        |___/ "));
         platform.info(ansi("&f  IoriProxy &8- &7Proxy Core"));
         platform.info(ansi("&7  v&f" + version + " &8| &7Platform: &f" + platformName));
-        platform.info(ansi("&7  Made for &cRoyalCTW"));
+        platform.info(ansi("&7  Made for &cRoyal Network"));
         platform.info(ansi("&b════════════════════════════════════════"));
         platform.info("");
     }
