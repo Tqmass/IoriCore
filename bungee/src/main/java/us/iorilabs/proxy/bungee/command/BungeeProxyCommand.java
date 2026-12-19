@@ -7,6 +7,7 @@ import net.md_5.bungee.api.plugin.Command;
 import net.md_5.bungee.api.plugin.TabExecutor;
 import us.iorilabs.proxy.IoriProxy;
 import us.iorilabs.proxy.commands.ProxyCommand;
+import us.iorilabs.proxy.utilities.ViewerContext;
 
 public final class BungeeProxyCommand extends Command implements TabExecutor {
 
@@ -47,7 +48,11 @@ public final class BungeeProxyCommand extends Command implements TabExecutor {
             return;
         }
 
-        command.execute(source, getName(), args == null ? new String[0] : args);
+        int protocol =
+            sender instanceof net.md_5.bungee.api.connection.ProxiedPlayer player
+                ? player.getPendingConnection().getVersion()
+                : ViewerContext.MODERN;
+        ViewerContext.run(protocol, () -> command.execute(source, getName(), args == null ? new String[0] : args));
     }
 
     @Override

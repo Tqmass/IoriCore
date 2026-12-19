@@ -33,6 +33,7 @@ import us.iorilabs.proxy.platform.BackendServer;
 import us.iorilabs.proxy.platform.ProxyPlatform;
 import us.iorilabs.proxy.player.ProxyPlayer;
 import us.iorilabs.proxy.utilities.ColorUtil;
+import us.iorilabs.proxy.utilities.ViewerContext;
 import us.iorilabs.proxy.velocity.command.VelocityBrigadierCommand;
 import us.iorilabs.proxy.velocity.player.VelocityProxyPlayer;
 
@@ -97,7 +98,7 @@ public final class VelocityPlatform implements ProxyPlatform {
 
     @Override
     public Executor asyncExecutor() {
-        return runnable -> server.getScheduler().buildTask(plugin, runnable).schedule();
+        return ViewerContext.carrying(runnable -> server.getScheduler().buildTask(plugin, runnable).schedule());
     }
 
     @Override

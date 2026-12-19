@@ -34,6 +34,7 @@ import us.iorilabs.proxy.platform.BackendServer;
 import us.iorilabs.proxy.platform.ProxyPlatform;
 import us.iorilabs.proxy.player.ProxyPlayer;
 import us.iorilabs.proxy.utilities.ColorUtil;
+import us.iorilabs.proxy.utilities.ViewerContext;
 
 @Accessors(fluent = true)
 public final class BungeePlatform implements ProxyPlatform {
@@ -95,7 +96,7 @@ public final class BungeePlatform implements ProxyPlatform {
 
     @Override
     public Executor asyncExecutor() {
-        return runnable -> plugin.getProxy().getScheduler().runAsync(plugin, runnable);
+        return ViewerContext.carrying(runnable -> plugin.getProxy().getScheduler().runAsync(plugin, runnable));
     }
 
     @Override

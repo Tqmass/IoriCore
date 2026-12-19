@@ -1,15 +1,1827 @@
-# *************************************
-# *   IoriCore | Messages Legacy ES   *
-# *   protocol <= LEGACY-PROTOCOL-MAX *
-# *************************************
-# ~ Solo lo que cambia para clientes 1.8–1.12.2. Lo que no esté aquí se lee del fichero moderno
-# ~ (messages/<idioma>.yml). Copia una clave aquí solo si quieres un texto distinto en legacy.
+# *********************************************
+# *   IoriCore | Messages ES · 1.8 – 1.12.2   *
+# *********************************************
+# ~ Textos que ven los clientes 1.8 – 1.12.2. Es un archivo completo: cámbialo sin tocar el moderno.
+# ~ Los clientes 1.13+ leen messages/es.yml (ahí sí valen &#RRGGBB y <gradient>).
+# ~ Aquí usa solo colores clásicos (&c, &6, &f…). Si borras una clave, se usa la del archivo moderno.
 
-# — CORE ——————————————————————————
+PREFIX: "&8(&c&l!&8) &7"
+# PREFIX global arriba. Por módulo opcional:
+# PUNISHMENTS.PREFIX: "&c&lSANCIONES &8» &r"  # vacío = usa PREFIX global
+# STAFF-MODE.PREFIX / STAFF-AUTH.PREFIX — igual
+
+# — GENERAL —————————————————————
+GENERAL:
+  NO-PERMISSION: "&8(&c&l!&8) &7No tienes permiso."
+  PLAYER-ONLY: "&8(&c&l!&8) &7Solo jugadores pueden usar este comando."
+  UNKNOWN-COMMAND: "&8(&c&l!&8) &7Comando desconocido."
+  FEATURE-DISABLED: "&8(&c&l!&8) &7Esta función está desactivada."
+  RELOAD-SUCCESS: "&8(&a&l✔&8) &7Configuración recargada."
+  MENU-PREV: "&6« &fPágina anterior"
+  MENU-NEXT: "&fPágina siguiente &6»"
+  MENU-PAGE: "&7Página &f{page}&8/&f{pages}"
+  COMMAND-BLOCKED: "&8(&c&l!&8) &7Ese comando no existe o no puedes usarlo."
+
+# — WHITELIST ————————————————————
+WHITELIST:
+  USAGE:
+    - ""
+    - " &8▸ &6/whitelist &8· &7Listar jugadores."
+    - " &8▸ &6/whitelist list &8· &7Listar jugadores."
+    - " &8▸ &6/whitelist add <jugador> &8· &7Añadir."
+    - " &8▸ &6/whitelist remove <jugador> &8· &7Quitar."
+    - " &8▸ &6/whitelist on|off &8· &7Activar / desactivar."
+    - ""
+  STATUS: "&8(&c&l!&8) &7Whitelist &f<status> &8· &f<count> &7jugadores."
+  LIST: "&8(&c&l!&8) &7Lista: &f<players>"
+  EMPTY: "&8(&c&l!&8) &7La whitelist está vacía."
+  ENABLED: "&8(&a&l✔&8) &7Whitelist activada."
+  DISABLED: "&8(&c&l!&8) &7Whitelist desactivada."
+  ADDED: "&8(&a&l✔&8) &7Añadido &f<player> &7a la whitelist."
+  REMOVED: "&8(&c&l!&8) &7Eliminado &f<player> &7de la whitelist."
+  ALREADY: "&8(&c&l!&8) &7<player> &7ya está en la whitelist."
+  NOT-LISTED: "&8(&c&l!&8) &7<player> &7no está en la whitelist."
+  INVALID-NAME: "&8(&c&l!&8) &7Nombre inválido &f<player>&7."
+
+# — CORE ———————————————————————
 CORE:
+  USAGE:
+    - ""
+    - " &8▸ &6/ioricore reload &8· &7Recarga configs, mensajes y módulos."
+    - " &8▸ &6/ioricore version &8· &7Muestra la versión del plugin y servidor."
+    - " &8▸ &6/ioricore modules &8· &7Lista los módulos y su estado."
+    - ""
+  RELOADING: "&8(&c&l!&8) &7Recargando IoriCore..."
+  RELOADED: "&8(&a&l✔&8) &7Recargado en &f<time>ms &7(&f<modules> &7módulos)."
+  RELOAD-FAILED: "&8(&c&l!&8) &7Error al recargar: &f<error>"
   VERSION:
     - ""
-    - "&cIoriCore &fv<version> &7· &fRoyalCTW"
-    - "&8• &7Servidor: &f<server>"
-    - "&8• &7NMS: &f<revision> &8· &7Storage: &f<storage>"
+    - "&bIoriCore &fv<version> &7· &fRoyalCTW"
+    - " &8▸ &7Servidor: &f<server>"
+    - " &8▸ &7NMS: &f<revision> &8· &7Storage: &f<storage>"
     - ""
+  MODULES-HEADER: "&8(&c&l!&8) &7Módulos &8(&a<on>&8/&f<total>&8)"
+  MODULE-LINE: " &8▸ &f<module> &8- <state>"
+  MODULE-ON: "&aON"
+  MODULE-OFF: "&cOFF"
+
+# — RANKS ———————————————————————
+RANKS:
+  USAGE:
+    - ""
+    - " &8▸ &6/ranks &8· &7Abrir lista de rangos."
+    - " &8▸ &6/rank create <nombre> [peso] &8· &7Crear un rango."
+    - " &8▸ &6/rank delete <rango> &8· &7Borrar un rango."
+    - " &8▸ &6/rank info <rango> &8· &7Ver detalles."
+    - "&f/rank setprefix|setsuffix|setcolor|setweight|setdisplay <rango> <valor>"
+    - " &8▸ &6/rank addperm|delperm <rango> <perm> &8· &7Editar permisos."
+    - " &8▸ &6/rank addparent|delparent <rango> <padre> &8· &7Editar padres."
+    - "&f/rank flag <rango> <flag> [true|false]"
+    - "&f/grant <jugador> <rango> [duración|perm] [motivo]"
+    - "&f/ungrant <jugador> <rango> [motivo]"
+    - "&f/grants <jugador>"
+    - ""
+  OK: "&8(&a&l✔&8) &7Listo."
+  FAILED: "&8(&c&l!&8) &7Operación fallida."
+  UNKNOWN: "&8(&c&l!&8) &7Rango desconocido &f<rank>&7."
+  UNKNOWN-PARENT: "&8(&c&l!&8) &7Padre desconocido &f<parent>&7."
+  UNKNOWN-FLAG: "&8(&c&l!&8) &7Flag desconocido &f<flag>&7."
+  INVALID-NAME: "&8(&c&l!&8) &7Nombre de rango inválido."
+  INVALID-VALUE: "&8(&c&l!&8) &7Valor inválido."
+  INVALID-DURATION: "&8(&c&l!&8) &7Duración inválida &f<duration>&7."
+  ALREADY-EXISTS: "&8(&c&l!&8) &7Eso ya existe."
+  NOT-PRESENT: "&8(&c&l!&8) &7No se encontró esa entrada."
+  CYCLE: "&8(&c&l!&8) &7Ese padre crearía un ciclo."
+  DEFAULT-PROTECTED: "&8(&c&l!&8) &7No puedes borrar el rango por defecto."
+  CREATED: "&8(&a&l✔&8) &7Rango &f<rank> &7creado &7(peso &f<weight>&7)."
+  DELETED: "&8(&c&l!&8) &7Rango &f<rank> &7borrado."
+  CREATE-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank create <nombre> [peso]"
+  DELETE-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank delete <rango>"
+  INFO-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank info <rango>"
+  SET-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank <campo> <rango> <valor>"
+  SET-OK: "&8(&c&l!&8) &7Actualizado &f<field> &7de &f<rank> &7→ &r<value>"
+  ADDPERM-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank addperm <rango> <permiso>"
+  DELPERM-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank delperm <rango> <permiso>"
+  PERM-ADDED: "&8(&a&l✔&8) &7Añadido &f<permission> &7a &f<rank>&7."
+  PERM-REMOVED: "&8(&c&l!&8) &7Eliminado &f<permission> &7de &f<rank>&7."
+  ADDPARENT-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank addparent <rango> <padre>"
+  DELPARENT-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank delparent <rango> <padre>"
+  PARENT-ADDED: "&8(&a&l✔&8) &7Padre &f<parent> &7añadido a &f<rank>&7."
+  PARENT-REMOVED: "&8(&c&l!&8) &7Padre &f<parent> &7eliminado de &f<rank>&7."
+  FLAG-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/rank flag <rango> <flag> [true|false]"
+  FLAG-SET: "&8(&c&l!&8) &7Flag &f<flag> &7de &f<rank> &7→ &f<value>"
+  GRANT-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/grant <jugador> <rango> [duración|perm] [motivo]"
+  UNGRANT-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/ungrant <jugador> <rango> [motivo]"
+  GRANTS-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/grants <jugador>"
+  GRANTS-UNAVAILABLE: "&8(&c&l!&8) &7Para dar rangos hace falta MySQL: pon &fTYPE: MYSQL &7en &fdatabase.yml&7."
+  GRANT-OK: "&8(&a&l✔&8) &7Otorgado &f<rank> &7a &f<player> &7(&f<duration>&7) &8· &f<reason>"
+  GRANT-FAILED: "&8(&c&l!&8) &7No se pudo otorgar &f<rank> &7a &f<player>&7."
+  GRANT-HIERARCHY: "&8(&c&l!&8) &7Solo puedes gestionar rangos inferiores al tuyo (&f<rank>&7)."
+  GRANT-NOTIFY: "&8(&a&l✔&8) &7Recibiste el rango &r<rank>&7. &7(&f<reason>&7)"
+  UNGRANT-OK: "&8(&c&l!&8) &7Eliminado &f<rank> &7de &f<player> &8· &f<reason>"
+  UNGRANT-NONE: "&8(&c&l!&8) &7<player> &cno tiene el rango &7<rank>&c."
+  GRANTS-HEADER: "&8(&c&l!&8) &7Rangos dados a &f<player> &8(&f<count>&8)"
+  GRANTS-EMPTY: "&8(&c&l!&8) &7Sin grants para &f<player>&7."
+  GRANTS-LINE: " &8▸ &f<rank> &7(<state>) &8· &7por &f<by> &8· &7hasta: &f<expires> &8· &f<reason>"
+  PLAYER-NOT-FOUND: "&8(&c&l!&8) &7Jugador &f<player> &7no encontrado."
+  INFO:
+    - ""
+    - " &8▸ &7Rango: &f<rank> &8(&r<display>&8)"
+    - " &8▸ &7Peso: &f<weight> &8· &7Tipo: &f<type> &8· &7Scope: &f<scope>"
+    - " &8▸ &7Prefix: &r<prefix> &8· &7Suffix: &r<suffix>"
+    - " &8▸ &7Color: &f<color> &8· &7Default: &f<default>"
+    - " &8▸ &7Flags: &f<flags>"
+    - " &8▸ &7Padres: &f<parents>"
+    - " &8▸ &7Permisos: &f<permissions>"
+    - ""
+  MENU:
+    TITLE: "&8Rangos"
+    DISPLAY-NAME: "&c&l<name> &8[&6•&8]"
+    LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Nombre visible: &f&r<display>"
+      - " &8▪ &7Prioridad: &f<priority>"
+      - " &8▪ &7Prefijo: &f&r<rank-prefix>"
+      - " &8▪ &7Sufijo: &f&r<suffix>"
+      - " &8▪ &7Color: &f<color>"
+      - " &8▪ &7Negrita: &f<bold> &8| &7Cursiva: &f<italic>"
+      - " &8▪ &7Por defecto: &f<default> &8| &7Visible: &f<visible>"
+      - " &8▪ &7Es staff: &f<staff> &8| &7Es admin: &f<admin>"
+      - " &8▪ &7Hereda de: &f<parents-count> &7rangos"
+      - ""
+      - "&6[▸] ¡Clic para editar!"
+    PARENT-LINE: "&7 x &r<display>&7, &f#<priority>"
+    PARENT-UNKNOWN: "&7 x &f<name>"
+    BOOL-TRUE: "&aSí"
+    BOOL-FALSE: "&cNo"
+    EDIT-TITLE: "&8Rangos &8» &8<name>"
+    EDIT-INFO-NAME: "&c&l<name> &8[&6•&8]"
+    EDIT-INFO-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Nombre visible: &f&r<display>"
+      - " &8▪ &7Prioridad: &f<priority>"
+      - " &8▪ &7Prefijo: &f&r<rank-prefix>"
+      - " &8▪ &7Sufijo: &f&r<suffix>"
+      - " &8▪ &7Color: &f<color>"
+      - " &8▪ &7Negrita: &f<bold> &8| &7Cursiva: &f<italic>"
+      - " &8▪ &7Por defecto: &f<default> &8| &7Visible: &f<visible>"
+      - " &8▪ &7Es staff: &f<staff> &8| &7Es admin: &f<admin>"
+      - " &8▪ &7Hereda de: &f<parents-count> &7rangos"
+    EDIT-NAME-NAME: "&c&lNOMBRE INTERNO &8[&6•&8]"
+    EDIT-NAME-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fEl que se usa en los comandos."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<name>"
+      - ""
+      - "&6[▸] ¡Clic para escribirlo!"
+    EDIT-DISPLAY-NAME: "&c&lNOMBRE VISIBLE &8[&6•&8]"
+    EDIT-DISPLAY-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fEl que ven los jugadores."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f&r<display>"
+      - ""
+      - "&6[▸] ¡Clic para escribirlo!"
+    EDIT-WEIGHT-NAME: "&c&lPRIORIDAD &8[&6•&8]"
+    EDIT-WEIGHT-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fEl rango con el número más alto manda."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<priority>"
+      - ""
+      - "&6[▸] ¡Clic para escribirlo!"
+    EDIT-PREFIX-NAME: "&c&lPREFIJO &8[&6•&8]"
+    EDIT-PREFIX-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fTexto delante del nombre."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f&r<rank-prefix>"
+      - ""
+      - "&6[▸] ¡Clic para escribirlo!"
+    EDIT-SUFFIX-NAME: "&c&lSUFIJO &8[&6•&8]"
+    EDIT-SUFFIX-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fTexto detrás del nombre."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f&r<suffix>"
+      - ""
+      - "&6[▸] ¡Clic para escribirlo!"
+    EDIT-COLOR-NAME: "&c&lCOLOR &8[&6•&8]"
+    EDIT-COLOR-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fColor del nombre del jugador."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<color>"
+      - ""
+      - "&6[▸] ¡Clic para elegir!"
+    EDIT-BOLD-NAME: "&c&lNEGRITA &8[&6•&8]"
+    EDIT-BOLD-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fNombre en negrita."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<bold>"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    EDIT-ITALIC-NAME: "&c&lCURSIVA &8[&6•&8]"
+    EDIT-ITALIC-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fNombre en cursiva."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<italic>"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    EDIT-DEFAULT-NAME: "&c&lRANGO POR DEFECTO &8[&6•&8]"
+    EDIT-DEFAULT-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fLo recibe todo el que no tiene otro."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<default>"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    EDIT-STAFF-NAME: "&c&lES STAFF &8[&6•&8]"
+    EDIT-STAFF-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fMarca el rango como parte del equipo."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<staff>"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    EDIT-ADMIN-NAME: "&c&lES ADMIN &8[&6•&8]"
+    EDIT-ADMIN-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fMarca el rango como administración."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<admin>"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    EDIT-OP-NAME: "&c&lES OPERADOR &8[&6•&8]"
+    EDIT-OP-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fDa permisos de operador."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<op>"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    EDIT-VISIBLE-NAME: "&c&lVISIBLE &8[&6•&8]"
+    EDIT-VISIBLE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fSale en el tab y en las listas."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<visible>"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    EDIT-PARENTS-NAME: "&c&lHERENCIA &8[&6•&8]"
+    EDIT-PARENTS-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fRangos de los que recibe permisos."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Rangos: &f<parents-count>"
+      - ""
+      - "&6[▸] ¡Clic para abrir!"
+    EDIT-BACK-NAME: "&c&lVOLVER &8[&6•&8]"
+    EDIT-BACK-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fLista de rangos."
+    COLOR-TITLE: "&8Color » <name>"
+    COLOR-ITEM-NAME: "<color-code>&l<color-name>"
+    COLOR-ITEM-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Vista previa: &f<color-code><name>"
+      - ""
+      - "&6[▸] ¡Clic para elegir!"
+    COLOR-BACK-NAME: "&c&lVOLVER &8[&6•&8]"
+    COLOR-BACK-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fEditor del rango."
+    COLORS:
+      BLACK: "Negro"
+      DARK_BLUE: "Azul oscuro"
+      DARK_GREEN: "Verde oscuro"
+      DARK_AQUA: "Turquesa"
+      DARK_RED: "Rojo oscuro"
+      DARK_PURPLE: "Morado"
+      GOLD: "Dorado"
+      GRAY: "Gris"
+      DARK_GRAY: "Gris oscuro"
+      BLUE: "Azul"
+      GREEN: "Verde"
+      AQUA: "Celeste"
+      RED: "Rojo"
+      LIGHT_PURPLE: "Rosa"
+      YELLOW: "Amarillo"
+      WHITE: "Blanco"
+    ANVIL-NAME: "Nombre"
+    ANVIL-DISPLAY: "Nombre visible"
+    ANVIL-WEIGHT: "Prioridad"
+    ANVIL-PREFIX: "Prefijo"
+    ANVIL-SUFFIX: "Sufijo"
+    ANVIL-COLOR: "Color"
+    ANVIL-PARENT: "Rango padre"
+    ANVIL-UNSUPPORTED: "&8(&c&l!&8) &7Este servidor no permite escribir en el yunque."
+    INVALID-NAME: "&8(&c&l!&8) &7Nombre de rango inválido."
+    NAME-TAKEN: "&8(&c&l!&8) &7Ese nombre de rango ya existe."
+    INVALID-DISPLAY: "&8(&c&l!&8) &7Ese nombre visible no es válido."
+    INVALID-WEIGHT: "&8(&c&l!&8) &7La prioridad debe ser un número de 0 a 100000."
+    INVALID-PREFIX: "&8(&c&l!&8) &7El prefijo es demasiado largo."
+    INVALID-SUFFIX: "&8(&c&l!&8) &7El sufijo es demasiado largo."
+    INVALID-COLOR: "&8(&c&l!&8) &7Ese color no existe."
+    SET-NAME: "&8(&a&l✔&8) &7Nombre interno cambiado a &f<name>&7."
+    SET-DISPLAY: "&8(&a&l✔&8) &7Nombre visible de &f<name>&7: &r<display>"
+    SET-WEIGHT: "&8(&a&l✔&8) &7Prioridad de &f<name>&7: &f<priority>"
+    SET-PREFIX: "&8(&a&l✔&8) &7Prefijo de &f<name>&7: &r<rank-prefix>"
+    SET-SUFFIX: "&8(&a&l✔&8) &7Sufijo de &f<name>&7: &r<suffix>"
+    SET-COLOR: "&8(&a&l✔&8) &7Color de &f<name>&7: &f<color>"
+    TOGGLE-BOLD: "&8(&c&l!&8) &7Negrita en &f<name>&7: <bold>"
+    TOGGLE-ITALIC: "&8(&c&l!&8) &7Cursiva en &f<name>&7: <italic>"
+    TOGGLE-STAFF: "&8(&c&l!&8) &7Staff en &f<name>&7: <staff>"
+    TOGGLE-DEFAULT: "&8(&c&l!&8) &7Por defecto en &f<name>&7: <default>"
+    TOGGLE-ADMIN: "&8(&c&l!&8) &7Admin en &f<name>&7: <admin>"
+    TOGGLE-OP: "&8(&c&l!&8) &7Operador en &f<name>&7: <op>"
+    FLAGS-NO-PERMISSION: "&8(&c&l!&8) &7Necesitas el permiso &fioricore.ranks.edit.flags &7para cambiar eso."
+    TOGGLE-VISIBLE: "&8(&c&l!&8) &7Visible en &f<name>&7: <visible>"
+    PARENTS-TITLE: "&8Herencia &8» &8<name>"
+    PARENT-ITEM-NAME: "&c&l<parent> &8[&6•&8]"
+    PARENT-ITEM-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Nombre visible: &f&r<display>"
+      - " &8▪ &7Prioridad: &f<priority>"
+      - ""
+      - "&6[▸] ¡Clic para quitarlo!"
+    PARENT-ADD-NAME: "&a&lAÑADIR RANGO &8[&6•&8]"
+    PARENT-ADD-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fRecibirá también sus permisos."
+      - ""
+      - "&6[▸] ¡Clic para escribir el rango!"
+    PARENT-BACK-NAME: "&c&lVOLVER &8[&6•&8]"
+    PARENT-BACK-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fEditor del rango."
+  REASON-GRANTED: "Sin motivo"
+  REASON-REMOVED: "Sin motivo"
+  PERMANENT: "para siempre"
+  STATE-ACTIVE: "activo"
+  STATE-EXPIRED: "caducado"
+  STATE-REMOVED: "retirado"
+  DEMOTE-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/demote <jugador> [motivo] &7(baja un rango)"
+  DEMOTE-OK: "&8(&c&l!&8) &7<player> &cbaja de &7<from> &ca &7<to> &8· &7<reason>"
+  DEMOTE-NONE: "&8(&c&l!&8) &7<player> &cya tiene el rango más bajo."
+  DEMOTE-NOTIFY: "&8(&c&l!&8) &7Tu rango ahora es &f<rank>&7. &7Motivo: &f<reason>"
+  REASON-DEMOTED: "Bajada de rango"
+
+# — PUNISH (menu) ———————————————
+# ~ /punish menús · punishments.yml (catálogo)
+PUNISH:
+  PLAYER-NOT-FOUND: "&8(&c&l!&8) &7Jugador &f<player> &7no encontrado."
+  APPLIED: "&8(&a&l✔&8) &7Aplicado &f<type> &7a &f<player>&7 · &7<reason>"
+  USAGE:
+    - ""
+    - " &8▸ &6/punish <jugador> &8· &7Abrir menú de sanciones."
+    - ""
+
+# — PUNISHMENTS —————————————————
+# ~ Tema ROJO (negro/blanco/rojo) rewrite · RoyalCTW
+PUNISHMENTS:
+  PREFIX: "&c&lSANCIONES &8» &r"
+  NO-REASON: "No se ha indicado un motivo."
+  PLAYER-NOT-FOUND: "&8(&c&l!&8) &7Jugador &f<player> &7no encontrado."
+  PLAYER-OFFLINE: "&8(&c&l!&8) &7Jugador &f<player> &7no está en este servidor."
+  CANNOT-TARGET: "&8(&c&l!&8) &7No puedes sancionar a &f<player>&7: rango igual o superior."
+  DURATION-INVALID: "&8(&c&l!&8) &7Duración inválida. Usa &f1h&7, &f1d&7, &f7d&7…"
+  PUNISHMENT-NOT-FOUND: "&8(&c&l!&8) &7No hay sanción con id &f<id>&7."
+  NOT-ACTIVE: "&8(&c&l!&8) &7No hay &f<type> &7activo para &f<player>&7."
+  ALREADY-ACTIVE: "&8(&c&l!&8) &7<player> ya tiene un &f<type> &7activo · &8#<id> &8(&f<expires>&8)"
+  PUNISH:
+    USAGE:
+      - ""
+      - " &8▸ &6/punish <jugador> &8· &7Abrir menú de sanciones."
+      - ""
+  EXPIRES-NEVER: "&cPermanente"
+  # ~ Nombre de cada sanción en los mensajes (<type>)
+  TYPES:
+    BAN: "Ban"
+    TEMPBAN: "Ban temporal"
+    MUTE: "Mute"
+    TEMPMUTE: "Mute temporal"
+    WARN: "Advertencia"
+    KICK: "Expulsión"
+    BLACKLIST: "Blacklist"
+    IP-BAN: "Ban de IP"
+    IP-TEMPBAN: "Ban de IP temporal"
+  BROADCAST:
+    - ""
+    - "&8(&c&l⚡&8) &c&lUSUARIO SANCIONADO"
+    - " &8▸ &f<player> &7recibió: &c<type>"
+    - " &8▸ &fExpira: &7<expires>"
+    - " &8▸ &fMotivo: &7<reason>"
+    - " &8▸ &fStaff: &6<actor> &8#<id>"
+    - ""
+  BAN:
+    USAGE:
+      - ""
+      - " &8▸ &6/ban <jugador> [duración] [-s] [razón] &8· &7Banear a un jugador."
+      - " &8▸ &6/tempban <jugador> <duración> [-s] [razón] &8· &7Ban temporal."
+      - ""
+    SUCCESS: "&8(&c&l!&8) &7Baneado &f<player>&7 · &8#<id> &8(&f<expires>&8)"
+    SCREEN:
+      - ""
+      - "&8(&c&l!&8) &c&lROYALCTW &8· &CACCESO DENEGADO"
+      - ""
+      - " &8▸ &fMotivo: &c<reason>"
+      - " &8▸ &fStaff: &c<actor>"
+      - " &8▸ &fExpira: &c<expires>"
+      - ""
+      - "&7Apela en &cdiscord.gg/royalctw"
+      - ""
+  MUTE:
+    USAGE:
+      - ""
+      - " &8▸ &6/mute <jugador> [duración] [-s] [razón] &8· &7Silenciar a un jugador."
+      - " &8▸ &6/tempmute <jugador> <duración> [-s] [razón] &8· &7Mute temporal."
+      - ""
+    SUCCESS: "&8(&c&l!&8) &7Muteado &f<player>&7 · &8#<id> &8(&f<expires>&8)"
+    NOTIFY:
+      - ""
+      - "&8(&c&l!&8) &c&lHAS SIDO SILENCIADO"
+      - ""
+      - " &8▸ &fMotivo: &c<reason>"
+      - " &8▸ &fStaff: &c<actor>"
+      - " &8▸ &fExpira: &c<expires>"
+      - ""
+    BLOCKED: "&8(&c&l!&8) &7Estás silenciado. &7Motivo: &f<reason> &8· &7Termina: &f<expires>"
+  WARN:
+    USAGE:
+      - ""
+      - " &8▸ &6/warn <jugador> [-s] [razón] &8· &7Advertir a un jugador."
+      - ""
+    SUCCESS: "&8(&c&l!&8) &7Advertido &f<player>&7 · &8#<id>"
+    NOTIFY:
+      - ""
+      - "&8(&c&l!&8) &c&lHAS RECIBIDO UNA ADVERTENCIA"
+      - ""
+      - " &8▸ &fMotivo: &c<reason>"
+      - " &8▸ &fStaff: &c<actor>"
+      - ""
+  KICK:
+    USAGE:
+      - ""
+      - " &8▸ &6/kick <jugador> [-s] [razón] &8· &7Expulsar a un jugador."
+      - ""
+    SUCCESS: "&8(&c&l!&8) &7Expulsado &f<player>&7 · &8#<id>"
+    SCREEN:
+      - ""
+      - "&8(&c&l!&8) &c&lROYALCTW &8· &CEXPULSIÓN"
+      - ""
+      - " &8▸ &fMotivo: &c<reason>"
+      - " &8▸ &fStaff: &c<actor>"
+      - ""
+  UNBAN:
+    USAGE:
+      - ""
+      - " &8▸ &6/unban <jugador|id|ip> &8· &7Retirar un ban, también el de IP."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Desbaneado &f<player>&7 · &8#<id>"
+  UNMUTE:
+    USAGE:
+      - ""
+      - " &8▸ &6/unmute <jugador|id> &8· &7Revocar mute activo."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Desmuteado &f<player>&7 · &8#<id>"
+    NOTIFY:
+      - ""
+      - "&a&l   MUTE REVOCADO"
+      - "&8&m------------------------------------------&r"
+      - ""
+      - "&a   ●&8・&fPor: &a<actor>"
+      - "&a   ●&8・&fSanción: &a#<id>"
+      - "&a"
+  HISTORY:
+    USAGE:
+      - ""
+      - " &8▸ &6/history <jugador> [página] &8· &7Ver las sanciones de un jugador."
+      - ""
+    DATE-FORMAT: "dd/MM/yyyy HH:mm"
+    EMPTY: "&8(&a&l✔&8) &7El jugador &f<player> &7no tiene sanciones."
+    HEADER:
+      - ""
+      - "&c&lHistorial de &f<player> &8(&7<total>&8)"
+      - ""
+    ENTRY:
+      - "&8#<id> &c<type> &8· &f<reason>"
+      - "   &7Por &f<actor> &8· &7<date> &8· <status>"
+    FOOTER:
+      - ""
+      - "&7Página &f<page>&7/&f<pages>"
+      - ""
+    ACTIVE: "&cActiva &8(&f<expires>&8)"
+    EXPIRED: "&7Terminada"
+    REVOKED: "&aRetirada por <actor>"
+  UNWARN:
+    USAGE:
+      - ""
+      - " &8▸ &6/unwarn <jugador|id> &8· &7Revocar advertencia activa."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Advertencia revocada &f<player>&7 · &8#<id>"
+  MENU:
+    TITLE: "&8Sancionar &8» &4<target>"
+    REASONS-TITLE: "&8<category-name> &8» &4<target>"
+    REASON-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Motivo: &f<reason>"
+      - " &8▪ &7Duración: &f<duration>"
+      - ""
+      - "&6[▸] ¡Clic para sancionar a &f<target>!"
+    NO-DURATION: "&8—"
+    WARN-NAME: "&c&lADVERTIR &8[&6•&8]"
+    WARN-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fAviso que queda en su historial."
+      - ""
+      - "&6[▸] ¡Clic para ver los motivos!"
+    MUTE-NAME: "&6&lSILENCIAR &8[&6•&8]"
+    MUTE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fNo podrá escribir hasta que se lo quites."
+      - ""
+      - "&6[▸] ¡Clic para ver los motivos!"
+    TEMPMUTE-NAME: "&6&lSILENCIAR UN TIEMPO &8[&6•&8]"
+    TEMPMUTE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fNo podrá escribir durante un tiempo."
+      - ""
+      - "&6[▸] ¡Clic para ver los motivos!"
+    KICK-NAME: "&f&lEXPULSAR &8[&6•&8]"
+    KICK-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fLo saca del servidor; puede volver."
+      - ""
+      - "&6[▸] ¡Clic para ver los motivos!"
+    TEMPBAN-NAME: "&c&lBANEAR UN TIEMPO &8[&6•&8]"
+    TEMPBAN-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fNo podrá entrar durante un tiempo."
+      - ""
+      - "&6[▸] ¡Clic para ver los motivos!"
+    BAN-NAME: "&4&lBANEAR &8[&6•&8]"
+    BAN-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fNo podrá entrar hasta que se lo quites."
+      - ""
+      - "&6[▸] ¡Clic para ver los motivos!"
+    BACK-NAME: "&c&lVOLVER &8[&6•&8]"
+    BACK-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fElige otra sanción."
+    CLOSE-NAME: "&c&lCERRAR &8[&6•&8]"
+    CLOSE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fCierra este menú."
+  BANIP:
+    USAGE:
+      - ""
+      - " &8▸ &6/banip <jugador|ip> [duración] [-s] [razón] &8· &7Banear una IP y todas sus cuentas."
+      - " &8▸ &6/tempbanip <jugador|ip> <duración> [-s] [razón] &8· &7Ban de IP temporal."
+      - ""
+    SUCCESS: "&8(&c&l!&8) &7IP baneada: &f<player>&7 · &8#<id> &8(&f<expires>&8)"
+    UNKNOWN-IP: "&8(&c&l!&8) &7No conozco la IP de &f<player>&7. Tiene que haber entrado alguna vez."
+    LOCAL-IP: "&8(&c&l!&8) &7Esa IP es la de la propia máquina: echaría a todos. Activa el reenvío de IP del proxy."
+    ALREADY: "&8(&c&l!&8) &7La IP de &f<player> &7ya está baneada."
+
+# — ACCOUNT-BRAND (staff only) ———
+ACCOUNT-BRAND:
+  # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
+  # ~ {player} {account} {device} {country} {joins} {join_number}
+  # ~ {welcome} = botón de bienvenida (WELCOME.BUTTON). Al pulsarlo, el jugador dice una frase al azar de WELCOME.MESSAGES.
+  STAFF-BRAND: "&a&l+ &f{player} &8┃ {account} &8┃ &f{country} &8┃ &7entrada &f#{joins}"
+  ACCOUNT-BEDROCK: "&cBedrock"
+  ACCOUNT-PREMIUM: "&aPremium"
+  ACCOUNT-CRACKED: "&cNo premium"
+  ACCOUNT-UNKNOWN: "&7Desconocido"
+  JOIN: "&a&l+ &f{player} &7ha entrado &8(&r{account}&8)"
+  FIRST-JOIN:
+    - "&6&l♛ &c&lNUEVO JUGADOR &8▸ &fDale la bienvenida a &6{player} &7· nº {join_number} &8(&6/wc&8)"
+  WELCOME:
+    BUTTON: "&a&l[ ¡DALE LA BIENVENIDA! ]"
+    HOVER: "&7Clic para dar la bienvenida a &f{player}"
+    MESSAGES:
+      - "¡Bienvenido al servidor, {player}!"
+      - "¡Bienvenid@ {player}! Pásalo genial."
+      - "¡Hola {player}, bienvenido a la network!"
+    USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/welcome <jugador>"
+    EXPIRED: "&8(&c&l!&8) &7Ya no puedes dar la bienvenida a &c{player}&7."
+    ALREADY: "&8(&c&l!&8) &7¡Ya le diste la bienvenida a &c{player}&7!"
+    SELF: "&8(&c&l!&8) &7¡No puedes darte la bienvenida a ti mismo!"
+
+# — STAFF-AUTH ——————————————————
+STAFF-AUTH:
+  PASSWORD-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/staff password <actual> <nueva>"
+  PASSWORD-CHANGED: "&8(&a&l✔&8) &7Contraseña cambiada."
+  MODULE-DISABLED: "&8(&c&l!&8) &7El módulo de login staff está desactivado."
+  NOT-STAFF: "&8(&c&l!&8) &7No tienes marca de staff."
+  REGISTER-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/staff register <contraseña>"
+  LOGIN-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/staff login <contraseña>"
+  REGISTERED: "&8(&a&l✔&8) &7Contraseña staff registrada. Usa &f/staff oauth &7para vincular Discord."
+  ALREADY-REGISTERED: "&8(&c&l!&8) &7Ya registraste una contraseña staff."
+  NOT-REGISTERED: "&8(&c&l!&8) &7Regístrate con &f/staff register <contraseña>&7."
+  PASSWORD-TOO-SHORT: "&8(&c&l!&8) &7La contraseña debe tener al menos &f{min} &7caracteres."
+  LOGIN-OK: "&8(&a&l✔&8) &7Sesión staff iniciada."
+  LOGIN-WRONG: "&8(&c&l!&8) &7Contraseña incorrecta."
+  LOGIN-LOCKED: "&8(&c&l!&8) &7Demasiados intentos fallidos. Prueba más tarde."
+  LOGGED-OUT: "&8(&c&l!&8) &7Sesión staff cerrada."
+  DISCORD-UNAVAILABLE: "&8(&c&l!&8) &7El vínculo Discord requiere MODULES.DISCORD y bot online."
+  DISCORD-LINKED: "&8(&a&l✔&8) &7Discord ya vinculado para alertas staff."
+  DISCORD-LINK-COMPLETE: "&8(&a&l✔&8) &7Discord vinculado para staff."
+  DISCORD-LINK-FAILED: "&8(&c&l!&8) &7No se pudo generar el código de vínculo."
+  DISCORD-LINK-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/staff oauth &7(Discord) o &f/staffreg"
+  DISCORD-LINK-CODE:
+    - ""
+    - "&8(&c&l!&8) &7Código de vínculo Discord: &f&l{CODE}"
+    - " &8▸ &7En Discord: &f/link code:{CODE}"
+    - " &8▸ &7Expira en &f{MINUTES} &7minutos."
+    - ""
+  RESTRICTED:
+    - ""
+    - "&8(&c&l!&8) &7Falta verificar tu cuenta de staff. &7Usa &f/staffauth&7."
+    - ""
+  RESTRICTED-LOCAL:
+    - ""
+    - "&8(&c&l!&8) &7Debes iniciar sesión staff &7· &f/staff login <contraseña>"
+    - ""
+
+# — STAFFREG ——————————————————————
+STAFFREG:
+  USAGE:
+    - ""
+    - " &8▸ &6/staffreg create <nick> <password> &8· &7Alta admin de staff."
+    - " &8▸ &6/staffreg link &8· &7Vínculo Discord OTC."
+    - " &8▸ &6/staffreg status <nick> &8· &7Estado de cuenta."
+    - ""
+  CREATE-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/staffreg create <nick> <password>"
+  PROXY-ONLY: "&8(&c&l!&8) &7El alta staff vive en el &fproxy&7. Usa &f/staffreg &7en IoriVelo."
+  STATUS-USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/staffreg status <nick>"
+  CREATED: "&8(&a&l✔&8) &7Staff &f{player} &7creado &8· &7uuid &f{uuid}"
+  INVALID-NICK: "&8(&c&l!&8) &7Nick inválido &7(3-16 alfanumérico)."
+  PASSWORD-TOO-SHORT: "&8(&c&l!&8) &7Contraseña temporal demasiado corta."
+  ALREADY-REGISTERED: "&8(&c&l!&8) &7Esa cuenta staff ya existe."
+  NOT-FOUND: "&8(&c&l!&8) &7Jugador &f{player} &7no encontrado."
+  ADMIN-NOT-AUTHENTICATED: "&8(&c&l!&8) &7Autentícate con &f/staff login &7antes de crear staff."
+  MUST-CHANGE-PASSWORD: "&8(&c&l!&8) &7Tu contraseña es temporal. Cámbiala: &f/staff password <actual> <nueva>"
+  STATUS: "&8(&c&l!&8) &7{player} &8· &7registered=&f{registered} &8· &7logged_in=&f{logged_in}"
+
+# — STAFFCHAT —————————————————————
+STAFFCHAT:
+  FORMAT: "&8[&cSC&8] &f{player} &8» &7{message}"
+  FORMAT-PLAIN: "&c[SC] &f{player} &7({server}) &8» &f{message}"
+  TOGGLE-ON: "&8(&a&l✔&8) &7Staff chat activado &7· tus mensajes van al staff."
+  TOGGLE-OFF: "&8(&c&l!&8) &7Staff chat desactivado &7· vuelves al chat público."
+  TOGGLE-HINT: "&8(&c&l!&8) &7Usa &f/sc &7para activar o desactivar el chat de staff."
+
+# — STAFF-COMMAND —————————————————
+STAFF-COMMAND:
+  USAGE:
+    - ""
+    - "&c&lStaff"
+    - " &8▸ &6/staff &8· &7Activar o desactivar el staff mode."
+    - " &8▸ &6/staff menu &8· &7Jugadores conectados."
+    - " &8▸ &6/staff freeze <jugador> &8· &7Congelar o descongelar."
+    - " &8▸ &6/sc [mensaje] &8· &7Chat de staff."
+    - " &8▸ &6/staff login | register | password | logout &8· &7Tu cuenta de staff."
+    - ""
+
+# — GENDER ——————————————————————
+GENDER:
+  USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/gender &7(menú) o &f/gender <m|f|o>"
+  INVALID: "&8(&c&l!&8) &7Género inválido. Usa &fm&f, &ff&f u &fo&7."
+  FAILED: "&8(&c&l!&8) &7No se pudo guardar tu género."
+  SET: "&8(&a&l✔&8) &7Género establecido: &f<gender>&7."
+  CLEARED: "&8(&c&l!&8) &7Género eliminado."
+  MENU:
+    TITLE: "&8Género"
+    MALE-NAME: "&c&lHOMBRE &8[&6•&8]"
+    MALE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fSímbolo junto a tu nombre en el chat."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f{current}"
+      - ""
+      - "&6[▸] ¡Clic para elegir!"
+    FEMALE-NAME: "&d&lMUJER &8[&6•&8]"
+    FEMALE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fSímbolo junto a tu nombre en el chat."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f{current}"
+      - ""
+      - "&6[▸] ¡Clic para elegir!"
+    OTHER-NAME: "&f&lOTRO &8[&6•&8]"
+    OTHER-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fSímbolo junto a tu nombre en el chat."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f{current}"
+      - ""
+      - "&6[▸] ¡Clic para elegir!"
+    CLEAR-NAME: "&c&lQUITAR &8[&6•&8]"
+    CLEAR-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fDeja de mostrar el símbolo."
+      - ""
+      - "&6[▸] ¡Clic para quitar!"
+    NONE: "&8Sin elegir"
+
+# — EASTER-EGGS —————————————————
+EASTER-EGGS:
+  FOUND-TITLE: "&a&l¡REGALO ENCONTRADO!"
+  FOUND-SUBTITLE: "&f¡Evento temporal!"
+  ACTIONBAR-PROGRESS: "&a(✔) ¡Click para reclamar! &7(<found>/<total>)"
+  ALREADY-FOUND: "&cYa encontraste este regalo. &7(<found>/<total>)"
+  ALL-FOUND: "&a¡Encontraste todos los regalos!"
+  REWARD-STUB: "&8(&c&l!&8) &7Recompensa stub · egg &f<egg-id>"
+
+# — CHAT-LOGS ———————————————————
+CHAT-LOGS:
+  RANK:
+    OWNER: "Owner"
+    STAFF: "Staff"
+    DONOR: "Donor"
+    PLAYER: "Player"
+
+# — STAFF-MODE ——————————————————
+# ~ Distinto de EssentialsX: perms ioricore.staffmode.*
+STAFF-MODE:
+  ENABLED: "&8(&a&l✔&8) &7Modo staff &factivado&7."
+  DISABLED: "&8(&c&l!&8) &7Modo staff &fdesactivado&7."
+  PLAYER-NOT-FOUND: "&8(&c&l!&8) &7Jugador &f<player> &7no encontrado."
+  VANISH-ON: "&8(&a&l✔&8) &7Vanish &factivado&7."
+  VANISH-OFF: "&8(&c&l!&8) &7Vanish &fdesactivado&7."
+  FREEZE-ON: "&8(&c&l!&8) &7Congelaste a &f<player>&7."
+  FREEZE-OFF: "&8(&c&l!&8) &7Descongelaste a &f<player>&7."
+  FREEZE-TARGET-ON: "&8(&c&l!&8) &7Has sido congelado por el staff."
+  FREEZE-TARGET-OFF: "&8(&a&l✔&8) &7Ya no estás congelado."
+  FREEZE-ACTIONBAR: "&c&lCONGELADO &8· &fNo te desconectes · espera al staff"
+  INSPECT: "&8(&c&l!&8) &7Inspeccionando a &f<player>&7."
+  RANDOM-TP: "&8(&c&l!&8) &7Teletransportado a &f<player>&7."
+  NO-TARGET: "&8(&c&l!&8) &7No hay jugadores disponibles."
+  NAMETAG-PREFIX: "&8[&cStaff&8] &f"
+  FREEZE-BYPASS: "&8(&c&l!&8) &7No puedes congelar a &f<player>&7."
+  FREEZE-REQUIRE-MODE: "&8(&c&l!&8) &7Entra en modo staff antes de congelar."
+  FREEZE-COMMAND-BLOCKED: "&8(&c&l!&8) &7No puedes usar comandos mientras estás congelado."
+  FREEZE-CHAT: "&c[Congelado] &f<player>&7: &f<message>"
+  FREEZE-QUIT: "&8(&c&l!&8) &7<player> &fse desconectó estando congelado &7(por <staff>)&f."
+  FREEZE-DISCONNECT: "Desconexión estando congelado (revisión staff)"
+  FREEZE-TITLE: "&c&lCONGELADO"
+  FREEZE-SUBTITLE: "&fNo te desconectes · espera al staff"
+  THRU: "&8(&a&l✔&8) &7Atravesaste."
+  THRU-FAIL: "&8(&c&l!&8) &7No hay espacio caminable delante."
+  INVSEE-TITLE: "&8Inv · &7<player>"
+  INVENTORY-RESTORED: "&8(&a&l✔&8) &7Se restauró tu inventario de una sesión anterior de modo staff."
+  PUNISH-TIP:
+    - ""
+    - "&f/ban <player> &7[duración] &f<motivo>"
+    - "&f/mute <player> &7[duración] &f<motivo>"
+    - "&f/warn <player> &f<motivo>"
+    - ""
+  PUNISH-BAN:
+    - ""
+    - "&f/ban <player> &7[duración] &f<motivo>"
+    - "&f/tempban <player> &7<duración> &f<motivo>"
+    - ""
+  PUNISH-MUTE:
+    - ""
+    - "&f/mute <player> &7[duración] &f<motivo>"
+    - "&f/tempmute <player> &7<duración> &f<motivo>"
+    - ""
+  PUNISH-WARN:
+    - ""
+    - "&f/warn <player> &f<motivo>"
+    - ""
+  STAFF-CHAT-TIP:
+    - ""
+    - " &8▸ &fStaff chat &7va por el proxy (&c/sc&7)."
+    - " &8▸ &fHerramientas: &cTP aleatorio · congelar · inspeccionar · jugadores · vanish · thru · salir"
+    - ""
+  HOTBAR:
+    RANDOM-TP:
+      NAME: "&c&lTP ALEATORIO &8[&6•&8]"
+      LORE:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClick derecho para ir"
+        - " &8▪ &fa un jugador aleatorio"
+    FREEZE:
+      NAME: "&c&lCONGELAR &8[&6•&8]"
+      LORE:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClick derecho a un jugador"
+    INSPECT:
+      NAME: "&c&lINSPECCIONAR &8[&6•&8]"
+      LORE:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClick derecho a un jugador"
+    PLAYERS:
+      NAME: "&c&lJUGADORES &8[&6•&8]"
+      LORE:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClick derecho para abrir"
+        - " &8▪ &fla lista de jugadores"
+    VANISH:
+      NAME: "&a&lVISIBLE &8[&6•&8]"
+      NAME-ON: "&c&lInvisible"
+      LORE:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClick derecho para ocultarte"
+      LORE-ON:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClick derecho para mostrarte"
+    THRU:
+      NAME: "&6&lATRAVESAR &8[&6•&8]"
+      LORE:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClick derecho para atravesar"
+        - " &8▪ &fhasta 5 bloques adelante"
+    STAFF-CHAT:
+      NAME: "&c&lSTAFF CHAT &8[&6•&8]"
+      LORE:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClic derecho para hablar"
+        - " &8▪ &fsolo con el staff (&f/sc&7)"
+    EXIT:
+      NAME: "&c&lSALIR MODO STAFF &8[&6•&8]"
+      LORE:
+        - "&c&l» DESCRIPCIÓN"
+        - " &8▪ &fClick derecho para salir"
+  MENU:
+    PLAYERS-TITLE: "&8Jugadores conectados &l❒"
+    INSPECT-TITLE: "&8Inspeccionar &8» &8<target>"
+    PLAYER-NAME: "&c&l<player> &8[&a&l●&8] &8[&6•&8]"
+    PLAYER-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Vida: &f<health> &c❤ &8| &7Comida: &f<food>"
+      - " &8▪ &7Mundo: &f<world>"
+      - " &8▪ &7Modo: &f<gamemode>"
+      - " &8▪ &aClic izquierdo &7» &fIr con el jugador"
+      - " &8▪ &cClic derecho &7» &fInspeccionar"
+    INFO-NAME: "&c&l<target> &8[&6•&8]"
+    INFO-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Vida: &f&c<health>❤ &8| &7Comida: &f&6<food>"
+      - " &8▪ &7Mundo: &f<world>"
+      - " &8▪ &7Modo: &f<gamemode>"
+      - " &8▪ &7Congelado: &f<frozen>"
+      - " &8▪ &7Invisible: &f<vanished>"
+    FREEZE-NAME: "&c&lCONGELAR &8[&6•&8]"
+    FREEZE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fNo podrá moverse ni usar comandos."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Congelado: &f<frozen>"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    TELEPORT-NAME: "&a&lIR CON EL JUGADOR &8[&6•&8]"
+    TELEPORT-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fTe lleva hasta &f<target>&7."
+      - ""
+      - "&6[▸] ¡Clic para ir!"
+    INVSEE-NAME: "&c&lINVENTARIO &8[&6•&8]"
+    INVSEE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fMira lo que lleva, sin tocarlo."
+      - ""
+      - "&6[▸] ¡Clic para ver!"
+    BAN-NAME: "&4&lBANEAR &8[&6•&8]"
+    BAN-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fTe muestra el comando para sancionar."
+      - ""
+      - "&6[▸] ¡Clic para ver!"
+    MUTE-NAME: "&6&lSILENCIAR &8[&6•&8]"
+    MUTE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fTe muestra el comando para sancionar."
+      - ""
+      - "&6[▸] ¡Clic para ver!"
+    WARN-NAME: "&c&lADVERTIR &8[&6•&8]"
+    WARN-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fTe muestra el comando para sancionar."
+      - ""
+      - "&6[▸] ¡Clic para ver!"
+    BACK-NAME: "&c&lVOLVER &8[&6•&8]"
+    BACK-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fMenú anterior."
+    CLOSE-NAME: "&c&lCERRAR &8[&6•&8]"
+    CLOSE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fCierra este menú."
+    GAMEMODES:
+      SURVIVAL: "Supervivencia"
+      CREATIVE: "Creativo"
+      ADVENTURE: "Aventura"
+      SPECTATOR: "Espectador"
+    PLAYERS-EMPTY-NAME: "&c&lNO HAY NADIE MÁS &8[&6•&8]"
+    PLAYERS-EMPTY-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &fAhora mismo eres el único"
+      - " &8▪ &fjugador en este servidor."
+
+# — SETTINGS ————————————————————
+SETTINGS:
+  USAGE:
+    - ""
+    - " &8▸ &6/settings &8· &7Abrir menú de ajustes."
+    - ""
+  TOGGLED-SOUNDS: "&8(&c&l!&8) &7Sonidos → <value>"
+  TOGGLED-LANG: "&8(&c&l!&8) &7Idioma → &f<lang>"
+  SCOREBOARD-UNAVAILABLE: "&8(&c&l!&8) &7El scoreboard está desactivado en este servidor."
+  PASSWORD-UNAVAILABLE: "&8(&c&l!&8) &7nLogin no está disponible."
+  PASSWORD-ANVIL-TITLE: "Nueva contraseña"
+  PASSWORD-INVALID: "&8(&c&l!&8) &7La contraseña debe tener al menos 4 caracteres."
+  PASSWORD-CHANGED: "&8(&a&l✔&8) &7Contraseña actualizada."
+  PASSWORD-FAILED: "&8(&c&l!&8) &7No se pudo cambiar la contraseña."
+  PASSWORD-CANCELLED: "&8(&c&l!&8) &7Cambio de contraseña cancelado."
+  MENU:
+    TITLE: "&8Ajustes"
+    SOUNDS-NAME: "&c&lSONIDOS &8[&6•&8]"
+    SOUNDS-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fSonidos de menús y avisos."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Activados: &f{value-sounds}"
+      - ""
+      - "&6[▸] ¡Clic para abrir!"
+    SCOREBOARD-NAME: "&c&lMARCADOR &8[&6•&8]"
+    SCOREBOARD-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fPanel lateral de la pantalla."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Visible: &f{value-scoreboard}"
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+    LANGUAGE-NAME: "&c&lIDIOMA &8[&6•&8]"
+    LANGUAGE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fIdioma de los mensajes y menús."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<lang>"
+      - ""
+      - "&6[▸] ¡Clic para abrir!"
+    PASSWORD-NAME: "&c&lCONTRASEÑA &8[&6•&8]"
+    PASSWORD-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fCambia la contraseña de tu cuenta."
+      - ""
+      - "&6[▸] ¡Clic para cambiarla!"
+    JOIN-EFFECT-NAME: "&c&lEFECTO DE ENTRADA &8[&6•&8]"
+    JOIN-EFFECT-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fLo que sale de ti cuando"
+      - " &8▪ &fentras al servidor."
+      - ""
+      - "&6[▸] ¡Clic para abrir!"
+    BACK-NAME: "&c&lVOLVER &8[&6•&8]"
+    BACK-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fMenú anterior."
+  SOUNDS:
+    TITLE: "&8Sonidos"
+    TOGGLE-NAME: "&c&lSONIDOS: <value> &8[&6•&8]"
+    TOGGLE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fSonidos de menús y avisos."
+      - ""
+      - "&6[▸] ¡Clic para cambiar!"
+  LANG:
+    TITLE: "&8Idioma"
+    EN-NAME: "&c&lENGLISH &8[&6•&8]"
+    EN-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fMensajes y menús en inglés."
+      - ""
+      - "&6[▸] ¡Clic para elegir!"
+    ES-NAME: "&c&lESPAÑOL &8[&6•&8]"
+    ES-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fMensajes y menús en español."
+      - ""
+      - "&6[▸] ¡Clic para elegir!"
+
+# — JOIN-MOTD ———————————————————
+JOIN-MOTD:
+  LEGACY:
+    - ""
+    - "&6&l♛ &c&l<brand> &f&lNETWORK &6&l♛ &8(&7<mode>&8)"
+    - ""
+    - "&c&lTIENDA  &8▸ &fstore.royalctw.net"
+    - "&c&lDISCORD &8▸ &fdiscord.gg/royalctw"
+    - ""
+    - "&7¡Hola &f<player>&7! Cambia de modalidad con &6/server"
+    - ""
+  MODERN:
+    - ""
+    - "&6&l♛ &c&l<brand> &f&lNETWORK &6&l♛ &8(&7<mode>&8)"
+    - ""
+    - "&c&lTIENDA  &8▸ &fstore.royalctw.net"
+    - "&c&lDISCORD &8▸ &fdiscord.gg/royalctw"
+    - ""
+    - "&7¡Hola &f<player>&7! Cambia de modalidad con &6/server"
+    - ""
+  PICTURE:
+    - "&c&l<brand>"
+    - "&7<mode> · <server>"
+    - ""
+    - "&7¡Hola, &f<player>&7!"
+    - "&7Jugadores aquí: &a<online>"
+    - ""
+    - "&fTienda &8» &cstore.royalctw.net"
+    - "&fDiscord &8» &cdiscord.gg/royalctw"
+  HEAD-NAME: "&cRoyalCTW · <player>"
+  HEAD-LORE:
+    - "&c&l» DESCRIPCIÓN"
+    - " &8▪ &fCabeza de bienvenida"
+    - ""
+    - "&c&l» INFORMACIÓN"
+    - " &8▪ &8<url>"
+
+# — ESSENTIALS ——————————————————
+ESSENTIALS:
+  PLAYER-NOT-FOUND: "&8(&c&l!&8) &7Jugador &f<player> &7no encontrado."
+  HEAL:
+    USAGE:
+      - ""
+      - " &8▸ &6/heal [jugador] &8· &7Restaurar vida y hambre."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Curaste a &f<player>&7."
+    TARGET: "&8(&a&l✔&8) &7Has sido curado."
+  FEED:
+    USAGE:
+      - ""
+      - " &8▸ &6/feed [jugador] &8· &7Llenar hambre."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Alimentaste a &f<player>&7."
+    TARGET: "&8(&a&l✔&8) &7Has sido alimentado."
+  FLY:
+    USAGE:
+      - ""
+      - " &8▸ &6/fly [jugador] &8· &7Alternar vuelo."
+      - ""
+    ENABLED: "&8(&a&l✔&8) &7Vuelo activado para &f<player>&7."
+    DISABLED: "&8(&c&l!&8) &7Vuelo desactivado para &f<player>&7."
+    TARGET-ENABLED: "&8(&a&l✔&8) &7Vuelo activado."
+    TARGET-DISABLED: "&8(&c&l!&8) &7Vuelo desactivado."
+  GOD:
+    USAGE:
+      - ""
+      - " &8▸ &6/god [jugador] &8· &7Alternar modo dios."
+      - ""
+    ENABLED: "&8(&a&l✔&8) &7Modo dios activado para &f<player>&7."
+    DISABLED: "&8(&c&l!&8) &7Modo dios desactivado para &f<player>&7."
+    TARGET-ENABLED: "&8(&a&l✔&8) &7Modo dios activado."
+    TARGET-DISABLED: "&8(&c&l!&8) &7Modo dios desactivado."
+  GAMEMODE:
+    USAGE:
+      - ""
+      - " &8▸ &6/gamemode <modo> [jugador] &8· &7Cambiar gamemode."
+      - "&f/gms|/gmc|/gma|/gmsp [jugador]"
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Gamemode de &f<player> &7→ &f<mode>&7."
+    TARGET: "&8(&a&l✔&8) &7Tu gamemode ahora es &f<mode>&7."
+    INVALID: "&8(&c&l!&8) &7Gamemode inválido &f<mode>&7."
+  SPEED:
+    USAGE:
+      - ""
+      - " &8▸ &6/speed <0-10> [jugador] &8· &7Cambiar velocidad."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Velocidad de &f<player> &7→ &f<speed>&7."
+    INVALID: "&8(&c&l!&8) &7Velocidad inválida &f<speed>&7. Usa 0-10."
+  KILL:
+    USAGE:
+      - ""
+      - " &8▸ &6/kill [jugador] &8· &7Matar a un jugador."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Mataste a &f<player>&7."
+  WEATHER:
+    USAGE:
+      - ""
+      - " &8▸ &6/weather <sun|rain|thunder> &8· &7Cambiar clima."
+      - ""
+    SUN: "&8(&a&l✔&8) &7Clima &fsoleado &7en &f<world>&7."
+    RAIN: "&8(&a&l✔&8) &7Clima &flluvia &7en &f<world>&7."
+    THUNDER: "&8(&a&l✔&8) &7Clima &ftormenta &7en &f<world>&7."
+    INVALID: "&8(&c&l!&8) &7Clima inválido &f<weather>&7."
+  TIME:
+    USAGE:
+      - ""
+      - " &8▸ &6/time <day|night|ticks> &8· &7Cambiar hora."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Hora &f<time> &7en &f<world>&7."
+    INVALID: "&8(&c&l!&8) &7Hora inválida &f<time>&7."
+  TOP:
+    USAGE:
+      - ""
+      - " &8▸ &6/top &8· &7Ir al bloque más alto."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Teletransportado arriba."
+  WORLD:
+    USAGE:
+      - ""
+      - " &8▸ &6/world <nombre> &8· &7Ir al spawn de un mundo."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Teletransportado al mundo &f<world>&7."
+    NOT-FOUND: "&8(&c&l!&8) &7Mundo &f<world> &7no encontrado."
+  TP:
+    USAGE:
+      - ""
+      - " &8▸ &6/tp <jugador> &8· &7Ir a un jugador."
+      - " &8▸ &6/tp <origen> <destino> &8· &7Teletransportar jugadores."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Teletransportado a &f<player>&7."
+    OTHERS: "&8(&a&l✔&8) &7Teletransportaste a &f<from> &7hacia &f<to>&7."
+  TPHERE:
+    USAGE:
+      - ""
+      - " &8▸ &6/tphere <jugador> &8· &7Traer a un jugador."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Trajiste a &f<player>&7."
+  BACK:
+    USAGE:
+      - ""
+      - " &8▸ &6/back &8· &7Volver a la ubicación anterior."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Has vuelto."
+    NONE: "&8(&c&l!&8) &7No hay ubicación anterior."
+  NICK:
+    USAGE:
+      - ""
+      - " &8▸ &6/nick <nombre|off> &8· &7Poner o quitar nick."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Nick establecido a &f<nick>&7."
+    RESET: "&8(&a&l✔&8) &7Nick restablecido."
+    INVALID: "&8(&c&l!&8) &7Nick inválido."
+  REPAIR:
+    USAGE:
+      - ""
+      - " &8▸ &6/repair [all] &8· &7Reparar ítem(s)."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Ítem reparado."
+    ALL: "&8(&a&l✔&8) &7Reparados &f<count> &7ítems."
+    NONE: "&8(&c&l!&8) &7Nada que reparar."
+  ENDERCHEST:
+    USAGE:
+      - ""
+      - " &8▸ &6/enderchest [jugador] &8· &7Abrir ender chest."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Ender chest de &f<player>&7."
+  SPAWN:
+    USAGE:
+      - ""
+      - " &8▸ &6/spawn [jugador] &8· &7Ir al spawn."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Teletransportaste a &f<player> &7al spawn."
+    NOT-SET: "&8(&c&l!&8) &7El spawn no está definido."
+  SETSPAWN:
+    USAGE:
+      - ""
+      - " &8▸ &6/setspawn &8· &7Definir el spawn."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Spawn definido."
+  HOME:
+    USAGE:
+      - ""
+      - " &8▸ &6/home [nombre] &8· &7Ir a un home."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Teletransportado al home &f<home>&7."
+    NOT-FOUND: "&8(&c&l!&8) &7Home &f<home> &7no encontrado."
+    LIMIT: "&8(&c&l!&8) &7Límite de homes (&f<max>&7)."
+  SETHOME:
+    USAGE:
+      - ""
+      - " &8▸ &6/sethome [nombre] &8· &7Crear un home."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Home &f<home> &7definido."
+  DELHOME:
+    USAGE:
+      - ""
+      - " &8▸ &6/delhome <nombre> &8· &7Borrar un home."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Home &f<home> &7borrado."
+  HOMES:
+    USAGE:
+      - ""
+      - " &8▸ &6/homes &8· &7Listar tus homes."
+      - ""
+    LIST: "&8(&a&l✔&8) &7Homes: &f<homes>"
+    EMPTY: "&8(&c&l!&8) &7No tienes homes."
+  WARP:
+    USAGE:
+      - ""
+      - " &8▸ &6/warp [nombre] &8· &7Ir a un warp o listarlos."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Warp a &f<warp>&7."
+    LIST: "&8(&a&l✔&8) &7Warps: &f<warps>"
+    EMPTY: "&8(&c&l!&8) &7No hay warps."
+    NOT-FOUND: "&8(&c&l!&8) &7Warp &f<warp> &7no encontrado."
+  SETWARP:
+    USAGE:
+      - ""
+      - " &8▸ &6/setwarp <nombre> &8· &7Crear un warp."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Warp &f<warp> &7definido."
+  DELWARP:
+    USAGE:
+      - ""
+      - " &8▸ &6/delwarp <nombre> &8· &7Borrar un warp."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Warp &f<warp> &7borrado."
+  TPA:
+    USAGE:
+      - ""
+      - " &8▸ &6/tpa <jugador> &8· &7Pedir teletransporte."
+      - ""
+    SENT: "&8(&a&l✔&8) &7Petición enviada a &f<player>&7."
+    RECEIVED: "&8(&c&l!&8) &7<player> &7quiere teletransportarse a ti. &a/tpaccept &7o &c/tpdeny"
+    SELF: "&8(&c&l!&8) &7No puedes teletransportarte a ti mismo."
+    NONE: "&8(&c&l!&8) &7No tienes peticiones pendientes."
+    OFFLINE: "&8(&c&l!&8) &7Ese jugador está offline."
+  TPAHERE:
+    USAGE:
+      - ""
+      - " &8▸ &6/tpahere <jugador> &8· &7Pedir que venga a ti."
+      - ""
+    SENT: "&8(&a&l✔&8) &7Petición tpahere enviada a &f<player>&7."
+    RECEIVED: "&8(&c&l!&8) &7<player> &7quiere que vayas a él. &a/tpaccept &7o &c/tpdeny"
+  TPACCEPT:
+    USAGE:
+      - ""
+      - " &8▸ &6/tpaccept &8· &7Aceptar petición de TP."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Aceptaste la petición de &f<player>&7."
+    NOTIFY: "&8(&a&l✔&8) &7<player> &7aceptó tu petición."
+  TPDENY:
+    USAGE:
+      - ""
+      - " &8▸ &6/tpdeny &8· &7Rechazar petición de TP."
+      - ""
+    SUCCESS: "&8(&c&l!&8) &7Petición rechazada."
+    NOTIFY: "&8(&c&l!&8) &7<player> &7rechazó tu petición."
+  MSG:
+    USAGE:
+      - ""
+      - " &8▸ &6/msg <jugador> <mensaje> &8· &7Mensaje privado."
+      - ""
+    TO: "&8[&cTú &7→ &f<player>&8] &f<message>"
+    FROM: "&8[&f<player> &7→ &cTú&8] &f<message>"
+  REPLY:
+    USAGE:
+      - ""
+      - " &8▸ &6/reply <mensaje> &8· &7Responder al último mensaje."
+      - ""
+    NONE: "&8(&c&l!&8) &7Nadie a quien responder."
+    OFFLINE: "&8(&c&l!&8) &7Ese jugador está offline."
+  VANISH:
+    USAGE:
+      - ""
+      - " &8▸ &6/vanish [jugador] &8· &7Alternar vanish."
+      - ""
+    ENABLED: "&8(&a&l✔&8) &7Vanish activado para &f<player>&7."
+    DISABLED: "&8(&c&l!&8) &7Vanish desactivado para &f<player>&7."
+    TARGET-ENABLED: "&8(&a&l✔&8) &7Ahora estás en vanish."
+    TARGET-DISABLED: "&8(&c&l!&8) &7Ya no estás en vanish."
+  INVSEE:
+    USAGE:
+      - ""
+      - " &8▸ &6/invsee <jugador> &8· &7Ver inventario."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Viendo inventario de &f<player>&7."
+    SELF: "&8(&c&l!&8) &7No puedes usar invsee en ti mismo."
+  CLEAR:
+    USAGE:
+      - ""
+      - " &8▸ &6/clear [jugador] &8· &7Vaciar inventario."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Inventario de &f<player> &7vaciado."
+    TARGET: "&8(&c&l!&8) &7Tu inventario fue vaciado."
+  BROADCAST:
+    USAGE:
+      - ""
+      - " &8▸ &6/broadcast <mensaje> &8· &7Anunciar a todos."
+      - ""
+    FORMAT: "&8[&c&lBC&8] &f<message>"
+    TOO-LONG: "&8(&c&l!&8) &7El mensaje es demasiado largo."
+  HEALALL:
+    USAGE:
+      - ""
+      - " &8▸ &6/healall &8· &7Curar a todos los online."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Curados &f<count> &7jugadores."
+  TPALL:
+    USAGE:
+      - ""
+      - " &8▸ &6/tpall &8· &7Teletransporta jugadores visibles hacia ti."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Teletransportados &f<count> &7jugadores hacia ti."
+  GIVE:
+    USAGE:
+      - ""
+      - "&f/give <jugador> <item> [cantidad]"
+      - " &8▸ &6/i <item> [cantidad] &8· &7Darte un ítem."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Diste &f<amount>x <item> &7a &f<player>&7."
+    INVALID: "&8(&c&l!&8) &7Ítem desconocido &f<item>&7."
+    INVALID-AMOUNT: "&8(&c&l!&8) &7Cantidad inválida &f<amount>&7."
+  GETPOS:
+    USAGE:
+      - ""
+      - " &8▸ &6/getpos [jugador] &8· &7Ver coordenadas."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7<player> &7@ &f<world> &7(&f<x>&7, &f<y>&7, &f<z>&7) yaw=&f<yaw> &7pitch=&f<pitch>"
+  DISPOSAL:
+    USAGE:
+      - ""
+      - " &8▸ &6/disposal &8· &7Abrir cofre de basura."
+      - ""
+    TITLE: "&8Basura"
+    OPEN: "&8(&a&l✔&8) &7Disposal abierto. Lo que dejes dentro se elimina."
+  KIT:
+    USAGE:
+      - ""
+      - " &8▸ &6/kit [nombre] &8· &7Reclamar un kit o listar kits."
+      - ""
+    LIST: "&8(&a&l✔&8) &7Kits: &f<kits>"
+    EMPTY: "&8(&c&l!&8) &7No hay kits. &7El staff los crea con &f/createkit <nombre>&7."
+    NOT-FOUND: "&8(&c&l!&8) &7Kit &f<kit> &7no encontrado."
+    SUCCESS: "&8(&a&l✔&8) &7Reclamaste el kit &f<kit>&7."
+    FAILED: "&8(&c&l!&8) &7No se pudo reclamar el kit &f<kit>&7."
+    COOLDOWN: "&8(&c&l!&8) &7Kit &f<kit> &7en cooldown: &f<time>&7."
+  CREATEKIT:
+    USAGE:
+      - ""
+      - " &8▸ &6/createkit <nombre> &8· &7Guardar tu inventario como kit."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Kit &f<kit> &7creado."
+    EXISTS: "&8(&c&l!&8) &7El kit &f<kit> &7ya existe."
+    EMPTY: "&8(&c&l!&8) &7Inventario vacío — no se puede crear el kit."
+  DELETEKIT:
+    USAGE:
+      - ""
+      - " &8▸ &6/deletekit <nombre> &8· &7Eliminar un kit."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Kit &f<kit> &7eliminado."
+    NOT-FOUND: "&8(&c&l!&8) &7Kit &f<kit> &7no encontrado."
+  WORKBENCH:
+    USAGE:
+      - ""
+      - " &8▸ &6/workbench &8· &7Abrir mesa de crafteo."
+      - ""
+    OPEN: "&8(&a&l✔&8) &7Mesa de crafteo abierta."
+  HAT:
+    USAGE:
+      - ""
+      - " &8▸ &6/hat &8· &7Poner el ítem en la mano como casco."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Sombrero equipado."
+    EMPTY: "&8(&c&l!&8) &7Sostén un ítem para usarlo como sombrero."
+  NEAR:
+    USAGE:
+      - ""
+      - " &8▸ &6/near [radio] &8· &7Listar jugadores cercanos."
+      - ""
+    LIST: "&8(&a&l✔&8) &7Cerca (&f<radius>m&7): &f<players>"
+    EMPTY: "&8(&c&l!&8) &7Nadie dentro de &f<radius>m&7."
+    INVALID: "&8(&c&l!&8) &7Radio inválido &f<radius>&7."
+  PING:
+    USAGE:
+      - ""
+      - " &8▸ &6/ping [jugador] &8· &7Mostrar ping."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7<player> &7ping: &f<ping>ms"
+  REALNAME:
+    USAGE:
+      - ""
+      - " &8▸ &6/realname <nick> &8· &7Resolver un nickname."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7El nick &f<nick> &7es de &f<player>&7."
+    NOT-FOUND: "&8(&c&l!&8) &7Nadie con nickname &f<nick>&7."
+  TPCANCEL:
+    USAGE:
+      - ""
+      - " &8▸ &6/tpcancel &8· &7Cancelar tu petición de teletransporte."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Petición de teletransporte cancelada."
+    NONE: "&8(&c&l!&8) &7No tienes petición saliente."
+    NOTIFY: "&8(&c&l!&8) &7<player> &7canceló su petición de teletransporte."
+  TPPOS:
+    USAGE:
+      - ""
+      - "&f/tppos <x> <y> <z> [mundo] [yaw] [pitch]"
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Teletransportado a &f<x> <y> <z> &7(&f<world>&7)."
+    INVALID: "&8(&c&l!&8) &7Coordenadas inválidas."
+  ME:
+    USAGE:
+      - ""
+      - " &8▸ &6/me <acción> &8· &7Anunciar una acción."
+      - ""
+    FORMAT: "&d* &f<player> &d<message>"
+    TOO-LONG: "&8(&c&l!&8) &7La acción es demasiado larga."
+  IGNORE:
+    USAGE:
+      - ""
+      - " &8▸ &6/ignore <jugador> &8· &7Alternar ignore de mensajes privados."
+      - ""
+    ADDED: "&8(&a&l✔&8) &7Ahora ignoras a &f<player>&7."
+    REMOVED: "&8(&a&l✔&8) &7Ya no ignoras a &f<player>&7."
+    SELF: "&8(&c&l!&8) &7No puedes ignorarte a ti mismo."
+    BLOCKED: "&8(&c&l!&8) &7<player> te está ignorando."
+  SKULL:
+    USAGE:
+      - ""
+      - " &8▸ &6/skull [jugador] &8· &7Obtener una cabeza."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Recibiste la cabeza de &f<player>&7."
+    INVALID: "&8(&c&l!&8) &7Nombre inválido &f<player>&7."
+    FAILED: "&8(&c&l!&8) &7No se pudo crear la cabeza."
+  HELP:
+    - ""
+    - "&c&lAyuda"
+    - " &8▸ &6/hub &8· &7Volver al lobby."
+    - " &8▸ &6/server &8· &7Cambiar de modalidad."
+    - " &8▸ &6/friend &8· &7Tus amigos."
+    - " &8▸ &6/msg <jugador> <mensaje> &8· &7Mensaje privado."
+    - " &8▸ &6/report <jugador> <motivo> &8· &7Reportar a un jugador."
+    - " &8▸ &6/request <mensaje> &8· &7Pedir ayuda al staff."
+    - " &8▸ &6/settings &8· &7Idioma, sonidos y marcador."
+    - " &8▸ &6/link &8· &7Vincular tu Discord."
+    - ""
+
+# — SCOREBOARD ——————————————————
+SCOREBOARD:
+  USAGE:
+    - ""
+    - " &8▸ &6/scoreboard &8· &7Alternar tu sidebar."
+    - " &8▸ &6/scoreboard style <id> &8· &7Cambiar layout (lobby, compact)."
+    - ""
+  TOGGLE-ON: "&8(&a&l✔&8) &7Scoreboard activado."
+  TOGGLE-OFF: "&8(&c&l!&8) &7Scoreboard desactivado."
+  STYLE-USAGE: "&8(&c&l!&8) &7Usa &f/scoreboard style <id>&7. Estilos: &f<styles>"
+  STYLE-UNKNOWN: "&8(&c&l!&8) &7Estilo desconocido. Disponibles: &f<styles>"
+  STYLE-SET: "&8(&a&l✔&8) &7Estilo de scoreboard: &f<style>&7."
+
+# — ECONOMY —————————————————————
+ECONOMY:
+  PRIMARY-NAME:
+    EN: Royal Coins
+    ES: Royal Coins
+  PLAYER-NOT-FOUND: "&8(&c&l!&8) &7Jugador &f<player> &7no encontrado."
+  INVALID-AMOUNT: "&8(&c&l!&8) &7Cantidad inválida."
+  INSUFFICIENT: "&8(&c&l!&8) &7Fondos insuficientes. &7Saldo: &f<balance>"
+  BALANCE: "&8(&c&l!&8) &7Saldo de &c<player>&7: &a<balance>"
+  BALANCE-USAGE:
+    - ""
+    - " &8▸ &6/balance &8· &7Ver tu saldo."
+    - " &8▸ &6/balance <jugador> &8· &7Ver el saldo de otro."
+    - ""
+  PAY-USAGE:
+    - ""
+    - " &8▸ &6/pay <jugador> <cantidad> &8· &7Enviar dinero."
+    - ""
+  PAY-SELF: "&8(&c&l!&8) &7No puedes pagarte a ti mismo."
+  PAY-FAILED: "&8(&c&l!&8) &7El pago falló."
+  PAY-SENT: "&8(&a&l✔&8) &7Enviaste &f<amount> &7a &f<player>&7."
+  PAY-RECEIVED: "&8(&a&l✔&8) &7Recibiste &f<amount> &7de &f<player>&7."
+  ECO-USAGE:
+    - ""
+    - " &8▸ &6/eco give <jugador> <cantidad> &8· &7Dar dinero."
+    - " &8▸ &6/eco take <jugador> <cantidad> &8· &7Quitar dinero."
+    - " &8▸ &6/eco set <jugador> <cantidad> &8· &7Fijar saldo."
+    - ""
+  ECO-FAILED: "&8(&c&l!&8) &7La acción de economía falló."
+  ECO-GIVE: "&8(&a&l✔&8) &7Diste &f<amount> &7a &f<player>&7."
+  ECO-GIVE-TARGET: "&8(&a&l✔&8) &7Recibiste &f<amount>&7."
+  ECO-TAKE: "&8(&a&l✔&8) &7Quitaste &f<amount> &7a &f<player>&7."
+  ECO-TAKE-TARGET: "&8(&c&l!&8) &7Te quitaron &f<amount> &7del saldo."
+  ECO-SET: "&8(&a&l✔&8) &7Saldo de &f<player> &7fijado en &f<amount>&7."
+  ECO-SET-TARGET: "&8(&a&l✔&8) &7Tu saldo fue fijado en &f<amount>&7."
+
+# — TAGS ————————————————————————
+TAGS:
+  USAGE:
+    - ""
+    - " &8▸ &6/tag &8· &7Listar tags."
+    - " &8▸ &6/tag equip <id> &8· &7Equipar un tag."
+    - " &8▸ &6/tag unequip &8· &7Quitar tu tag."
+    - ""
+  NONE: "&8(&c&l!&8) &7No tienes tags disponibles."
+  LIST-HEADER: "&8(&c&l!&8) &7Tags disponibles:"
+  LIST-LINE: " &8▸ &f<id> &7- &r<display>"
+  LIST-LINE-ACTIVE: " &8▸ &a<id> &7- &r<display> &a(equipado)"
+  EQUIPPED: "&8(&c&l!&8) &7Equipado: &r<display> &8(&f<id>&8)"
+  EQUIPPED-NONE: "&8(&c&l!&8) &7Ningún tag equipado."
+  EQUIPPED-SET: "&8(&a&l✔&8) &7Tag equipado &r<display> &8(&f<id>&8)&7."
+  UNEQUIPPED: "&8(&a&l✔&8) &7Tag quitado."
+  UNKNOWN: "&8(&c&l!&8) &7Tag desconocido &f<id>&7."
+  EQUIP-FAILED: "&8(&c&l!&8) &7No se pudo equipar ese tag."
+  MENU:
+    TITLE: "&8Tags"
+    ITEM-NAME: "&r<display>"
+    ITEM-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7En el chat: &f&r<preview>&f<player>"
+      - " &8▪ <status>"
+    STATUS-EQUIPPED: "&a✔ Equipado"
+    STATUS-CLICK: "&c» Clic para equipar"
+    BACK-NAME: "&c&lCERRAR &8[&6•&8]"
+    BACK-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fCierra este menú."
+    STATUS-LOCKED: "&c✖ Bloqueado"
+    STATUS-SHOP: "&c✖ Bloqueado &8· &7se vende en &f/coinshop"
+
+# — COINSHOP ————————————————————
+COINSHOP:
+  USAGE:
+    - ""
+    - " &8▸ &6/coinshop &8· &7Abrir la tienda de coins RoyalCTW."
+    - ""
+  PURCHASED: "&8(&a&l✔&8) &7Compraste &r<display> &7por &f<price>&7."
+  ALREADY-OWNED: "&8(&c&l!&8) &7Ya tienes &r<display>&7."
+  INSUFFICIENT: "&8(&c&l!&8) &7No te alcanza. &7Cuesta &f<price> &7y tienes &f<balance>&7."
+  UNKNOWN-OFFER: "&8(&c&l!&8) &7Oferta desconocida &f<id>&7."
+  UNAVAILABLE: "&8(&c&l!&8) &7Tienda no disponible (economía/tags desactivados)."
+  FAILED: "&8(&c&l!&8) &7La compra falló."
+  COSMETIC-UNAVAILABLE: "&8(&c&l!&8) &7Los cosméticos aún no están disponibles &7(&f<target>&7). &7No se cobraron coins."
+  TAG-HINT: "&8(&c&l!&8) &7Equípalo con &c/tag equip <target>&7."
+  BACK-NAME: "&c&lVOLVER &8[&6•&8]"
+  BACK-LORE:
+    - "&c&l» DESCRIPCIÓN"
+    - " &8▪ &fVuelve a la tienda."
+  MENU:
+    TITLE: "&8Tienda"
+    TAGS-NAME: "&c&lTAGS &8[&6•&8]"
+    TAGS-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fAdornos para tu nombre en el chat."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Tu saldo: &f&a<balance>"
+      - ""
+      - "&6[▸] ¡Clic para ver!"
+    BALANCE-NAME: "&6&lTU SALDO &8[&6•&8]"
+    BALANCE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fLo que tienes para gastar."
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Saldo: &f&a<balance>"
+    CLOSE-NAME: "&c&lCERRAR &8[&6•&8]"
+    CLOSE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fCierra este menú."
+  TAGS:
+    TITLE: "&8Tags"
+    ITEM-NAME: "&r<display>"
+    ITEM-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7En el chat: &f&r<preview>&f<player>"
+      - " &8▪ &7Precio: &f&a<price>"
+      - " &8▪ <status>"
+      - " &8▪ <stub_line>"
+    STUB-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &8Próximamente"
+    OWNED-LINE: "&a✔ Ya es tuyo"
+    BUY-LINE: "&c» Clic para comprar"
+  COSMETICS:
+    TITLE: "&8Cosmetics"
+    ITEM-NAME: "&d<target>"
+    ITEM-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fId: &f<target>"
+      - " &8▪ &fPrecio: &a<price>"
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ <status>"
+      - " &8▪ <stub_line>"
+    STUB-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &8Próximamente · solo ownership"
+    OWNED-LINE: "&aYa tuyo"
+    BUY-LINE: "&cClic para comprar"
+  CONFIRM:
+    TITLE: "&8¿Confirmar compra?"
+    INFO-NAME: "&r<display>"
+    INFO-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Precio: &f&a<price>"
+      - " &8▪ &7Tu saldo: &f<balance>"
+    CONFIRM-NAME: "&a&lCOMPRAR &8[&6•&8]"
+    CONFIRM-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fSe te cobrará &a<price>&7."
+      - ""
+      - "&6[▸] ¡Clic para confirmar!"
+    CANCEL-NAME: "&c&lCANCELAR &8[&6•&8]"
+    CANCEL-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fVuelve sin gastar nada."
+
+# — CHAT-GAMES ——————————————————
+CHAT-GAMES:
+  USAGE:
+    - ""
+    - "&c&lJuegos de chat"
+    - "&7Cada cierto tiempo sale una pregunta. El primero que la acierta gana."
+    - ""
+  START:
+    - ""
+    - "&8(&6&l?&8) &c&lJUEGO DE CHAT"
+    - " &8▸ &7El primero en acertar gana"
+    - " &8▸ &f&l<question>"
+    - " &8▸ &8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward>"
+    - ""
+  START-TRIVIA:
+    - ""
+    - "&8(&6&l?&8) &c&lTRIVIA"
+    - " &8▸ &7¿Quién sabe la respuesta?"
+    - " &8▸ &f&l<question>"
+    - " &8▸ &8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward>"
+    - ""
+  START-REACTION:
+    - ""
+    - "&8(&6&l?&8) &c&lREACCIÓN"
+    - " &8▸ &7Escribe esta palabra antes que nadie"
+    - " &8▸ &f&l<question>"
+    - " &8▸ &8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward>"
+    - ""
+  START-UNSCRAMBLE:
+    - ""
+    - "&8(&6&l?&8) &c&lLETRAS MEZCLADAS"
+    - " &8▸ &7Ordena las letras y forma la palabra"
+    - " &8▸ &f&l<question>"
+    - " &8▸ &8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward>"
+    - ""
+  START-MATH:
+    - ""
+    - "&8(&6&l?&8) &c&lCÁLCULO RÁPIDO"
+    - " &8▸ &7¿Cuánto es?"
+    - " &8▸ &f&l<question>"
+    - " &8▸ &8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward>"
+    - ""
+  START-ALGEBRA:
+    - ""
+    - "&8(&6&l?&8) &c&lÁLGEBRA"
+    - " &8▸ &7¿Cuánto vale &cx&7?"
+    - " &8▸ &f&l<question>"
+    - " &8▸ &8⌚ &7<seconds>s para responder &8• &8Premio: &6<reward>"
+    - ""
+  WIN:
+    - ""
+    - "&8(&a&l✔&8) &a&l¡TENEMOS GANADOR!"
+    - " &8▸ &a&l<player> &7ha acertado en &c<time>s"
+    - " &8▸ &7Respuesta: &f<answer> &8• &7Premio: &6+<money>"
+    - ""
+  WIN-NO-REWARD:
+    - ""
+    - "&8(&a&l✔&8) &a&l¡TENEMOS GANADOR!"
+    - " &8▸ &a&l<player> &7ha acertado en &c<time>s"
+    - " &8▸ &7Respuesta: &f<answer>"
+    - ""
+  TIMEOUT:
+    - ""
+    - "&8(&c&l!&8) &c&l¡SE ACABÓ EL TIEMPO!"
+    - " &8▸ &7La respuesta era: &f<answer>"
+    - ""
+  COOLDOWN: "&8(&c&l!&8) &7Acabas de ganar. Podrás volver a jugar en &f<seconds>s&7."
+  START-FORCED: "&8(&a&l✔&8) &7Pregunta lanzada."
+  START-FAILED: "&8(&c&l!&8) &7¡Ya hay una pregunta en curso! &7Termínala con &c/chatgames skip&7."
+  UNKNOWN-TYPE: "&8(&c&l!&8) &7Tipo desconocido &f<type>&7."
+  SKIPPED: "&8(&c&l!&8) &7Pregunta terminada."
+  USAGE-ADMIN:
+    - ""
+    - "&8(&c&l!&8) &c&lJUEGOS DE CHAT"
+    - " &8▸ &6/chatgames start [tipo] &8· &7Lanzar una pregunta ahora."
+    - " &8▸ &6/chatgames skip &8· &7Terminar la pregunta actual."
+    - " &8▸ &7Tipos: &ftrivia, reaction, unscramble, math, algebra"
+    - ""
+  NO-PRIZE: "la gloria"
+
+# — BOSSBAR-TIPS ————————————————
+BOSSBAR-TIPS:
+  TITLE: "&cRoyalCTW"
+  FALLBACK: "&7¡Bienvenido a &cRoyalCTW&7!"
+  LINES:
+    - "&cRoyalCTW &8» &fJuega limpio · diviértete"
+    - "&cTip &8» &fUsa &c/settings &fpara preferencias"
+    - "&cTip &8» &fVisita &c/coinshop &fpara tags"
+    - "&cStore &8» &fApoya la network · ¡gracias!"
+
+# — DISCORD ————————————————————————
+#  Placeholder's ↓
+#   · {CODE} {MINUTES} {SECONDS} {PLAYER} {DISCORD}
+DISCORD:
+  DISABLED: "&8(&c&l!&8) &7La vinculación Discord está desactivada en este servidor."
+  UNAVAILABLE: "&8(&c&l!&8) &7El sync de Discord no está disponible ahora."
+  COOLDOWN: "&8(&c&l!&8) &7Espera &f{SECONDS}s &7antes de pedir otro código."
+  SYNC-USAGE:
+    - " &8▸ &6/sync &8· &7Genera un código de un solo uso para Discord."
+  UNSYNC-USAGE:
+    - " &8▸ &6/unsync &8· &7Desvincula tu cuenta de Discord."
+  SYNC-CODE:
+    - "&8(&a&l✔&8) &7Tu código Discord: &f{CODE}&7."
+    - "&8(&c&l!&8) &7Caduca en &f{MINUTES}&7 min. Usa &f/link {CODE}&7 en Discord."
+  ALREADY-LINKED: "&8(&c&l!&8) &7Tu cuenta ya está vinculada a Discord."
+  NOT-LINKED: "&8(&c&l!&8) &7Tu cuenta de Minecraft no está vinculada a Discord."
+  LINKED: "&8(&a&l✔&8) &7Vinculado a Discord &f{DISCORD}&7."
+  UNLINKED: "&8(&a&l✔&8) &7Cuenta de Discord desvinculada."
+  INVALID-CODE: "&8(&c&l!&8) &7Código de sync inválido o caducado."
+
+# — MENU-API ———————————————————————
+MENU-API:
+  CHAT-INPUT: "&8(&c&l!&8) &7{title} &8· &7Escríbelo en el chat, o escribe &fcancelar&7."
+  BACK: "&cVolver"
+  CLOSE: "&cCerrar"
+  CONFIRM: "&a&lConfirmar"
+  CANCEL: "&c&lCancelar"
+
+# — KITS ————————————————————————
+KITS:
+  MENU:
+    TITLE: "&8Kits"
+    ITEM-NAME: "&c&l<kit> &8[&6•&8]"
+    ITEM-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ <status>"
+    STATUS-READY: "&c» Clic para reclamarlo"
+    STATUS-WAIT: "&c✖ Disponible en &f<cooldown>"
+    STATUS-LOCKED: "&c✖ No tienes acceso a este kit"
+    CLOSE-NAME: "&c&lCERRAR &8[&6•&8]"
+    CLOSE-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fCierra este menú."
+
+JOIN-EFFECTS:
+  USAGE: "&8(&6&l?&8) &6&lUSO &8▸ &f/joineffects"
+  UNKNOWN: "&8(&c&l!&8) &7¡No existe el efecto &f<name>&7!"
+  LOCKED: "&8(&c&l!&8) &7¡No tienes ese efecto!"
+  SELECTED: "&8(&a&l✔&8) &7Tu efecto de entrada ahora es <display>&7."
+  CLEARED: "&8(&c&l!&8) &7Ya no llevas ningún efecto de entrada."
+  MENU:
+    TITLE: "&8Efectos de entrada"
+    NONE: "&7Ninguno"
+    ITEM-NAME: "<display>"
+    ITEM-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &f<description>"
+      - ""
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Estado: &f<status>"
+      - ""
+      - "<action>"
+    STATUS-SELECTED: "&aSeleccionado &8(&a✓&8)"
+    STATUS-CLICK: "&fDisponible"
+    STATUS-LOCKED: "&cBloqueado &8(&c✗&8)"
+    ACTION-SELECTED: "&8[▸] &7Lo llevas puesto"
+    ACTION-CLICK: "&6[▸] ¡Clic para elegir!"
+    ACTION-LOCKED: "&8[▸] &7No lo tienes"
+    CLEAR-NAME: "&c&lQUITAR EFECTO &8[&6•&8]"
+    CLEAR-LORE:
+      - "&c&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<current>"
+      - ""
+      - "&6[▸] ¡Clic para quitarlo!"
+    EMPTY-NAME: "&c&lSIN EFECTOS &8[&6•&8]"
+    EMPTY-LORE:
+      - "&c&l» DESCRIPCIÓN"
+      - " &8▪ &fNo hay efectos configurados."
+    BACK-NAME: "&c&lCERRAR &8[&6•&8]"
+    BACK-LORE: []
+CHAT-FILTER:
+  WARN-WORDS: "&8(&c&l!&8) &7Cuida tu lenguaje. &7Si sigues así serás silenciado."
+  WARN-LINKS: "&8(&c&l!&8) &7No se permiten enlaces ni publicidad."
+  WARN-CAPS: "&8(&c&l!&8) &7No hace falta gritar: escribe sin tantas mayúsculas."
+  WARN-FLOOD: "&8(&c&l!&8) &7No repitas tantas letras."
+  WARN-REPEAT: "&8(&c&l!&8) &7Ya has escrito eso hace un momento."
+  WARN-SPEED: "&8(&c&l!&8) &7Escribes demasiado rápido."
+  STAFF-ALERT: "&8[&cFiltro&8] &f<player>&7: <message>"

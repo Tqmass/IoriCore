@@ -1,6 +1,8 @@
 # *************************************
 # *     IoriCore | Messages ES        *
 # *************************************
+# ~ Textos para clientes 1.13+ (hasta la última versión). Admite &#RRGGBB y <gradient:#A:#B>texto</gradient>.
+# ~ Los clientes 1.8 – 1.12.2 leen messages/legacy/es.yml, que es un archivo completo aparte.
 PREFIX: "&8(&#FF4D4D&l!&8) &7"
 # PREFIX global arriba. Por módulo opcional:
 # PUNISHMENTS.PREFIX: "&c&lSANCIONES &8» &r"  # vacío = usa PREFIX global
@@ -421,7 +423,7 @@ PUNISHMENTS:
     IP-TEMPBAN: "Ban de IP temporal"
   BROADCAST:
     - ""
-    - "&8(&#FF4D4D&l⚡&8) &#FF4D4D&lUSUARIO SANCIONADO"
+    - "&8(&#FF4D4D&l⚡&8) <gradient:#FF4D4D:#FFB02E>&lUSUARIO SANCIONADO</gradient>"
     - " &8▸ &f<player> &7recibió: &#FF4D4D<type>"
     - " &8▸ &fExpira: &7<expires>"
     - " &8▸ &fMotivo: &7<reason>"
@@ -453,7 +455,7 @@ PUNISHMENTS:
     SUCCESS: "&8(&#FF4D4D&l!&8) &7Muteado &f<player>&7 · &8#<id> &8(&f<expires>&8)"
     NOTIFY:
       - ""
-      - "&8(&#FF4D4D&l!&8) &#FF4D4D&lHAS SIDO SILENCIADO"
+      - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lHAS SIDO SILENCIADO</gradient>"
       - ""
       - " &8▸ &fMotivo: &c<reason>"
       - " &8▸ &fStaff: &c<actor>"
@@ -468,7 +470,7 @@ PUNISHMENTS:
     SUCCESS: "&8(&#FF4D4D&l!&8) &7Advertido &f<player>&7 · &8#<id>"
     NOTIFY:
       - ""
-      - "&8(&#FF4D4D&l!&8) &#FF4D4D&lHAS RECIBIDO UNA ADVERTENCIA"
+      - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lHAS RECIBIDO UNA ADVERTENCIA</gradient>"
       - ""
       - " &8▸ &fMotivo: &c<reason>"
       - " &8▸ &fStaff: &c<actor>"
@@ -1716,7 +1718,7 @@ CHAT-GAMES:
   SKIPPED: "&8(&#FF4D4D&l!&8) &7Pregunta terminada."
   USAGE-ADMIN:
     - ""
-    - "&8(&#FF4D4D&l!&8) &#FF4D4D&lJUEGOS DE CHAT"
+    - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lJUEGOS DE CHAT</gradient>"
     - " &8▸ &#FFB02E/chatgames start [tipo] &8· &7Lanzar una pregunta ahora."
     - " &8▸ &#FFB02E/chatgames skip &8· &7Terminar la pregunta actual."
     - " &8▸ &7Tipos: &ftrivia, reaction, unscramble, math, algebra"
