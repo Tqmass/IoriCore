@@ -14,6 +14,22 @@ public final class ClickableLine {
     private ClickableLine() {}
 
     // ~ Envía la línea haciendo clicable solo el trozo "button". Si no aparece, la línea va como texto normal.
+    // ~ Toda la línea abre el enlace al pulsarla.
+    public static void sendUrl(Player viewer, String line, String url, String hover) {
+        BaseComponent[] parts = TextComponent.fromLegacyText(line);
+        ClickEvent click = new ClickEvent(ClickEvent.Action.OPEN_URL, url);
+        HoverEvent tooltip = new HoverEvent(HoverEvent.Action.SHOW_TEXT, TextComponent.fromLegacyText(hover));
+        for (BaseComponent part : parts) {
+            part.setClickEvent(click);
+            part.setHoverEvent(tooltip);
+        }
+        try {
+            viewer.spigot().sendMessage(parts);
+        } catch (NoSuchMethodError | UnsupportedOperationException ex) {
+            viewer.sendMessage(line);
+        }
+    }
+
     public static void send(Player viewer, String line, String button, String command, String hover) {
         int at = button == null || button.isEmpty() ? -1 : line.indexOf(button);
         if (at < 0) {

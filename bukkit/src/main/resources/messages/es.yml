@@ -8,7 +8,9 @@ PREFIX: "&8(&#FF4D4D&l!&8) &7"
 # PUNISHMENTS.PREFIX: "&c&lSANCIONES &8» &r"  # vacío = usa PREFIX global
 # STAFF-MODE.PREFIX / STAFF-AUTH.PREFIX — igual
 
-# — GENERAL —————————————————————
+# ────────────────────────────
+# GENERAL
+# ────────────────────────────
 GENERAL:
   NO-PERMISSION: "&8(&#FF4D4D&l!&8) &7No tienes permiso."
   PLAYER-ONLY: "&8(&#FF4D4D&l!&8) &7Solo jugadores pueden usar este comando."
@@ -20,7 +22,9 @@ GENERAL:
   MENU-PAGE: "&7Página &f{page}&8/&f{pages}"
   COMMAND-BLOCKED: "&8(&#FF4D4D&l!&8) &7Ese comando no existe o no puedes usarlo."
 
-# — WHITELIST ————————————————————
+# ────────────────────────────
+# WHITELIST
+# ────────────────────────────
 WHITELIST:
   USAGE:
     - ""
@@ -41,7 +45,9 @@ WHITELIST:
   NOT-LISTED: "&8(&#FF4D4D&l!&8) &7<player> &7no está en la whitelist."
   INVALID-NAME: "&8(&#FF4D4D&l!&8) &7Nombre inválido &f<player>&7."
 
-# — CORE ———————————————————————
+# ────────────────────────────
+# CORE
+# ────────────────────────────
 CORE:
   USAGE:
     - ""
@@ -63,7 +69,9 @@ CORE:
   MODULE-ON: "&aON"
   MODULE-OFF: "&cOFF"
 
-# — RANKS ———————————————————————
+# ────────────────────────────
+# RANKS
+# ────────────────────────────
 RANKS:
   USAGE:
     - ""
@@ -382,7 +390,9 @@ RANKS:
   DEMOTE-NOTIFY: "&8(&#FF4D4D&l!&8) &7Tu rango ahora es &f<rank>&7. &7Motivo: &f<reason>"
   REASON-DEMOTED: "Bajada de rango"
 
-# — PUNISH (menu) ———————————————
+# ────────────────────────────
+# PUNISH (MENU)
+# ────────────────────────────
 # ~ /punish menús · punishments.yml (catálogo)
 PUNISH:
   PLAYER-NOT-FOUND: "&8(&#FF4D4D&l!&8) &7Jugador &f<player> &7no encontrado."
@@ -392,7 +402,9 @@ PUNISH:
     - " &8▸ &#FFB02E/punish <jugador> &8· &7Abrir menú de sanciones."
     - ""
 
-# — PUNISHMENTS —————————————————
+# ────────────────────────────
+# PUNISHMENTS
+# ────────────────────────────
 # ~ Tema ROJO (negro/blanco/rojo) rewrite · RoyalCTW
 PUNISHMENTS:
   PREFIX: "&c&lSANCIONES &8» &r"
@@ -600,7 +612,9 @@ PUNISHMENTS:
     LOCAL-IP: "&8(&#FF4D4D&l!&8) &7Esa IP es la de la propia máquina: echaría a todos. Activa el reenvío de IP del proxy."
     ALREADY: "&8(&#FF4D4D&l!&8) &7La IP de &f<player> &7ya está baneada."
 
-# — ACCOUNT-BRAND (staff only) ———
+# ────────────────────────────
+# ACCOUNT-BRAND (STAFF ONLY)
+# ────────────────────────────
 ACCOUNT-BRAND:
   # ~ JOIN: todos · STAFF-BRAND: staff · FIRST-JOIN: primera entrada
   # ~ {player} {account} {device} {country} {joins} {join_number}
@@ -625,7 +639,9 @@ ACCOUNT-BRAND:
     ALREADY: "&8(&#FF4D4D&l!&8) &7¡Ya le diste la bienvenida a &c{player}&7!"
     SELF: "&8(&#FF4D4D&l!&8) &7¡No puedes darte la bienvenida a ti mismo!"
 
-# — STAFF-AUTH ——————————————————
+# ────────────────────────────
+# STAFF-AUTH
+# ────────────────────────────
 STAFF-AUTH:
   PASSWORD-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSO &8▸ &f/staff password <actual> <nueva>"
   PASSWORD-CHANGED: "&8(&a&l✔&8) &7Contraseña cambiada."
@@ -661,7 +677,9 @@ STAFF-AUTH:
     - "&8(&#FF4D4D&l!&8) &7Debes iniciar sesión staff &7· &f/staff login <contraseña>"
     - ""
 
-# — STAFFREG ——————————————————————
+# ────────────────────────────
+# STAFFREG
+# ────────────────────────────
 STAFFREG:
   USAGE:
     - ""
@@ -681,7 +699,9 @@ STAFFREG:
   MUST-CHANGE-PASSWORD: "&8(&#FF4D4D&l!&8) &7Tu contraseña es temporal. Cámbiala: &f/staff password <actual> <nueva>"
   STATUS: "&8(&#FF4D4D&l!&8) &7{player} &8· &7registered=&f{registered} &8· &7logged_in=&f{logged_in}"
 
-# — STAFFCHAT —————————————————————
+# ────────────────────────────
+# STAFFCHAT
+# ────────────────────────────
 STAFFCHAT:
   FORMAT: "&8[&cSC&8] &f{player} &8» &7{message}"
   FORMAT-PLAIN: "&c[SC] &f{player} &7({server}) &8» &f{message}"
@@ -689,7 +709,9 @@ STAFFCHAT:
   TOGGLE-OFF: "&8(&#FF4D4D&l!&8) &7Staff chat desactivado &7· vuelves al chat público."
   TOGGLE-HINT: "&8(&#FF4D4D&l!&8) &7Usa &f/sc &7para activar o desactivar el chat de staff."
 
-# — STAFF-COMMAND —————————————————
+# ────────────────────────────
+# STAFF-COMMAND
+# ────────────────────────────
 STAFF-COMMAND:
   USAGE:
     - ""
@@ -701,7 +723,9 @@ STAFF-COMMAND:
     - " &8▸ &#FFB02E/staff login | register | password | logout &8· &7Tu cuenta de staff."
     - ""
 
-# — GENDER ——————————————————————
+# ────────────────────────────
+# GENDER
+# ────────────────────────────
 GENDER:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSO &8▸ &f/gender &7(menú) o &f/gender <m|f|o>"
   INVALID: "&8(&#FF4D4D&l!&8) &7Género inválido. Usa &fm&f, &ff&f u &fo&7."
@@ -745,7 +769,9 @@ GENDER:
       - "&#FFB02E[▸] ¡Clic para quitar!"
     NONE: "&8Sin elegir"
 
-# — EASTER-EGGS —————————————————
+# ────────────────────────────
+# EASTER-EGGS
+# ────────────────────────────
 EASTER-EGGS:
   FOUND-TITLE: "&a&l¡REGALO ENCONTRADO!"
   FOUND-SUBTITLE: "&f¡Evento temporal!"
@@ -754,7 +780,9 @@ EASTER-EGGS:
   ALL-FOUND: "&a¡Encontraste todos los regalos!"
   REWARD-STUB: "&8(&#FF4D4D&l!&8) &7Recompensa stub · egg &f<egg-id>"
 
-# — CHAT-LOGS ———————————————————
+# ────────────────────────────
+# CHAT-LOGS
+# ────────────────────────────
 CHAT-LOGS:
   RANK:
     OWNER: "Owner"
@@ -762,7 +790,9 @@ CHAT-LOGS:
     DONOR: "Donor"
     PLAYER: "Player"
 
-# — STAFF-MODE ——————————————————
+# ────────────────────────────
+# STAFF-MODE
+# ────────────────────────────
 # ~ Distinto de EssentialsX: perms ioricore.staffmode.*
 STAFF-MODE:
   ENABLED: "&8(&a&l✔&8) &7Modo staff &factivado&7."
@@ -942,7 +972,9 @@ STAFF-MODE:
       - " &8▪ &fAhora mismo eres el único"
       - " &8▪ &fjugador en este servidor."
 
-# — SETTINGS ————————————————————
+# ────────────────────────────
+# SETTINGS
+# ────────────────────────────
 SETTINGS:
   USAGE:
     - ""
@@ -1026,7 +1058,9 @@ SETTINGS:
       - ""
       - "&#FFB02E[▸] ¡Clic para elegir!"
 
-# — JOIN-MOTD ———————————————————
+# ────────────────────────────
+# JOIN-MOTD
+# ────────────────────────────
 JOIN-MOTD:
   LEGACY:
     - ""
@@ -1063,7 +1097,9 @@ JOIN-MOTD:
     - "&#FF4D4D&l» INFORMACIÓN"
     - " &8▪ &8<url>"
 
-# — ESSENTIALS ——————————————————
+# ────────────────────────────
+# ESSENTIALS
+# ────────────────────────────
 ESSENTIALS:
   PLAYER-NOT-FOUND: "&8(&#FF4D4D&l!&8) &7Jugador &f<player> &7no encontrado."
   HEAL:
@@ -1461,6 +1497,76 @@ ESSENTIALS:
     SUCCESS: "&8(&a&l✔&8) &7Recibiste la cabeza de &f<player>&7."
     INVALID: "&8(&#FF4D4D&l!&8) &7Nombre inválido &f<player>&7."
     FAILED: "&8(&#FF4D4D&l!&8) &7No se pudo crear la cabeza."
+  SOCIALSPY:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/socialspy &8· &7Ver los mensajes privados de los demás."
+      - ""
+    ENABLED: "&8(&a&l✔&8) &7Social spy activado."
+    DISABLED: "&8(&#FF4D4D&l!&8) &7Social spy desactivado."
+    FORMAT: "&8[&#FF4D4DSPY&8] &7<from> &8→ &7<to>&8: &f<message>"
+  SUDO:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/sudo <jugador> <comando> &8· &7Hacer que ejecute un comando."
+      - " &8▸ &#FFB02E/sudo <jugador> c:<mensaje> &8· &7Hacer que escriba en el chat."
+      - ""
+    EXEMPT: "&8(&#FF4D4D&l!&8) &7No puedes usar sudo sobre &f<player>&7."
+    COMMAND: "&8(&a&l✔&8) &7<player> &7ejecutó &f/<action>&7."
+    CHAT: "&8(&a&l✔&8) &7<player> &7dijo: &f<action>"
+  LIST:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/list &8· &7Ver quién está conectado."
+      - ""
+    FORMAT:
+      - ""
+      - "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lJUGADORES CONECTADOS</gradient> &8(&f<online>&8/&f<max>&8)"
+      - " &8▸ &f<players>"
+      - ""
+    SEPARATOR: "&7, &f"
+    VANISHED: "&8[&7V&8] &7<player>&f"
+    NOBODY: "&7Nadie"
+  ITEM:
+    EMPTY-HAND: "&8(&#FF4D4D&l!&8) &7Debes tener un objeto en la mano."
+  RENAME:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/rename <nombre> &8· &7Cambiar el nombre del objeto. Admite colores &."
+      - " &8▸ &#FFB02E/rename off &8· &7Quitarle el nombre."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Tu &f<item> &7ahora se llama &r<name>&7."
+    RESET: "&8(&#FF4D4D&l!&8) &7Le quitaste el nombre a tu &f<item>&7."
+    TOO-LONG: "&8(&#FF4D4D&l!&8) &7El nombre es demasiado largo (máximo &f<max> &7caracteres)."
+  LORE:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/lore add <texto> &8· &7Añadir una línea."
+      - " &8▸ &#FFB02E/lore set <línea> <texto> &8· &7Cambiar una línea."
+      - " &8▸ &#FFB02E/lore remove <línea> &8· &7Borrar una línea."
+      - " &8▸ &#FFB02E/lore clear &8· &7Borrar toda la descripción."
+      - ""
+    ADDED: "&8(&a&l✔&8) &7Línea añadida a tu &f<item> &7(&f<lines> &7en total)."
+    CHANGED: "&8(&a&l✔&8) &7Línea cambiada en tu &f<item>&7."
+    REMOVED: "&8(&#FF4D4D&l!&8) &7Línea borrada de tu &f<item> &7(quedan &f<lines>&7)."
+    CLEARED: "&8(&#FF4D4D&l!&8) &7Descripción borrada de tu &f<item>&7."
+    INVALID-LINE: "&8(&#FF4D4D&l!&8) &7Esa línea no existe. El objeto tiene &f<lines> &7líneas."
+    TOO-MANY: "&8(&#FF4D4D&l!&8) &7Un objeto no puede tener más de &f<max> &7líneas."
+  ENCHANT:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/enchant <encantamiento> <nivel> &8· &7Encantar el objeto. Nivel 0 = quitarlo."
+      - ""
+    UNKNOWN: "&8(&#FF4D4D&l!&8) &7No existe el encantamiento &f<enchant>&7. Usa el TAB para verlos."
+    INVALID-LEVEL: "&8(&#FF4D4D&l!&8) &7El nivel debe ser un número de 0 a &f<max>&7."
+    SUCCESS: "&8(&a&l✔&8) &7Aplicado &f<enchant> <level> &7a tu &f<item>&7."
+    REMOVED: "&8(&#FF4D4D&l!&8) &7Quitaste &f<enchant> &7de tu &f<item>&7."
+  MORE:
+    USAGE:
+      - ""
+      - " &8▸ &#FFB02E/more &8· &7Llenar el montón del objeto que llevas."
+      - ""
+    SUCCESS: "&8(&a&l✔&8) &7Ahora tienes &f<amount> &7de &f<item>&7."
   HELP:
     - ""
     - "&c&lAyuda"
@@ -1474,7 +1580,9 @@ ESSENTIALS:
     - " &8▸ &#FFB02E/link &8· &7Vincular tu Discord."
     - ""
 
-# — SCOREBOARD ——————————————————
+# ────────────────────────────
+# SCOREBOARD
+# ────────────────────────────
 SCOREBOARD:
   USAGE:
     - ""
@@ -1487,7 +1595,9 @@ SCOREBOARD:
   STYLE-UNKNOWN: "&8(&#FF4D4D&l!&8) &7Estilo desconocido. Disponibles: &f<styles>"
   STYLE-SET: "&8(&a&l✔&8) &7Estilo de scoreboard: &f<style>&7."
 
-# — ECONOMY —————————————————————
+# ────────────────────────────
+# ECONOMY
+# ────────────────────────────
 ECONOMY:
   PRIMARY-NAME:
     EN: Royal Coins
@@ -1523,7 +1633,9 @@ ECONOMY:
   ECO-SET: "&8(&a&l✔&8) &7Saldo de &f<player> &7fijado en &f<amount>&7."
   ECO-SET-TARGET: "&8(&a&l✔&8) &7Tu saldo fue fijado en &f<amount>&7."
 
-# — TAGS ————————————————————————
+# ────────────────────────────
+# TAGS
+# ────────────────────────────
 TAGS:
   USAGE:
     - ""
@@ -1557,7 +1669,9 @@ TAGS:
     STATUS-LOCKED: "&c✖ Bloqueado"
     STATUS-SHOP: "&c✖ Bloqueado &8· &7se vende en &f/coinshop"
 
-# — COINSHOP ————————————————————
+# ────────────────────────────
+# COINSHOP
+# ────────────────────────────
 COINSHOP:
   USAGE:
     - ""
@@ -1645,7 +1759,9 @@ COINSHOP:
       - "&#FF4D4D&l» DESCRIPCIÓN"
       - " &8▪ &fVuelve sin gastar nada."
 
-# — CHAT-GAMES ——————————————————
+# ────────────────────────────
+# CHAT-GAMES
+# ────────────────────────────
 CHAT-GAMES:
   USAGE:
     - ""
@@ -1725,7 +1841,9 @@ CHAT-GAMES:
     - ""
   NO-PRIZE: "la gloria"
 
-# — BOSSBAR-TIPS ————————————————
+# ────────────────────────────
+# BOSSBAR-TIPS
+# ────────────────────────────
 BOSSBAR-TIPS:
   TITLE: "&cRoyalCTW"
   FALLBACK: "&7¡Bienvenido a &cRoyalCTW&7!"
@@ -1735,7 +1853,9 @@ BOSSBAR-TIPS:
     - "&cTip &8» &fVisita &c/coinshop &fpara tags"
     - "&cStore &8» &fApoya la network · ¡gracias!"
 
-# — DISCORD ————————————————————————
+# ────────────────────────────
+# DISCORD
+# ────────────────────────────
 #  Placeholder's ↓
 #   · {CODE} {MINUTES} {SECONDS} {PLAYER} {DISCORD}
 DISCORD:
@@ -1755,7 +1875,9 @@ DISCORD:
   UNLINKED: "&8(&a&l✔&8) &7Cuenta de Discord desvinculada."
   INVALID-CODE: "&8(&#FF4D4D&l!&8) &7Código de sync inválido o caducado."
 
-# — MENU-API ———————————————————————
+# ────────────────────────────
+# MENU-API
+# ────────────────────────────
 MENU-API:
   CHAT-INPUT: "&8(&#FF4D4D&l!&8) &7{title} &8· &7Escríbelo en el chat, o escribe &fcancelar&7."
   BACK: "&cVolver"
@@ -1763,7 +1885,9 @@ MENU-API:
   CONFIRM: "&a&lConfirmar"
   CANCEL: "&c&lCancelar"
 
-# — KITS ————————————————————————
+# ────────────────────────────
+# KITS
+# ────────────────────────────
 KITS:
   MENU:
     TITLE: "&8Kits"
@@ -1779,6 +1903,9 @@ KITS:
       - "&#FF4D4D&l» DESCRIPCIÓN"
       - " &8▪ &fCierra este menú."
 
+# ────────────────────────────
+# JOIN-EFFECTS
+# ────────────────────────────
 JOIN-EFFECTS:
   USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSO &8▸ &f/joineffects"
   UNKNOWN: "&8(&#FF4D4D&l!&8) &7¡No existe el efecto &f<name>&7!"
@@ -1815,6 +1942,10 @@ JOIN-EFFECTS:
       - " &8▪ &fNo hay efectos configurados."
     BACK-NAME: "&#FF4D4D&lCERRAR &8[&#FFB02E•&8]"
     BACK-LORE: []
+
+# ────────────────────────────
+# CHAT-FILTER
+# ────────────────────────────
 CHAT-FILTER:
   WARN-WORDS: "&8(&#FF4D4D&l!&8) &7Cuida tu lenguaje. &7Si sigues así serás silenciado."
   WARN-LINKS: "&8(&#FF4D4D&l!&8) &7No se permiten enlaces ni publicidad."
@@ -1823,3 +1954,117 @@ CHAT-FILTER:
   WARN-REPEAT: "&8(&#FF4D4D&l!&8) &7Ya has escrito eso hace un momento."
   WARN-SPEED: "&8(&#FF4D4D&l!&8) &7Escribes demasiado rápido."
   STAFF-ALERT: "&8[&cFiltro&8] &f<player>&7: <message>"
+
+# ────────────────────────────
+# CHAT-CONTROL
+# ────────────────────────────
+# ~ /clearchat · /mutechat · /slowchat. Lo saltan quienes tengan ioricore.chat.bypass.
+CHAT-CONTROL:
+  USAGE:
+    - ""
+    - " &8▸ &#FFB02E/clearchat &8· &7Limpiar el chat de todos."
+    - " &8▸ &#FFB02E/mutechat &8· &7Cerrar o abrir el chat."
+    - " &8▸ &#FFB02E/slowchat <segundos|off> &8· &7Modo lento."
+    - ""
+  SLOW-USAGE: "&8(&#FFB02E&l?&8) &#FFB02E&lUSO &8▸ &f/slowchat <segundos|off>"
+  CLEARED: "&8(&#FF4D4D&l!&8) &7El chat ha sido limpiado por &f<player>&7."
+  MUTED-BROADCAST: "&8(&#FF4D4D&l!&8) &7El chat ha sido cerrado por &f<player>&7."
+  UNMUTED-BROADCAST: "&8(&a&l✔&8) &7El chat vuelve a estar abierto &7(por &f<player>&7)."
+  MUTED: "&8(&#FF4D4D&l!&8) &7El chat está cerrado ahora mismo."
+  SLOW-SET: "&8(&#FF4D4D&l!&8) &7Modo lento activado: un mensaje cada &f<seconds>s &7(por &f<player>&7)."
+  SLOW-OFF: "&8(&a&l✔&8) &7Modo lento desactivado &7(por &f<player>&7)."
+  SLOW-WAIT: "&8(&#FF4D4D&l!&8) &7Espera &f<seconds>s &7para volver a escribir."
+  SLOW-INVALID: "&8(&#FF4D4D&l!&8) &7Pon los segundos (de 0 a &f<max>&7) u &foff&7."
+
+# ────────────────────────────
+# LINKS
+# ────────────────────────────
+# ~ Comandos de enlaces (settings.yml → LINKS). Una clave por comando; si falta se usa DEFAULT. <url> <name>
+LINKS:
+  HOVER: "&7Clic para abrir &f<url>"
+  DEFAULT:
+    - ""
+    - "&8(&#FFB02E&l★&8) <gradient:#FF4D4D:#FFB02E>&l<name></gradient>"
+    - " &8▸ &#FFB02E<url>"
+    - ""
+  DISCORD:
+    - ""
+    - "&8(&#FFB02E&l★&8) <gradient:#FF4D4D:#FFB02E>&lDISCORD</gradient>"
+    - " &8▸ &7Únete a la comunidad: &#FFB02E<url>"
+    - ""
+  STORE:
+    - ""
+    - "&8(&#FFB02E&l★&8) <gradient:#FF4D4D:#FFB02E>&lTIENDA</gradient>"
+    - " &8▸ &7Rangos y ventajas en &#FFB02E<url>"
+    - ""
+  WEBSITE:
+    - ""
+    - "&8(&#FFB02E&l★&8) <gradient:#FF4D4D:#FFB02E>&lWEB</gradient>"
+    - " &8▸ &7Noticias y foro en &#FFB02E<url>"
+    - ""
+
+# ────────────────────────────
+# DISGUISE
+# ────────────────────────────
+# ~ /disguise · /undisguise · /checkdisguise. La lista de disfraces está en disguise.yml.
+DISGUISE:
+  USAGE:
+    - ""
+    - " &8▸ &#FFB02E/disguise &8· &7Abrir el menú de disfraces."
+    - " &8▸ &#FFB02E/disguise <nombre> [skin] &8· &7Disfraz con el nombre que quieras."
+    - " &8▸ &#FFB02E/undisguise &8· &7Quitarte el disfraz."
+    - ""
+  APPLYING: "&8(&#FF4D4D&l!&8) &7Preparando tu disfraz de &f<name>&7…"
+  APPLIED: "&8(&a&l✔&8) &7Ahora te ven como &f<name> &7con la skin de &f<skin>&7."
+  APPLIED-NO-SKIN: "&8(&a&l✔&8) &7Ahora te ven como &f<name>&7. No pude cargar la skin de &f<skin>&7."
+  LIMITED: "&8(&#FF4D4D&l!&8) &7En esta versión del servidor cambia tu nombre en el chat y el tab (y la skin si es Paper)."
+  REMOVED: "&8(&#FF4D4D&l!&8) &7Te quitaste el disfraz."
+  NOT-DISGUISED: "&8(&#FF4D4D&l!&8) &7No llevas ningún disfraz."
+  INVALID-NAME: "&8(&#FF4D4D&l!&8) &7Nombre no válido: de 3 a 16 letras, números o _."
+  NAME-BLOCKED: "&8(&#FF4D4D&l!&8) &7No puedes disfrazarte de &f<name>&7."
+  NAME-ONLINE: "&8(&#FF4D4D&l!&8) &7Ya hay alguien conectado que se llama &f<name>&7."
+  LOCKED: "&8(&#FF4D4D&l!&8) &7No tienes ese disfraz. Consíguelo en la tienda."
+  CUSTOM-DENIED: "&8(&#FF4D4D&l!&8) &7No puedes elegir un nombre libre. Usa &f/disguise &7para ver los disponibles."
+  CHAT-FORMAT: "&7<player>&8: &f<message>"
+  CHECK-NONE: "&8(&#FF4D4D&l!&8) &7Nadie va disfrazado ahora mismo."
+  CHECK-HEADER: "&8(&#FF4D4D&l!&8) <gradient:#FF4D4D:#FFB02E>&lDISFRACES ACTIVOS</gradient> &8(&f<count>&8)"
+  CHECK-LINE: " &8▸ &f<player> &8→ &7se ve como &f<name> &8· &7skin &f<skin>"
+  MENU:
+    TITLE: "&8Disfraces"
+    NONE: "&7Ninguno"
+    ITEM-NAME: "<display>"
+    ITEM-LORE:
+      - "&#FF4D4D&l» INFORMACIÓN"
+      - " &8▪ &7Skin: &f<skin>"
+      - " &8▪ &7Estado: &f<status>"
+      - ""
+      - "<action>"
+    NAME-SELECTED: "&a&l<name>"
+    NAME-CLICK: "&#FF4D4D&l<name> &8[&#FFB02E•&8]"
+    NAME-LOCKED: "&c&m<name>"
+    STATUS-SELECTED: "&aLo llevas puesto"
+    STATUS-CLICK: "&fDisponible"
+    STATUS-LOCKED: "&cBloqueado"
+    ACTION-SELECTED: "&8[▸] &7Ya te ven así"
+    ACTION-CLICK: "&#FFB02E[▸] ¡Clic para disfrazarte!"
+    ACTION-LOCKED: "&8[▸] &7Consíguelo en la tienda"
+    SELF-NAME: "&#FF4D4D&lTU DISFRAZ &8[&#FFB02E•&8]"
+    SELF-LORE:
+      - "&#FF4D4D&l» DESCRIPCIÓN"
+      - " &8▪ &fElige cómo te ven los demás:"
+      - " &8▪ &fotro nombre y otra skin."
+      - ""
+      - "&#FF4D4D&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<current>"
+    CLEAR-NAME: "&#FF4D4D&lQUITAR DISFRAZ &8[&#FFB02E•&8]"
+    CLEAR-LORE:
+      - "&#FF4D4D&l» INFORMACIÓN"
+      - " &8▪ &7Actual: &f<current>"
+      - ""
+      - "&#FFB02E[▸] ¡Clic para quitártelo!"
+    EMPTY-NAME: "&#FF4D4D&lSIN DISFRACES &8[&#FFB02E•&8]"
+    EMPTY-LORE:
+      - "&#FF4D4D&l» DESCRIPCIÓN"
+      - " &8▪ &fNo hay disfraces configurados."
+    BACK-NAME: "&#FF4D4D&lCERRAR &8[&#FFB02E•&8]"
+    BACK-LORE: []

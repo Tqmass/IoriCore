@@ -1,24 +1,27 @@
 # **********************************************
 # *   IoriProxy | Messages EN · 1.8 – 1.12.2   *
 # **********************************************
-# ~ Texts seen by 1.8 – 1.12.2 clients. This is a full file: edit it without touching the modern one.
-# ~ 1.13+ clients read messages/en.yml (&#RRGGBB and <gradient> work there).
-# ~ Use classic colours only here (&c, &6, &f…). A missing key falls back to the modern file.
+# ~ Texts seen by 1.8 – 1.12.2 clients, in the classic style of those versions.
+# ~ This is a full file: edit it without touching the modern one (messages/en.yml, 1.13+).
+# ~ Use classic colours only (&c, &6, &f…). A missing key falls back to the modern file.
+# ~ Guide: errors &c · notices &f with the value in &c · success &a · /commands &c · value in &6.
 
-PREFIX: "&8(&c&l!&8) &7"
+PREFIX: "&f"
 
-# — GENERAL —————————————————————
+# ────────────────────────────
+# GENERAL
+# ────────────────────────────
 GENERAL:
-  NO-PERMISSION: "&8(&c&l!&8) &7You do not have permission."
-  PLAYER-ONLY: "&8(&c&l!&8) &7Only players can use this command."
-  PLAYER-NOT-FOUND: "&8(&c&l!&8) &7Player not found: &f<player>"
-  SERVER-NOT-FOUND: "&8(&c&l!&8) &7Server not found: &f<server>"
-  RELOAD-SUCCESS: "&8(&a&l✔&8) &7Configuration reloaded."
-  FEATURE-DISABLED: "&8(&c&l!&8) &7This feature is disabled."
-  REDIS-TEST-START: "&8(&c&l!&8) &7Testing Redis..."
-  REDIS-NOT-CONNECTED: "&8(&c&l!&8) &7Redis is not connected."
-  REDIS-TEST-OK: "&8(&a&l✔&8) &7PING=&f<ping> &8| &7event (&f<event_id>&7)"
-  UNKNOWN-COMMAND: "&8(&c&l!&8) &7Unknown command."
+  NO-PERMISSION: "&cYou do not have permission."
+  PLAYER-ONLY: "&cOnly players can use this command."
+  PLAYER-NOT-FOUND: "&cPlayer not found: &f<player>"
+  SERVER-NOT-FOUND: "&cServer not found: &f<server>"
+  RELOAD-SUCCESS: "&aConfiguration reloaded."
+  FEATURE-DISABLED: "&cThis feature is disabled."
+  REDIS-TEST-START: "&fTesting Redis..."
+  REDIS-NOT-CONNECTED: "&cRedis is not connected."
+  REDIS-TEST-OK: "&aPING=&f<ping> &7| &aevent (&f<event_id>&a)"
+  UNKNOWN-COMMAND: "&cUnknown command."
   COMMAND-BLOCKED: "&cI'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is in error."
   HELP-BAR: ""
   HELP-TITLE: "&c&lProxy &8» &7Commands"
@@ -30,46 +33,48 @@ GENERAL:
     PAGES:
       1:
         - "&c&lMoving around"
-        - " &8▸ &6/hub &8· &7Back to the lobby."
-        - " &8▸ &6/servers &8· &7List the servers."
-        - " &8▸ &6/find <player> &8· &7Which server they are on."
-        - " &8▸ &6/goto <player> &8· &7Go to their server."
-        - " &8▸ &6/send <player> <server> &8· &7Send someone."
-        - " &8▸ &6/glist &8· &7Players per server."
+        - " &c/hub &7- &fBack to the lobby."
+        - " &c/servers &7- &fList the servers."
+        - " &c/find <player> &7- &fWhich server they are on."
+        - " &c/goto <player> &7- &fGo to their server."
+        - " &c/send <player> <server> &7- &fSend someone."
+        - " &c/glist &7- &fPlayers per server."
         - ""
         - "&c&lAdministration"
-        - " &8▸ &6/maintenance &8· &7Maintenance."
-        - " &8▸ &6/ioriproxy reload &8· &7Reload the configuration."
-        - " &8▸ &6/ioriproxy info &8· &7Plugin version."
+        - " &c/maintenance &7- &fMaintenance."
+        - " &c/ioriproxy reload &7- &fReload the configuration."
+        - " &c/ioriproxy info &7- &fPlugin version."
       2:
         - "&c&lStaff"
-        - " &8▸ &6/staffchat [message] &8· &7Staff chat. &8(/sc)"
-        - " &8▸ &6/adminchat [message] &8· &7Admin chat. &8(/ac)"
-        - " &8▸ &6/stafflist &8· &7Staff online."
-        - " &8▸ &6/reports &8· &7See open reports."
-        - " &8▸ &6/seen <player> &8· &7Player file."
-        - " &8▸ &6/alts <player> &8· &7Their other accounts."
-        - " &8▸ &6/blacklist <player> &8· &7Bar them from the network."
-        - " &8▸ &6/transfer <from> <to> &8· &7Move data to another account."
+        - " &c/staffchat [message] &7- &fStaff chat. &8(/sc)"
+        - " &c/adminchat [message] &7- &fAdmin chat. &8(/ac)"
+        - " &c/stafflist &7- &fStaff online."
+        - " &c/reports &7- &fSee open reports."
+        - " &c/seen <player> &7- &fPlayer file."
+        - " &c/alts <player> &7- &fTheir other accounts."
+        - " &c/blacklist <player> &7- &fBar them from the network."
+        - " &c/transfer <from> <to> &7- &fMove data to another account."
       3:
         - "&c&lPlayers"
-        - " &8▸ &6/friend &8· &7Friends."
-        - " &8▸ &6/report <player> <reason> &8· &7Report."
-        - " &8▸ &6/request <message> &8· &7Ask staff for help."
-        - " &8▸ &6/playtime &8· &7Time played."
-        - " &8▸ &6/ping &8· &7Ping."
+        - " &c/friend &7- &fFriends."
+        - " &c/report <player> <reason> &7- &fReport."
+        - " &c/request <message> &7- &fAsk staff for help."
+        - " &c/playtime &7- &fTime played."
+        - " &c/ping &7- &fPing."
         - ""
         - "&c&lNotices"
-        - " &8▸ &6/alert <message> &8· &7Notice to the whole network."
-        - " &8▸ &6/announce &8· &7On-screen title."
-        - " &8▸ &6/stream <url> &8· &7Announce a live or video."
-        - " &8▸ &6/donation &8· &7Announce a purchase."
-        - " &8▸ &6/analytics &8· &7Statistics."
+        - " &c/alert <message> &7- &fNotice to the whole network."
+        - " &c/announce &7- &fOn-screen title."
+        - " &c/stream <url> &7- &fAnnounce a live or video."
+        - " &c/donation &7- &fAnnounce a purchase."
+        - " &c/analytics &7- &fStatistics."
 
-# — ALERTS ——————————————————————
+# ────────────────────────────
+# ALERTS
+# ────────────────────────────
 ALERTS:
-  JOIN: "&8[&cStaff&8] &f<player> &7joined &c<server>&7."
-  QUIT: "&8[&cStaff&8] &f<player> &7left the network."
+  JOIN: "&c[S] &c<player> &fjoined &c<server>&f."
+  QUIT: "&c[S] &c<player> &fleft the network."
   SWITCH: "&c[S] &4<player> &cjoined &f<server> &cfrom &f<from>&c."
   SEND: "&c[S] &4<player> &csent to &f<server> &7(&c<by>&7)."
   MAINTENANCE-ON: "&c[S] &cMaintenance &cenabled &7(&c<scope>&7) &8by &c<by>&8."
@@ -80,131 +85,143 @@ ALERTS:
   SERVER-UP: "&a[ADMIN] &7Server online again&8: &f<server>"
   COMMAND-BLOCKED: "&c[S] &c<player> &7tried &c<command>&7."
 
-# — TRANSFER ————————————————————
+# ────────────────────────────
+# TRANSFER
+# ────────────────────────────
 TRANSFER:
   SEND-USAGE:
-    - ""
-    - " &8▸ &6/send <server> &8· &7Go to a server."
-    - " &8▸ &6/send <player> <server> &8· &7Send a player."
-    - ""
-  GOTO-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/goto <player> &7» &cGo to the player's server."
-  FIND-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/find <player> &7» &cFind which server they are on."
-  SENT-SELF: "&8(&a&l✔&8) &7Connecting to &f<server>&7..."
-  SENT-OTHER: "&8(&a&l✔&8) &7Sent &f<player> &7to &f<server>&7."
+    - "&7&m--------------------------------------------"
+    - " &c/send <server> &7- &fGo to a server."
+    - " &c/send <player> <server> &7- &fSend a player."
+    - "&7&m--------------------------------------------"
+  GOTO-USAGE: "&cUsage: &f/goto <player> &7» &cGo to the player's server."
+  FIND-USAGE: "&cUsage: &f/find <player> &7» &cFind which server they are on."
+  SENT-SELF: "&aConnecting to &f<server>&a..."
+  SENT-OTHER: "&aSent &f<player> &ato &f<server>&a."
   SENT-BY:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&cYou were sent to &f<server> &cby &c<by>&c."
-    - ""
-  ALREADY-CONNECTED: "&8(&c&l!&8) &7You are already connected to that server."
-  SEND-FAILED: "&8(&c&l!&8) &7Could not connect to &f<server>&7."
-  GOTO-SUCCESS: "&8(&a&l✔&8) &7Going to &f<player> &7(&f<server>&7)."
+    - "&7&m--------------------------------------------"
+  ALREADY-CONNECTED: "&cYou are already connected to that server."
+  SEND-FAILED: "&cCould not connect to &f<server>&c."
+  GOTO-SUCCESS: "&aGoing to &f<player> &a(&f<server>&a)."
   FIND-RESULT:
-    - ""
-    - " &8▸ &cPlayer&7: &f<player>"
-    - " &8▸ &cServer&7: &f<server>"
-    - " &8▸ &cProxy&7: &f<proxy>"
-    - ""
-  TARGET-SERVER-UNAVAILABLE: "&8(&c&l!&8) &7<player> is on &f<server>&7, unavailable here."
+    - "&7&m--------------------------------------------"
+    - " &cPlayer&7: &f<player>"
+    - " &cServer&7: &f<server>"
+    - " &cProxy&7: &f<proxy>"
+    - "&7&m--------------------------------------------"
+  TARGET-SERVER-UNAVAILABLE: "&c<player> is on &f<server>&c, unavailable here."
   SERVERS-HEADER:
     - ""
     - "&cServers &f(<count>)"
-  SERVERS-ENTRY: " &8▸ &f<server> &8- <status> &f(<players>)"
+  SERVERS-ENTRY: " &f<server> &8- <status> &f(<players>)"
   SERVERS-STATUS-ONLINE: "&aOnline"
   SERVERS-STATUS-OFFLINE: "&cOffline"
   SERVERS-FOOTER: ""
 
-# — LOBBY ———————————————————————
+# ────────────────────────────
+# LOBBY
+# ────────────────────────────
 LOBBY:
-  ALREADY: "&8(&c&l!&8) &7You are already in the lobby."
-  SENDING: "&8(&c&l!&8) &7Sending you to the lobby..."
-  NO-LOBBY: "&8(&c&l!&8) &7No lobbies available."
-  FALLBACK-KICK: "&8(&c&l!&8) &7Moved you to &f<server>&7."
-  FALLBACK-DOWN: "&8(&c&l!&8) &7Server down. Redirecting to &f<server>&7..."
-  FALLBACK: "&8(&c&l!&8) &7Moved you to &f<server>&7."
+  ALREADY: "&cYou are already in the lobby."
+  SENDING: "&fSending you to the lobby..."
+  NO-LOBBY: "&cNo lobbies available."
+  FALLBACK-KICK: "&fMoved you to &c<server>&f."
+  FALLBACK-DOWN: "&fServer down. Redirecting to &c<server>&f..."
+  FALLBACK: "&fMoved you to &c<server>&f."
   TITLE-FALLBACK: "&c&lRoyalCTW"
   SUBTITLE-FALLBACK: "&7Reconnecting to lobby..."
   TITLE-LOBBY: "&c&lRoyalCTW"
   SUBTITLE-LOBBY: "&aWelcome!"
 
-# — MAINTENANCE —————————————————
+# ────────────────────────────
+# MAINTENANCE
+# ────────────────────────────
 MAINTENANCE:
-  NONE: "&8(&a&l✔&8) &7No active maintenances."
-  STATUS-ENTRY: " &8▸ &f<scope> &8- &7<until>"
+  NONE: "&aNo active maintenances."
+  STATUS-ENTRY: " &f<scope> &8- &7<until>"
   USAGE:
-    - ""
-    - "&8(&c&l!&8) &c&lMAINTENANCE"
-    - " &8▸ &6/maintenance on [duration] &8· &7Close the whole network."
-    - " &8▸ &6/maintenance off &8· &7Open it."
-    - " &8▸ &6/maintenance <server> [duration|off] &8· &7Close or open a single server."
-    - " &8▸ &6/maintenance [server] countdown <time> &8· &7Close after a countdown."
-    - " &8▸ &6/maintenance list &8· &7See what is closed."
-    - " &8▸ &6/maintenance whitelist add|remove <player> &8· &7Who may join."
-    - " &8▸ &6/maintenance whitelist list &8· &7See who may join."
-    - " &8▸ &7Duration: &f30m&7, &f2h&7, &f1d"
-    - ""
-  ENABLED: "&8(&a&l✔&8) &7Maintenance enabled<where>&7."
-  COUNTDOWN-SCHEDULED: "&8(&c&l!&8) &7Countdown &f<time> &7→ then maintenance<where>&7."
-  INVALID-DURATION: "&8(&c&l!&8) &7Invalid duration. Use 15s, 5m, 2h, 1d."
-  WHITELIST-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/maintenance whitelist add|remove|list [player]"
+    - "&7&m--------------------------------------------"
+    - "&c&lMAINTENANCE"
+    - " &c/maintenance on [duration] &7- &fClose the whole network."
+    - " &c/maintenance off &7- &fOpen it."
+    - " &c/maintenance <server> [duration|off] &7- &fClose or open a single server."
+    - " &c/maintenance [server] countdown <time> &7- &fClose after a countdown."
+    - " &c/maintenance list &7- &fSee what is closed."
+    - " &c/maintenance whitelist add|remove <player> &7- &fWho may join."
+    - " &c/maintenance whitelist list &7- &fSee who may join."
+    - " &fDuration&7: &c30m&f, &c2h&f, &c1d"
+    - "&7&m--------------------------------------------"
+  ENABLED: "&aMaintenance enabled<where>&a."
+  COUNTDOWN-SCHEDULED: "&fCountdown &c<time> &f» then maintenance<where>&f."
+  INVALID-DURATION: "&cInvalid duration. Use 15s, 5m, 2h, 1d."
+  WHITELIST-USAGE: "&cUsage: &f/maintenance whitelist add|remove|list [player]"
   WHITELIST-ADDED:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&aWhitelist &7» &f+ <entry>"
-    - ""
+    - "&7&m--------------------------------------------"
   WHITELIST-REMOVED:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&cWhitelist &7» &f- <entry>"
-    - ""
-  WHITELIST-NOT-FOUND: "&8(&c&l!&8) &7&f<entry> &7is not on the whitelist."
+    - "&7&m--------------------------------------------"
+  WHITELIST-NOT-FOUND: "&c&f<entry> &cis not on the whitelist."
   WHITELIST-HEADER:
     - ""
     - "&cMaintenance whitelist"
-  WHITELIST-ENTRY: " &8▸ &f<entry>"
+  WHITELIST-ENTRY: " &f<entry>"
   WHITELIST-FOOTER: ""
   KICK:
-    - ""
-    - "&8(&c&l!&8) &c&lMAINTENANCE"
-    - " &8▸ &cReason&7: &f<reason>"
-    - ""
+    - "&7&m--------------------------------------------"
+    - "&c&lMAINTENANCE"
+    - " &cReason&7: &f<reason>"
+    - "&7&m--------------------------------------------"
   COUNTDOWN:
     TITLE-MAIN: "&c&l<bold>Maintenance</bold>"
     TITLE-SUB: "<gray>Starts in </gray><aqua><bold><time></bold></aqua>"
-    CHAT: "&8(&c&l!&8) &7Maintenance<where> &7in &f<time>&7."
-    STARTED: "&8(&c&l!&8) &7Maintenance is active<where>&7."
-    ENDED: "&8(&a&l✔&8) &7Maintenance ended<where>&7."
+    CHAT: "&fMaintenance<where> &fin &c<time>&f."
+    STARTED: "&fMaintenance is active<where>&f."
+    ENDED: "&aMaintenance ended<where>&a."
   STATUS-UNTIL: "opens in &f<time>"
   STATUS-OPEN-END: "no opening time"
-  DISABLED: "&8(&a&l✔&8) &7Maintenance disabled<where>&7."
-  SERVER-CLOSED: "&8(&c&l!&8) &7<server> &cis under maintenance. &7Try again later."
+  DISABLED: "&aMaintenance disabled<where>&a."
+  SERVER-CLOSED: "&f<server> &cis under maintenance. &fTry again later."
   WHERE: " on &f<scope>"
 
-# — BLACKLIST ———————————————————
+# ────────────────────────────
+# BLACKLIST
+# ────────────────────────────
 BLACKLIST:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/blacklist <player> [-s] [reason]"
-  UN-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/unblacklist <player> [-s] [reason]"
-  ADDED: "&8(&c&l!&8) &7Blacklist &7» &f<player> &8(&7<reason>&8)"
-  REMOVED: "&8(&a&l✔&8) &7Unblacklist &7» &f<player>"
+  USAGE: "&cUsage: &f/blacklist <player> [-s] [reason]"
+  UN-USAGE: "&cUsage: &f/unblacklist <player> [-s] [reason]"
+  ADDED: "&fBlacklist &f» &c<player> &8(&f<reason>&8)"
+  REMOVED: "&aUnblacklist &a» &f<player>"
   DENY:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&c&lBlacklist"
     - "&7You are blacklisted from the network."
-    - ""
+    - "&7&m--------------------------------------------"
 
-# — PUNISHMENTS —————————————————
+# ────────────────────────────
+# PUNISHMENTS
+# ────────────────────────────
 PUNISHMENTS:
   BAN:
     UNAVAILABLE: "&cWe can't check your account right now.\n&7Please try again in a few minutes."
     DENY:
-      - ""
+      - "&7&m--------------------------------------------"
       - "&c&lYou are banned"
       - "&7Reason: &f<reason>"
       - "&7Expires: &f<expires>"
-      - ""
+      - "&7&m--------------------------------------------"
     NO-REASON: "No reason provided"
     PERMANENT: "Permanent"
   # ~ Kick screen for punishments issued from Discord.
   DISCORD-KICK: "&c&lYou have been punished &7(<type>)\n\n&7Reason: &f<reason>\n&7Duration: &f<expires>"
 
-# — MOTD ————————————————————————
+# ────────────────────────────
+# MOTD
+# ────────────────────────────
 MOTD:
   DEFAULT:
     - |-
@@ -219,145 +236,159 @@ MOTD:
       &b&lIORIPROXY &7NETWORK
       &7Welcome
 
-# — STAFF-AUTH ——————————————————
+# ────────────────────────────
+# STAFF-AUTH
+# ────────────────────────────
 STAFF-AUTH:
   USAGE:
-    - ""
-    - " &8▸ &6/staffauth &8· &7Send the Discord message again."
-    - " &8▸ &6/staffauth login <password> &8· &7Confirm with your password."
-    - " &8▸ &6/staffauth password <current> <new> &8· &7Change your password."
-    - " &8▸ &6/staffauth logout &8· &7Forget the confirmed IPs."
-    - ""
-  VERIFIED: "&8(&a&l✔&8) &7Identity confirmed. Welcome!"
-  ALREADY: "&8(&a&l✔&8) &7You have already confirmed your identity."
-  STEP-UP-OK: "&8(&a&l✔&8) &7Confirmed. Run the command again; this lasts &f<minutes> min&7."
-  NO-ACCOUNT: "&8(&c&l!&8) &7You don't have a staff account."
-  ACCOUNT-REQUIRED: "&8(&c&l!&8) &7You need a staff account to use your permissions. Ask an administrator for one."
-  UNAVAILABLE: "&8(&c&l!&8) &7Your identity can't be confirmed right now. Tell an administrator."
-  LOCKED: "&8(&c&l!&8) &7Your staff account is locked. Tell an administrator."
-  USE-DISCORD: "&8(&c&l!&8) &7Your account is confirmed from Discord, not with a password."
-  WRONG-PASSWORD: "&8(&c&l!&8) &7Wrong password. You have &f<left> &7attempts left."
-  MUST-CHANGE: "&8(&c&l!&8) &7Your password is temporary. Change it: &f/staffauth password <current> <new>"
-  LOGIN-FIRST: "&8(&c&l!&8) &7Confirm your identity first."
-  PASSWORD-SHORT: "&8(&c&l!&8) &7The password must be at least &f<min> &7characters long."
-  PASSWORD-SAME: "&8(&c&l!&8) &7The new password must be different."
-  PASSWORD-CHANGED: "&8(&a&l✔&8) &7Password changed."
-  LOGGED-OUT: "&8(&a&l✔&8) &7IPs forgotten. You'll be asked to confirm next time you join."
-  UNLINKED-NOTICE: "&8(&c&l!&8) &7Link your Discord with &f/link &7to confirm your account with a button."
+    - "&7&m--------------------------------------------"
+    - " &c/staffauth &7- &fSend the Discord message again."
+    - " &c/staffauth login <password> &7- &fConfirm with your password."
+    - " &c/staffauth password <current> <new> &7- &fChange your password."
+    - " &c/staffauth logout &7- &fForget the confirmed IPs."
+    - "&7&m--------------------------------------------"
+  VERIFIED: "&aIdentity confirmed. Welcome!"
+  ALREADY: "&aYou have already confirmed your identity."
+  STEP-UP-OK: "&aConfirmed. Run the command again; this lasts &f<minutes> min&a."
+  NO-ACCOUNT: "&cYou don't have a staff account."
+  ACCOUNT-REQUIRED: "&cYou need a staff account to use your permissions. Ask an administrator for one."
+  UNAVAILABLE: "&cYour identity can't be confirmed right now. Tell an administrator."
+  LOCKED: "&cYour staff account is locked. Tell an administrator."
+  USE-DISCORD: "&cYour account is confirmed from Discord, not with a password."
+  WRONG-PASSWORD: "&cWrong password. You have &f<left> &cattempts left."
+  MUST-CHANGE: "&fYour password is temporary. Change it: &c/staffauth password <current> <new>"
+  LOGIN-FIRST: "&fConfirm your identity first."
+  PASSWORD-SHORT: "&cThe password must be at least &f<min> &ccharacters long."
+  PASSWORD-SAME: "&cThe new password must be different."
+  PASSWORD-CHANGED: "&aPassword changed."
+  LOGGED-OUT: "&aIPs forgotten. You'll be asked to confirm next time you join."
+  UNLINKED-NOTICE: "&cLink your Discord with &f/link &cto confirm your account with a button."
   KICK-TIMEOUT: "&cYou didn't confirm your identity in time."
   KICK-LOCKED: "&cYour staff account is locked. Tell an administrator."
   KICK-PASSWORD: "&cYou have a temporary staff password. &fJoin again and follow the steps in chat."
   KICK-CHANGED: "&cYour staff account has changed. Please join again."
   PROMPT-ANY:
     - "&c&m------------------------------------------"
-    - "&8(&c&l!&8) &7Confirm it's you"
-    - ' &8▸ &7Press &f"Sí, soy yo" &7in the message from the Discord bot'
-    - " &8▸ &7or use &f/staffauth login <password>"
+    - "&fConfirm it's you"
+    - ' &fPress &c"Sí, soy yo" &fin the message from the Discord bot'
+    - " &for use &c/staffauth login <password>"
     - "&c&m------------------------------------------"
   PROMPT-BOTH:
     - "&c&m------------------------------------------"
-    - "&8(&c&l!&8) &7Confirm it's you"
-    - ' &8▸ &7Press &f"Sí, soy yo" &7in the message from the Discord bot'
-    - " &8▸ &7and use &f/staffauth login <password>"
+    - "&fConfirm it's you"
+    - ' &fPress &c"Sí, soy yo" &fin the message from the Discord bot'
+    - " &fand use &c/staffauth login <password>"
     - "&c&m------------------------------------------"
   PROMPT-DISCORD:
     - "&c&m------------------------------------------"
-    - "&8(&c&l!&8) &7Confirm it's you"
-    - ' &8▸ &7Press &f"Sí, soy yo" &7in the message from the Discord bot.'
-    - " &8▸ &7Nothing arrived? Use &f/staffauth"
+    - "&fConfirm it's you"
+    - ' &fPress &c"Sí, soy yo" &fin the message from the Discord bot.'
+    - " &fNothing arrived? Use &c/staffauth"
     - "&c&m------------------------------------------"
   PROMPT-PASSWORD:
-    - ""
-    - "&8(&c&l!&8) &7Confirm it's you"
-    - " &8▸ &7Use &f/staffauth login <password>"
-    - ""
+    - "&7&m--------------------------------------------"
+    - "&fConfirm it's you"
+    - " &fUse &c/staffauth login <password>"
+    - "&7&m--------------------------------------------"
 
-# — STAFFREG ————————————————————
+# ────────────────────────────
+# STAFFREG
+# ────────────────────────────
 STAFFREG:
   USAGE:
-    - ""
-    - " &8▸ &6/staffreg create <player> <password> &8· &7Create a staff account."
-    - " &8▸ &6/staffreg reset <player> <password> &8· &7Set a temporary password."
-    - " &8▸ &6/staffreg lock <player> &8· &7Lock the account."
-    - " &8▸ &6/staffreg unlock <player> &8· &7Unlock the account."
-    - " &8▸ &6/staffreg info <player> &8· &7See the account status."
-    - ""
+    - "&7&m--------------------------------------------"
+    - " &c/staffreg create <player> <password> &7- &fCreate a staff account."
+    - " &c/staffreg reset <player> <password> &7- &fSet a temporary password."
+    - " &c/staffreg lock <player> &7- &fLock the account."
+    - " &c/staffreg unlock <player> &7- &fUnlock the account."
+    - " &c/staffreg info <player> &7- &fSee the account status."
+    - "&7&m--------------------------------------------"
   INFO:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&c<player>"
-    - " &8▸ &7Status: &f<status>"
-    - " &8▸ &7Discord linked: &f<discord>"
-    - " &8▸ &7Remembered IPs: &f<devices>"
-    - " &8▸ &7Temporary password: &f<must_change>"
-    - ""
-  CREATE-OK: "&8(&a&l✔&8) &7Staff account for &f<player> &7created."
-  RESET-OK: "&8(&a&l✔&8) &7Temporary password for &f<player> &7saved."
-  LOCK-OK: "&8(&a&l✔&8) &7Locked &f<player>&7's account."
-  UNLOCK-OK: "&8(&a&l✔&8) &7Unlocked &f<player>&7's account."
-  ALREADY-REGISTERED: "&8(&c&l!&8) &7<player> already has a staff account."
-  NOT-REGISTERED: "&8(&c&l!&8) &7<player> doesn't have a staff account."
-  PLAYER-NEVER-JOINED: "&8(&c&l!&8) &7That player has never joined the network."
-  PASSWORD-TOO-SHORT: "&8(&c&l!&8) &7The password must be at least &f<min> &7characters long."
-  STEP-UP-REQUIRED: "&8(&c&l!&8) &7Confirm it's you and run the command again."
-  CONSOLE-ONLY: "&8(&c&l!&8) &7You don't have a staff account. Create the first one from the proxy console."
+    - " &fStatus&7: &c<status>"
+    - " &fDiscord linked&7: &c<discord>"
+    - " &fRemembered IPs&7: &c<devices>"
+    - " &fTemporary password&7: &c<must_change>"
+    - "&7&m--------------------------------------------"
+  CREATE-OK: "&aStaff account for &f<player> &acreated."
+  RESET-OK: "&aTemporary password for &f<player> &asaved."
+  LOCK-OK: "&aLocked &f<player>&a's account."
+  UNLOCK-OK: "&aUnlocked &f<player>&a's account."
+  ALREADY-REGISTERED: "&c<player> already has a staff account."
+  NOT-REGISTERED: "&c<player> doesn't have a staff account."
+  PLAYER-NEVER-JOINED: "&cThat player has never joined the network."
+  PASSWORD-TOO-SHORT: "&cThe password must be at least &f<min> &ccharacters long."
+  STEP-UP-REQUIRED: "&cConfirm it's you and run the command again."
+  CONSOLE-ONLY: "&cYou don't have a staff account. Create the first one from the proxy console."
 
-# — STAFF ———————————————————————
+# ────────────────────────────
+# STAFF
+# ────────────────────────────
 STAFF:
-  LIST-EMPTY: "&8(&c&l!&8) &7No staff online."
+  LIST-EMPTY: "&cNo staff online."
   LIST-HEADER:
     - ""
     - "&cStaff &7(<count>)"
-  LIST-ENTRY: " &8▸ &c<player> &7@ &f<server>"
-  LIST-ENTRY-RANK: " &8▸ &f<rank>&r &c<player> &7@ &f<server>"
+  LIST-ENTRY: " &c<player> &7@ &f<server>"
+  LIST-ENTRY-RANK: " &f<rank>&r &c<player> &7@ &f<server>"
   LIST-FOOTER: ""
 
-# — STAFFCHAT ———————————————————
+# ────────────────────────────
+# STAFFCHAT
+# ────────────────────────────
 STAFFCHAT:
-  FORMAT: "&8[&c&lSC&8] &f<player> &8» &7<message>"
+  FORMAT: "&c[SC] &7(<server>) <rank> &c<player>&7: &f<message>"
   FORMAT-DISCORD: "&8[&dSC&8] &5DISCORD &c<player> &8» &f<message>"
-  TOGGLE-ON: "&8(&a&l✔&8) &7StaffChat enabled. &7Your messages go to staff."
-  TOGGLE-OFF: "&8(&c&l!&8) &7StaffChat disabled. &7Your messages are public."
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/staffchat <message> &7» &cStaff channel. &8(/sc)"
-  FORMAT-PLAIN: "&c[SC] &c<player> &7(<server>) &8» &f<message>"
+  TOGGLE-ON: "&aStaffChat enabled. &aYour messages go to staff."
+  TOGGLE-OFF: "&fStaffChat disabled. &fYour messages are public."
+  USAGE: "&cUsage: &f/staffchat <message> &7» &cStaff channel. &8(/sc)"
+  FORMAT-PLAIN: "&c[SC] &7(<server>) &c<player>&7: &f<message>"
 
-# — ADMINCHAT ———————————————————
+# ────────────────────────────
+# ADMINCHAT
+# ────────────────────────────
 ADMINCHAT:
-  FORMAT: "&8[&c&lAC&8] &f<player> &8» &7<message>"
-  TOGGLE-ON: "&8(&a&l✔&8) &7AdminChat enabled."
-  TOGGLE-OFF: "&8(&c&l!&8) &7AdminChat disabled."
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/adminchat <message> &7» &cAdmin channel. &8(/ac)"
-  FORMAT-PLAIN: "&c[AC] &c<player> &7(<server>) &8» &f<message>"
-  REQUEST-ALERT: "&c[AC] &cRequest &8• &f<player> &7(<server>) &8» &f<message>"
-  REQUEST-SENT: "&8(&a&l✔&8) &7Your request was sent to staff."
+  FORMAT: "&4[AC] &7(<server>) <rank> &4<player>&7: &f<message>"
+  TOGGLE-ON: "&aAdminChat enabled."
+  TOGGLE-OFF: "&fAdminChat disabled."
+  USAGE: "&cUsage: &f/adminchat <message> &7» &cAdmin channel. &8(/ac)"
+  FORMAT-PLAIN: "&4[AC] &7(<server>) &4<player>&7: &f<message>"
+  REQUEST-ALERT: "&c[AC] &cRequest &7- &f<player> &7(<server>) &8» &f<message>"
+  REQUEST-SENT: "&aYour request was sent to staff."
 
-# — STREAM ——————————————————————
+# ────────────────────────────
+# STREAM
+# ────────────────────────────
 STREAM:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/stream <url> &7» &cAnnounce a livestream. &8(/video)"
-  INVALID-URL: "&8(&c&l!&8) &7URL not allowed. Only &fYouTube&7, &fTwitch &7or &fKick&7."
-  COOLDOWN: "&8(&c&l!&8) &7Wait &f<seconds>s &7before announcing again."
+  USAGE: "&cUsage: &f/stream <url> &7» &cAnnounce a livestream. &8(/video)"
+  INVALID-URL: "&cURL not allowed. Only &fYouTube&c, &fTwitch &cor &fKick&c."
+  COOLDOWN: "&cWait &f<seconds>s &cbefore announcing again."
   CLICK-VIDEO: "&a[ Click to watch the video ]"
   CLICK-LIVE: "&a[ Click to watch the stream ]"
   BROADCAST-VIDEO:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&6New video published!"
-    - " &8▸ &7Creator&8: &f<player>"
-    - " &8▸ <stream_click>"
-    - ""
+    - " &fCreator&8: &c<player>"
+    - " <stream_click>"
+    - "&7&m--------------------------------------------"
   BROADCAST-LIVE:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&dNow live!"
-    - " &8▸ &7Streamer&8: &f<player>"
-    - " &8▸ <stream_click>"
-    - ""
+    - " &fStreamer&8: &c<player>"
+    - " <stream_click>"
+    - "&7&m--------------------------------------------"
   BROADCAST:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&dNow live!"
-    - " &8▸ &7Streamer&8: &f<player>"
-    - " &8▸ <stream_click>"
-    - ""
+    - " &fStreamer&8: &c<player>"
+    - " <stream_click>"
+    - "&7&m--------------------------------------------"
   CLICK-HOVER: "&7Click to open"
 
-# — ANNOUNCEMENTS ———————————————
+# ────────────────────────────
+# ANNOUNCEMENTS
+# ────────────────────────────
 # ~ Per mode (lobby-1 → LOBBY). Missing mode falls back to DEFAULT.
 # ~ Legacy 1.8–1.12: messages/legacy/{lang}.yml (same structure).
 ANNOUNCEMENTS:
@@ -394,122 +425,135 @@ ANNOUNCEMENTS:
        &8▸ &fPlay as a team and steal the enemy wool.
        &8▸ &7Seen a cheater? Use &c/report&7.
        &8▸ <click:open_url:'https://store.royalctw.net'><hover:show_text:'Open the store'>&6&nstore.royalctw.net</hover></click>
-# — REPORT ——————————————————————
+
+# ────────────────────────────
+# REPORT
+# ────────────────────────────
 REPORT:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/report <player> <reason...> &7» &cReport a player."
-  COOLDOWN: "&8(&c&l!&8) &7Wait &f<seconds>s &7before reporting again."
-  SENT: "&8(&a&l✔&8) &7Report sent against &f<target>&7."
-  SELF: "&8(&c&l!&8) &7You cannot report yourself."
-  OFFLINE-OK: "&8(&c&l!&8) &7The player does not need to be online."
+  USAGE: "&cUsage: &f/report <player> <reason...> &7» &cReport a player."
+  COOLDOWN: "&cWait &f<seconds>s &cbefore reporting again."
+  SENT: "&aReport sent against &f<target>&a."
+  SELF: "&cYou cannot report yourself."
+  OFFLINE-OK: "&cThe player does not need to be online."
   NOTIFY:
-    - ""
-    - "&8(&c&l!&8) &c&lREPORT &7#<ID>"
-    - " &8▸ &cReporter&7: &f<reporter>"
-    - " &8▸ &cTarget&7: &f<target>"
-    - " &8▸ &cReason&7: &f<reason>"
-    - " &8▸ &cServer&7: &f<server>"
-    - ""
-  RESOLVED: "&8(&a&l✔&8) &7Report &f#<id> &7resolved by &c<staff> &8(&7<target>&8)"
+    - "&7&m--------------------------------------------"
+    - "&c&lREPORT &7#<ID>"
+    - " &cReporter&7: &f<reporter>"
+    - " &cTarget&7: &f<target>"
+    - " &cReason&7: &f<reason>"
+    - " &cServer&7: &f<server>"
+    - "&7&m--------------------------------------------"
+  RESOLVED: "&aReport &f#<id> &aresolved by &c<staff> &8(&a<target>&8)"
   LIST-HEADER:
     - ""
     - "&cReports &7(<count>)"
-  LIST-ENTRY: " &8▸ &f#<id> &c<target> &7by &c<reporter>"
+  LIST-ENTRY: " &f#<id> &c<target> &7by &c<reporter>"
   LIST-FOOTER: ""
   REASONS-HEADER: "&cReport reasons"
   REPORTS-USAGE:
-    - ""
-    - " &8▸ &6/reports list &8· &7View pending."
-    - " &8▸ &6/reports resolve <id> &8· &7Resolve."
-    - ""
-  RESOLVE-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/reports resolve <id>"
-  TOGGLE-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/report toggle title &7» &cToggle report titles."
+    - "&7&m--------------------------------------------"
+    - " &c/reports list &7- &fView pending."
+    - " &c/reports resolve <id> &7- &fResolve."
+    - "&7&m--------------------------------------------"
+  RESOLVE-USAGE: "&cUsage: &f/reports resolve <id>"
+  TOGGLE-USAGE: "&cUsage: &f/report toggle title &7» &cToggle report titles."
   TITLE-MAIN: "&6&l&nNEW REPORT"
   TITLE-SUB: "&f<target> has been reported for &d<reason> &fon &d<server>"
-  TITLE-MUTED: "&8(&c&l!&8) &7Report titles &cdisabled&7."
-  TITLE-UNMUTED: "&8(&c&l!&8) &7Report titles &aenabled&7."
+  TITLE-MUTED: "&cReport titles &cdisabled&c."
+  TITLE-UNMUTED: "&fReport titles &aenabled&f."
 
-# — HELPOP ——————————————————————
+# ────────────────────────────
+# HELPOP
+# ────────────────────────────
 HELPOP:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/request <message> &7» &cAsk for help. &8(/helpop)"
-  SENT: "&8(&a&l✔&8) &7Request &f#<id> &7sent to staff."
-  NOTIFY-TITLE: "&8(&cSupport&8) &f#<id> &8• &c<player> &7@ &f<server>"
-  NOTIFY: "&8(&cSupport&8) &f<player> &8• &c<message> &a[REPLY] &c[MOVE]"
-  REPLY-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/request reply <id> <message>"
-  REPLIED: "&8(&cSupport&8) &f<staff> &8• &7<message>"
-  REPLIED-STAFF: "&8(&a&l✔&8) &7Reply sent to ticket &f#<id>&7."
-  MOVE-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/request move <id>"
-  MOVED: "&8(&a&l✔&8) &7Connecting to ticket player &f#<id>&7..."
-  COOLDOWN: "&8(&c&l!&8) &7Wait &f<seconds>s &7before another request."
-  NOT-FOUND: "&8(&c&l!&8) &7Ticket not found: &f<id>"
-  NOTIFY-LINE: "&c(Support) &f<player> &8• &c<message>"
+  USAGE: "&cUsage: &f/request <message> &7» &cAsk for help. &8(/helpop)"
+  SENT: "&aRequest &f#<id> &asent to staff."
+  NOTIFY-TITLE: "&8(&cSupport&8) &f#<id> &7- &c<player> &7@ &f<server>"
+  NOTIFY: "&8(&cSupport&8) &f<player> &7- &c<message> &a[REPLY] &c[MOVE]"
+  REPLY-USAGE: "&cUsage: &f/request reply <id> <message>"
+  REPLIED: "&8(&cSupport&8) &f<staff> &7- &7<message>"
+  REPLIED-STAFF: "&aReply sent to ticket &f#<id>&a."
+  MOVE-USAGE: "&cUsage: &f/request move <id>"
+  MOVED: "&aConnecting to ticket player &f#<id>&a..."
+  COOLDOWN: "&cWait &f<seconds>s &cbefore another request."
+  NOT-FOUND: "&cTicket not found: &f<id>"
+  NOTIFY-LINE: "&c(Support) &f<player> &7- &c<message>"
   REPLY-BUTTON: "&a[REPLY]"
   REPLY-HOVER: "&7Reply"
   MOVE-BUTTON: "&c[MOVE]"
   MOVE-HOVER: "&7Go to player"
 
-# — PLAYTIME ————————————————————
+# ────────────────────────────
+# PLAYTIME
+# ────────────────────────────
 PLAYTIME:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/playtime [player]"
+  USAGE: "&cUsage: &f/playtime [player]"
   RESULT-HEADER:
     - ""
-    - "&8(&c&l!&8) &c&lPLAYTIME"
-    - " &8▸ &cPlayer&7: &f<player>"
-    - " &8▸ &cTotal&7: &f<total>"
+    - "&c&lPLAYTIME"
+    - " &cPlayer&7: &f<player>"
+    - " &cTotal&7: &f<total>"
   SERVERS-LABEL: "&cServers"
-  SERVER-ENTRY: " &8▸ &f<server>&7: &f<time>"
-  SERVERS-EMPTY: " &8▸ &7No per-server data."
+  SERVER-ENTRY: " &f<server>&7: &f<time>"
+  SERVERS-EMPTY: " &fNo per-server data."
   RESULT-FOOTER:
     - ""
 
-# — ANALYTICS ———————————————————
+# ────────────────────────────
+# ANALYTICS
+# ────────────────────────────
 ANALYTICS:
   SUMMARY:
     - ""
-    - "&8(&c&l!&8) &c&lANALYTICS"
-    - " &8▸ &cProxy&7: &f<proxy>"
-    - " &8▸ &cJoins&7: &f<joins>"
-    - " &8▸ &cPeak&7: &f<peak>"
-    - " &8▸ &cOnline&7: &f<online>"
-    - " &8▸ &cRAM&7: <ram_color><ram_used>MB&7/&f<ram_max>MB &8(<ram_pct>%)"
+    - "&c&lANALYTICS"
+    - " &cProxy&7: &f<proxy>"
+    - " &cJoins&7: &f<joins>"
+    - " &cPeak&7: &f<peak>"
+    - " &cOnline&7: &f<online>"
+    - " &cRAM&7: <ram_color><ram_used>MB&7/&f<ram_max>MB &8(<ram_pct>%)"
   SERVERS-LABEL: "&cServers"
-  SERVER-ENTRY: " &8▸ &f<server> &8- <status> &7(&f<online>&7)"
+  SERVER-ENTRY: " &f<server> &8- <status> &7(&f<online>&7)"
   FOOTER:
     - ""
-  VERSIONS-HINT: " &8▸ &7/analytics versions &8- &cclient brands"
+  VERSIONS-HINT: " &f/analytics versions &8- &cclient brands"
   VERSIONS-HEADER:
     - ""
-    - "&cClients &7(<count>) &8· &7page &f<page>&7/&f<pages>"
-  VERSIONS-ENTRY: " &8▸ &f<player> &7@ &f<server> &8- &c<brand>"
+    - "&cClients &7(<count>) &7- &7page &f<page>&7/&f<pages>"
+  VERSIONS-ENTRY: " &f<player> &7@ &f<server> &8- &c<brand>"
   VERSIONS-BREAKDOWN: "&cSummary by brand"
-  VERSIONS-BUCKET: " &8▸ &f<brand>&7: &f<count>"
+  VERSIONS-BUCKET: " &f<brand>&7: &f<count>"
 
-# — PING ————————————————————————
+# ────────────────────────────
+# PING
+# ────────────────────────────
 PING:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/ping [player]"
-  RESULT: "&8(&c&l!&8) &7 * &c<player>&7: &f<ping>ms &8(<proxy>)"
-  REMOTE: "&8(&c&l!&8) &7 * &c<player> &7en &f<proxy> &8@ &f<server>"
+  USAGE: "&cUsage: &f/ping [player]"
+  RESULT: "&f * &c<player>&f: &c<ping>ms &8(<proxy>)"
+  REMOTE: "&f * &c<player> &fen &c<proxy> &8@ &c<server>"
 
-# — FRIENDS —————————————————————
+# ────────────────────────────
+# FRIENDS
+# ────────────────────────────
 FRIENDS:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend help"
+  USAGE: "&cUsage: &f/friend help"
   HELP:
-    - ""
-    - " &8▸ &6/friend add <player> &8· &7Send a request."
-    - " &8▸ &6/friend accept <player> &8· &7Accept a request."
-    - " &8▸ &6/friend deny <player> &8· &7Deny a request."
-    - " &8▸ &6/friend remove <player> &8· &7Remove a friend."
-    - " &8▸ &6/friend list &8· &7Show friend list."
-    - " &8▸ &6/friend msg <player> <msg> &8· &7Private message."
-    - " &8▸ &6/friend broadcast <msg> &8· &7Message all friends."
-    - ""
-  USAGE-ADD: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend add <player>"
-  USAGE-ACCEPT: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend accept <player>"
-  USAGE-DENY: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend deny <player>"
-  USAGE-REMOVE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend remove <player> [confirm]"
-  MSG-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend msg <player> <message>"
-  BROADCAST-USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend broadcast <message>"
-  REQUEST-SENT: "&8(&a&l✔&8) &7Request sent to &f<player>&7."
-  REQUEST-RECEIVED: "&8(&c&l!&8) &7<player> &7sent you a friend request."
+    - "&7&m--------------------------------------------"
+    - " &c/friend add <player> &7- &fSend a request."
+    - " &c/friend accept <player> &7- &fAccept a request."
+    - " &c/friend deny <player> &7- &fDeny a request."
+    - " &c/friend remove <player> &7- &fRemove a friend."
+    - " &c/friend list &7- &fShow friend list."
+    - " &c/friend msg <player> <msg> &7- &fPrivate message."
+    - " &c/friend broadcast <msg> &7- &fMessage all friends."
+    - "&7&m--------------------------------------------"
+  USAGE-ADD: "&cUsage: &f/friend add <player>"
+  USAGE-ACCEPT: "&cUsage: &f/friend accept <player>"
+  USAGE-DENY: "&cUsage: &f/friend deny <player>"
+  USAGE-REMOVE: "&cUsage: &f/friend remove <player> [confirm]"
+  MSG-USAGE: "&cUsage: &f/friend msg <player> <message>"
+  BROADCAST-USAGE: "&cUsage: &f/friend broadcast <message>"
+  REQUEST-SENT: "&aRequest sent to &f<player>&a."
+  REQUEST-RECEIVED: "&f<player> &fsent you a friend request."
   REQUEST-BUTTONS: "&a[ACCEPT] &c[DENY]"
   REQUEST-ACCEPT-BUTTON: "[ACCEPT]"
   REQUEST-DENY-BUTTON: "[DENY]"
@@ -518,41 +562,41 @@ FRIENDS:
   REQUESTS-HEADER:
     - ""
     - "&cRequests &7(<count>)"
-  REQUESTS-ENTRY: " &8▸ &f<player>"
-  REQUESTS-EMPTY: " &8▸ &7No pending requests."
+  REQUESTS-ENTRY: " &f<player>"
+  REQUESTS-EMPTY: " &fNo pending requests."
   REQUESTS-FOOTER:
     - ""
-  ACCEPTED: "&8(&a&l✔&8) &7You are now friends with &f<player>&7."
-  ACCEPTED-SELF: "&8(&a&l✔&8) &7&f<player> &7accepted your request."
-  ACCEPTED-NOTIFY: "&8(&a&l✔&8) &7You are now friends with &f<player>&7."
-  DENIED: "&8(&c&l!&8) &7You denied &f<player>&7's request."
-  DENIED-NOTIFY: "&8(&c&l!&8) &7&f<player> &7denied your request."
-  REMOVED: "&8(&a&l✔&8) &7Removed &f<player> &7from your friends."
-  REMOVED-NOTIFY: "&8(&c&l!&8) &7<player> &7removed you from their list."
-  REMOVE-CONFIRM: "&8(&c&l!&8) &7Run &f/friend remove <player> &7again to confirm."
+  ACCEPTED: "&aYou are now friends with &f<player>&a."
+  ACCEPTED-SELF: "&a&f<player> &aaccepted your request."
+  ACCEPTED-NOTIFY: "&aYou are now friends with &f<player>&a."
+  DENIED: "&cYou denied &f<player>&c's request."
+  DENIED-NOTIFY: "&c&f<player> &cdenied your request."
+  REMOVED: "&aRemoved &f<player> &afrom your friends."
+  REMOVED-NOTIFY: "&f<player> &fremoved you from their list."
+  REMOVE-CONFIRM: "&fRun &c/friend remove <player> &fagain to confirm."
   LIST-HEADER:
     - ""
     - "&cFriends &7(<count>)"
-  LIST-ENTRY-ONLINE: " &8▸ &c<player> &7@ &f<server>"
-  LIST-ENTRY-OFFLINE: " &8▸ &7<player> &8(offline)"
+  LIST-ENTRY-ONLINE: " &c<player> &7@ &f<server>"
+  LIST-ENTRY-OFFLINE: " &f<player> &8(offline)"
   LIST-MSG-BUTTON: "&a✎"
-  LIST-REMOVE-BUTTON: "&c✖"
+  LIST-REMOVE-BUTTON: "&cx"
   LIST-MSG-HOVER: "Send message"
   LIST-REMOVE-HOVER: "Remove friend"
   LIST-FOOTER: ""
   LIST-EMPTY:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&7You have no friends yet."
-    - ""
-  SELF: "&8(&c&l!&8) &7You cannot add yourself."
-  ALREADY-FRIENDS: "&8(&c&l!&8) &7You are already friends."
-  PENDING: "&8(&c&l!&8) &7There is already a pending request."
-  NO-REQUEST: "&8(&c&l!&8) &7No pending request from that player."
-  NOT-FRIEND: "&8(&c&l!&8) &7That player is not on your list."
-  MSG-NOT-FRIEND: "&8(&c&l!&8) &7You can only message friends."
-  MAX-REACHED: "&8(&c&l!&8) &7Your friend list is full."
-  TARGET-MAX: "&8(&c&l!&8) &7That player's friend list is full."
-  COOLDOWN: "&8(&c&l!&8) &7Wait &f<seconds>s &7before another request."
+    - "&7&m--------------------------------------------"
+  SELF: "&cYou cannot add yourself."
+  ALREADY-FRIENDS: "&cYou are already friends."
+  PENDING: "&cThere is already a pending request."
+  NO-REQUEST: "&cNo pending request from that player."
+  NOT-FRIEND: "&cThat player is not on your list."
+  MSG-NOT-FRIEND: "&cYou can only message friends."
+  MAX-REACHED: "&cYour friend list is full."
+  TARGET-MAX: "&cThat player's friend list is full."
+  COOLDOWN: "&cWait &f<seconds>s &cbefore another request."
   NOTIFY-JOIN: "&8[&dF&8] &5<player> &djoined &f<server>&d."
   NOTIFY-QUIT: "&8[&dF&8] &5<player> &dleft the network."
   NOTIFY-SWITCH: "&8[&dF&8] &5<player> &djoined &f<server> &dfrom &f<from>&d."
@@ -560,148 +604,164 @@ FRIENDS:
   MSG-FORMAT-IN: "&8[&dF&8] &f<player> &8» &7you&8: &f<message>"
   BROADCAST-FORMAT-OUT: "&8[&6BC&8] &cYou &8» &6<message>"
   BROADCAST-FORMAT-IN: "&8[&6BC&8] &c<player> &8» &6<message>"
-  MSG-SPY: "&8[&cSPY&8] &7<from> &8→ &7<to>&8: &f<message>"
-  USAGE-REQUEST: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend request cancel <player>"
-  USAGE-REQUEST-CANCEL: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/friend request cancel <player>"
-  REQUEST-CANCELLED: "&8(&c&l!&8) &7You cancelled your request to &f<player>&7."
+  MSG-SPY: "&8[&cSPY&8] &7<from> &8» &7<to>&8: &f<message>"
+  USAGE-REQUEST: "&cUsage: &f/friend request cancel <player>"
+  USAGE-REQUEST-CANCEL: "&cUsage: &f/friend request cancel <player>"
+  REQUEST-CANCELLED: "&fYou cancelled your request to &c<player>&f."
 
-# — DONATIONS ———————————————————
+# ────────────────────────────
+# DONATIONS
+# ────────────────────────────
 DONATIONS:
-  GGWAVE-STARTED: "&8(&a&l✔&8) &7GG wave started."
+  GGWAVE-STARTED: "&aGG wave started."
   USAGE:
-    - " &8▸ &6/donation announce <player> <mode> <price> <package> &8· &7Announce a purchase and add it to the goal."
-    - " &8▸ &6/donation test <player> <package> <price> &8· &7Preview the announcement."
-    - " &8▸ &6/donation goal &8· &7See the goal."
-  ANNOUNCE-OK: "&8(&a&l✔&8) &7Purchase of &f<player>&7 sent."
-  GOAL: "&8(&c&l!&8) &7Goal: &a<collected>$ &7/ &7<meta>$"
-  TEST-OK: "&8(&a&l✔&8) &7Test donation for &f<player>&7."
+    - " &c/donation announce <player> <mode> <price> <package> &7- &fAnnounce a purchase and add it to the goal."
+    - " &c/donation test <player> <package> <price> &7- &fPreview the announcement."
+    - " &c/donation goal &7- &fSee the goal."
+  ANNOUNCE-OK: "&aPurchase of &f<player>&a sent."
+  GOAL: "&fGoal: &a<collected>$ &f/ &f<meta>$"
+  TEST-OK: "&aTest donation for &f<player>&a."
   BAR-FILLED: "<green>■</green>"
   BAR-EMPTY: "<red>■</red>"
   BROADCAST-MODERN:
     - "%head_1% <red><bold>Royal</bold></red><white><bold>CTW</bold></white> <yellow>New Purchase!</yellow>"
     - "%head_2%"
-    - "%head_3% <dark_gray>┃</dark_gray> <green>Mode:</green> <white>%server%</white>"
-    - "%head_4% <dark_gray>┃</dark_gray> <green>Buyer:</green> <white>%player%</white>"
-    - "%head_5% <dark_gray>┃</dark_gray> <green>Package:</green> <white>%packet%</white>"
-    - "%head_6% <dark_gray>┃</dark_gray> <green>Price:</green> <white>%price%</white>"
-    - "%head_7% <dark_gray>┃</dark_gray> %bar% <dark_gray>[</dark_gray><gray>%collected%$</gray> <white>|</white> <green>%meta%$</green><dark_gray>]</dark_gray>"
-    - "%head_8% <dark_gray>┃</dark_gray> <click:open_url:'%store%'><hover:show_text:'%store%'><aqua>[Click to open store]</aqua></hover></click>"
+    - "%head_3% <dark_gray>|</dark_gray> <green>Mode:</green> <white>%server%</white>"
+    - "%head_4% <dark_gray>|</dark_gray> <green>Buyer:</green> <white>%player%</white>"
+    - "%head_5% <dark_gray>|</dark_gray> <green>Package:</green> <white>%packet%</white>"
+    - "%head_6% <dark_gray>|</dark_gray> <green>Price:</green> <white>%price%</white>"
+    - "%head_7% <dark_gray>|</dark_gray> %bar% <dark_gray>[</dark_gray><gray>%collected%$</gray> <white>|</white> <green>%meta%$</green><dark_gray>]</dark_gray>"
+    - "%head_8% <dark_gray>|</dark_gray> <click:open_url:'%store%'><hover:show_text:'%store%'><aqua>[Click to open store]</aqua></hover></click>"
     - '<yellow>Type <white>"GG"</white> in chat to celebrate</yellow>'
   BROADCAST:
-    - ""
-    - "&8(&c&l!&8) &c&lROYALCTW &7• &ANEW PURCHASE"
-    - " &8▸ &aMode&7: &f<mode>"
-    - " &8▸ &aBuyer&7: &f<player>"
-    - " &8▸ &aPackage&7: &f<package>"
-    - " &8▸ &aPrice&7: &f<price>"
-    - " &8▸ &aGoal&7: &f<collected>$ &8| &f<meta>$"
-    - " &8▸ &cStore&7: &f<store>"
+    - "&7&m--------------------------------------------"
+    - "&c&lROYALCTW &7* &ANEW PURCHASE"
+    - " &aMode&7: &f<mode>"
+    - " &aBuyer&7: &f<player>"
+    - " &aPackage&7: &f<package>"
+    - " &aPrice&7: &f<price>"
+    - " &aGoal&7: &f<collected>$ &7| &f<meta>$"
+    - " &cStore&7: &f<store>"
     - "&7Type &aGG &7in chat to celebrate."
-    - ""
+    - "&7&m--------------------------------------------"
 
-# — ALTS ————————————————————————
+# ────────────────────────────
+# ALTS
+# ────────────────────────────
 ALTS:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/alts <player> &7» &cView linked accounts by IP."
+  USAGE: "&cUsage: &f/alts <player> &7» &cView linked accounts by IP."
   HEADER:
     - ""
-    - "&cAlts &8• &f<player> &7(<count>)"
-  ENTRY: " &8▸ <status> &f<player>"
-  EMPTY: " &8▸ &7No linked accounts found."
+    - "&cAlts &7- &f<player> &7(<count>)"
+  ENTRY: " <status> &f<player>"
+  EMPTY: " &fNo linked accounts found."
   STATUS-ONLINE: "&a[Online]"
   STATUS-OFFLINE: "&8[Offline]"
   STATUS-BANNED: "&c[Banned]"
   FOOTER:
     - ""
 
-# — ACCOUNT-TRANSFER ————————————
+# ────────────────────────────
+# ACCOUNT-TRANSFER
+# ────────────────────────────
 ACCOUNT-TRANSFER:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/transfer <from> <to> &7» &cMigrate friends, playtime, whitelist and IPs."
-  SELF: "&8(&c&l!&8) &7You cannot transfer an account to itself."
-  SUCCESS: "&8(&a&l✔&8) &7Transferred &f<from> &7→ &f<to>&7."
+  USAGE: "&cUsage: &f/transfer <from> <to> &7» &cMigrate friends, playtime, whitelist and IPs."
+  SELF: "&cYou cannot transfer an account to itself."
+  SUCCESS: "&aTransferred &f<from> &a» &f<to>&a."
 
-# — ANNOUNCE ————————————————————
+# ────────────────────────────
+# ANNOUNCE
+# ────────────────────────────
 ANNOUNCE:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/announce [server|all] <title> | <subtitle>"
-  SENT: "&8(&a&l✔&8) &7Announcement sent to &f<target> &7(&f<count> &7players)."
+  USAGE: "&cUsage: &f/announce [server|all] <title> | <subtitle>"
+  SENT: "&aAnnouncement sent to &f<target> &a(&f<count> &aplayers)."
   TITLE-MODERN: "&c&l<bold><text></bold>"
   SUBTITLE-MODERN: "<white><text></white>"
   TITLE-LEGACY: "&6&l<text>"
   SUBTITLE-LEGACY: "&f<text>"
   # ~ Announcement sent from Discord (/announce).
   NETWORK:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&6&lANNOUNCEMENT &8» &f<message>"
-    - ""
+    - "&7&m--------------------------------------------"
 
-# — ALERT ———————————————————————
+# ────────────────────────────
+# ALERT
+# ────────────────────────────
 ALERT:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/alert <message>"
-  SENT: "&8(&a&l✔&8) &7Alert sent to &f<count> &7players."
+  USAGE: "&cUsage: &f/alert <message>"
+  SENT: "&aAlert sent to &f<count> &aplayers."
   BROADCAST-MODERN:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&c&l<bold>ALERT</bold>"
     - "&f<message>"
-    - ""
+    - "&7&m--------------------------------------------"
   BROADCAST-LEGACY:
-    - ""
+    - "&7&m--------------------------------------------"
     - "&c&lALERT"
     - "&f<message>"
-    - ""
+    - "&7&m--------------------------------------------"
 
-# — GLIST ———————————————————————
+# ────────────────────────────
+# GLIST
+# ────────────────────────────
 GLIST:
   HEADER:
     - ""
     - "&cOnline players &7(<total>)"
-  ENTRY: " &8▸ &f<server>&7: &f<count>"
+  ENTRY: " &f<server>&7: &f<count>"
   FOOTER:
     - ""
 
-# — SEEN ————————————————————————
+# ────────────────────────────
+# SEEN
+# ────────────────────────────
 SEEN:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/seen <player> &7» &cPlayer info. &8(/inspect /info)"
+  USAGE: "&cUsage: &f/seen <player> &7» &cPlayer info. &8(/inspect /info)"
   HEADER:
     - ""
-    - "&c&lSeen &8• &f<player>"
-  LINE-UUID: " &8▸ &cUUID&7: &f<uuid>"
-  LINE-IP: " &8▸ &cIP address&7: &f<ip>"
-  LINE-NAME: " &8▸ &cName&7: &f<player>"
-  LINE-STATUS: " &8▸ &cStatus&7: &f<status>"
+    - "&c&lSeen &7- &f<player>"
+  LINE-UUID: " &cUUID&7: &f<uuid>"
+  LINE-IP: " &cIP address&7: &f<ip>"
+  LINE-NAME: " &cName&7: &f<player>"
+  LINE-STATUS: " &cStatus&7: &f<status>"
   STATUS-ONLINE: "&aOnline"
   STATUS-OFFLINE: "&cOffline"
   STATUS-BLACKLISTED: "&4Blacklisted"
   STATUS-BANNED: "&4Banned"
-  LINE-SERVER-ONLINE: " &8▸ &cServer&7: &f<server>"
-  LINE-SERVER-OFFLINE: " &8▸ &cLast server&7: &f<server>"
-  LINE-FIRST: " &8▸ &cFirst join&7: &f<when>"
-  LINE-LAST: " &8▸ &cLast join&7: &f<when>"
-  LINE-PLAYTIME-LABEL: " &8▸ &cPlaytime&7:"
-  PLAYTIME-NETWORK: " &8▸ &fNetwork &7(All)&7: &f<time>"
-  SERVER-ENTRY: " &8▸ &f<server>&7: &f<time>"
+  LINE-SERVER-ONLINE: " &cServer&7: &f<server>"
+  LINE-SERVER-OFFLINE: " &cLast server&7: &f<server>"
+  LINE-FIRST: " &cFirst join&7: &f<when>"
+  LINE-LAST: " &cLast join&7: &f<when>"
+  LINE-PLAYTIME-LABEL: " &cPlaytime&7:"
+  PLAYTIME-NETWORK: " &fNetwork &7(All)&7: &f<time>"
+  SERVER-ENTRY: " &f<server>&7: &f<time>"
   FOOTER:
     - ""
-  LINE-COUNTRY: " &8▸ &cCountry&7: &f<country> &8(<code>)"
-  LINE-ACCOUNT: " &8▸ &cAccount&7: &f<account>"
-  LINE-JOINS: " &8▸ &cJoins&7: &f<joins> &8(player no. <number>)"
+  LINE-COUNTRY: " &cCountry&7: &f<country> &8(<code>)"
+  LINE-ACCOUNT: " &cAccount&7: &f<account>"
+  LINE-JOINS: " &cJoins&7: &f<joins> &8(player no. <number>)"
   ACCOUNT-PREMIUM: "Premium"
   ACCOUNT-CRACKED: "Non-premium"
   ACCOUNT-BEDROCK: "Bedrock"
 
-# — PROFILE —————————————————————
+# ────────────────────────────
+# PROFILE
+# ────────────────────────────
 PROFILE:
-  USAGE: "&8(&6&l?&8) &6&lUSAGE &8▸ &f/profile [player] &7» &cView network profile."
+  USAGE: "&cUsage: &f/profile [player] &7» &cView network profile."
   LINES:
-    - ""
-    - "&8(&c&l!&8) &c&lPROFILE &8• &F<PLAYER>"
-    - " &8▸ &cUUID&7: &f<uuid>"
-    - " &8▸ &cRank&7: &f<rank>"
-    - " &8▸ &cStatus&7: &f<status>"
-    - " &8▸ &cFirst join&7: &f<first>"
-    - " &8▸ &cLast join&7: &f<last>"
-    - " &8▸ &cPlaytime&7: &f<playtime>"
-    - " &8▸ &cFriends&7: &f<friends>"
-    - " &8▸ &cDiscord&7: &f<discord>"
-    - ""
+    - "&7&m--------------------------------------------"
+    - "&c&lPROFILE &7- &F<PLAYER>"
+    - " &cUUID&7: &f<uuid>"
+    - " &cRank&7: &f<rank>"
+    - " &cStatus&7: &f<status>"
+    - " &cFirst join&7: &f<first>"
+    - " &cLast join&7: &f<last>"
+    - " &cPlaytime&7: &f<playtime>"
+    - " &cFriends&7: &f<friends>"
+    - " &cDiscord&7: &f<discord>"
+    - "&7&m--------------------------------------------"
   STATUS-ONLINE: "&aOnline &7(&f<server>&7)"
   STATUS-OFFLINE: "&cOffline"
   DISCORD-LINKED: "&aLinked"
@@ -709,14 +769,16 @@ PROFILE:
   NOW: "&aNow"
   RANK-NONE: "&7Default"
 
-# — SYNC ————————————————————————
+# ────────────────────────────
+# SYNC
+# ────────────────────────────
 SYNC:
   CODE:
-    - "&8(&c&l!&8) &7Your Discord link code: &c&l<code>"
-    - "&8(&c&l!&8) &7On Discord type &f/link <code> &7(expires in <minutes> min)."
-  ALREADY-LINKED: "&8(&c&l!&8) &7Your account is already linked to Discord."
-  NOT-LINKED: "&8(&c&l!&8) &7Your Minecraft account is not linked to Discord."
-  UNLINKED: "&8(&a&l✔&8) &7Discord account unlinked."
-  UNAVAILABLE: "&8(&c&l!&8) &7Discord sync is unavailable right now."
-  COOLDOWN: "&8(&c&l!&8) &7Wait &f<seconds>s &7before requesting another code."
-  BLOCKED-PENDING: "&8(&c&l!&8) &7Complete staff authentication first."
+    - "&fYour Discord link code: &c&l<code>"
+    - "&fOn Discord type &c/link <code> &f(expires in <minutes> min)."
+  ALREADY-LINKED: "&cYour account is already linked to Discord."
+  NOT-LINKED: "&cYour Minecraft account is not linked to Discord."
+  UNLINKED: "&aDiscord account unlinked."
+  UNAVAILABLE: "&cDiscord sync is unavailable right now."
+  COOLDOWN: "&cWait &f<seconds>s &cbefore requesting another code."
+  BLOCKED-PENDING: "&cComplete staff authentication first."

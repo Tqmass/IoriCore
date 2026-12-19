@@ -459,6 +459,83 @@ COMMANDS:
     ENABLED: true
     ALIASES: []
 
+  # ── CHAT Y OBJETOS ──────────────────────────
+
+  # — /socialspy ———————————————————————————
+  # ~ Ver los mensajes privados de los demás.
+  SOCIALSPY:
+    ENABLED: true
+    ALIASES: [spy, sspy]
+
+  # — /clearchat ———————————————————————————
+  # ~ Limpia el chat de todos (no el del staff con ioricore.chat.bypass).
+  CLEARCHAT:
+    ENABLED: true
+    ALIASES: [cc]
+
+  # — /mutechat ————————————————————————————
+  # ~ Cierra o abre el chat público.
+  MUTECHAT:
+    ENABLED: true
+    ALIASES: [chatmute]
+
+  # — /slowchat ————————————————————————————
+  # ~ Modo lento: /slowchat <segundos|off>.
+  SLOWCHAT:
+    ENABLED: true
+    ALIASES: [slow]
+
+  # — /sudo ————————————————————————————————
+  # ~ Obliga a un jugador a ejecutar un comando o a escribir (c:mensaje).
+  SUDO:
+    ENABLED: true
+    ALIASES: [forcecmd]
+
+  # — /list ————————————————————————————————
+  # ~ Jugadores conectados en este servidor.
+  LIST:
+    ENABLED: true
+    ALIASES: [who, online]
+
+  # — /rename ——————————————————————————————
+  RENAME:
+    ENABLED: true
+    ALIASES: [itemname]
+
+  # — /lore ————————————————————————————————
+  LORE:
+    ENABLED: true
+    ALIASES: [itemlore]
+
+  # — /enchant —————————————————————————————
+  ENCHANT:
+    ENABLED: true
+    ALIASES: [enchantment]
+
+  # — /more ————————————————————————————————
+  MORE:
+    ENABLED: true
+    ALIASES: [stack]
+
+  # ── DISGUISE ──────────────────────────
+
+  # — /disguise ————————————————————————————
+  # ~ Menú de disfraces (disguise.yml). Necesita MODULES.DISGUISE.
+  DISGUISE:
+    ENABLED: true
+    ALIASES: [dis, disfraz]
+
+  # — /undisguise ——————————————————————————
+  UNDISGUISE:
+    ENABLED: true
+    ALIASES: [undis, und]
+
+  # — /checkdisguise ———————————————————————
+  # ~ Lista de quién va disfrazado y su nombre real.
+  CHECKDISGUISE:
+    ENABLED: true
+    ALIASES: [checkd, disguises]
+
   # ── DISCORD ──────────────────────────
 
   # — /sync ————————————————————————————

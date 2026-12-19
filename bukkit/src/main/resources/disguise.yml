@@ -1,0 +1,57 @@
+# *************************************
+# *        IoriCore | Disguise        *
+# *************************************
+# ~ Disfraces: el jugador elige otro nombre y otra skin y los demás lo ven así (/disguise).
+# ~ Los textos y el menú están en messages/ (DISGUISE) y en menus/<legacy|modern>/disguise.yml.
+# ~ Aplica cambios con /ioricore reload. El disfraz se pierde al salir del servidor.
+#
+# ~ Qué cambia según la versión del SERVIDOR:
+#   · 1.8 – 1.19.2: nombre sobre la cabeza, tab, chat y skin
+#   · 1.19.3 o superior: chat y tab; la skin solo en Paper. El nombre sobre la cabeza no cambia
+#
+# ~ Permisos:
+#   · ioricore.disguise         usar /disguise y /undisguise
+#   · ioricore.disguise.custom  elegir cualquier nombre: /disguise <nombre> [skin]
+#   · ioricore.disguise.check   ver quién va disfrazado: /checkdisguise
+#   · ioricore.disguise.see     usar el nombre real de un disfrazado en los comandos
+
+# ────────────────────────────
+# SETTINGS
+# ────────────────────────────
+SETTINGS:
+  # ~ true = quien tenga ioricore.disguise.custom puede escribir el nombre que quiera.
+  ALLOW-CUSTOM: true
+  # ~ Nombres que nadie puede usar como disfraz (da igual mayúsculas o minúsculas).
+  BLOCKED-NAMES:
+    - Notch
+    - jeb_
+    - Dinnerbone
+    - Admin
+    - Owner
+    - Staff
+
+# ────────────────────────────
+# TYPES
+# ────────────────────────────
+# ~ Disfraces que salen en el menú. La clave ('1', '2'…) es su id y marca el orden.
+#   · NAME: nombre que verán los demás (3 a 16 caracteres: letras, números y _)
+#   · SKIN: cuenta premium de la que se copia la skin. Si no la pones se usa NAME
+#   · PERMISSION: permiso necesario. "none" = lo puede usar cualquiera con ioricore.disguise
+#   · TEXTURE / SIGNATURE: opcional; skin fija en base64 para no preguntar a Mojang
+TYPES:
+  "1":
+    NAME: "Kaito_"
+    SKIN: "Steve"
+    PERMISSION: "none"
+  "2":
+    NAME: "zLunaa"
+    SKIN: "Alex"
+    PERMISSION: "none"
+  "3":
+    NAME: "ItsMarco"
+    SKIN: "jeb_"
+    PERMISSION: "ioricore.disguise.vip"
+  "4":
+    NAME: "xNeko"
+    SKIN: "Dinnerbone"
+    PERMISSION: "ioricore.disguise.vip"

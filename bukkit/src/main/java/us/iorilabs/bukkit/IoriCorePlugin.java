@@ -56,6 +56,7 @@ import us.iorilabs.bukkit.modules.coinshop.CoinshopModule;
 import us.iorilabs.bukkit.modules.commandfilter.CommandFilterModule;
 import us.iorilabs.bukkit.modules.core.CoreFeaturesModule;
 import us.iorilabs.bukkit.modules.customjoins.CustomJoinsModule;
+import us.iorilabs.bukkit.modules.disguise.DisguiseModule;
 import us.iorilabs.bukkit.modules.economy.EconomyModule;
 import us.iorilabs.bukkit.modules.gender.GenderModule;
 import us.iorilabs.bukkit.modules.joineffects.JoinEffectsModule;
@@ -218,6 +219,7 @@ public final class IoriCorePlugin extends JavaPlugin {
         modules.register(new EconomyModule(this));
         modules.register(new ChatGamesModule(this));
         modules.register(new GenderModule(this, settings, coreLogger));
+        modules.register(new DisguiseModule(this));
         modules.register(new TagsModule(this));
         modules.register(new CoinshopModule(this));
         modules.register(new StaffModeModule(this));
